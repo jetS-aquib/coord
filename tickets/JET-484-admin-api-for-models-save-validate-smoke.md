@@ -39,7 +39,11 @@ An ops admin can save, test and activate a catalog; a viewer gets 403; activate 
 
 ## Test steps
 
-—
+1. `npx vitest run src/routes`: all pass. The access test covers the new routes, their re-auth and audit names.
+2. As an ops admin in the console (or with curl): `GET /api/admin/models`, `POST /api/admin/models`, `POST …/:v/test` and then `POST …/:v/activate` all work, and each write leaves an AuditLog row (`models.save`, `models.test`, `models.activate`).
+3. As a viewer: the GETs work, and `POST /api/admin/models` returns 403.
+4. Make a version live with a sign-in older than 10 minutes: the server asks you to sign in again.
+5. `GET /api/admin/models/usage?groupBy=step` shows calls, errors, cost and average ms per step. `GET /api/admin/renders/:jobId` includes `render.models`.
 
 ## Thread
 2026-12-01T12:29:00+05:30 aquib N: created ticket, status: - -> open

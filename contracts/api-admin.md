@@ -219,6 +219,42 @@ Writes are logged as `config.save` and `config.activate`, with before/after.
 
 JET-482 (D-114): the live version is held in Mongo, not in PostHog. Activate moves it there first, then copies it into the `ui-config` flag for apps. The response adds `mirrored: boolean`, which is `false` when the version is live but PostHog was not updated, and `uiConfig` is then `null`. The `config.activate` audit row's before/after is now `{version}` (plus `mirrored`). `GET /config/:bundle` reports `source: "mongo"` once any bundle has been activated.
 
+## Model catalog (JET-483, JET-484, D-112, D-113)
+
+Permissions:
+- Read: `models.read`, which every role has.
+- Save and test: `models.write`, held by owner and ops.
+- Make live: `models.activate`, held by owner and ops. It is C2, so it needs a sign-in within the last 10 minutes.
+
+This catalog is never served to apps. The generic `/config/models` routes answer 404.
+
+- `GET /models` returns `{ live: number|null, versions: [{ version, publishedBy, createdAt, live }], steps: [{ id, kind, requires: string[] }] }`. `live: null` means no catalog has been made live yet, so the code's built-in models are in use (version 0).
+- `GET /models/usage?from&to&groupBy=model|step|version` reads the usage log. The default range is the last 7 days. It returns `{ from, to, groupBy, rows: [{ key, calls, failed, errorRate, costUsd, avgMs }] }`.
+- `GET /models/:version` returns `{ version, publishedBy, createdAt, catalog, validation: { errors, warnings } }`. The validation is checked against this build at the time of the request.
+- `POST /models` saves a version. The body is `{ payload: Catalog }`. It returns `201 { version, validation }`.
+  - A payload of the wrong shape gets `400`.
+  - A catalog this build cannot run gets `422 { code: 'catalog_invalid', details: { errors, warnings } }`.
+  - A saved version is not live.
+- `POST /models/:version/test` runs smoke tests. The body is `{ steps?: string[], models?: string[] }`.
+  - It makes one tiny real call per (model, step) pair for text and vision steps. Image and video pairs come back `ok: null` with `skipped`.
+  - The limit is 30 calls; more gets `400 too_many_calls`.
+  - It returns `{ version, jobId, results: [{ step, model, ok, latencyMs?, sample?, usage?, error?, skipped? }] }`.
+  - The calls are logged under `jobId` and never charged to a user.
+- `POST /models/:version/activate` makes a version live. It is validated again first, and an invalid one gets `422 catalog_invalid`. It returns `{ version, was, validation }`.
+  - New work picks the version up within 10 seconds. Renders already running keep the models they pinned.
+  - Activating an older version is the rollback.
+
+Audit actions: `models.save`, `models.test` and `models.activate`.
+
+`Catalog` is `{ models: Model[], policy: { steps: { [stepId]: { default, allowed[] } }, tiers: { demo|standard|hero: { [stepId]: modelId } } } }`.
+- `Model` is `{ id, kinds[], adapter, provider, apiModel, credentialRef?, capabilities[], pricing?: { inPer1M?, outPer1M?, perSecond? }, status: active|preview|deprecated|disabled|legacy, replacedBy? }`.
+- `credentialRef` is the name of an environment variable, never the key itself.
+- `GET /meta` → `schemas.bundles.models` has the JSON Schema.
+
+`GET /renders/:jobId` also returns:
+- `render.models`: the render's pinned model snapshot, or null for a render from before JET-478.
+- `step`, `modelId` and `catalogVersion` on each call.
+
 ## Billing (JET-430, JET-452)
 
 - `GET /billing/users/:id` now answers `404` for a user that doesn't exist, instead of creating an account.
