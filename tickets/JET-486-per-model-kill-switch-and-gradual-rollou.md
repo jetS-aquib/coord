@@ -48,3 +48,4 @@ Turning model-X off moves new calls to the fallback within 30s; with PostHog unr
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-114 (The live config version is held in Mongo; PostHog only mirrors it and switches/rolls out models)
 2026-12-01T14:43:15+05:30 aquib N: status: open -> approved
 2026-12-01T14:50:22+05:30 aquib N: Built in music-jetkreate-backend, not committed yet (on top of the uncommitted batch 4). Test steps filled.
+2026-12-01T14:50:22+05:30 aquib N: Switch keys: model-<id> with every char outside [A-Za-z0-9_-] as '-'. Read every ensureCatalogFreshV1 (not cached), per person at render start and pinned in modelSnapshot. Default off moves to the next allowed model (reason 'fallback'); a running render keeps its pin by design (D-113).
