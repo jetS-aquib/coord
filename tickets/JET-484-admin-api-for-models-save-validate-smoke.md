@@ -4,9 +4,9 @@ title: Admin API for models: save, validate, smoke-test, activate, usage
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:29:00+05:30
-updated: 2026-12-01T12:29:20+05:30
+updated: 2026-12-01T13:08:02+05:30
 decisions: D-112
 ---
 
@@ -44,3 +44,4 @@ An ops admin can save, test and activate a catalog; a viewer gets 403; activate 
 ## Thread
 2026-12-01T12:29:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-112 (Models are published data checked against steps and adapters in code; no gateway service)
+2026-12-01T13:08:02+05:30 aquib N: status: open -> approved

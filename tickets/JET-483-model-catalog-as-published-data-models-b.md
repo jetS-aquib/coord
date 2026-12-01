@@ -4,9 +4,9 @@ title: Model catalog as published data: 'models' bundle, publish validator, serv
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:28:59+05:30
-updated: 2026-12-01T12:29:20+05:30
+updated: 2026-12-01T13:07:58+05:30
 decisions: D-112
 ---
 
@@ -44,3 +44,4 @@ Publishing a catalog that gives treatment a model without json_schema is refused
 ## Thread
 2026-12-01T12:28:59+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-112 (Models are published data checked against steps and adapters in code; no gateway service)
+2026-12-01T13:07:58+05:30 aquib N: status: open -> approved
