@@ -1,11 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-494 (sign in with jetsynth, Continue with Google only) built, uncommitted, handed back. JET-488 committed (63182b8).
+- **Current task:** JET-494 (JetSynth sign-in) and JET-497 (Sign in with Apple behind PostHog apple-sign-in) built, uncommitted, handed back. iOS dev client needs a rebuild for expo-apple-authentication.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-01T18:10:00+05:30
+- **Last updated:** 2026-12-01T19:10:00+05:30
 
 ## Handoff notes
+
+### 2026-12-01T19:10:00+05:30
+
+JET-497: expo-apple-authentication added, usesAppleSignIn in app.json, signInWithApple() in lib/auth (hex nonce, POST /api/auth/apple), native button under JetSynth behind PostHog apple-sign-in. tsc + iOS export clean; entitlement present in config. Not run on an iPhone. Next: rebuild dev client, enable the capability on the App ID, device test, commit with JET-494.
 
 ### 2026-12-01T18:10:00+05:30
 

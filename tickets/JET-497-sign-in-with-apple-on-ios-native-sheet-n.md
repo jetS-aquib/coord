@@ -4,7 +4,7 @@ title: Sign in with Apple on iOS (native sheet) next to Continue with Google
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-01T18:51:02+05:30
 updated: 2026-12-01T18:54:29+05:30
 decisions: 
@@ -58,3 +58,4 @@ On an iPhone: tap Sign in with Apple, Face ID, back in the app signed in; a seco
 2026-12-01T18:51:55+05:30 aquib N: status: open -> approved
 2026-12-01T18:54:29+05:30 aquib N: status: approved -> in_progress
 2026-12-01T18:54:29+05:30 aquib N: Built, uncommitted. Behind PostHog flag apple-sign-in (user ask): off while loading or with no answer; no PostHog key = on in dev, off in release. The flag is read before sign-in, so it targets devices, not people. Must be ON for App Store review (guideline 4.8). Button sits under Continue with JetSynth (JET-494 renamed it from Continue with Google). Native AppleAuthenticationButton, CONTINUE type, 48pt, white on dark / black on light. Errors: cancel silent; signups_closed reuses the jetsynth wording; other 4xx show the backend's message (apple_token_invalid -> 'Apple sign-in failed. Please try again.').
+2026-12-01T18:54:29+05:30 aquib N: status: in_progress -> review — Built in mobile, not committed; Test steps filled
