@@ -1,13 +1,16 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-462..472 built (uncommitted), notes with test steps on each. Next: commit go-ahead, then backend fix for /ops/api.
+- **Current task:** JET-485 (Models pages) built, uncommitted; test steps on the request. Earlier: JET-462..472 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-11-27T17:00:00+05:30
+- **Last updated:** 2026-12-01T13:30:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+
+### 2026-12-01T13:30:00+05:30
+Built JET-485 (batch 4): /system/models (versions, validation vs this build, diff vs live, Make live / Roll back C2 with re-auth, smoke Test with per-(step,model) results, SchemaForm editor -> POST /models) and /system/models/usage (by model/step/version, CSV). Nav: System > Models (models.read). catalog_invalid errors shown inline. Typecheck + 28 tests green; NOT clicked through against a live backend. Usage shows avg time, not p95 (API has none). Next: run the test steps on JET-485 against local backend, commit go-ahead, then coord review 485.
 
 ### 2026-11-27T17:00:00+05:30
 Built JET-462..472 (console v2): confirm levels + re-auth retry, table, logged CSV, grouped role nav from /me, ⌘K, /meta lists, billing->money and control->system (redirects), Home attention strip, users/admins/audit, renders/content queue, money costs/credits/ledger, pricing + config SchemaForm, finance inputs/runway/scenarios, growth analytics + Explore, system health/controls/flags. Typecheck, 25 tests, admin + www builds green; every page 200 live against local backend; no sideways scroll at 390px. Backend bug found: GET /ops/api 500 (adminOps.ts:94, buckets stored as object by $inc upsert). Next: commit go-ahead; file or fix the backend bug.
