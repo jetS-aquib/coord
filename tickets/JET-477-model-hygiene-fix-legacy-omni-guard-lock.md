@@ -47,3 +47,4 @@ Legacy Google video generates again; PUT on another user's settings is 403; non-
 ## Thread
 2026-12-01T12:28:12+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:32:03+05:30 aquib N: status: open -> approved
+2026-12-01T12:37:02+05:30 aquib N: Built. Changes: legacy Omni guard compares provider ids (omniVideo.ts); /api/user-settings/:userId answers 403 unless it is the caller (router.param); render and create-and-render drop modelKey unless the caller has an admin role; enhanceVideoPrompt and TTS resolve through the key maps; GenerationLog.provider is a free string; describeStyleOfImage and the TTS reference-image call now write GenerationLog rows; generateIdeaTitles logs the model it actually called; thinking tokens are priced at the output rate. Test: src/services/ai/modelHygiene.test.ts (5). Not unit-tested: the modelKey admin check (needs the DB) - see Test steps.

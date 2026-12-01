@@ -217,6 +217,8 @@ Unchanged:
 
 Writes are logged as `config.save` and `config.activate`, with before/after.
 
+JET-482 (D-114): the live version is held in Mongo, not in PostHog. Activate moves it there first, then copies it into the `ui-config` flag for apps. The response adds `mirrored: boolean`, which is `false` when the version is live but PostHog was not updated, and `uiConfig` is then `null`. The `config.activate` audit row's before/after is now `{version}` (plus `mirrored`). `GET /config/:bundle` reports `source: "mongo"` once any bundle has been activated.
+
 ## Billing (JET-430, JET-452)
 
 - `GET /billing/users/:id` now answers `404` for a user that doesn't exist, instead of creating an account.
