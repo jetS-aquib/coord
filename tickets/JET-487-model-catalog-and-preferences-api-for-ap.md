@@ -50,3 +50,4 @@ Old app without models field renders exactly as before; a disallowed id gets 409
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-115 (Users pick models only in an opt-in Advanced section with three slots; tiers remain the default)
 2026-12-01T14:43:17+05:30 aquib N: status: open -> approved
 2026-12-01T14:50:22+05:30 aquib N: Built in music-jetkreate-backend, not committed yet (on top of the uncommitted batch 4). Test steps filled.
+2026-12-01T14:50:23+05:30 aquib N: Contract .coord/contracts/api-models.md. Picks: request models > saved (dropped quietly if no longer available) > tier > default. Legacy UserSettings fields (textModel etc.) are NOT mapped into the slots: every user has the defaults stored, so mapping would mark everyone as having picked. Credit hold now prices the render's pinned clip model. Estimate prices via getVideoModelV1, so a catalog-only clip model prices as the default until JET-490.
