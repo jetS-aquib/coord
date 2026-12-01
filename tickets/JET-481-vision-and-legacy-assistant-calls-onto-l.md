@@ -4,9 +4,9 @@ title: Vision and legacy assistant calls onto llm.generate(); delete the six dea
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:28:56+05:30
-updated: 2026-12-01T12:52:44+05:30
+updated: 2026-12-01T13:01:20+05:30
 decisions: 
 ---
 
@@ -48,3 +48,5 @@ Frame gate verdicts unchanged on a stored render (scripts/rnd/clipQa.ts); legacy
 2026-12-01T12:28:56+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:52:44+05:30 aquib N: status: open -> approved
 2026-12-01T13:01:20+05:30 aquib N: Built. ideaGeneration, podcastGeneration, transcribe, voiceover, enhance prompt, visual prompts, the TTS reference-image read and describeStyleOfImage now go through generateV1 (new steps assistant.text / assistant.vision / assistant.transcribe; a person's textModel setting still applies via modelKey). Deleted, since no route reached them: generateThumbnail, generateThumbnailVariant, optimizeTitle, optimizeDescription, generateMoreTags, predictThumbnailPerformance, scoreThumbnailsBatch, trendingService, generateVeoVideo, their commented-out routes and 5 zod schemas. Left on raw generateContent by design: image generation and TTS (they get their own adapter later).
+2026-12-01T13:01:20+05:30 aquib N: status: approved -> in_progress
+2026-12-01T13:01:20+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
