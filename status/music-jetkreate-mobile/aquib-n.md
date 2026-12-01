@@ -1,11 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-494 (JetSynth sign-in) and JET-497 (Sign in with Apple behind PostHog apple-sign-in) built, uncommitted, handed back. iOS dev client needs a rebuild for expo-apple-authentication.
+- **Current task:** JET-498 (build flavours: .dev / .staging / production via APP_VARIANT) built, uncommitted, handed back. Needs JET-499 on the backend before sign-in works on dev/staging builds.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-01T19:10:00+05:30
+- **Last updated:** 2026-12-01T19:45:00+05:30
 
 ## Handoff notes
+
+### 2026-12-01T19:45:00+05:30
+
+JET-498: app.config.ts variants, eas.json APP_VARIANT per profile, npm run ios/android build .dev, RETURN_TO from the installed app id, native-intent accepts all three schemes, OTA scripts set APP_VARIANT (fingerprint differs per variant). README + ota-runbook updated. Verified with expo config for all three and fingerprint:generate. Not built on EAS: register .dev/.staging App IDs (Sign in with Apple) first. Next: JET-499 backend, then EAS builds.
 
 ### 2026-12-01T19:10:00+05:30
 
