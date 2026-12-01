@@ -4,9 +4,9 @@ title: Model hygiene: fix legacy Omni guard, lock client model strings, settings
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:28:12+05:30
-updated: 2026-12-01T12:28:12+05:30
+updated: 2026-12-01T12:32:03+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ Legacy Google video generates again; PUT on another user's settings is 403; non-
 
 ## Thread
 2026-12-01T12:28:12+05:30 aquib N: created ticket, status: - -> open
+2026-12-01T12:32:03+05:30 aquib N: status: open -> approved

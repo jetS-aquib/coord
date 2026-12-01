@@ -4,9 +4,9 @@ title: Live config version is held in Mongo, not inferred from PostHog: ConfigPo
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:28:57+05:30
-updated: 2026-12-01T12:29:20+05:30
+updated: 2026-12-01T12:32:09+05:30
 decisions: D-114
 ---
 
@@ -43,3 +43,4 @@ Save a new starters version without activating, stop PostHog (flags.posthog.remo
 ## Thread
 2026-12-01T12:28:57+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-114 (The live config version is held in Mongo; PostHog only mirrors it and switches/rolls out models)
+2026-12-01T12:32:09+05:30 aquib N: status: open -> approved
