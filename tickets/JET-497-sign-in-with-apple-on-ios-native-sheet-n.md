@@ -4,9 +4,9 @@ title: Sign in with Apple on iOS (native sheet) next to Continue with Google
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: in_progress
 created: 2026-12-01T18:51:02+05:30
-updated: 2026-12-01T18:51:02+05:30
+updated: 2026-12-01T18:54:29+05:30
 decisions: 
 ---
 
@@ -46,8 +46,15 @@ On an iPhone: tap Sign in with Apple, Face ID, back in the app signed in; a seco
 
 ## Test steps
 
-—
+1. Rebuild the iOS dev client (new native module + Sign in with Apple entitlement). The App ID needs the Sign in with Apple capability.
+2. PostHog `apple-sign-in` off: the sign-in screen shows only Continue with JetSynth, on iOS and Android.
+3. Turn `apple-sign-in` on, reopen the app on an iPhone: a native "Continue with Apple" button sits under Continue with JetSynth, same width and height (white in dark mode, black in light). Android still shows none.
+4. Tap it, Face ID: you land on Home signed in. Sign out and do it again: same account (same data).
+5. Tap it and cancel the Apple sheet: no error. With signups closed on the backend and a new Apple ID: "New accounts are closed for now..." shows.
 
 ## Thread
 2026-12-01T18:51:02+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T18:51:14+05:30 aquib N: Backend side is built in music-jetkreate-backend (uncommitted with JET-493): src/modules/auth/apple.ts, route in auth.routes.ts, Apple grant revoked in deleteAccount.ts. Checked by src/modules/auth/apple.test.ts (good token, wrong nonce, wrong audience, wrong signer). Sign-in needs no Apple keys; revoke-on-delete needs APPLE_TEAM_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY on the server.
+2026-12-01T18:51:55+05:30 aquib N: status: open -> approved
+2026-12-01T18:54:29+05:30 aquib N: status: approved -> in_progress
+2026-12-01T18:54:29+05:30 aquib N: Built, uncommitted. Behind PostHog flag apple-sign-in (user ask): off while loading or with no answer; no PostHog key = on in dev, off in release. The flag is read before sign-in, so it targets devices, not people. Must be ON for App Store review (guideline 4.8). Button sits under Continue with JetSynth (JET-494 renamed it from Continue with Google). Native AppleAuthenticationButton, CONTINUE type, 48pt, white on dark / black on light. Errors: cancel silent; signups_closed reuses the jetsynth wording; other 4xx show the backend's message (apple_token_invalid -> 'Apple sign-in failed. Please try again.').
