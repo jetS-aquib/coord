@@ -49,3 +49,4 @@ An ops admin can save, test and activate a catalog; a viewer gets 403; activate 
 2026-12-01T12:29:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-112 (Models are published data checked against steps and adapters in code; no gateway service)
 2026-12-01T13:08:02+05:30 aquib N: status: open -> approved
+2026-12-01T13:15:53+05:30 aquib N: Built. src/modules/models/modelsAdmin.routes.ts at /api/admin/models: GET list (+ steps), GET usage, GET :version (+ validation), POST save (422 catalog_invalid with errors), POST :version/test (text/vision only, ≤30 calls, under a jobId so nobody is charged), POST :version/activate (C2 re-auth, re-validated, rollback = older version). New permissions: models.read (all roles), models.write and models.activate (owner, ops). The admin render detail returns render.models and step/modelId on calls. Contract api-admin.md has a Model catalog section for JET-485.
