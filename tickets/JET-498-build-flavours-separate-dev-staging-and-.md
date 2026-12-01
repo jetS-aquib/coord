@@ -4,9 +4,9 @@ title: Build flavours: separate dev, staging and production apps (bundle id, pac
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-01T19:14:22+05:30
-updated: 2026-12-01T19:29:08+05:30
+updated: 2026-12-01T19:30:52+05:30
 decisions: D-118
 ---
 
@@ -41,10 +41,16 @@ Dev, staging and production builds install side by side with distinct names; Jet
 
 ## Test steps
 
-—
+1. `APP_VARIANT=staging npx expo config --json`: name "jetKreate Music (Staging)", scheme musicjetkreatemobile-staging, both ids end .staging. Unset or production: today's ids. A typo in APP_VARIANT fails loudly.
+2. Register the two new iOS App IDs (.dev, .staging) with Sign in with Apple, then `eas build --profile development` and `--profile preview` (EAS makes the credentials). Install both next to the production app: three icons, three names, none replaces another.
+3. With JET-499 deployed and its env set, sign in with JetSynth on the staging build: the sheet returns to the staging app (not production), you land on Home.
+4. Same on the dev build (`npm run ios` / `npm run android` now builds .dev locally).
+5. On an iPhone, Apple sign-in on the staging build succeeds (needs JET-499's APPLE_BUNDLE_IDS on staging).
 
 ## Thread
 2026-12-01T19:14:22+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T19:14:37+05:30 aquib N: Backend side filed alongside as the next request (Apple audience list, return_to allowlist, env per deployment). Ship order: backend first, then flavoured builds.
 2026-12-01T19:14:44+05:30 aquib N: linked decision D-118 (Separate app ids and schemes per build: .dev, .staging, production unchanged)
 2026-12-01T19:29:08+05:30 aquib N: status: open -> approved
+2026-12-01T19:30:52+05:30 aquib N: status: approved -> in_progress
+2026-12-01T19:30:52+05:30 aquib N: Built, uncommitted. app.config.ts maps APP_VARIANT (development|staging|production, unset = production, anything else throws) to name, scheme, bundle id and package; eas.json sets it per profile; npm run ios/android and the native:* scripts build .dev. RETURN_TO comes from the installed app's own id (expo-application), not the served config, so a .dev client gets musicjetkreatemobile-dev://auth whatever dev server it is on. Icon badge skipped: the name suffix tells them apart; add a badged icon if testers still mix them up. Same EAS project and update channels; runtime fingerprints differ per variant, so an OTA reaches only the matching build. Not built on EAS yet: needs the two App IDs registered first.
