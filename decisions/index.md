@@ -119,3 +119,4 @@
 | D-115 | Users pick models only in an opt-in Advanced section with three slots; tiers remain the default | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-mobile | JET-487 JET-488 |
 | D-116 | Seedance (BytePlus) clips onboarded after the App Store release, as a backend-only deploy | 2026-12-01 | active | music-jetkreate-backend | JET-491 JET-492 |
 | D-117 | Sign-in through jetsynth with the backend as the confidential client | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-mobile music-jetkreate-web | JET-493 JET-494 JET-495 |
+| D-118 | Separate app ids and schemes per build: .dev, .staging, production unchanged | 2026-12-01 | active | music-jetkreate-mobile music-jetkreate-backend | JET-498 JET-499 |

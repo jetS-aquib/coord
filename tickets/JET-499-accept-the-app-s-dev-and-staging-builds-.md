@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-01T19:14:37+05:30
-updated: 2026-12-01T19:14:37+05:30
-decisions: 
+updated: 2026-12-01T19:14:44+05:30
+decisions: D-118
 ---
 
 ## Request
@@ -49,3 +49,4 @@ Staging backend: Apple sign-in from a .staging build succeeds; a token for an un
 
 ## Thread
 2026-12-01T19:14:37+05:30 aquib N: created ticket, status: - -> open
+2026-12-01T19:14:44+05:30 aquib N: linked decision D-118 (Separate app ids and schemes per build: .dev, .staging, production unchanged)

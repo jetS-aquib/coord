@@ -6,8 +6,8 @@ to: music-jetkreate-mobile
 filed_by: aquib N
 status: open
 created: 2026-12-01T19:14:22+05:30
-updated: 2026-12-01T19:14:22+05:30
-decisions: 
+updated: 2026-12-01T19:14:44+05:30
+decisions: D-118
 ---
 
 ## Request
@@ -46,3 +46,4 @@ Dev, staging and production builds install side by side with distinct names; Jet
 ## Thread
 2026-12-01T19:14:22+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T19:14:37+05:30 aquib N: Backend side filed alongside as the next request (Apple audience list, return_to allowlist, env per deployment). Ship order: backend first, then flavoured builds.
+2026-12-01T19:14:44+05:30 aquib N: linked decision D-118 (Separate app ids and schemes per build: .dev, .staging, production unchanged)
