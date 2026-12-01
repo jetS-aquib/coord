@@ -4,9 +4,9 @@ title: Sign in with jetsynth (Continue with Google) instead of email/password
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T17:40:14+05:30
-updated: 2026-12-01T17:40:22+05:30
+updated: 2026-12-01T17:44:16+05:30
 decisions: D-117
 ---
 
@@ -49,3 +49,4 @@ Tap Continue with Google -> system sheet -> back in the app signed in; killing a
 ## Thread
 2026-12-01T17:40:14+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T17:40:22+05:30 aquib N: linked decision D-117 (Sign-in through jetsynth with the backend as the confidential client)
+2026-12-01T17:44:16+05:30 aquib N: status: open -> approved
