@@ -24,6 +24,22 @@ no request signature). Sign-in is through jetsynth (D-117, JET-493).
 
 Existing accounts are linked by verified email on first jetsynth sign-in and keep their `id`.
 
+## Sign in with Apple (iOS app only)
+
+`POST /api/auth/apple` `{ identityToken, rawNonce, authorizationCode?, name? }`
+→ `200 { user, accessToken, refreshToken }` (same pair as everything else).
+
+- `rawNonce`: 32+ random chars made by the app. The app passes `sha256hex(rawNonce)` (lowercase hex)
+  as `nonce` to `AppleAuthentication.signInAsync`, and sends the *raw* value here.
+- `identityToken`, `authorizationCode`: straight from the credential Apple returns.
+- `name`: `fullName.givenName + ' ' + fullName.familyName`. Apple gives it only on the first
+  sign-in; send it whenever present. New accounts are named "Creator" without it.
+- Errors: `400` missing fields; `401 { error: 'apple_token_invalid' }`; `401` account not active or
+  email not verified; `403 { code: 'signups_closed' }`.
+- Accounts link by verified email like jetsynth. A hidden-email Apple user gets a private relay address,
+  so it will not link to their Google account.
+- `DELETE /api/users/me` revokes the Apple grant (needs `APPLE_TEAM_ID`/`APPLE_KEY_ID`/`APPLE_PRIVATE_KEY`).
+
 ## Session
 
 - `POST /api/auth/refresh` `{ refreshToken }` → `{ accessToken, refreshToken }`. Unchanged.
