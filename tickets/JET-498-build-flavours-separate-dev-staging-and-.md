@@ -4,7 +4,7 @@ title: Build flavours: separate dev, staging and production apps (bundle id, pac
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-01T19:14:22+05:30
 updated: 2026-12-01T19:30:52+05:30
 decisions: D-118
@@ -54,3 +54,5 @@ Dev, staging and production builds install side by side with distinct names; Jet
 2026-12-01T19:29:08+05:30 aquib N: status: open -> approved
 2026-12-01T19:30:52+05:30 aquib N: status: approved -> in_progress
 2026-12-01T19:30:52+05:30 aquib N: Built, uncommitted. app.config.ts maps APP_VARIANT (development|staging|production, unset = production, anything else throws) to name, scheme, bundle id and package; eas.json sets it per profile; npm run ios/android and the native:* scripts build .dev. RETURN_TO comes from the installed app's own id (expo-application), not the served config, so a .dev client gets musicjetkreatemobile-dev://auth whatever dev server it is on. Icon badge skipped: the name suffix tells them apart; add a badged icon if testers still mix them up. Same EAS project and update channels; runtime fingerprints differ per variant, so an OTA reaches only the matching build. Not built on EAS yet: needs the two App IDs registered first.
+2026-12-01T19:30:52+05:30 aquib N: status: in_progress -> review — Built in mobile, not committed; Test steps filled
+2026-12-01T19:31:15+05:30 aquib N: Checked: the runtime fingerprint differs per variant (ios dev 53af767c.. vs prod 10d562b9..). So eas update must run with the matching APP_VARIANT or the update is published for a runtime no build has. update:preview / update:production now set it; ota-runbook says so.
