@@ -4,9 +4,9 @@ title: Settings > Advanced > AI models: pick text, still look and clip model
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:29:06+05:30
-updated: 2026-12-01T12:29:20+05:30
+updated: 2026-12-01T14:43:19+05:30
 decisions: D-115
 ---
 
@@ -43,3 +43,4 @@ Flag off: no screen. Flag on: pick a clip model, render, and the admin render de
 ## Thread
 2026-12-01T12:29:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-115 (Users pick models only in an opt-in Advanced section with three slots; tiers remain the default)
+2026-12-01T14:43:19+05:30 aquib N: status: open -> approved

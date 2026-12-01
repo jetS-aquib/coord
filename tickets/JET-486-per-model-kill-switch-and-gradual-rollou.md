@@ -4,9 +4,9 @@ title: Per-model kill switch and gradual rollout for preview models via PostHog
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:29:03+05:30
-updated: 2026-12-01T12:29:20+05:30
+updated: 2026-12-01T14:43:15+05:30
 decisions: D-114
 ---
 
@@ -43,3 +43,4 @@ Turning model-X off moves new calls to the fallback within 30s; with PostHog unr
 ## Thread
 2026-12-01T12:29:03+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-114 (The live config version is held in Mongo; PostHog only mirrors it and switches/rolls out models)
+2026-12-01T14:43:15+05:30 aquib N: status: open -> approved
