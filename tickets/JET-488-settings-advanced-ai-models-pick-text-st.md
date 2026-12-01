@@ -30,7 +30,7 @@ Study: ~/.claude/plans/pasted-content-id-1330-system-wide-distributed-hollerith.
 
 ## Related files
 
-—
+music-jetkreate-mobile: src/lib/models.ts, src/app/(app)/models.tsx, src/app/(app)/settings.tsx, src/app/(app)/_layout.tsx, src/app/(create)/ready.tsx
 
 ## Acceptance criteria
 
@@ -38,9 +38,14 @@ Flag off: no screen. Flag on: pick a clip model, render, and the admin render de
 
 ## Test steps
 
-—
+1. With `advanced-models` off for your user, open Settings. There is no Advanced section.
+2. Turn `advanced-models` on for that user in PostHog, leave Settings and come back. Advanced > AI models shows. Open it: three groups (Stills, Video, Writing), each with Automatic selected and the model Automatic uses under it. Unavailable models are dimmed with the reason.
+3. Pick a Video model. It saves at once (kill the app and reopen: still picked). Start a new song; the Ready screen shows "Video: <model> · change in Settings" under Quality.
+4. Film it. The admin render detail's modelSnapshot shows that clip model with reason `user`.
+5. Switch that model off in admin, then pick it again on AI models (or another just switched off): the app says it became unavailable and reloads the list; nothing is saved. A saved pick that was switched off shows "<model> is not available right now, so Automatic is used".
 
 ## Thread
 2026-12-01T12:29:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-115 (Users pick models only in an opt-in Advanced section with three slots; tiers remain the default)
 2026-12-01T14:43:19+05:30 aquib N: status: open -> approved
+2026-12-01T15:04:19+05:30 aquib N: Deviation from plan step 3: the render does NOT send models. Per the contract, an absent models field applies the person's saved picks (only those still available), so the Ready line shows effective picks, which is exactly what the server uses, and the render never hits a 409. The 409 refetch-and-ask-again lives on the AI models screen's save instead. The Advanced row is gated on the server's advanced field (it evaluates advanced-models), not a client PostHog read.
