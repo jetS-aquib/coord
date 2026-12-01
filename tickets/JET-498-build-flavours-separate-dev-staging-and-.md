@@ -42,7 +42,7 @@ Dev, staging and production builds install side by side with distinct names; Jet
 ## Test steps
 
 1. `APP_VARIANT=staging npx expo config --json`: name "jetKreate Music (Staging)", scheme musicjetkreatemobile-staging, both ids end .staging. Unset or production: today's ids. A typo in APP_VARIANT fails loudly.
-2. Register the two new iOS App IDs (.dev, .staging) with Sign in with Apple, then `eas build --profile development` and `--profile preview` (EAS makes the credentials). Install both next to the production app: three icons, three names, none replaces another.
+2. Register the two new iOS App IDs (.dev, .staging) with Sign in with Apple, then `eas build --profile development` and `--profile preview` (EAS makes the credentials). Install both next to the production app: three icons, three names, none replaces another. Icons: production dark with a BETA pill, staging amber with STG BETA, dev green with DEV BETA; on Android also check a round launcher mask and themed (monochrome) icons keep the pill whole.
 3. With JET-499 deployed and its env set, sign in with JetSynth on the staging build: the sheet returns to the staging app (not production), you land on Home.
 4. Same on the dev build (`npm run ios` / `npm run android` now builds .dev locally).
 5. On an iPhone, Apple sign-in on the staging build succeeds (needs JET-499's APPLE_BUNDLE_IDS on staging).
