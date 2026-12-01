@@ -38,7 +38,11 @@ Frame gate verdicts unchanged on a stored render (scripts/rnd/clipQa.ts); legacy
 
 ## Test steps
 
-—
+1. POST `/api/ai/pipeline/start` with a topic: ideas, then the core storyboard, then the extra details come back as before.
+2. POST `/api/ai/transcribe` with a short audio clip: you get the transcript.
+3. Podcast: generate titles, expand one, then generate the script. Each step returns the same shape as before.
+4. Generate audio with a `referenceImage`, and a video from a prompt with reference images. Both work, and GenerationLog shows `generateAudio.referenceImage` / `describeStyleOfImage` rows.
+5. `grep -rn "generateContent(" src`: only image generation (thumbnails.ts, image.service.ts), TTS (audioService.ts) and the adapter (models/llm.ts) remain.
 
 ## Thread
 2026-12-01T12:28:56+05:30 aquib N: created ticket, status: - -> open

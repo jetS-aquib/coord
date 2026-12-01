@@ -38,8 +38,12 @@ No render step imports @google/genai; planScoreV1 within noise on 3 songs; costs
 
 ## Test steps
 
-—
+1. `npx vitest run src/services/models`: all pass. `llm.test.ts` checks the exact request sent to Google (parts, thinking, schema, search, sampling).
+2. `grep -rn "generateContent(\|@google/genai\|from '../ai/shared'" src/services/render`: no render step calls Google directly.
+3. Run `scripts/rnd/evalPlans.ts` on 3 songs on this build and on the build before it: planScoreV1 is within noise. It costs real Gemini calls, so it has not been run yet.
+4. Render one song end to end on staging. Every step works, GenerationLog rows keep the same fn names and models, and the cost per render is unchanged.
 
 ## Thread
 2026-12-01T12:28:55+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:52:41+05:30 aquib N: status: open -> approved
+2026-12-01T13:01:19+05:30 aquib N: Built. src/services/models/llm.ts: generateV1({step, fn, parts, schema, json, thinking, webSearch, temperature, maxOutputTokens, modelKey, jobType}) returns {text, model, usage, finishReason}. The Google adapter goes through the shared client (gate, timeouts, failure rows unchanged), maps JSON Schema to Gemini's upper-case types and sends contents {parts} exactly as before. All 10 render text steps, the frame gate and clip QA, storyboard and cast are moved; none imports the Google SDK. generateV1 logs usage itself under the same fn names. Not run: evalPlans on 3 songs (costs real calls), in Test steps.
