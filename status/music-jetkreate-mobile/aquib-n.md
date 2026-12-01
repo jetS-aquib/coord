@@ -1,11 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-413 (config client + Home blocks) and JET-409 (starter looks, Make another like this) implemented, uncommitted. JET-400/401/404/407 committed (6e5e007). Backend art in ../music-jetkreate-backend/assets/config uncommitted.
+- **Current task:** JET-488 (Settings > Advanced > AI models, Ready shows picked stills/video model) built, uncommitted, handed back for review.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-11-24T01:00:00+05:30
+- **Last updated:** 2026-12-01T15:30:00+05:30
 
 ## Handoff notes
+
+### 2026-12-01T15:30:00+05:30
+
+Built JET-488 on top of backend JET-487 (uncommitted there too). New src/lib/models.ts + (app)/models.tsx; Settings shows Advanced only when the server says advanced; Ready shows effective picks. Render does not send `models` (saved picks apply server-side; noted on the request). tsc clean; eslint config broken locally (eslint/config missing). Next: test on device with the flag on, then commit.
 
 ### 2026-11-25T11:58:24+05:30
 

@@ -4,9 +4,9 @@ title: Settings > Advanced > AI models: pick text, still look and clip model
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:29:06+05:30
-updated: 2026-12-01T14:43:19+05:30
+updated: 2026-12-01T15:04:22+05:30
 decisions: D-115
 ---
 
@@ -49,3 +49,5 @@ Flag off: no screen. Flag on: pick a clip model, render, and the admin render de
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-115 (Users pick models only in an opt-in Advanced section with three slots; tiers remain the default)
 2026-12-01T14:43:19+05:30 aquib N: status: open -> approved
 2026-12-01T15:04:19+05:30 aquib N: Deviation from plan step 3: the render does NOT send models. Per the contract, an absent models field applies the person's saved picks (only those still available), so the Ready line shows effective picks, which is exactly what the server uses, and the render never hits a 409. The 409 refetch-and-ask-again lives on the AI models screen's save instead. The Advanced row is gated on the server's advanced field (it evaluates advanced-models), not a client PostHog read.
+2026-12-01T15:04:22+05:30 aquib N: status: approved -> in_progress
+2026-12-01T15:04:22+05:30 aquib N: status: in_progress -> review — Built in mobile, not committed; Test steps filled
