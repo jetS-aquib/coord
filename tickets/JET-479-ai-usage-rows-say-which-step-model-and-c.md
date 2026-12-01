@@ -4,9 +4,9 @@ title: AI usage rows say which step, model and catalog version: GenerationLog + 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:28:53+05:30
-updated: 2026-12-01T12:28:53+05:30
+updated: 2026-12-01T12:39:48+05:30
 decisions: 
 ---
 
@@ -42,3 +42,4 @@ A render produces one GenerationLog row per AI call with step+modelId+durationMs
 
 ## Thread
 2026-12-01T12:28:53+05:30 aquib N: created ticket, status: - -> open
+2026-12-01T12:39:48+05:30 aquib N: status: open -> approved
