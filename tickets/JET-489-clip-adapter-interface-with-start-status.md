@@ -38,8 +38,18 @@ Kill the server mid-clip, restart: the clip completes from the same provider ope
 
 ## Test steps
 
-—
+1. `npx vitest run src/services/ai/omniClipAdapter.test.ts`: all pass. They cover:
+   - a blocking call, exactly as today
+   - a background start that hands out the operation id before the clip exists
+   - a polling blip that does not fail the clip
+   - a re-attach that never calls create
+   - a gone operation that fails the re-attach
+   - a refusal that stays a refusal
+2. Leave `render-clip-background` unset and render one short song. Nothing changes: clips have no `operationId`, and each clip writes one `generateClipV1` row.
+3. Turn PostHog `render-clip-background` on for yourself only, then render one short song. While a clip is generating, its plan row shows `clips[i].operationId`. The clip finishes and the id is cleared.
+4. With it on, kill the server while a clip shows `operationId`, then restart. The log says `re-attaching to <id>`. The clip finishes without a second `interactions.create` for it, and GenerationLog has one `generateClipV1` row for that clip.
 
 ## Thread
 2026-12-01T12:29:07+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T15:32:13+05:30 aquib N: status: open -> approved
+2026-12-01T15:40:10+05:30 aquib N: Built, not committed (on top of uncommitted b4/b5). Adapter interface ClipAdapterV1 {start,status} in omniVideoService.ts; CLIP_ADAPTERS_V1 by catalog adapter. Re-attach only works in background mode: create() blocks until the clip is done in every observed run, so there is no id to keep otherwise. Background is flags.render.clipBackground (PostHog render-clip-background), OFF by default because 'background: true' on a video interaction is unverified on the live API, and checking it costs one paid clip. In background mode the clip holds its video-lane slot across start and poll (the submit goes on the text lane), so the concurrency cap still means concurrent generations. interactions.get is now gated (text lane, 429 waits). Re-attach happens only when the clip's prompt is unchanged; a correction is a new generation.

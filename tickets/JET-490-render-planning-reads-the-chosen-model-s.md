@@ -39,7 +39,12 @@ Changing omni's max to 10s in the catalog changes the cut plan of a new render a
 
 ## Test steps
 
-—
+1. `npx vitest run src/services/models src/services/render`: all pass. `clipModelV1.test.ts` checks two things:
+   - a catalog max of 10s changes a new render's cut and not a running one's
+   - Omni as pinned equals the code's Omni
+2. Render a song on today's catalog. The clip count, clip lengths and the call sheet's `seamThreshold` (9.0) are the same as before.
+3. Save and make live a catalog where `omni` has `limits.maxDurationSec: 10` and `providerOptions.seamThreshold: 8`. A render started after that has clips up to 10s, and its call sheet shows `seamThreshold: 8`. A render already running keeps 8s clips and 9.0.
+4. Create-and-render: the storyboard now asks for scenes of at most 8s (Omni's maximum) instead of the legacy 10s.
 
 ## Thread
 2026-12-01T12:29:08+05:30 aquib N: created ticket, status: - -> open
