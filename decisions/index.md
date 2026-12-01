@@ -113,3 +113,7 @@
 | D-109 | Console v2 backend: admin roles, re-auth, audit hardening, metrics store, finance store and the business defaults behind them | 2026-11-26 | active | music-jetkreate-backend music-jetkreate-web | JET-448 JET-449 JET-450 JET-451 JET-452 JET-453 JET-454 JET-455 JET-456 JET-457 JET-458 |
 | D-110 | Go-to-market business defaults for the console: money, finance inputs, roles, retention, metric definitions, view-as, monitoring | 2026-11-26 | active | music-jetkreate-backend music-jetkreate-web music-jetkreate-mobile | JET-448 JET-449 JET-451 JET-452 JET-453 JET-454 JET-455 JET-457 |
 | D-111 | Console charts: hand-written SVG server components in packages/ui, no chart library | 2026-11-26 | active | music-jetkreate-web | JET-461 |
+| D-112 | Models are published data checked against steps and adapters in code; no gateway service | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-web music-jetkreate-mobile | JET-478 JET-483 JET-484 |
+| D-113 | Each render pins its resolved model per step at start; clip and still models never change mid-render | 2026-12-01 | active | music-jetkreate-backend | JET-478 JET-490 |
+| D-114 | The live config version is held in Mongo; PostHog only mirrors it and switches/rolls out models | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-mobile | JET-482 JET-486 |
+| D-115 | Users pick models only in an opt-in Advanced section with three slots; tiers remain the default | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-mobile | JET-487 JET-488 |

@@ -1,0 +1,44 @@
+---
+id: JET-481
+title: Vision and legacy assistant calls onto llm.generate(); delete the six dead AI call sites
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-01T12:28:56+05:30
+updated: 2026-12-01T12:28:56+05:30
+decisions: 
+---
+
+## Request
+
+—
+
+## Understanding
+
+Study: ~/.claude/plans/pasted-content-id-1330-system-wide-distributed-hollerith.md. Phase 2b. Frame gate, clip QA, transcribe and live /api/ai flows move to the interface; trending/optimize/thumbnail-predict/score have no live route and are deleted instead of migrated. Depends on 2a.
+
+## Plan
+
+1. frameGateV1.readFramesV1, clipCheckV1, transcribeAudio, describeStyleOfImage onto llm.generate with input.image/input.audio.
+2. Ideas, podcasts, voiceover, enhance prompt onto step assistant.text.
+3. Delete trendingService and dead thumbnail functions + their commented routes.
+
+## Reason
+
+—
+
+## Related files
+
+—
+
+## Acceptance criteria
+
+Frame gate verdicts unchanged on a stored render (scripts/rnd/clipQa.ts); legacy idea pipeline still works; grep shows no generateContent outside adapters.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-01T12:28:56+05:30 aquib N: created ticket, status: - -> open
