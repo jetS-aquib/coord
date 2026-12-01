@@ -36,7 +36,7 @@ One account across jetKreate products; removes our password handling
 
 ## Related files
 
-—
+src/lib/auth.ts, src/lib/session-context.tsx, src/app/(auth)/sign-in.tsx, src/app/(auth)/_layout.tsx, src/app/+native-intent.tsx, src/features/auth/auth-screen.tsx, src/config/env.ts; deleted src/app/(auth)/create-account.tsx, verify.tsx
 
 ## Acceptance criteria
 
@@ -44,9 +44,14 @@ Tap Continue with Google -> system sheet -> back in the app signed in; killing a
 
 ## Test steps
 
-—
+1. Sign out (or fresh install). The sign-in screen has one button, Continue with Google; no email, password, Create an account or Forgot password.
+2. Tap it. The system sheet opens jetsynth's Google sign-in. Pick an account. The sheet closes and you land on Home signed in, greeted by your name.
+3. Kill and reopen the app: still signed in, no sheet.
+4. Settings > Sign out, then Continue with Google again: the sheet asks for the Google account again (ephemeral session).
+5. Tap Continue with Google and close the sheet: no error shown. With the backend's JETSYNTH_* env unset, tapping it shows "Sign-in is not available right now".
 
 ## Thread
 2026-12-01T17:40:14+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T17:40:22+05:30 aquib N: linked decision D-117 (Sign-in through jetsynth with the backend as the confidential client)
 2026-12-01T17:44:16+05:30 aquib N: status: open -> approved
+2026-12-01T17:47:12+05:30 aquib N: Built. No new dependency (expo-crypto, expo-web-browser, expo-linking already installed). Added src/app/+native-intent.tsx: on Android the musicjetkreatemobile://auth?code= redirect also reaches Expo Router, which has no /auth route and would show Unmatched route; it is rewritten to /sign-in (a no-op) while openAuthSessionAsync reads the URL. Also removed the remembered-email hook and the now-unused WEB_URL / RECAPTCHA_SITE_KEY env exports. Backend default JETSYNTH_RETURN_TO_ALLOWLIST already is musicjetkreatemobile://auth.
