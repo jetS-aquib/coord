@@ -4,9 +4,9 @@ title: Model resolver over today's constants: step registry, catalog seed, per-s
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:28:52+05:30
-updated: 2026-12-01T12:39:45+05:30
+updated: 2026-12-01T12:50:18+05:30
 decisions: D-112, D-113
 ---
 
@@ -53,3 +53,5 @@ Golden test green; a fresh render's plan has modelSnapshot naming every step; a 
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-113 (Each render pins its resolved model per step at start; clip and still models never change mid-render)
 2026-12-01T12:39:45+05:30 aquib N: status: open -> approved
 2026-12-01T12:50:17+05:30 aquib N: Built. New src/services/models/{stepsV1,catalogSeedV1,modelResolverV1}.ts. The catalog is derived from aiModels.ts, videoModelsV1.ts and MODEL_PRICING (version 0), not copied. Resolution order: snapshot > request modelKey (admins, JET-477) > tier, or the project model when there is no tier > step default. Each candidate is checked against the step's allowed list. startRenderV1 pins modelSnapshot (every step, buildSha, non-boolean flags.render values) and sets it in aiContext; runPlanV1 backfills old plans once. Call sites switched: the 9 render text steps, the frame gate and clip QA, storyboard, cast, generateSceneImage (when no model is named) and the clip (via plan.modelKey). Kill switch: flags.models.resolver. BUILD_INFO moved to src/shared/buildInfo.ts. Not done: legacy /api/ai flows (assistant.* steps) stay on the old resolvers; they move in JET-480/481.
+2026-12-01T12:50:17+05:30 aquib N: status: approved -> in_progress
+2026-12-01T12:50:18+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps

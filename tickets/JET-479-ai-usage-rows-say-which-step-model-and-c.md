@@ -4,9 +4,9 @@ title: AI usage rows say which step, model and catalog version: GenerationLog + 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:28:53+05:30
-updated: 2026-12-01T12:39:48+05:30
+updated: 2026-12-01T12:50:18+05:30
 decisions: 
 ---
 
@@ -47,3 +47,5 @@ A render produces one GenerationLog row per AI call with step+modelId+durationMs
 2026-12-01T12:28:53+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:39:48+05:30 aquib N: status: open -> approved
 2026-12-01T12:50:17+05:30 aquib N: Built. GenerationLog gains step, modelId, catalogVersion and fallbackFrom (fallbackFrom stays empty until fallbacks exist), plus an index. durationMs is now written for token calls. dbLogger's MODEL_PROVIDER_MAP is deleted; the provider comes from the catalog row or the same string match as before. Failed generateContent and interactions.create calls write status:failed rows (userId service_account outside a request; never billed). $ai_generation carries step, model_id, catalog_version, render_id and the real $ai_provider.
+2026-12-01T12:50:18+05:30 aquib N: status: approved -> in_progress
+2026-12-01T12:50:18+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
