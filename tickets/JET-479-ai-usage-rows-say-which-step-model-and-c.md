@@ -38,7 +38,10 @@ A render produces one GenerationLog row per AI call with step+modelId+durationMs
 
 ## Test steps
 
-—
+1. After a render, `db.generationlogs.find({jobId: '<id>'})`: every row has `step`, `modelId` and `durationMs` (clip rows: step `render.clip`, modelId `omni`).
+2. Force a provider error (for example, a bad GEMINI_API_KEY on a local server) and call any AI route. A row with `status: 'failed'`, `errorMessage` and `durationMs` appears, and no credits are charged.
+3. In PostHog, `$ai_generation` events carry `step`, `model_id`, `catalog_version` and `render_id`, and `$ai_provider` is the real provider.
+4. A Seedream or Seedance legacy call still logs `provider: byteplus`.
 
 ## Thread
 2026-12-01T12:28:53+05:30 aquib N: created ticket, status: - -> open

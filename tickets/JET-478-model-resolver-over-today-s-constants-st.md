@@ -41,10 +41,15 @@ Golden test green; a fresh render's plan has modelSnapshot naming every step; a 
 
 ## Test steps
 
-—
+1. `npx vitest run src/services/models`: all pass. The golden test checks every step × tier against the old constants.
+2. Start a render on staging. Its RenderPlanV1 document has `modelSnapshot` with all 15 steps (`render.clip` is `omni`, the text steps are `gemini-3.5-flash`, `render.still` is `gemini-3.1-flash-lite-image`), plus `catalogVersion: 0` and `buildSha`.
+3. Resume a render that started before this deploy. It gets a `modelSnapshot` on resume and finishes on the same models.
+4. Compare the cost and the models in GenerationLog for that render with a render of the same song from before. Nothing changes.
+5. Kill switch: set `flags.models.resolver = false` and render again. Same models.
 
 ## Thread
 2026-12-01T12:28:52+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-112 (Models are published data checked against steps and adapters in code; no gateway service)
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-113 (Each render pins its resolved model per step at start; clip and still models never change mid-render)
 2026-12-01T12:39:45+05:30 aquib N: status: open -> approved
+2026-12-01T12:50:17+05:30 aquib N: Built. New src/services/models/{stepsV1,catalogSeedV1,modelResolverV1}.ts. The catalog is derived from aiModels.ts, videoModelsV1.ts and MODEL_PRICING (version 0), not copied. Resolution order: snapshot > request modelKey (admins, JET-477) > tier, or the project model when there is no tier > step default. Each candidate is checked against the step's allowed list. startRenderV1 pins modelSnapshot (every step, buildSha, non-boolean flags.render values) and sets it in aiContext; runPlanV1 backfills old plans once. Call sites switched: the 9 render text steps, the frame gate and clip QA, storyboard, cast, generateSceneImage (when no model is named) and the clip (via plan.modelKey). Kill switch: flags.models.resolver. BUILD_INFO moved to src/shared/buildInfo.ts. Not done: legacy /api/ai flows (assistant.* steps) stay on the old resolvers; they move in JET-480/481.
