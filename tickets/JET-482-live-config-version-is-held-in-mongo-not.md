@@ -44,3 +44,4 @@ Save a new starters version without activating, stop PostHog (flags.posthog.remo
 2026-12-01T12:28:57+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-114 (The live config version is held in Mongo; PostHog only mirrors it and switches/rolls out models)
 2026-12-01T12:32:09+05:30 aquib N: status: open -> approved
+2026-12-01T12:37:02+05:30 aquib N: Built. New ConfigPointerV1 (one row per bundle). Activate writes Mongo first, then mirrors ui-config; PostHog failure returns mirrored:false instead of 500. manifestV1 reads pointers (10s cache), falls back per bundle to ui-config/env/newest as before, and copies a ui-config or env pointer into Mongo the first time it sees one (never the newest-version guess). Contract api-admin.md updated. Tests: 2 new in configBundles.test.ts.
