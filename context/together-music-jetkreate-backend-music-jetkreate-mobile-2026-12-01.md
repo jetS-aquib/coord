@@ -1,0 +1,16 @@
+---
+title: music-jetkreate-backend and music-jetkreate-mobile changed together, 2026-12-01
+added: 2026-12-01
+updated: 2026-12-01
+by: aquib N
+---
+
+aquib N changed music-jetkreate-backend and music-jetkreate-mobile in the same sitting.
+
+**music-jetkreate-backend** — src/shared/posthog.ts, src/services/models/userModelsV1.ts, src/modules/models/models.routes.ts, src/services/models/userModelsV1.test.ts, api-models.md, src/services/ai/omniClipAdapter.test.ts
+**music-jetkreate-mobile** — src/lib/models.ts, src/app/(app)/models.tsx, src/app/(app)/_layout.tsx, src/app/(app)/settings.tsx, src/app/(create)/ready.tsx
+
+_Written automatically from the activity log._
+
+Why they moved together is not recorded here. If you know, write it under this line —
+that sentence is the whole point, and the rest is only there so you recognise the change.

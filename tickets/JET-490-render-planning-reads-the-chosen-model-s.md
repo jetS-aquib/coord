@@ -4,9 +4,9 @@ title: Render planning reads the chosen model's limits: durations, start-only an
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:29:08+05:30
-updated: 2026-12-01T15:32:16+05:30
+updated: 2026-12-01T15:40:10+05:30
 decisions: D-113
 ---
 
@@ -51,3 +51,5 @@ Changing omni's max to 10s in the catalog changes the cut plan of a new render a
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-113 (Each render pins its resolved model per step at start; clip and still models never change mid-render)
 2026-12-01T15:32:16+05:30 aquib N: status: open -> approved
 2026-12-01T15:40:10+05:30 aquib N: Built, not committed. Catalog rows gain limits {minDurationSec,maxDurationSec} and providerOptions.seamThreshold; the snapshot pins limits, capabilities and providerOptions. clipModelOfV1(plan) is the one read: cut plan, fallback packing, shot-length edits, anchors gate, clip calls, cost and seam threshold all use it. Anchors now go to any model that takes a start frame (was end-frame only); Omni is unchanged. A clip id only the catalog knows plays as Omni with its own apiModel and limits. Still model per tier/pick already came through the snapshot (JET-478/487). Not done: billing rate-card credits still price clips by the code's model (workCreditsV1), and the v0 storyboard keeps its legacy limits.
+2026-12-01T15:40:10+05:30 aquib N: status: approved -> in_progress
+2026-12-01T15:40:10+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled

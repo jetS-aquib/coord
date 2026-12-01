@@ -4,9 +4,9 @@ title: Clip adapter interface with start/status and the Omni adapter; re-attach 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:29:07+05:30
-updated: 2026-12-01T15:32:13+05:30
+updated: 2026-12-01T15:40:10+05:30
 decisions: 
 ---
 
@@ -53,3 +53,5 @@ Kill the server mid-clip, restart: the clip completes from the same provider ope
 2026-12-01T12:29:07+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T15:32:13+05:30 aquib N: status: open -> approved
 2026-12-01T15:40:10+05:30 aquib N: Built, not committed (on top of uncommitted b4/b5). Adapter interface ClipAdapterV1 {start,status} in omniVideoService.ts; CLIP_ADAPTERS_V1 by catalog adapter. Re-attach only works in background mode: create() blocks until the clip is done in every observed run, so there is no id to keep otherwise. Background is flags.render.clipBackground (PostHog render-clip-background), OFF by default because 'background: true' on a video interaction is unverified on the live API, and checking it costs one paid clip. In background mode the clip holds its video-lane slot across start and poll (the submit goes on the text lane), so the concurrency cap still means concurrent generations. interactions.get is now gated (text lane, 429 waits). Re-attach happens only when the clip's prompt is unchanged; a correction is a new generation.
+2026-12-01T15:40:10+05:30 aquib N: status: approved -> in_progress
+2026-12-01T15:40:10+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled
