@@ -1,11 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-488 (Settings > Advanced > AI models, Ready shows picked stills/video model) built, uncommitted, handed back for review.
+- **Current task:** JET-494 (sign in with jetsynth, Continue with Google only) built, uncommitted, handed back. JET-488 committed (63182b8).
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-01T15:30:00+05:30
+- **Last updated:** 2026-12-01T18:10:00+05:30
 
 ## Handoff notes
+
+### 2026-12-01T18:10:00+05:30
+
+JET-494: PKCE + openAuthSessionAsync to /api/auth/jetsynth/start, exchange, fetchProfile on /api/users/one; deleted create-account and verify; +native-intent keeps the Android auth redirect off the router. tsc + Android export clean; not run on a device. Next: device test against a backend with JETSYNTH_* set, then commit.
 
 ### 2026-12-01T15:30:00+05:30
 

@@ -4,9 +4,9 @@ title: Sign in with jetsynth (Continue with Google) instead of email/password
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T17:40:14+05:30
-updated: 2026-12-01T17:44:16+05:30
+updated: 2026-12-01T17:47:12+05:30
 decisions: D-117
 ---
 
@@ -55,3 +55,5 @@ Tap Continue with Google -> system sheet -> back in the app signed in; killing a
 2026-12-01T17:40:22+05:30 aquib N: linked decision D-117 (Sign-in through jetsynth with the backend as the confidential client)
 2026-12-01T17:44:16+05:30 aquib N: status: open -> approved
 2026-12-01T17:47:12+05:30 aquib N: Built. No new dependency (expo-crypto, expo-web-browser, expo-linking already installed). Added src/app/+native-intent.tsx: on Android the musicjetkreatemobile://auth?code= redirect also reaches Expo Router, which has no /auth route and would show Unmatched route; it is rewritten to /sign-in (a no-op) while openAuthSessionAsync reads the URL. Also removed the remembered-email hook and the now-unused WEB_URL / RECAPTCHA_SITE_KEY env exports. Backend default JETSYNTH_RETURN_TO_ALLOWLIST already is musicjetkreatemobile://auth.
+2026-12-01T17:47:12+05:30 aquib N: status: approved -> in_progress
+2026-12-01T17:47:12+05:30 aquib N: status: in_progress -> review — Built in mobile, not committed; Test steps filled
