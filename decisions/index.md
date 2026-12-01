@@ -117,3 +117,4 @@
 | D-113 | Each render pins its resolved model per step at start; clip and still models never change mid-render | 2026-12-01 | active | music-jetkreate-backend | JET-478 JET-490 |
 | D-114 | The live config version is held in Mongo; PostHog only mirrors it and switches/rolls out models | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-mobile | JET-482 JET-486 |
 | D-115 | Users pick models only in an opt-in Advanced section with three slots; tiers remain the default | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-mobile | JET-487 JET-488 |
+| D-116 | Seedance (BytePlus) clips onboarded after the App Store release, as a backend-only deploy | 2026-12-01 | active | music-jetkreate-backend | JET-491 JET-492 |
