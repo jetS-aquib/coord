@@ -4,9 +4,9 @@ title: Model catalog as published data: 'models' bundle, publish validator, serv
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:28:59+05:30
-updated: 2026-12-01T13:07:58+05:30
+updated: 2026-12-01T13:15:53+05:30
 decisions: D-112
 ---
 
@@ -50,3 +50,5 @@ Publishing a catalog that gives treatment a model without json_schema is refused
 2026-12-01T12:29:20+05:30 aquib N: linked decision D-112 (Models are published data checked against steps and adapters in code; no gateway service)
 2026-12-01T13:07:58+05:30 aquib N: status: open -> approved
 2026-12-01T13:15:53+05:30 aquib N: Built. 'models' is a config bundle (zod schema in configBundlesV1.ts), server-only: public /config routes, the manifest, the generic admin /config routes and the PostHog backfill all skip it. src/services/models/catalogV1.ts adds validateCatalogV1 (every step has a fitting active default; allowed and tier models fit; adapter callable for the kind in this build; credentialRef env present; replacedBy exists), publishCatalogV1, and the live cache (10s, read at render start and on every text/vision call; no DB or a bad version keeps the current catalog or the seed). The resolver checks status, fit and adapter. Seed v1 = today's models, added to seedV1.ts; Seedance is no longer allowed for render.clip (this build cannot call it), and naming it on a render is still refused as before.
+2026-12-01T13:15:53+05:30 aquib N: status: approved -> in_progress
+2026-12-01T13:15:53+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
