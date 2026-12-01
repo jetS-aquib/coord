@@ -4,9 +4,9 @@ title: Clip adapter interface with start/status and the Omni adapter; re-attach 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T12:29:07+05:30
-updated: 2026-12-01T12:29:07+05:30
+updated: 2026-12-01T15:32:13+05:30
 decisions: 
 ---
 
@@ -42,3 +42,4 @@ Kill the server mid-clip, restart: the clip completes from the same provider ope
 
 ## Thread
 2026-12-01T12:29:07+05:30 aquib N: created ticket, status: - -> open
+2026-12-01T15:32:13+05:30 aquib N: status: open -> approved
