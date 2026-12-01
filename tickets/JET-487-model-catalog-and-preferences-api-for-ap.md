@@ -39,7 +39,11 @@ Old app without models field renders exactly as before; a disallowed id gets 409
 
 ## Test steps
 
-—
+1. `npx vitest run src/services/models`: all pass.
+2. As a normal user with `advanced-models` off, call `GET /api/v1/models`. It returns `advanced: false` and three slots. `PUT /api/v1/me/model-preferences {"clip":"omni"}` returns 409 `model_unavailable` with `reason: 'advanced'`.
+3. Turn `advanced-models` on for that user. The same PUT returns 200 with `effective.clip: 'omni'`. Render without `models`: the plan's `modelSnapshot.steps['render.clip'].reason` is `user`.
+4. `POST /:id/render` with `models: {"clip":"seedance-2-5"}` returns 409 `model_unavailable` with `catalogVersion`. The same render with no `models` field renders exactly as before (reason `tier`, or `project`).
+5. `POST /api/v1/music-videos/estimate` with `models.clip` set: the call is checked the same way (409 when not allowed). An estimate without it is unchanged. Real pricier clip models arrive with JET-489/490.
 
 ## Thread
 2026-12-01T12:29:04+05:30 aquib N: created ticket, status: - -> open
