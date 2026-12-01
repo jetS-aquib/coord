@@ -46,3 +46,4 @@ A render produces one GenerationLog row per AI call with step+modelId+durationMs
 ## Thread
 2026-12-01T12:28:53+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T12:39:48+05:30 aquib N: status: open -> approved
+2026-12-01T12:50:17+05:30 aquib N: Built. GenerationLog gains step, modelId, catalogVersion and fallbackFrom (fallbackFrom stays empty until fallbacks exist), plus an index. durationMs is now written for token calls. dbLogger's MODEL_PROVIDER_MAP is deleted; the provider comes from the catalog row or the same string match as before. Failed generateContent and interactions.create calls write status:failed rows (userId service_account outside a request; never billed). $ai_generation carries step, model_id, catalog_version, render_id and the real $ai_provider.
