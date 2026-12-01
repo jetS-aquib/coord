@@ -4,9 +4,9 @@ title: Model catalog and preferences API for apps; render accepts a model choice
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T12:29:04+05:30
-updated: 2026-12-01T14:43:17+05:30
+updated: 2026-12-01T14:50:27+05:30
 decisions: D-115
 ---
 
@@ -51,3 +51,5 @@ Old app without models field renders exactly as before; a disallowed id gets 409
 2026-12-01T14:43:17+05:30 aquib N: status: open -> approved
 2026-12-01T14:50:22+05:30 aquib N: Built in music-jetkreate-backend, not committed yet (on top of the uncommitted batch 4). Test steps filled.
 2026-12-01T14:50:23+05:30 aquib N: Contract .coord/contracts/api-models.md. Picks: request models > saved (dropped quietly if no longer available) > tier > default. Legacy UserSettings fields (textModel etc.) are NOT mapped into the slots: every user has the defaults stored, so mapping would mark everyone as having picked. Credit hold now prices the render's pinned clip model. Estimate prices via getVideoModelV1, so a catalog-only clip model prices as the default until JET-490.
+2026-12-01T14:50:27+05:30 aquib N: status: approved -> in_progress
+2026-12-01T14:50:27+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled
