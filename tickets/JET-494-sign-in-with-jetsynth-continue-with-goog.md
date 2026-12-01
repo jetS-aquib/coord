@@ -44,11 +44,11 @@ Tap Continue with Google -> system sheet -> back in the app signed in; killing a
 
 ## Test steps
 
-1. Sign out (or fresh install). The sign-in screen has one button, Continue with Google; no email, password, Create an account or Forgot password.
-2. Tap it. The system sheet opens jetsynth's Google sign-in. Pick an account. The sheet closes and you land on Home signed in, greeted by your name.
+1. Sign out (or fresh install). The sign-in screen has one button, Continue with JetSynth (JetSynth mark on it); no email, password, Create an account or Forgot password.
+2. Tap it. The system sheet opens jetsynth's sign-in (Google for now). Pick an account. The sheet closes and you land on Home signed in, greeted by your name.
 3. Kill and reopen the app: still signed in, no sheet.
 4. Settings > Sign out, then Continue with Google again: the sheet asks for the Google account again (ephemeral session).
-5. Tap Continue with Google and close the sheet: no error shown. With the backend's JETSYNTH_* env unset, tapping it shows "Sign-in is not available right now".
+5. Tap Continue with JetSynth and close the sheet: no error shown. With the backend's JETSYNTH_* env unset, tapping it shows "Sign-in is not available right now".
 
 ## Thread
 2026-12-01T17:40:14+05:30 aquib N: created ticket, status: - -> open
