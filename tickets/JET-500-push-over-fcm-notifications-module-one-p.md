@@ -1,0 +1,49 @@
+---
+id: JET-500
+title: Push over FCM: notifications module; one push when the final video is ready
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-01T19:55:19+05:30
+updated: 2026-12-01T19:55:36+05:30
+decisions: D-119
+---
+
+## Request
+
+Send one push notification over FCM, using our Firebase Admin creds, when a render's final stitched video is ready. Build it as a self-contained notifications module inside this app that can later be lifted out into its own service and driven from admin (marketing, broadcast).
+
+## Understanding
+
+ASSUMPTIONS: (1) 'Video ready' = RenderPlanV1 status flips to completed with finalVideoUrl, which only happens after the stitch returns (renderOrchestratorV1.ts ~2736); the existing pushRenderV1 status hook is the trigger, no new hook. (2) FCM via firebase-admin@13 already installed and initialised in src/config/firebaseAdmin.ts from FIREBASE_PROJECT_ID/CLIENT_EMAIL/PRIVATE_KEY: no new dependency, no new creds. (3) The Firebase project in FIREBASE_PROJECT_ID is the same one the iOS/Android apps get registered in, and someone uploads an APNs auth key to it for iOS; if not, iOS pushes silently never arrive. (4) 'Just one push for now' means failed/blocked/review pushes from JET-393 are dropped; easy to re-add. (5) Separate module = module owns its data (own DeviceToken collection, not User.pushTokens) and the rest of the app only calls notifyUser(); extracting later means replacing notifyUser's body with an HTTP/queue call. (6) Admin control (campaigns, broadcast, FCM topics, send log) is the NEXT step and is not scaffolded here. (7) Existing pushTokens data is Expo tokens nobody registered in practice; dropped without migration.
+
+## Plan
+
+1. New src/modules/notifications/: index.ts (exports notifyUser + router only), deviceToken.model.ts {userId, token unique, platform, createdAt, lastSeenAt}, fcm.ts (admin.messaging().sendEachForMulticast, <=500/call, drop tokens on registration-token-not-registered / invalid-registration-token), messages.ts (renderReadyMessage), notifications.routes.ts.
+2. Keep POST/DELETE /api/users/me/push-tokens {token, platform}; token is now an FCM registration token (non-empty string <=4096).
+3. Export the firebase app from config/firebaseAdmin.ts; no-op when unconfigured.
+4. pushRenderV1 sends only on completed via notifyUser, data {type:'render_ready', projectId, jobId} (strings); keep push-enabled kill switch; never throws.
+5. Delete src/shared/push.ts + test, drop User.pushTokens; admin user detail devices and account delete read/remove from DeviceToken.
+6. Update contract api-users.md (token format, push payload); note JET-393 superseded.
+7. Tests: fcm dead-token pruning, message text, completed-only trigger.
+
+## Reason
+
+People leave the app during a render and nothing calls them back. JET-393 built push over Expo's push service, but no phone has ever registered a token (mobile has no notifications code), so switching to FCM now breaks nobody and keeps us on the Firebase project we already hold creds for.
+
+## Related files
+
+new src/modules/notifications/*, src/config/firebaseAdmin.ts, src/services/render/renderOrchestratorV1.ts, src/routes/index.ts, src/routes/admin.ts, src/modules/auth/deleteAccount.ts, src/models/User.ts, delete src/shared/push.ts(+test), .coord/contracts/api-users.md
+
+## Acceptance criteria
+
+With a dev build registered (mobile request), start a short render and background the app: when the final video is stitched, '<title> is ready / Tap to watch it.' arrives once on that device, and nothing arrives for failed/review. A token FCM reports unregistered is removed from DeviceToken. With push-enabled off, nothing is sent. Render code imports only notifyUser from the notifications module.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-01T19:55:19+05:30 aquib N: created ticket, status: - -> open
+2026-12-01T19:55:36+05:30 aquib N: linked decision D-119 (Push over FCM via firebase-admin, replacing Expo push)
