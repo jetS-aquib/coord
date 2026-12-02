@@ -4,9 +4,9 @@ title: [After App Store release] Tune Seedance for v1: pinning prompt, seam thre
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T17:20:28+05:30
-updated: 2026-12-01T17:20:35+05:30
+updated: 2026-12-02T14:54:02+05:30
 decisions: D-116
 ---
 
@@ -45,3 +45,4 @@ A full render on Seedance completes with re-renders within budget. Its seam thre
 ## Thread
 2026-12-01T17:20:28+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T17:20:35+05:30 aquib N: linked decision D-116 (Seedance (BytePlus) clips onboarded after the App Store release, as a backend-only deploy)
+2026-12-02T14:54:02+05:30 aquib N: status: open -> approved

@@ -4,9 +4,9 @@ title: [After App Store release] BytePlus clip adapter: Seedance renderable in t
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T17:20:27+05:30
-updated: 2026-12-01T17:20:35+05:30
+updated: 2026-12-02T14:53:59+05:30
 decisions: D-116
 ---
 
@@ -46,3 +46,4 @@ With seedance-1-5-pro allowed for render.clip in a live catalog, an admin render
 ## Thread
 2026-12-01T17:20:27+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T17:20:35+05:30 aquib N: linked decision D-116 (Seedance (BytePlus) clips onboarded after the App Store release, as a backend-only deploy)
+2026-12-02T14:53:59+05:30 aquib N: status: open -> approved
