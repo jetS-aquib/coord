@@ -105,8 +105,11 @@ The other `posthog` routes are `/analytics/*`, `/users/:id/events`, `/posthog/fl
 - `GET /users/:id` returns:
   - `user`: profile fields plus `devices`
   - `settings`
-  - `quota`
-  - `billing`: `{ balance, frozen, frozenReason, planId, limitsOverride }`, never null
+  - `quota`: `{ allowanceSeconds, secondsLeft, windowDays, trusted, override, applies }`. `applies: false` while
+    credits are enforced: the seconds are then not a limit (D-123).
+  - `billing`: `{ balance, frozen, frozenReason, planId, limitsOverride, planSource, timezone, enforced }`, never null.
+    `planSource` is `admin` (set by hand), `trusted` (a verified email on the PostHog `launch-limits.trusted`
+    list, D-121/D-122) or `default`. `timezone` is the user's IANA zone, or null until the app sends `X-Timezone`.
   - `counts`, `lastLoginAt`, `lastActivityAt`
 
   `billing` is read the same way as `GET /billing/users/:id`, so the two always agree (JET-458). The first view creates the
