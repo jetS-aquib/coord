@@ -27,7 +27,8 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
   another account moves to this one. `DELETE` with `{ token }` removes it; call it on
   sign-out. Both `200 { success: true }`; a missing/empty token is `400`.
   One push is sent, over FCM, when a render's final video is ready:
-  notification `{ title: '<title> is ready', body: 'Tap to watch it.' }`,
+  notification `{ title: '🎬 <title> is ready', body: '<First name>, your music video just finished. Tap to watch it.', image: <poster still, https> }`
+  (iOS sends `mutable-content: 1` and `fcm_options.image`; the app's notification service extension attaches it),
   `data: { type: 'render_ready', projectId, jobId }` (all strings) — open `/video/{projectId}`.
   The PostHog `push-enabled` flag is the kill switch. JET-393, JET-500, D-119.
 
