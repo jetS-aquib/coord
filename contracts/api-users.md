@@ -21,11 +21,15 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
   - `401 { code: 'REAUTH_REQUIRED' }` — token older than 5 minutes; refresh and retry once.
   - `401 { code: 'INVALID_TOKEN' }` — already deleted, or a bad token.
 
-- `POST /api/users/me/push-tokens { token: 'ExponentPushToken[…]', platform?: 'ios'|'android' }`:
-  saves this device's push token (up to 10 devices). `DELETE` with the same body
-  removes it; call it on sign-out. Pushes go out when a render completes, fails or
-  blocks, or waits for review. Their `data` is `{ projectId, jobId, status }`.
-  The PostHog `push-enabled` flag is the kill switch. JET-393.
+- `POST /api/users/me/push-tokens { token: '<FCM registration token>', platform?: 'ios'|'android' }`:
+  saves this device's FCM token (messaging().getToken(); up to 10 devices, the least
+  recently registered drop off). Registering again refreshes it; a token registered by
+  another account moves to this one. `DELETE` with `{ token }` removes it; call it on
+  sign-out. Both `200 { success: true }`; a missing/empty token is `400`.
+  One push is sent, over FCM, when a render's final video is ready:
+  notification `{ title: '<title> is ready', body: 'Tap to watch it.' }`,
+  `data: { type: 'render_ready', projectId, jobId }` (all strings) — open `/video/{projectId}`.
+  The PostHog `push-enabled` flag is the kill switch. JET-393, JET-500, D-119.
 
 ## Notes
 
