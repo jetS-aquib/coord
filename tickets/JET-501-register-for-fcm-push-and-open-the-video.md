@@ -4,9 +4,9 @@ title: Register for FCM push and open the video when 'your video is ready' is ta
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-01T19:55:36+05:30
-updated: 2026-12-01T19:55:36+05:30
+updated: 2026-12-02T12:17:08+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ On a dev build (iOS and Android), sign in, allow notifications, start a short re
 2026-12-01T19:55:36+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T19:55:40+05:30 aquib N: Transport decision is D-119 (FCM via firebase-admin, replacing Expo push). Backend half is JET-500.
 2026-12-02T11:58:31+05:30 aquib N: Backend now sends an image (the video's first still) and the person's first name: see contract api-users.md. Android shows the image with no app work. iOS needs a Notification Service Extension target (e.g. via @react-native-firebase/messaging's NSE helper / an Expo config plugin), its own bundle id per variant (<app id>[.dev|.staging].NotificationService) and provisioning through EAS. Firebase: register all three bundle ids (com.jetsynthesys.jetkreatemusic, .dev, .staging) as iOS apps in the Firebase project and ship each variant's GoogleService-Info.plist; one APNs auth key (.p8) uploaded once covers all three. Android is out of scope for release but its google-services.json comes from the same place.
+2026-12-02T12:17:08+05:30 aquib N: status: open -> approved
