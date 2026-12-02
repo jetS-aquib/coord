@@ -8,7 +8,7 @@
 ## Handoff notes
 
 ### 2026-12-02T11:55:00+05:30
-JET-500 built, uncommitted: src/modules/notifications (notifyUser over FCM, DeviceToken collection, push-tokens router), one push on render_completed, src/shared/push.ts + User.pushTokens removed, contract updated. Suite equals baseline.
+JET-500 built, uncommitted: src/modules/notifications (notifyUser over FCM, tokens on User.pushTokens, push-tokens router), one push on render_completed, src/shared/push.ts + User.pushTokens removed, contract updated. Suite equals baseline.
 - Next: commit when told; needs APNs key in Firebase + JET-501 before a phone can receive it.
 
 ### 2026-12-01T19:55:55+05:30
