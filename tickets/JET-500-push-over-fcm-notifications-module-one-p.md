@@ -43,7 +43,7 @@ With a dev build registered (mobile request), start a short render and backgroun
 ## Test steps
 
 1. Staging env: FIREBASE_PROJECT_ID/CLIENT_EMAIL/PRIVATE_KEY from the Firebase project the apps are registered in; APNs key uploaded there for iOS.
-2. From a JET-501 dev build (or any FCM token from that project): POST /api/users/me/push-tokens {token, platform} -> 200; the token is in the devicetokens collection with your userId.
+2. From a JET-501 dev build (or any FCM token from that project): POST /api/users/me/push-tokens {token, platform} -> 200; the token is in your user's pushTokens.
 3. Start a short render and background the app. When the final video is stitched (status completed), exactly one '<title> is ready / Tap to watch it.' arrives; data = {type:'render_ready', projectId, jobId}. A failed or review render sends nothing.
 4. Admin user page shows the device under devices. DELETE the token -> no push on the next render.
 5. Turn PostHog push-enabled off -> nothing is sent.
@@ -53,3 +53,4 @@ With a dev build registered (mobile request), start a short render and backgroun
 2026-12-01T19:55:36+05:30 aquib N: linked decision D-119 (Push over FCM via firebase-admin, replacing Expo push)
 2026-12-02T11:46:48+05:30 aquib N: status: open -> approved
 2026-12-02T11:50:28+05:30 aquib N: Built, not committed. src/modules/notifications/ (index.ts is the only door: notifyUser, renderReadyMessage, devicesOf, forgetDevices, pushTokensRouter; DeviceToken collection; FCM via messagingV1() in config/firebaseAdmin.ts, sendEachForMulticast, drops not-registered/invalid tokens). fcm.ts and messages.ts from the plan folded into notifications.ts (one small file). Render hook sends only on render_completed, data {type:'render_ready', projectId, jobId}. src/shared/push.ts(+test) and User.pushTokens removed; admin devices and account delete go through the module. Contract api-users.md updated. firebaseAdmin.ts tolerates a missing private key (tests mocking env). tsc clean; suite equals baseline (13 pre-existing posthog/captcha failures).
+2026-12-02T11:54:57+05:30 aquib N: Changed at the dev's request: no new collection. Tokens stay on User.pushTokens [{token, platform, createdAt}], newest last, $slice -10; new non-unique index on pushTokens.token. Registering $pulls the token from every user first (a phone moves accounts), then $push. DeviceToken model removed; admin devices and account delete are back to the committed code (the token goes with the user row). Only modules/notifications writes pushTokens. Splitting into a service later means moving the tokens across then. Suite equals baseline.
