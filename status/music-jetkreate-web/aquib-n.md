@@ -1,13 +1,16 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-485 (Models pages) built, uncommitted; test steps on the request. Earlier: JET-462..472 built, uncommitted.
+- **Current task:** JET-506 (launch credit setup in console) built, uncommitted; JET-485 built, uncommitted. Test steps on both.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-01T13:30:00+05:30
+- **Last updated:** 2026-12-02T18:40:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+
+### 2026-12-02T18:40:00+05:30
+Built JET-506: user Credits shows plan name + source, timezone, credits enforced; weekly render allowance collapses (no override buttons) when quota.applies is false; Plans tab lists live plans in words (~700 credits per 60s video hint) and warns when no enabled 'trusted' plan; Settings tab shows credits enforced on/off. Typecheck + 28 tests green; not clicked through live. Next: run test steps, commit go-ahead, coord review 485/506.
 
 ### 2026-12-01T13:30:00+05:30
 Built JET-485 (batch 4): /system/models (versions, validation vs this build, diff vs live, Make live / Roll back C2 with re-auth, smoke Test with per-(step,model) results, SchemaForm editor -> POST /models) and /system/models/usage (by model/step/version, CSV). Nav: System > Models (models.read). catalog_invalid errors shown inline. Typecheck + 28 tests green; NOT clicked through against a live backend. Usage shows avg time, not p95 (API has none). Next: run the test steps on JET-485 against local backend, commit go-ahead, then coord review 485.
