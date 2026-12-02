@@ -41,9 +41,14 @@ With seedance-1-5-pro allowed for render.clip in a live catalog, an admin render
 
 ## Test steps
 
-—
+1. `npx vitest run src/services/ai/omniClipAdapter.test.ts src/services/models/catalogV1.test.ts src/services/render/renderV1.test.ts`: all pass. They cover submit, poll, download, refusal, re-attach, the catalog key check, and no closing stills for Seedance.
+2. With today's catalog, render a song. It films on Omni exactly as before, and `render.clip` allowed is still only `omni`.
+3. On a server with `BYTEPLUS_API_KEY` set, save and make live a catalog that adds `seedance-1-5-pro` to `render.clip` allowed. As an admin, render a short song with `modelKey: "seedance-1-5-pro"` (PAID: about $0.05/s of video). Every clip films on BytePlus (`[Seedance]` in the log), starting on its still, with no closing stills drawn. The song stitches.
+4. During that render, kill the server while a clip shows `operationId` (`cgt-…`), then restart. The log says `re-attaching to cgt-…` and no second task is submitted for that clip.
+5. Remove `BYTEPLUS_API_KEY` and make that catalog live again: it is refused with `"seedance-1-5-pro" needs BYTEPLUS_API_KEY`.
 
 ## Thread
 2026-12-01T17:20:27+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T17:20:35+05:30 aquib N: linked decision D-116 (Seedance (BytePlus) clips onboarded after the App Store release, as a backend-only deploy)
 2026-12-02T14:53:59+05:30 aquib N: status: open -> approved
+2026-12-02T15:02:25+05:30 aquib N: Built. byteplus ClipAdapterV1 (omniVideoService.ts): submit with start frame (no ratio, as v0 found) or ratio for text-only, whole seconds, 720p; polls GET task every 10s (429/5xx = still pending); downloads the result URL. Sensitive/Privacy/Copyright/RiskControl codes are refusals. The whole Seedance generation holds a video-lane slot. Render start now refuses only clip models with no adapter. The built-in catalog still allows Google models only (D-116); Seedance is offered only once a published catalog allows it. Start-only models: no closing stills drawn, no end pin, and the seam is scored on the opening frame only (otherwise every Seedance clip would score high and be re-rendered). Not run live: one Seedance clip costs money; that is Test step 3.

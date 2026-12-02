@@ -247,8 +247,15 @@ This catalog is never served to apps. The generic `/config/models` routes answer
 Audit actions: `models.save`, `models.test` and `models.activate`.
 
 `Catalog` is `{ models: Model[], policy: { steps: { [stepId]: { default, allowed[] } }, tiers: { demo|standard|hero: { [stepId]: modelId } } } }`.
-- `Model` is `{ id, kinds[], adapter, provider, apiModel, credentialRef?, capabilities[], pricing?: { inPer1M?, outPer1M?, perSecond? }, status: active|preview|deprecated|disabled|legacy, replacedBy? }`.
+- `Model` is `{ id, kinds[], adapter, provider, apiModel, credentialRef?, capabilities[], pricing?: { inPer1M?, outPer1M?, perSecond? }, status: active|preview|deprecated|disabled|legacy, replacedBy?, limits?: { minDurationSec?, maxDurationSec? }, providerOptions?: { seamThreshold?, pinStartInstruction? }, label?, blurb? }`.
 - `credentialRef` is the name of an environment variable, never the key itself.
+- Video `adapter` is `google-interactions` (Omni) or `byteplus` (Seedance, JET-491). A Seedance model can be allowed for `render.clip` only on a server with `BYTEPLUS_API_KEY` set. The built-in catalog does not allow it (D-116).
+- Video models (JET-490, JET-492):
+  - `limits`: the clip lengths the model takes.
+  - `providerOptions.seamThreshold`: the seam score over which a clip is re-rendered.
+  - `providerOptions.pinStartInstruction`: the words appended to a start-pinned clip's prompt in place of Omni's.
+  - All three are pinned with each render at start. Set the last two from measurements (`scripts/rnd/seedance.ts`), not by guessing.
+- A model without `video.end_frame` (Seedance) gets no closing stills and is scored on its opening frame only.
 - `GET /meta` → `schemas.bundles.models` has the JSON Schema.
 
 `GET /renders/:jobId` also returns:
