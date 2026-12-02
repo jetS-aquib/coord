@@ -4,9 +4,9 @@ title: Send X-Timezone and X-Device-Id on every API request
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-02T17:41:20+05:30
-updated: 2026-12-02T17:41:33+05:30
+updated: 2026-12-02T17:44:24+05:30
 decisions: D-122
 ---
 
@@ -44,3 +44,4 @@ Every request carries X-Timezone and X-Device-Id; a new account's credit account
 ## Thread
 2026-12-02T17:41:20+05:30 aquib N: created ticket, status: - -> open
 2026-12-02T17:41:33+05:30 aquib N: linked decision D-122 (Public launch: credits enforced; Free 2000/week and 1500/day; Team plan by verified company domain; windows in each user's timezone)
+2026-12-02T17:44:24+05:30 aquib N: status: open -> approved
