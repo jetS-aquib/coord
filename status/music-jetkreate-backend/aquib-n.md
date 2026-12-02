@@ -1,11 +1,20 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** JET-500 FCM push committed (eb075a8, not pushed), waiting on you: `coord done 500` after its Test steps. JET-501 (mobile) waiting on `coord approve`.
+- **Current task:** JET-491 (Seedance clip adapter) built, uncommitted, waiting on you. JET-492 in progress: code + R&D script done; the paid probe (scripts/rnd/seedance.ts --probe) needs a go, then catalog + rate card. JET-500 still needs `coord done`.
 - **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
-- **Last updated:** 2026-12-02T11:55:00+05:30
+- **Last updated:** 2026-12-02T12:00:00+05:30
 
 ## Handoff notes
+
+### 2026-12-02T15:02:46+05:30
+
+Session ended while on JET-492. Touched: scripts/rnd/seedance.ts. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-02T12:00:00+05:30
+- JET-491: byteplus clip adapter in omniVideoService.ts. Render start allows any clip model with an adapter. Built-in catalog stays Google-only (D-116). Start-only models get no closing stills, no end pin, and an opening-frame-only seam score. Suite equals baseline.
+- JET-492: catalog providerOptions.pinStartInstruction; scripts/rnd/seedance.ts. Part A was run (free); Seedance 1.5 Pro is about 20–30% cheaper per song with fewer cuts. Part B is paid and not run.
+- Next: commit when told; a go on B's spend; then publish the Seedance catalog + rate card.
 
 ### 2026-12-02T11:55:00+05:30
 JET-500 committed eb075a8: src/modules/notifications (notifyUser over FCM, tokens on User.pushTokens, push-tokens router), one push on render_completed, src/shared/push.ts + User.pushTokens removed, contract updated. Suite equals baseline.
