@@ -4,9 +4,9 @@ title: [After App Store release] Tune Seedance for v1: pinning prompt, seam thre
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-01T17:20:28+05:30
-updated: 2026-12-02T14:54:02+05:30
+updated: 2026-12-02T15:02:25+05:30
 decisions: D-116
 ---
 
@@ -46,3 +46,5 @@ A full render on Seedance completes with re-renders within budget. Its seam thre
 2026-12-01T17:20:28+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T17:20:35+05:30 aquib N: linked decision D-116 (Seedance (BytePlus) clips onboarded after the App Store release, as a backend-only deploy)
 2026-12-02T14:54:02+05:30 aquib N: status: open -> approved
+2026-12-02T15:02:25+05:30 aquib N: status: approved -> in_progress
+2026-12-02T15:02:25+05:30 aquib N: Code half done, measurement not run. Catalog providerOptions.pinStartInstruction (per-model start-pin wording, pinned with the render) next to seamThreshold. scripts/rnd/seedance.ts: A (free, run) re-cuts songs for Omni vs Seedance 1.5 Pro: 15 vs 23 clips and $7.18 vs $10.22 video on GmjHindi-Song3; 30 vs 34, $12.32 vs $15.40 on Heroine; 19 vs 23, $8.06 vs $11.13 on the lofi track. B (--probe N, PAID, about $0.62 per shot) compares Omni's wording with a candidate on real stills and scores the opening lock. Left: run B (needs a go on spend), pick wording + threshold, publish the catalog (pinStartInstruction, seamThreshold, allowed/tier) and add Seedance rate-card entries; record the threshold as a decision.

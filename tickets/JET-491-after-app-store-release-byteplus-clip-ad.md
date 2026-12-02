@@ -4,9 +4,9 @@ title: [After App Store release] BytePlus clip adapter: Seedance renderable in t
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T17:20:27+05:30
-updated: 2026-12-02T14:53:59+05:30
+updated: 2026-12-02T15:02:25+05:30
 decisions: D-116
 ---
 
@@ -52,3 +52,5 @@ With seedance-1-5-pro allowed for render.clip in a live catalog, an admin render
 2026-12-01T17:20:35+05:30 aquib N: linked decision D-116 (Seedance (BytePlus) clips onboarded after the App Store release, as a backend-only deploy)
 2026-12-02T14:53:59+05:30 aquib N: status: open -> approved
 2026-12-02T15:02:25+05:30 aquib N: Built. byteplus ClipAdapterV1 (omniVideoService.ts): submit with start frame (no ratio, as v0 found) or ratio for text-only, whole seconds, 720p; polls GET task every 10s (429/5xx = still pending); downloads the result URL. Sensitive/Privacy/Copyright/RiskControl codes are refusals. The whole Seedance generation holds a video-lane slot. Render start now refuses only clip models with no adapter. The built-in catalog still allows Google models only (D-116); Seedance is offered only once a published catalog allows it. Start-only models: no closing stills drawn, no end pin, and the seam is scored on the opening frame only (otherwise every Seedance clip would score high and be re-rendered). Not run live: one Seedance clip costs money; that is Test step 3.
+2026-12-02T15:02:25+05:30 aquib N: status: approved -> in_progress
+2026-12-02T15:02:25+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled
