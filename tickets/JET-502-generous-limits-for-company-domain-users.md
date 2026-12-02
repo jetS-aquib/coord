@@ -4,9 +4,9 @@ title: Generous limits for company-domain users, controlled from PostHog (launch
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-02T16:57:00+05:30
-updated: 2026-12-02T17:48:05+05:30
+updated: 2026-12-02T17:49:44+05:30
 decisions: D-121
 ---
 
@@ -40,7 +40,10 @@ A verified @jetsynthesys.com user can render past 90s/week (up to 1800s) and whi
 
 ## Test steps
 
-—
+1. On staging (limits enforced), sign in with a verified @jetsynthesys.com Google account and a plain Gmail account.
+2. POST /api/v1/music-videos/estimate with each: the company account's `allowance` shows allowanceSeconds 1800 and trusted true; the Gmail one shows the public weeklyRenderSeconds and trusted false.
+3. In PostHog set launch-limits.dailySpendUsd to 0 and wait ~30s: the company account can still start a render, the Gmail one gets 503 `capacity`. Put the value back.
+4. Add the Gmail address to launch-limits.trusted.emails (keep @jetsynthesys.com in domains); after ~30s its allowance shows trusted true.
 
 ## Thread
 2026-12-02T16:57:00+05:30 aquib N: created ticket, status: - -> open
@@ -48,3 +51,5 @@ A verified @jetsynthesys.com user can render past 90s/week (up to 1800s) and whi
 2026-12-02T17:41:20+05:30 aquib N: Follow-up: trusted users also get the Team credits plan (JET-503, D-122) through launch-limits.trusted.planId.
 2026-12-02T17:41:33+05:30 aquib N: Follow-up: trusted users also get the Team credits plan (JET-504, D-122) through launch-limits.trusted.planId.
 2026-12-02T17:48:05+05:30 aquib N: status: open -> approved
+2026-12-02T17:49:44+05:30 aquib N: status: approved -> in_progress
+2026-12-02T17:49:44+05:30 aquib N: status: in_progress -> review

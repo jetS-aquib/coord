@@ -695,7 +695,8 @@ All new fields are optional; nothing existing changed shape.
   `aligned`. JET-392.
 - `POST /estimate` — `tiers[]` add `typical`. `allowance` is always present:
   `{ unlimited: true }` when limits are off, else `{ unlimited: false,
-  allowanceSeconds, secondsLeft, windowDays }`. JET-394.
+  allowanceSeconds, secondsLeft, windowDays, trusted }`. JET-394. `trusted: true` = the
+  person gets the team allowance (D-121, JET-502); the 429 `render_limit` body carries it too.
 - `GET /directors` with a read song — each card has `why` (70 chars at most).
   JET-395.
 

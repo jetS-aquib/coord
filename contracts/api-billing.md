@@ -15,8 +15,12 @@ unit a user sees, and no user response carries USD (D-100).
 - `GET /me`:
   `{ balance, lowBalance, frozen, enforced, reserveBuffer, freeReshoots, plan: { id, name, refill: { amount, period } | null, rollover }, nextRefillAt | null, limits: { day, week, month, renders } }`.
   Each limit is `{ limit | null, used, left | null, resetsAt }`, and `null` means no
-  limit. Windows are calendar day, week and month in the plan's time zone.
-  `enforced: false` (soft launch) means nothing is refused for credits, so the app must not refuse either.
+  limit. Windows are calendar day, week and month in the person's own time zone: the first valid
+  IANA zone the app sends in the `X-Timezone` request header, kept from then on (it is set once).
+  Until one arrives, the plan's zone (Asia/Kolkata) is used. JET-504.
+  `enforced: true` from public launch (D-122). `enforced: false` means nothing is refused for credits, so the app must not refuse either.
+  `plan.id` is `free` for the public and `trusted` (name "Team") for verified company emails listed in
+  PostHog `launch-limits.trusted` (D-121), unless an admin set a plan.
   `reserveBuffer` (e.g. `0.2`) is held on top of an estimate's `ceiling` when a render starts. JET-425.
 - `GET /usage?period=day|week|month` (default `week`), or `?from=&to=` (ISO, at most 92 days):
   `{ from, to, total, freeReshootCredits, byCategory[], byFeature[], byModel[], byProject[] }`.

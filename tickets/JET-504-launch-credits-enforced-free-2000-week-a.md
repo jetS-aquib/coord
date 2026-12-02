@@ -4,9 +4,9 @@ title: Launch credits: enforced, Free 2000/week and 1500/day, Team plan for comp
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-02T17:41:19+05:30
-updated: 2026-12-02T17:48:07+05:30
+updated: 2026-12-02T17:49:45+05:30
 decisions: D-122
 ---
 
@@ -40,9 +40,14 @@ A new public user gets 2000, cannot spend over 1500 in their day, refills to 200
 
 ## Test steps
 
-—
+1. Deploy to staging (no plans published there, so the new defaults apply). Sign up with a new Gmail account: GET /api/v1/billing/me shows balance 2000, plan.id `free`, plan.refill { amount 2000, period week }, enforced true.
+2. Spend over 1500 credits in one day with that account: the next spend is refused 429 `daily_limit`, resetsAt = the next midnight in the account's zone.
+3. Sign in with a verified @jetsynthesys.com account: /billing/me shows plan.id `trusted` and 12,500 credits.
+4. Send any request with header `X-Timezone: America/New_York` from a new account: /billing/me nextRefillAt is Monday 00:00 New York. A later request with another zone does not change it.
 
 ## Thread
 2026-12-02T17:41:19+05:30 aquib N: created ticket, status: - -> open
 2026-12-02T17:41:33+05:30 aquib N: linked decision D-122 (Public launch: credits enforced; Free 2000/week and 1500/day; Team plan by verified company domain; windows in each user's timezone)
 2026-12-02T17:48:07+05:30 aquib N: status: open -> approved
+2026-12-02T17:49:45+05:30 aquib N: status: approved -> in_progress
+2026-12-02T17:49:45+05:30 aquib N: status: in_progress -> review
