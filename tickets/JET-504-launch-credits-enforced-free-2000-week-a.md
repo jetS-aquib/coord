@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: review
 created: 2026-12-02T17:41:19+05:30
-updated: 2026-12-02T17:49:45+05:30
-decisions: D-122
+updated: 2026-12-02T17:59:50+05:30
+decisions: D-122, D-123
 ---
 
 ## Request
@@ -51,3 +51,4 @@ A new public user gets 2000, cannot spend over 1500 in their day, refills to 200
 2026-12-02T17:48:07+05:30 aquib N: status: open -> approved
 2026-12-02T17:49:45+05:30 aquib N: status: approved -> in_progress
 2026-12-02T17:49:45+05:30 aquib N: status: in_progress -> review
+2026-12-02T17:59:50+05:30 aquib N: linked decision D-123 (While credits are enforced, the plan's credits are the only per-user allowance; weekly seconds switch off)

@@ -697,6 +697,7 @@ All new fields are optional; nothing existing changed shape.
   `{ unlimited: true }` when limits are off, else `{ unlimited: false,
   allowanceSeconds, secondsLeft, windowDays, trusted }`. JET-394. `trusted: true` = the
   person gets the team allowance (D-121, JET-502); the 429 `render_limit` body carries it too.
+  While credits are enforced the allowance is `{ unlimited: true }`: credits are the limit (D-123).
 - `GET /directors` with a read song — each card has `why` (70 chars at most).
   JET-395.
 
