@@ -1,11 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-498 (build flavours: .dev / .staging / production via APP_VARIANT) built, uncommitted, handed back. Needs JET-499 on the backend before sign-in works on dev/staging builds.
+- **Current task:** JET-501 (FCM push, tap opens the video) written on top of uncommitted JET-498; needs each variant's Firebase files in firebase/<variant>/ before it can be built or tested.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-01T19:45:00+05:30
+- **Last updated:** 2026-12-02T14:00:00+05:30
 
 ## Handoff notes
+
+### 2026-12-02T14:00:00+05:30
+
+JET-501: @react-native-firebase/app+messaging v27, expo-build-properties (dynamic frameworks), expo-nse-plugin with our own native/nse/NotificationService.m (poster image). lib/push.ts: register after sign-in once allowed, onTokenRefresh, DELETE on sign-out; permission asked after create-and-render starts; PushRouter in _layout opens /video/{projectId} from killed/background/foreground (Android foreground Alert). All gated on firebase/<variant>/ files existing (extra.push). tsc clean; expo config resolves with dummy files; not prebuilt or run. Next: Firebase files + Push capability on the three App IDs + NotificationService App IDs, dev build, device test against JET-500.
 
 ### 2026-12-01T19:45:00+05:30
 
