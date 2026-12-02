@@ -4,9 +4,9 @@ title: Push over FCM: notifications module; one push when the final video is rea
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-01T19:55:19+05:30
-updated: 2026-12-02T11:46:48+05:30
+updated: 2026-12-02T13:43:16+05:30
 decisions: D-119
 ---
 
@@ -55,3 +55,5 @@ With a dev build registered (mobile request), start a short render and backgroun
 2026-12-02T11:50:28+05:30 aquib N: Built, not committed. src/modules/notifications/ (index.ts is the only door: notifyUser, renderReadyMessage, devicesOf, forgetDevices, pushTokensRouter; DeviceToken collection; FCM via messagingV1() in config/firebaseAdmin.ts, sendEachForMulticast, drops not-registered/invalid tokens). fcm.ts and messages.ts from the plan folded into notifications.ts (one small file). Render hook sends only on render_completed, data {type:'render_ready', projectId, jobId}. src/shared/push.ts(+test) and User.pushTokens removed; admin devices and account delete go through the module. Contract api-users.md updated. firebaseAdmin.ts tolerates a missing private key (tests mocking env). tsc clean; suite equals baseline (13 pre-existing posthog/captcha failures).
 2026-12-02T11:54:57+05:30 aquib N: Changed at the dev's request: no new collection. Tokens stay on User.pushTokens [{token, platform, createdAt}], newest last, $slice -10; new non-unique index on pushTokens.token. Registering $pulls the token from every user first (a phone moves accounts), then $push. DeviceToken model removed; admin devices and account delete are back to the committed code (the token goes with the user row). Only modules/notifications writes pushTokens. Splitting into a service later means moving the tokens across then. Suite equals baseline.
 2026-12-02T11:58:31+05:30 aquib N: Added at the dev's request: the push is personalised and carries an image. Title '🎬 <song> is ready', body '<first name>, your music video just finished. Tap to watch it.' (fallbacks when either is missing). Image = MusicVideo.posterUrl (first still, public https, same URL the share page uses) as notification.imageUrl; iOS gets mutable-content + fcm_options.image, so it only shows once the app has a notification service extension (JET-501). notifyUser also accepts a function of the user, so callers can personalise without loading the user twice. Contract updated.
+2026-12-02T13:43:16+05:30 aquib N: status: approved -> in_progress
+2026-12-02T13:43:16+05:30 aquib N: status: in_progress -> review — Committed eb075a8 on feat/director-rnd, not pushed.
