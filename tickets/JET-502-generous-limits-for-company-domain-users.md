@@ -46,3 +46,4 @@ A verified @jetsynthesys.com user can render past 90s/week (up to 1800s) and whi
 2026-12-02T16:57:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-02T16:57:06+05:30 aquib N: linked decision D-121 (Trusted users by verified email domain get generous launch limits, set in PostHog)
 2026-12-02T17:41:20+05:30 aquib N: Follow-up: trusted users also get the Team credits plan (JET-503, D-122) through launch-limits.trusted.planId.
+2026-12-02T17:41:33+05:30 aquib N: Follow-up: trusted users also get the Team credits plan (JET-504, D-122) through launch-limits.trusted.planId.

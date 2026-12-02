@@ -123,3 +123,4 @@
 | D-119 | Push over FCM via firebase-admin, replacing Expo push | 2026-12-01 | active | music-jetkreate-backend music-jetkreate-mobile | JET-500 |
 | D-120 | Seedance 2.5 onboarded as a preview clip model; 1.5 Pro dropped | 2026-12-02 | active | music-jetkreate-backend | JET-492 |
 | D-121 | Trusted users by verified email domain get generous launch limits, set in PostHog | 2026-12-02 | active | music-jetkreate-backend | JET-502 |
+| D-122 | Public launch: credits enforced; Free 2000/week and 1500/day; Team plan by verified company domain; windows in each user's timezone | 2026-12-02 | active | music-jetkreate-backend music-jetkreate-mobile | JET-504 JET-505 |

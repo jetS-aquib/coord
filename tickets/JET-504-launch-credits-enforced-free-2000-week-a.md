@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-02T17:41:19+05:30
-updated: 2026-12-02T17:41:19+05:30
-decisions: 
+updated: 2026-12-02T17:41:33+05:30
+decisions: D-122
 ---
 
 ## Request
@@ -44,3 +44,4 @@ A new public user gets 2000, cannot spend over 1500 in their day, refills to 200
 
 ## Thread
 2026-12-02T17:41:19+05:30 aquib N: created ticket, status: - -> open
+2026-12-02T17:41:33+05:30 aquib N: linked decision D-122 (Public launch: credits enforced; Free 2000/week and 1500/day; Team plan by verified company domain; windows in each user's timezone)
