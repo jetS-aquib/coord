@@ -4,9 +4,9 @@ title: Invite-only sign-up: a clear screen when a new account is refused (signup
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-04T01:14:12+05:30
-updated: 2026-12-04T01:14:12+05:30
+updated: 2026-12-04T01:21:54+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ A Gmail sign-up sees the invite-only panel with the PostHog message; changing si
 
 ## Thread
 2026-12-04T01:14:12+05:30 aquib N: created ticket, status: - -> open
+2026-12-04T01:21:54+05:30 aquib N: status: open -> approved
