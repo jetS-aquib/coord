@@ -8,6 +8,10 @@
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-04T16:47:29+05:30
+
+Session ended while on JET-362. Touched: README.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-11-26T18:30:00+05:30
 
 JET-473: cause was the transcript pieces coming back in Bengali script, so the (good, Devanagari) sheet failed the 50% match veto and the Bengali transcript shipped. Fixed in gemini_transcriber.py (Indic scripts read as Devanagari for matching, other-script transcript cannot veto, language from main script, prompt), TRANSCRIPT_VERSION 11 / READ_VERSION 13. Uncommitted. Next: dev fills Test steps + coord review, commit, deploy; check a real Bengali song when one turns up.
