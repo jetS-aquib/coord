@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-04T16:21:16+05:30
+
+Session ended while on JET-504. Touched: src/modules/auth/jetsynth.ts. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-02T21:30:00+05:30
 - JET-504: seed billing = enforced, free 2000/week top-up + 1500/day, trusted (Team) 12,500/day; accountV1 gives trusted users launch-limits.trusted.planId; CreditAccountV1.timezone from X-Timezone (set once). Billing tests pass on local Mongo (MONGO_TEST_URI); suite equals baseline.
 - Next: approve JET-502/504/505, commit; set launch-limits payload; on any env with plans already published, publish the new plans in admin.
