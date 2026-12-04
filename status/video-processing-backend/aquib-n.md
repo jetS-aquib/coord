@@ -28,7 +28,3 @@ Session ended while on JET-362. Touched: lets-do-an-optimisation-woolly-hanrahan
 
 Song-read latency (8-9 min on staging). Planned the optimisation, then, at the dev's direction, built logs only (JET-441, uncommitted, 734 tests pass): [READ-PERF] per read, [GEMINI-CALL], [DEMUCS], [LOCK], [BOOT-CONFIG], scripts/read_perf_report.py. Filed JET-442 (per-song lock, whole-mix at t=0, volumes, stem cache), JET-443 (Demucs off the read path or an ONNX vocals model, eval-gated on JET-270), JET-444 (Whisper fallback). Staging is 4 vCPU / 16 GB, not 2/4. Next: commit, deploy, upload 3-5 songs, run the report; the numbers decide the order of 442-444.
 
-### 2026-11-20T11:56:25+05:30
-
-Session ended while on JET-323. Touched: tests/test_graphic_layer.py. Nothing committed. (written automatically — no one said what is next)
-

@@ -1,5 +1,25 @@
 # Archived handoff notes — music-jetkreate-mobile/aquib-n
 
+### 2026-11-25T11:58:24+05:30
+
+Session ended while on JET-406. Touched: src/app/(create)/working/[id].tsx. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-11-24T12:23:42+05:30
+
+Session ended while on JET-409. Touched: src/features/create/stage-rail.tsx. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-11-24T01:00:00+05:30
+
+Drew and uploaded 20 config stills (backend draw-config-art), seeded all bundles into local Mongo. Built JET-413 + JET-409 (agent, verified: tsc, 11 checks incl. new check:config, Android export). Fixed timeline on long songs (fixed columns), lyrics preview redesign with real caption colours (video service luxury/gold look BGR-swapped -> blue; worth a ticket). Waiting: user makes sign-in video in app (I cut a 6s muted loop and bundle it); commit go-ahead; backend art commit.
+
+### 2026-11-23T23:00:00+05:30
+
+Built JET-400, 401, 404, 407 (three parallel agents, integrated and checked). tsc clean, all check:* pass, Android export bundles; not seen on a device. Stubs: resend code (JET-385), Google (JET-384), style stills / password rule / legal links (JET-413), lyric-look previews (JET-233), auth backdrop image. lib/waveform.ts kept for planning-stage. Next: device test, commit go-ahead, coord review.
+
+### 2026-11-23T21:00:00+05:30
+
+Implemented JET-399, 402, 403 against backend 23580cc (create-and-render, list thumbnailUrl/progress, plan failure, allowance, delete stops render). Film now is one server call; createStoryboard/saveProject removed from the app. tsc clean, all check:* pass (new check:title), Android export bundles. Not seen on a device. Test steps filled on all three. Skipped: long-press Rename (no partial-update endpoint). Next: device test, commit go-ahead, coord review.
+
 ### 2026-11-23T19:30:00+05:30
 
 Implemented JET-411, 397, 398 (nothing committed; notes with full detail on each request). expo-updates added (D-094): existing dev builds must be rebuilt or the app crashes at import. tsc clean; Android export bundles. Not yet seen on a device. ESLint isn't installed, so `expo lint` can't run. Can't move the three to review: `coord review` needs Test steps and the CLI has no way to set them after `new`; test steps are in each thread. Next: user rebuilds the dev client, checks, and says commit; then V2-2/V2-3 screens (Working, video-studio panel, edit-bar bar still use old layouts).
