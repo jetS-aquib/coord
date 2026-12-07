@@ -45,3 +45,4 @@ API3 TIMING SUMMARY shows trim_clips separately; container shows the cpu/mem lim
 ## Thread
 2026-12-07T15:21:18+05:30 aquib N: created ticket, status: - -> open
 2026-12-07T15:26:58+05:30 aquib N: status: open -> approved
+2026-12-07T15:49:07+05:30 aquib N: Code done, not committed. job_service: trim loop now logs [API3-TIMING] trim_clips (still also inside download_clips). docker-compose: cpus 3.5, mem_limit/memswap_limit 10g, named volume 'scratch' on /tmp/ordered-clip-video-api (the transcripts/song-reads volumes sit inside it). .env (local, gitignored, baked into the image): WHISPER_CPU_THREADS 8->4, first USE_VOCAL_SEPARATION=false removed (true was already the effective value). README: section on the limits + proposed mem_limit 3g for the music service. Not yet run under docker on this machine: needs a docker compose up --build + one render.
