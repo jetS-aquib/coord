@@ -4,9 +4,9 @@ title: Lyrics out of sync: repeated phrases pin a sheet line to a later line's w
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-07T16:21:56+05:30
-updated: 2026-12-07T16:21:56+05:30
+updated: 2026-12-07T16:24:52+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ No two caption lines overlap; the fba7183c transcript yields ~39 captions with l
 
 ## Thread
 2026-12-07T16:21:56+05:30 aquib N: created ticket, status: - -> open
+2026-12-07T16:24:52+05:30 aquib N: status: open -> approved
