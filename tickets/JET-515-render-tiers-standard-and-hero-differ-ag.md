@@ -41,9 +41,13 @@ Standard and hero log different re-render caps on the same song; /estimate stand
 
 ## Test steps
 
-—
+1. `POST /api/music-videos/estimate` with a 3-minute song: standard's ceiling is now clearly below hero's (standard prices a fifth of the shots as retakes, hero half).
+2. Render the same short song on standard. In the backend log, the `re-render budget:` line shows a cap of ceil(shots/5), e.g. `…/7` for 31 shots, not `…/16`.
+3. On that render, find a `re-rendering for drift` line, then read that clip's `sentPrompt` in `GET /api/admin/renders/<jobId>` (`plan.clips[i]`): the end says `KEEP THIS TAKE ON THE SHOT — it must show:` followed by positive instructions, and doesn't repeat the QA failure sentence from the `drifted:` log line.
+4. Render on demo: no retakes, same as before.
 
 ## Thread
 2026-12-07T17:06:11+05:30 aquib N: created ticket, status: - -> open
 2026-12-07T17:10:31+05:30 aquib N: status: open -> approved
 2026-12-07T17:14:41+05:30 aquib N: linked decision D-124 (Hero tier = best of 2 takes per shot, stricter clip QA, up to 3 attempts; tiers own their retake budget again)
+2026-12-07T17:21:04+05:30 aquib N: Built. rerenderBudgetV1 returns the tier's own budget (clip QA still runs on all tiers). Drift retakes now go through positiveCorrectionV1 (render.edits step, LOW thinking), falling back to the old quoted text. The seam retake never quoted failures, so it is unchanged. Also fixed: revertTakeV1 now restores status 'done' when it puts back a good take, so a retake whose generation fails can no longer leave a finished shot blocking the render at the completeness gate. Standard's retake cap drops from half the song to a fifth, as planned.

@@ -43,6 +43,12 @@ On the same 3-4 songs, hero has measurably fewer QA fails per clip than standard
 
 ## Test steps
 
+1. `POST /api/music-videos/estimate`: hero's floor is about twice standard's on the clip line (both takes are billed).
+2. Render one short song on hero. The backend log shows a `filmed twice, kept take A|B (vision|seam|default)` line for every shot, and the `re-render budget:` line ends with `N shot(s) filmed twice and the better take kept`.
+3. In `GET /api/admin/renders/<jobId>`, every `plan.clips[i]` has `pairPick` set (`by`, `kept`, `other` = the losing take's URL). Open a couple of `other` URLs next to the kept clip and check the kept one is no worse.
+4. Render the same song on standard: no `filmed twice` lines and no `pairPick`. The pipeline is exactly as after JET-515.
+5. Blind A/B: 3–4 songs, standard and hero each, shuffled. Watch them without knowing which is which and note which you prefer. Hero should win most of them and show fewer `drifted:` lines per clip.
+
 —
 
 ## Thread
