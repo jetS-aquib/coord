@@ -4,9 +4,9 @@ title: Stitch hardening, config only: trim timing label, container cpu/mem limit
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-07T15:21:18+05:30
-updated: 2026-12-07T15:21:18+05:30
+updated: 2026-12-07T15:26:58+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ API3 TIMING SUMMARY shows trim_clips separately; container shows the cpu/mem lim
 
 ## Thread
 2026-12-07T15:21:18+05:30 aquib N: created ticket, status: - -> open
+2026-12-07T15:26:58+05:30 aquib N: status: open -> approved

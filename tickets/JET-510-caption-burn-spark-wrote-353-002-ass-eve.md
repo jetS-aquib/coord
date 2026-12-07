@@ -4,9 +4,9 @@ title: Caption burn: spark wrote 353,002 ASS events for a 2:15 song; cut the eve
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-07T15:21:30+05:30
-updated: 2026-12-07T15:21:30+05:30
+updated: 2026-12-07T15:27:01+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ Same 2:15 song with spark: event count down by >=10x, ass_generation + video_bur
 
 ## Thread
 2026-12-07T15:21:30+05:30 aquib N: created ticket, status: - -> open
+2026-12-07T15:27:01+05:30 aquib N: status: open -> approved
