@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-509 + JET-510 code done, uncommitted. 509 needs a docker run with the new limits; 510 needs a dev's call on a look change to reach 3x (exact-only gave ~1.9x). JET-473 still needs Test steps + review.
-- **Status:** waiting on human
+- **Current task:** JET-514 code done (pin by evidence, unheard lines fit between neighbours, captions keep lines whole) + a JET-473 follow-up (one stray Indic letter no longer flips an English song's language) + lyric eval scorer fixed (difflib mis-anchored on repeated choruses). Full eval re-running. JET-509/510 done, uncommitted, waiting on docker check / look-change call. Nothing committed.
+- **Status:** working
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-07T16:40:00+05:30
+- **Last updated:** 2026-12-07T17:05:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-07T16:58:03+05:30
+
+Session ended. Touched: app/processors/lyrics/gemini_transcriber.py, tests/test_gemini_transcriber.py. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-07T15:45:00+05:30
 
 Measured a full 2:15 render on the emulator against local backends (M5): total 396s, stitch 72s = segments 24s x2 in parallel (download+trim 13-14s, encode 6s) + concat 44.6s (ass_generation 9.4s + spark burn 32.1s with 353,002 ASS events). Song pick = Demucs 31s at ~4.5 cores (Gemini 64s is network). Filed JET-509 (config hardening + trim label), JET-510 (caption event count), JET-511 (heavy-work gate + 503 cap), JET-512 (music retries 503 on submit), JET-513 (fold trims into segment encode); measurement noted on JET-443. Suggested order: 509, 510, 443, 511+512, 513. No code changed. Next: dev approves, then start JET-509.
