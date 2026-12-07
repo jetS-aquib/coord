@@ -4,10 +4,10 @@ title: Render tiers: standard and hero differ again; retake prompts say what sho
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-07T17:06:11+05:30
-updated: 2026-12-07T17:06:11+05:30
-decisions: 
+updated: 2026-12-07T17:14:41+05:30
+decisions: D-124
 ---
 
 ## Request
@@ -45,3 +45,5 @@ Standard and hero log different re-render caps on the same song; /estimate stand
 
 ## Thread
 2026-12-07T17:06:11+05:30 aquib N: created ticket, status: - -> open
+2026-12-07T17:10:31+05:30 aquib N: status: open -> approved
+2026-12-07T17:14:41+05:30 aquib N: linked decision D-124 (Hero tier = best of 2 takes per shot, stricter clip QA, up to 3 attempts; tiers own their retake budget again)
