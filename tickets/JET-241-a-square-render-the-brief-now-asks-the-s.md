@@ -4,10 +4,11 @@ title: A square render: the brief now asks the shape, and 1:1 is the one answer 
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-03T15:19:35+05:30
-updated: 2026-11-03T15:50:14+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-062, D-064
+closed: 2026-12-07
 ---
 
 ## Request
@@ -67,3 +68,4 @@ Rate card (step 5) never came up — no paid square render happened or can.
 Two things this turned up that are not this ticket. src/routes/jobs.routes.ts accepts aspectRatio '1:1' on both v0 job schemas for every provider including google, so a square google job is accepted at the route and throws in generation; the enum is right for BytePlus and wrong for Google and nothing pairs them. And creater-ai-backend's registry offers 1:1 for omniflash in its selector — different model id to ours, so possibly fine, possibly the same 400. Both in D-064's consequences. Say the word and I will fix the first and file the second.
 
 Yours to close: coord no 241, or coord done 241 if you would rather it read as answered.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

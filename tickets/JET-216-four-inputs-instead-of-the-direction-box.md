@@ -4,10 +4,11 @@ title: Four inputs instead of the Direction box, so the treatment has something 
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-29T12:31:11+05:30
-updated: 2026-10-29T12:38:05+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -70,3 +71,4 @@ The create flow shows four labelled inputs and an optional note instead of one f
 2026-10-29T12:37:31+05:30 aquib N: status: approved -> in_progress — four inputs built in brief.tsx + create-context.tsx
 2026-10-29T12:38:05+05:30 aquib N: status: in_progress -> review — built, unrun on device — step 4 and 5 need a live render
 2026-10-29T18:40:25+05:30 aquib N: Verified from this side: brief.tsx owns the four keys (who / where / story shape / look) plus the collapsed note, and takes only the example and hint from the server — which is the split D-037 asked for. Ready to close.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

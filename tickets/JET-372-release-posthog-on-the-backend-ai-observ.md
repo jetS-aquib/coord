@@ -4,10 +4,11 @@ title: Release: PostHog on the backend — AI observability, evals, runtime flag
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-19T13:31:01+05:30
-updated: 2026-11-19T16:06:47+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-089, D-090
+closed: 2026-12-07
 ---
 
 ## Request
@@ -61,3 +62,4 @@ Regression sheet rows TC-074 to TC-083.
 2026-11-19T16:06:32+05:30 aquib N: status: approved -> in_progress
 2026-11-19T16:06:47+05:30 aquib N: status: in_progress -> review — All six phases built behind flags.posthog.*, off by default. D-090 records the capture approach. Not committed yet.
 2026-11-19T16:52:28+05:30 aquib N: Folded in pre-launch product events: user_signed_up/user_logged_in with person props, share_link_created, share_page_viewed, songSource on render_started, video_deleted. Test steps item 7 added.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

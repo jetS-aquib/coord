@@ -4,10 +4,11 @@ title: Register for FCM push and open the video when 'your video is ready' is ta
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-12-01T19:55:36+05:30
-updated: 2026-12-02T12:17:08+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -47,3 +48,4 @@ On a dev build (iOS and Android), sign in, allow notifications, start a short re
 2026-12-02T11:58:31+05:30 aquib N: Backend now sends an image (the video's first still) and the person's first name: see contract api-users.md. Android shows the image with no app work. iOS needs a Notification Service Extension target (e.g. via @react-native-firebase/messaging's NSE helper / an Expo config plugin), its own bundle id per variant (<app id>[.dev|.staging].NotificationService) and provisioning through EAS. Firebase: register all three bundle ids (com.jetsynthesys.jetkreatemusic, .dev, .staging) as iOS apps in the Firebase project and ship each variant's GoogleService-Info.plist; one APNs auth key (.p8) uploaded once covers all three. Android is out of scope for release but its google-services.json comes from the same place.
 2026-12-02T12:17:08+05:30 aquib N: status: open -> approved
 2026-12-02T12:21:58+05:30 aquib N: App side written, not built: RNFirebase v27 (+ expo-build-properties dynamic frameworks, which v27 requires), own NSE (native/nse, attaches fcm_options.image, no Firebase in the extension) via expo-nse-plugin as <app id>.NotificationService, token POST/DELETE in session, tap routing in root layout (held until signed in and inside the app), permission asked when a render starts, Android foreground = Alert with Watch. Blocked on firebase/<variant>/GoogleService-Info.plist + google-services.json; without them the build has no push and prebuild warns. Shares app.config.ts/package.json/README with uncommitted JET-498.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

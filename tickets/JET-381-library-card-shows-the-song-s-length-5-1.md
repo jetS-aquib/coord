@@ -4,10 +4,11 @@ title: Library card shows the song's length (5:15) instead of the video's (0:35)
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-20T16:50:30+05:30
-updated: 2026-11-20T16:59:35+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -48,3 +49,4 @@ A Hook render's card shows ~0:30, not the song's length.
 2026-11-20T16:57:09+05:30 aquib N: status: open -> approved
 2026-11-20T16:59:30+05:30 aquib N: status: approved -> in_progress
 2026-11-20T16:59:35+05:30 aquib N: status: in_progress -> review — card and player fallback use videoDurationSeconds, else totalSongDuration
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

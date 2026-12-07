@@ -4,10 +4,11 @@ title: Refresh turns every failure into a 401, and a refresh token can never be 
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-05T11:42:05+05:30
-updated: 2026-11-05T11:45:47+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-072
+closed: 2026-12-07
 ---
 
 ## Request
@@ -48,3 +49,4 @@ Refresh with DB down returns 5xx, not 401. Refresh for a deleted or non-active u
 2026-11-05T11:45:11+05:30 aquib N: linked decision D-072 (Refresh-token revocation: per-user tokenVersion, deferred (not built in JET-253))
 2026-11-05T11:45:23+05:30 aquib N: status: approved -> in_progress
 2026-11-05T11:45:47+05:30 aquib N: status: in_progress -> review — refresh: verify-only 401, DB errors 5xx, non-active/missing user 401; requireAuth: missing user 401, DB errors 5xx. tokenVersion deferred, D-072.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Believable stills: no camera words in still prompts, framing rules per sh
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T17:10:46+05:30
-updated: 2026-11-18T17:51:54+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -49,3 +50,4 @@ Stills previews of the eval set: no ownerless hands, no legless full shots, no h
 2026-11-18T17:12:38+05:30 aquib N: status: open -> approved
 2026-11-18T17:51:54+05:30 aquib N: status: approved -> in_progress
 2026-11-18T17:51:54+05:30 aquib N: status: in_progress -> review — Built behind its flag; see docs/rnd/02-realism-plan.md 'Built' section for what was measured.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

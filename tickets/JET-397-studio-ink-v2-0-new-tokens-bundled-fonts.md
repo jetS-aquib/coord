@@ -4,10 +4,11 @@ title: Studio Ink V2-0: new tokens, bundled fonts, jetKreate Music brand mark, r
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-23T15:48:26+05:30
-updated: 2026-11-23T16:50:47+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-093
+closed: 2026-12-07
 ---
 
 ## Request
@@ -55,3 +56,4 @@ Rebuild first: `npx expo prebuild --clean --platform android && npx expo run:and
 2026-11-23T16:27:00+05:30 aquib N: Implemented (uncommitted): tokens.ts Studio Ink values (dark+light), cue/cuePressed/onCue/onInk added, signal*/orbs/primary/secondary/muted removed; type scale on Instrument Serif/Geist/Geist Mono with label/meta/captionStrong/calloutStrong/lyricLive/lyricNear; one family per weight (no fontWeight with custom fonts, Android can't pick weights). 6 OFL TTFs + licences in assets/fonts, theme/fonts.ts, splash held until loaded. All 132 signal uses remapped: live (playheads, progress, active lyric, play buttons, rendering edge, text cursor) -> cue; selection/links -> ink; tinted fills -> panel; switches ink track/canvas thumb. AmbientOrbs deleted from 8 screens. BrandMark (120px copy of splash-icon, the 2048px original decodes to 16 MB) on Library 20 and Sign in 40; app name 'jetKreate Music', splash backgrounds to new canvas. Greps for colors.signal and JETKREATE are empty. Not yet checked on device. Test steps: rebuild dev client (expo-updates is native); Sign in shows logo + 'jetKreate Music', serif title; Library header logo; no glow orbs anywhere; playhead/progress coral, selections ivory; Settings > Appearance Light shows paper theme.
 2026-11-23T16:50:47+05:30 aquib N: status: approved -> in_progress
 2026-11-23T16:50:47+05:30 aquib N: status: in_progress -> review — Implemented; Test steps filled in. Committed on v1-render-and-design-pass.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: [After App Store release] BytePlus clip adapter: Seedance renderable in t
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T17:20:27+05:30
-updated: 2026-12-02T15:02:25+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-116
+closed: 2026-12-07
 ---
 
 ## Request
@@ -55,3 +56,4 @@ With seedance-1-5-pro allowed for render.clip in a live catalog, an admin render
 2026-12-02T15:02:25+05:30 aquib N: status: approved -> in_progress
 2026-12-02T15:02:25+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled
 2026-12-02T15:09:47+05:30 aquib N: 2026-12-02: the adapter's tests now run against seedance-2-5 (dreamina-seedance-2-5-260628); 1.5 Pro left the v1 registry because its endpoint is closed on our account. No adapter change.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

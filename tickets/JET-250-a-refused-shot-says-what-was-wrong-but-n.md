@@ -4,10 +4,11 @@ title: A refused shot says what was wrong but not what to write instead, and fix
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-04T13:20:50+05:30
-updated: 2026-11-04T13:25:42+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-070
+closed: 2026-12-07
 ---
 
 ## Request
@@ -59,3 +60,4 @@ A blocked render's poll lists each refused shot with a cause key, the human sent
 2026-11-04T13:25:42+05:30 aquib N: status: approved -> in_progress
 2026-11-04T13:25:42+05:30 aquib N: Built. refusal { cause, suggestedPrompt } on refused clips (in the poll); suggestions from one call over all refused shots at the blocked gate (suggestRefusalFixesV1, fails soft); POST …/clips/fix { clips:[{index,prompt}] } re-renders only those and stitches. Contract updated, D-070. Known limit: the suggestion rewrites the clip prompt only — a refusal caused by a cast description will be re-refused.
 2026-11-04T13:25:43+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

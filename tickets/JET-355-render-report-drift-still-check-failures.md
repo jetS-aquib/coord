@@ -4,10 +4,11 @@ title: Render report: drift, still-check failures and grid stills per clip, and 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T15:30:16+05:30
-updated: 2026-11-18T15:46:56+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -48,3 +49,4 @@ renderReport on mvr_1794989625320_48693f7a reports 10 grid stills, 26/58 failed 
 2026-11-18T15:33:56+05:30 aquib N: status: open -> approved
 2026-11-18T15:46:56+05:30 aquib N: status: approved -> in_progress
 2026-11-18T15:46:56+05:30 aquib N: status: in_progress -> review — renderReport.ts built; on mvr_1794989625320_48693f7a it reports 10 grid stills, 26/58 failed, 17/57 above seam 15. storyOrder in planScoreV1: 0.44 on the old edit, 1 with JET-353.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

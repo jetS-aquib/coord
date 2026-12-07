@@ -4,10 +4,11 @@ title: Render screen says 'filming 6 of 6' for minutes while the takes are only 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T17:13:21+05:30
-updated: 2026-11-17T17:14:30+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ During a render, once N of N shots are in, the poll shows stage 'checking' until
 2026-11-17T17:14:04+05:30 aquib N: status: open -> approved
 2026-11-17T17:14:29+05:30 aquib N: status: approved -> in_progress
 2026-11-17T17:14:30+05:30 aquib N: status: in_progress -> review — Built (uncommitted). Tests green except the pre-existing captchaBypass failure.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

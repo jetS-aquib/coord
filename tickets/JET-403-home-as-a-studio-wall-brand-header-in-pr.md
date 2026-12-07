@@ -4,10 +4,11 @@ title: Home as a studio wall: brand header, in-progress row with live progress, 
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: done
 created: 2026-11-23T15:49:59+05:30
-updated: 2026-11-23T17:50:53+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -54,3 +55,4 @@ With a render running, Home shows it in progress with a moving count and its new
 2026-11-23T17:38:27+05:30 aquib N: status: open -> approved
 2026-11-23T17:50:53+05:30 aquib N: status: approved -> in_progress — Working on it
 2026-11-23T17:50:54+05:30 aquib N: Built, not committed. Home: brand header with '+ New' (40 tall) and settings; serif greeting + mono '12 videos · 2 in progress'; In progress row 120x160 newest still with cue progress line and mono stage ('FILMING 4/5', warnings in warning colour); featured newest at 16:10; 2-column grid radius 8, cleaned titles, mono '0:27 · 9m ago'; 'Start from a song' dashed tile when nothing is finished. Polls every 15s and on foreground while anything renders; a newly finished card gets a success haptic and one ring pulse. Long-press -> delete confirm. Cards use server thumbnailUrl only; MediaSlot no longer decodes frames (lib/thumbnails stays for Working's shot strip). Rename on long-press skipped: no partial-update endpoint, and POST /api/music-videos rewrites the whole record.
+2026-12-07T15:22:58+05:30 aquib N: status: in_progress -> done — bulk close requested by aquib N

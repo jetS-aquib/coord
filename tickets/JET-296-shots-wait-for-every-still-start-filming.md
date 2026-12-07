@@ -4,10 +4,11 @@ title: Shots wait for every still: start filming a shot as soon as its two still
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-10T15:04:37+05:30
-updated: 2026-11-10T15:33:02+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ On the same song, the time from the first still to the last clip done drops by r
 2026-11-10T15:33:02+05:30 aquib N: Built. runPlanV1 runs renderAnchorsV1 and renderClipsV1 together. anchorReadinessV1 gives each still a 'ready' promise (released after its draw and check, redraw included, or when it fails); a clip lane waits for stills i and i+1 before taking a video slot, so waiting lanes hold no slot. settleAll on any exit of the stills phase (stop, error) so no shot waits forever. Status turns 'rendering' when the first shot starts; anchor progress never moves the bar backwards. Plate still first. Not measured on a real render (it costs one): Test steps 2-3 do that. Contract: note that anchoring and rendering overlap. Mobile follow-up: JET-297 (approved).
 2026-11-10T15:33:02+05:30 aquib N: status: in_progress -> review — Ready to review; uncommitted.
 2026-11-10T16:12:31+05:30 aquib N: BUG found in the first real render (mvr_1794306984742_66e80797): when the first shot started, setPhase('rendering') called plan.save() while the stills phase was still saving the same document through queueSaveV1 -> Mongoose ParallelSaveError, the run ended, and a queued save then wrote 'rendering' back over 'failed', so the app showed 'filming 0 of 24' with nothing running. Fixed (uncommitted): setPhase saves through queueSaveV1; runPlanV1's catch waits for queued saves before writing failed. The stuck render resumed on the dev server's restart (startup sweep) and is filming 6 at a time.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

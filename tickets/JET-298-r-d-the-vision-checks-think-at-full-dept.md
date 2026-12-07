@@ -4,10 +4,11 @@ title: R&D: the vision checks think at full depth: re-judge stored stills and cl
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-10T15:04:54+05:30
-updated: 2026-11-10T15:28:51+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ Clips (30, run twice): below default only 15-19/30 answered ('fetch failed' on t
 DONE: flags.render.thinking.frameGate = 'LOW' (readFramesV1 takes a thinking level; only the still check passes one). Clip check stays at default.
 ALSO FOUND: on these renders the checks fail 164/182 stills (90%) and 180/223 clips (81%); most failures are anatomy, continuity and wardrobe, which are recorded but never acted on. The verdict is noise as a quality signal; worth a decision on whether to keep asking those questions at all (shorter question = faster check).
 2026-11-10T15:28:51+05:30 aquib N: status: in_progress -> review — Ready to review; uncommitted.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

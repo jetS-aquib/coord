@@ -4,10 +4,11 @@ title: Admin API for models: save, validate, smoke-test, activate, usage
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T12:29:00+05:30
-updated: 2026-12-01T13:15:53+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-112
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ An ops admin can save, test and activate a catalog; a viewer gets 403; activate 
 2026-12-01T13:15:53+05:30 aquib N: Built. src/modules/models/modelsAdmin.routes.ts at /api/admin/models: GET list (+ steps), GET usage, GET :version (+ validation), POST save (422 catalog_invalid with errors), POST :version/test (text/vision only, ≤30 calls, under a jobId so nobody is charged), POST :version/activate (C2 re-auth, re-validated, rollback = older version). New permissions: models.read (all roles), models.write and models.activate (owner, ops). The admin render detail returns render.models and step/modelId on calls. Contract api-admin.md has a Model catalog section for JET-485.
 2026-12-01T13:15:53+05:30 aquib N: status: approved -> in_progress
 2026-12-01T13:15:53+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

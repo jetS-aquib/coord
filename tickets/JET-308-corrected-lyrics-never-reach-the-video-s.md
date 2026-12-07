@@ -4,10 +4,11 @@ title: Corrected lyrics never reach the video's captions: send them on every sti
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-11T16:23:40+05:30
-updated: 2026-11-11T16:41:35+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ A word changed in the lyrics editor shows in the captions of a new render, and o
 2026-11-11T16:28:23+05:30 aquib N: status: open -> approved
 2026-11-11T16:41:35+05:30 aquib N: status: approved -> in_progress
 2026-11-11T16:41:35+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

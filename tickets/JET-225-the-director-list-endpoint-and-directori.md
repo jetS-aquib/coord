@@ -4,10 +4,11 @@ title: The director list endpoint, and directorId on the brief and the project �
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-30T12:01:57+05:30
-updated: 2026-11-01T02:33:58+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-047, D-048
+closed: 2026-12-07
 ---
 
 ## Request
@@ -134,3 +135,4 @@ technically loads.
 2026-10-30T12:27:20+05:30 aquib N: linked decision D-048 (A director's cut rate is a rank within the song, and it is allowed to be inert)
 2026-11-01T02:33:58+05:30 aquib N: status: approved -> in_progress — built and committed; writing up test steps and handing back
 2026-11-01T02:33:58+05:30 aquib N: status: in_progress -> review — Built and committed. JET-225 at 51f3429, JET-226 at 079769c, JET-227 at 5b49a78. Test steps are filled in above.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

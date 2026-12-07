@@ -4,10 +4,11 @@ title: Director screen: send the picked song so the right regional director come
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-10T22:18:53+05:30
-updated: 2026-11-10T22:22:52+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -42,3 +43,4 @@ Picking 'Lutt Putt Gaya' shows Rohan or Jassi first and pre-selected; an English
 ## Thread
 2026-11-10T22:18:53+05:30 aquib N: created ticket, status: - -> open
 2026-11-10T22:22:52+05:30 aquib N: status: open -> approved
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

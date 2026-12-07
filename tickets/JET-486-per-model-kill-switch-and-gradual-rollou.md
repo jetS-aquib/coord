@@ -4,10 +4,11 @@ title: Per-model kill switch and gradual rollout for preview models via PostHog
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T12:29:03+05:30
-updated: 2026-12-01T14:50:27+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-114
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ Turning model-X off moves new calls to the fallback within 30s; with PostHog unr
 2026-12-01T14:50:22+05:30 aquib N: Switch keys: model-<id> with every char outside [A-Za-z0-9_-] as '-'. Read every ensureCatalogFreshV1 (not cached), per person at render start and pinned in modelSnapshot. Default off moves to the next allowed model (reason 'fallback'); a running render keeps its pin by design (D-113).
 2026-12-01T14:50:27+05:30 aquib N: status: approved -> in_progress
 2026-12-01T14:50:27+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Undo a typed edit before filming: keep what the edit replaced on the call
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T16:54:07+05:30
-updated: 2026-11-17T16:57:12+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ Apply 'make it night' to shot 3 on a call sheet, then undo it: shot 3's action, 
 2026-11-17T16:54:42+05:30 aquib N: status: open -> approved
 2026-11-17T16:57:12+05:30 aquib N: status: approved -> in_progress
 2026-11-17T16:57:12+05:30 aquib N: status: in_progress -> review — Built in music-jetkreate-backend (uncommitted). Contract updated. Tests green (captchaBypass failure is pre-existing, unrelated).
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

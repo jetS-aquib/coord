@@ -4,10 +4,11 @@ title: R&D: measure where a real render's stitch time goes, stage by stage
 from: music-jetkreate-mobile
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-09T03:24:16+05:30
-updated: 2026-11-12T12:08:41+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-077
+closed: 2026-12-07
 ---
 
 ## Request
@@ -131,3 +132,4 @@ index 977fce3..4f70345 100644
      async def _download_audio(
          self,
 ```
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

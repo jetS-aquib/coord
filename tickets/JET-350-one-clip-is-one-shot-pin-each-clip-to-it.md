@@ -4,10 +4,11 @@ title: One clip is one shot: pin each clip to its own opening still and a drawn 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T15:30:12+05:30
-updated: 2026-11-18T16:00:45+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-088
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ On the same song and director, no clip shows a person or place that its own two 
 2026-11-18T16:00:45+05:30 aquib N: status: approved -> in_progress
 2026-11-18T16:00:45+05:30 aquib N: status: in_progress -> review — flags.render.shotPins: each clip's closing still is drawn against its opening still, gated, and pinned as the end frame; seam check measures against it; clips no longer wait on the next still; call sheet shows the shot's own closing still. Old plans/flag off = D-029. Decision D-088 supersedes D-029. Needs a preview then a full render.
 2026-11-18T17:10:55+05:30 aquib N: Render mvr_1794998373760_2de1c52f: seam drift fell to 3/57 but travel shots walked forward then reversed — the closing still is near-identical to the opening one, a return-trip pair. flags.render.shotPins set to false (uncommitted). Superseded in practice by JET-357 (motion-safe pins).
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

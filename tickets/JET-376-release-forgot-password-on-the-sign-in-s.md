@@ -4,10 +4,11 @@ title: Release: Forgot password on the sign-in screen, and a clear message for a
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-19T17:07:07+05:30
-updated: 2026-11-19T17:14:26+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ A Google-created account can set a password from the app and then sign in on the
 2026-11-19T17:14:02+05:30 aquib N: status: approved -> in_progress
 2026-11-19T17:14:26+05:30 aquib N: status: in_progress -> review — Forgot password? link on sign-in, button on Create account on password_not_set; both open the web /login in an in-app browser. Commit ff316f2.
 2026-11-23T15:50:34+05:30 aquib N: Audit finding: Forgot password opens ${WEB}/login (the login view). The web reset view is /login?view=reset (frontend services/firebase.ts:141) — point the app there. Folded into JET-407 (auth screens in Studio Ink) if this one closes first.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

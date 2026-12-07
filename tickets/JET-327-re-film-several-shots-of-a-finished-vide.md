@@ -4,10 +4,11 @@ title: Re-film several shots of a finished video at once, keep the old takes for
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T15:36:21+05:30
-updated: 2026-11-17T15:56:01+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-083
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ Re-filming shots 10-14 of a completed render runs as one job with one re-stitch;
 2026-11-17T15:40:19+05:30 aquib N: status: open -> approved
 2026-11-17T15:56:01+05:30 aquib N: status: approved -> in_progress
 2026-11-17T15:56:01+05:30 aquib N: status: in_progress -> review — Built in music-jetkreate-backend (uncommitted). Contract api-music-videos updated. Render tests green.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

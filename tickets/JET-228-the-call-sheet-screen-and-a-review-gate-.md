@@ -4,10 +4,11 @@ title: The call sheet screen, and a review gate that starts closed and never blo
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-10-30T16:20:12+05:30
-updated: 2026-10-30T16:56:25+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-051, D-052, D-053, D-056
+closed: 2026-12-07
 ---
 
 ## Request
@@ -200,3 +201,4 @@ ONE THING THAT WOULD DELETE THAT CALL, and it is your call whether it is worth i
 ALSO FIXED, from the same screenshot: the speech bubble's tail was reading as a floating diamond rather than a tail. signalSoft is a 16 percent tint, so a rotated square drawn on top of the bubble stacked its alpha to 30 percent where the two overlapped and the join was visible as a darker shape. It is clipped now instead of overlapped - an 8pt window showing only the diamond's point - so it is one flat layer and reads as one object.
 
 tsc clean, three checks green.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

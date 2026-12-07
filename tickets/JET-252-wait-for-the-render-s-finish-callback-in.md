@@ -4,10 +4,11 @@ title: Wait for the render's finish callback instead of polling /api/v1/jobs eve
 from: video-processing-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-05T11:38:05+05:30
-updated: 2026-11-05T12:09:03+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ A render completes with at most one GET /api/v1/jobs call per 15s while waiting;
 2026-11-05T12:09:03+05:30 aquib N: status: approved -> in_progress
 2026-11-05T12:09:03+05:30 aquib N: status: in_progress -> review — v1 stitch/segment calls send callback_requested; the existing receiver wakes an in-process waiter (before its 404) and the wait does one real GET; fallback poll 15s. Frontend/GenerationJob path untouched.
 2026-11-05T12:11:27+05:30 aquib N: Memory/scale check: the waiter map holds one small entry (key + closure + timer, well under 1 KB) per in-flight stitch job, removed in a finally on every exit (completion, failure, timeout, or getJob throwing — a leak on that last path was found and fixed). 12-20 concurrent users is far inside that. Renders are bounded by the video service's ffmpeg capacity, not by users, so memory is not the risk at scale. The real limits are (a) the map is per process: with several backend instances behind a load balancer the callback lands on one instance and the others fall back to the 15s poll, which degrades, never breaks; (b) polling volume at very high concurrency. Filed a follow-up for those.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

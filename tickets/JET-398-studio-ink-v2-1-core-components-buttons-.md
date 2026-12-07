@@ -4,10 +4,11 @@ title: Studio Ink V2-1: core components — buttons, action bar, sections, one c
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-23T15:49:53+05:30
-updated: 2026-11-23T16:50:47+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-093
+closed: 2026-12-07
 ---
 
 ## Request
@@ -58,3 +59,4 @@ Rebuild first (same as JET-397).
 2026-11-23T16:27:00+05:30 aquib N: Implemented (uncommitted): Button variants primary/cue/secondary/tertiary/destructive/icon, size md 48/sm 40 (hitSlop keeps 44), fill hug/full, icon + loading spinner keeps label; ActionBar, Section, Chip (one, with busy; local Chip in video-about deleted), Segmented with sliding ivory thumb (reduced motion jumps), Field (hairline box, mono caps label, Show/Hide on password), Sheet shell, ConfirmSheet. 4 Alert.alert -> ConfirmSheet (sign out, delete account, stop render, delete video). 5 modal sheets on Sheet (caption style, place, shot, edit-log, edit confirm); the other two 'sheets' counted in the audit (video-studio panel, edit-bar input bar) aren't modals and were left to V2-3. ActionBar on Ready and Call sheet ('Film it' is the cue button); Lyrics actions in a row; Working leave/pause -> tertiary, stop -> destructive; auth primaries fill=full. Test steps: Settings > Sign out shows themed sheet (no white dialog); same for Delete account, Stop render, Delete video; Ready shows price left, Film now + Preview stills right; Appearance switch thumb slides; Password field Show toggles.
 2026-11-23T16:50:47+05:30 aquib N: status: approved -> in_progress
 2026-11-23T16:50:47+05:30 aquib N: status: in_progress -> review — Implemented; Test steps filled in. Committed on v1-render-and-design-pass.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

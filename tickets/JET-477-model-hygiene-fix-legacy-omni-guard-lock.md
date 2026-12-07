@@ -4,10 +4,11 @@ title: Model hygiene: fix legacy Omni guard, lock client model strings, settings
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T12:28:12+05:30
-updated: 2026-12-01T12:37:40+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -54,3 +55,4 @@ Legacy Google video generates again; PUT on another user's settings is 403; non-
 2026-12-01T12:37:02+05:30 aquib N: Built. Changes: legacy Omni guard compares provider ids (omniVideo.ts); /api/user-settings/:userId answers 403 unless it is the caller (router.param); render and create-and-render drop modelKey unless the caller has an admin role; enhanceVideoPrompt and TTS resolve through the key maps; GenerationLog.provider is a free string; describeStyleOfImage and the TTS reference-image call now write GenerationLog rows; generateIdeaTitles logs the model it actually called; thinking tokens are priced at the output rate. Test: src/services/ai/modelHygiene.test.ts (5). Not unit-tested: the modelKey admin check (needs the DB) - see Test steps.
 2026-12-01T12:37:40+05:30 aquib N: status: approved -> in_progress
 2026-12-01T12:37:40+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

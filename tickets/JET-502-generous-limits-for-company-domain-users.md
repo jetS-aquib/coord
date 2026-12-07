@@ -4,10 +4,11 @@ title: Generous limits for company-domain users, controlled from PostHog (launch
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-02T16:57:00+05:30
-updated: 2026-12-02T17:49:44+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-121
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ A verified @jetsynthesys.com user can render past 90s/week (up to 1800s) and whi
 2026-12-02T17:48:05+05:30 aquib N: status: open -> approved
 2026-12-02T17:49:44+05:30 aquib N: status: approved -> in_progress
 2026-12-02T17:49:44+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

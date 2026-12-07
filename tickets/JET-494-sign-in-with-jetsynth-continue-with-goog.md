@@ -4,10 +4,11 @@ title: Sign in with jetsynth (Continue with Google) instead of email/password
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T17:40:14+05:30
-updated: 2026-12-01T17:47:12+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-117
+closed: 2026-12-07
 ---
 
 ## Request
@@ -59,3 +60,4 @@ Tap Continue with Google -> system sheet -> back in the app signed in; killing a
 2026-12-01T17:47:12+05:30 aquib N: status: in_progress -> review — Built in mobile, not committed; Test steps filled
 2026-12-01T18:28:30+05:30 aquib N: Button rebranded to 'Continue with JetSynth' with the JetSynth colour mark (copied from auth-main/public/brand/jetsynth-mark-color-v1.png, 96px, into assets/images), so the label still holds when JetSynth adds Apple. One line under the title says what JetSynth is. Button gained an optional image prop. Backend still sends idp_hint=google, so today the sheet goes straight to Google; drop the hint there when JetSynth offers a chooser.
 2026-12-01T18:41:43+05:30 aquib N: Sign-in layout reworked for one button: render fills the top two-thirds and fades into canvas; mark, title, button and terms sit together at the bottom. Dropped the 'every Jet app' line (not everyone knows the Jet apps), the keyboard handling and the remembered-email hook. AuthScreen gained a footer slot.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

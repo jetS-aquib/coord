@@ -4,10 +4,11 @@ title: Later: cut-style picker, 9:16 reel export, re-cut an old video, cold-open
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T01:21:26+05:30
-updated: 2026-11-20T15:03:39+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -60,3 +61,4 @@ Backend on JET-377, with PostHog `render-recut` on for your user (or no EXPO_PUB
 2026-11-20T15:00:56+05:30 aquib N: status: open -> approved
 2026-11-20T15:01:51+05:30 aquib N: status: approved -> in_progress
 2026-11-20T15:03:39+05:30 aquib N: status: in_progress -> review — Finished-video screen: film icon -> RE-CUT panel. Pace Calm / On the beat / Fast -> recut; stitching line you can leave; Watch the new cut (swaps the player) / Keep / Undo. Make a reel -> Watch / Share. 409/429/failed shown in words. Gated on PostHog render-recut, hides on 404. Save to Photos not built: the share sheet covers it without a new native module. Uncommitted.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

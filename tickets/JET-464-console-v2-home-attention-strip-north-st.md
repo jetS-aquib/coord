@@ -4,10 +4,11 @@ title: Console v2: Home (attention strip, north-star and KPI tiles, recent admin
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T15:48:53+05:30
-updated: 2026-11-27T15:51:22+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ With all healthy, the strip shows one calm line and no red; switching renders of
 2026-11-26T15:48:53+05:30 aquib N: created ticket, status: - -> open
 2026-11-27T15:51:22+05:30 aquib N: status: open -> approved
 2026-11-27T16:12:48+05:30 aquib N: BUILT (uncommitted). Attention strip from lib/attention.ts (9 tests), KPI tiles with north-star definition, recent admin changes. Checked live: strip showed negative price-vs-cost today and missing finance inputs. TEST: 1) all healthy -> one 'All systems normal' line. 2) turn Renders off in System > Controls, reload Home -> 'Renders off'. 3) north-star tile shows its definition.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

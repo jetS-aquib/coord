@@ -4,10 +4,11 @@ title: Adopt /api/v2 stitching: same bodies, one URL change, and a portrait mast
 from: video-processing-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-02T14:31:25+05:30
-updated: 2026-11-02T14:32:28+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -131,3 +132,4 @@ xfade in 7.x wants a constant frame rate and reads 1/0 from the chain because se
 Worth checking whether this is the same thing as the libass note on JET-236 — ffmpeg@7 here DOES have libass (ass and subtitles filters both present), so if that diagnosis came from a third binary there may be more than two ffmpegs in play on this box.
 
 Not moving this ticket. Our half is built and off; it stays unverified end-to-end until a stitch can complete.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

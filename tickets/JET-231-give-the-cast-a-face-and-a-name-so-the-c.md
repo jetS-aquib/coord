@@ -4,10 +4,11 @@ title: Give the cast a face and a name, so the call sheet shows people instead o
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-30T17:27:51+05:30
-updated: 2026-10-30T17:49:04+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-057
+closed: 2026-12-07
 ---
 
 ## Request
@@ -92,3 +93,4 @@ A BUG YOUR TICKET DID NOT ASK ABOUT AND THE SAME SCREEN WOULD HAVE SHOWN. Crew n
 ONE LIMIT, and it only touches plans stored before today: a cast member with no name falls through to 'the subject', so an OLD plan's beat reads 'the subject marches through the night market flanked by the subject'. It satisfies the done-when and it is honest, and every render from here has names. Not worth a migration.
 
 Mobile needs nothing new from you for this — both fields are optional exactly as your assumption d described.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

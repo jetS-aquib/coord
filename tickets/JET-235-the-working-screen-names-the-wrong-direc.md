@@ -4,10 +4,11 @@ title: The working screen names the wrong director — it reads the local draft,
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-02T13:51:20+05:30
-updated: 2026-11-02T13:53:06+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-060
+closed: 2026-12-07
 ---
 
 ## Request
@@ -65,3 +66,4 @@ Start a render with Kabir, force-quit the app, reopen it and resume that project
 Fixed it in one place rather than at :458, because it was the same bug twice: the call sheet had the identical draft.director read and was patched in place last week. Both now go through useDirecting() / pickDirector(), with a runnable check on the chain (npm run check:directing) covering the resumed-cold case, the portrait order, and '' meaning the house style and drawing nothing.
 
 Note for the thread: normaliseRender defaults an absent director to {id:'',name:''}, so a plan written before this ships reads as house style instead of crashing on .name. Assumptions 1-3 in the ticket all hold as written.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

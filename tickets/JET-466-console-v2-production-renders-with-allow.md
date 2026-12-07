@@ -4,10 +4,11 @@ title: Console v2: Production (renders with allowedActions and stuck/restart, co
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T15:48:56+05:30
-updated: 2026-11-27T15:51:30+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ A completed render shows no action buttons; a render stuck > 10 minutes shows Re
 2026-11-26T15:48:56+05:30 aquib N: created ticket, status: - -> open
 2026-11-27T15:51:30+05:30 aquib N: status: open -> approved
 2026-11-27T16:12:48+05:30 aquib N: BUILT (uncommitted). Renders tabs from /meta, email column, Stuck light + Restart, detail shows only allowedActions, measured vs estimated cost. /content is one moderation queue; per-kind lists at /content/music-videos|podcasts; Hide needs reason; elements form + Advanced JSON. TEST: 1) completed render -> no action buttons. 2) stuck render -> Restart works. 3) Hide a video: click, reason, confirm -> shows Hidden.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

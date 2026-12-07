@@ -4,10 +4,11 @@ title: Add captionsUpdating to GET /api/music-videos/:id so a finished video can
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-11T16:39:05+05:30
-updated: 2026-11-11T16:41:36+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ Save a changed lyric on a song with a finished video; GET /api/music-videos/:id 
 2026-11-11T16:41:19+05:30 aquib N: status: open -> approved
 2026-11-11T16:41:35+05:30 aquib N: status: approved -> in_progress
 2026-11-11T16:41:36+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

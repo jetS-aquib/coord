@@ -4,10 +4,11 @@ title: song-read answers 404 and drops the tempo when the read has no sections (
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-10T15:54:36+05:30
-updated: 2026-11-10T15:57:41+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ A track whose read has bpm but no sections answers 200 with sections: []; a trac
 2026-11-10T15:57:41+05:30 aquib N: status: in_progress -> review — Ready to review; uncommitted.
 2026-11-10T16:03:17+05:30 aquib N: For mobile (plan step 4). Backend now answers 200 with bpm, beatsPerBar, durationSeconds, downbeats[], energy[] and sections: [] when a track has a beat but no words (verified: the 19s track returns bpm 99.98, 8 downbeats, 7 energy). The Pick-a-track screen still hides the strip whenever sections is empty, so it shows only 'We could not hear words or parts'. Needed: when sections is [] but downbeats exist, draw the bar/energy strip and the BPM with no part labels, keep the 'no words heard' line, and skip the Lyrics step as today. 404 still means no read at all.
 INVESTIGATION of the 'it has words' report: the file picked (…Chai_Ki_Tapri_Pe__-_RaagTune.mp3) is 786,432 bytes exactly, 19.6s at 320 kbps, and ends mid-frame; the app's own player shows 0:19 from the local copy, so the file on the device is 19s (an incomplete download or a preview), not an upload truncation. Gemini sent the clip directly: 0 words with hi, 1 stray character with auto. It is the song's intro. The same song read fine at 145s from a different download (Rakesh_Kumar_-_Oye_Hoye…). Not a backend or upload bug.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

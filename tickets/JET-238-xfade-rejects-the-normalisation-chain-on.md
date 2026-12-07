@@ -4,10 +4,11 @@ title: xfade rejects the normalisation chain on ffmpeg 7, so no song can be stit
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-02T17:38:21+05:30
-updated: 2026-11-02T17:42:02+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -132,3 +133,4 @@ Dropping setpts is safe because ffmpeg already rebases file inputs: I built a so
 Still true from before: your point 2 was more right than the reasoning behind it. The needs_fps=False case fails on ffmpeg 9 as well, so this was never purely a build-compat problem — v1 carried a latent bug for any caller whose clips arrive already at 30fps.
 
 This also unblocks upgrading the production image. python:3.11-slim-bookworm ships ffmpeg 5.x and I have not tested 5.x, but whatever it does, v1 and v2 now behave the same as each other and the same as they did — so moving the image to an ffmpeg with libass is a straight upgrade rather than a migration.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

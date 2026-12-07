@@ -4,10 +4,11 @@ title: Console v2: revenue foundation (payments, subscriptions or credit packs, 
 from: music-jetkreate-web
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-26T15:07:31+05:30
-updated: 2026-11-26T15:42:45+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-109, D-110
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ A written feasibility answer: chosen model, provider(s), data model, revenue rec
 2026-11-26T15:38:11+05:30 aquib N: status: approved -> in_progress
 2026-11-26T15:38:11+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
 2026-11-26T15:42:45+05:30 aquib N: linked decision D-110 (Go-to-market business defaults for the console: money, finance inputs, roles, retention, metric definitions, view-as, monitoring)
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

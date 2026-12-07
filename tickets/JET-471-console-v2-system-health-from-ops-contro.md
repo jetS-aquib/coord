@@ -4,10 +4,11 @@ title: Console v2: System (health from /ops, controls with kill switch route, fe
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T15:49:02+05:30
-updated: 2026-11-27T15:52:00+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -45,3 +46,4 @@ Turning renders off asks for a recent sign-in, then the strip turns Off once ser
 2026-11-26T15:49:02+05:30 aquib N: created ticket, status: - -> open
 2026-11-27T15:52:00+05:30 aquib N: status: open -> approved
 2026-11-27T16:12:49+05:30 aquib N: BUILT (uncommitted). /system Health (providers, API, pipeline with stuck Restart/Cancel, alerts, loops), /system/controls kill switch strips (Off = C2 + re-auth, refreshes until serverSees changes; renders = maintenance switch), /system/flags list/create/detail (rollout, conditions, allow/deny by email, payload, archive C2, 30-day usage), /system/config index. FOUND BACKEND BUG: GET /ops/api 500 '(r.buckets || []).forEach is not a function' (adminOps.ts:94; $inc on buckets.N with upsert stores an object, not an array). The API panel shows the error; rest of Health works. TEST: 1) turn Renders off -> sign in again if asked -> strip shows Off. 2) stuck render on Health with Restart. 3) flag allow list with unknown email -> 'No account for: ...'.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

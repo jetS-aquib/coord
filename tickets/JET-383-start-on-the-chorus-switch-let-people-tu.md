@@ -4,10 +4,11 @@ title: 'Start on the chorus' switch: let people turn the cold open on or off, be
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-20T17:38:42+05:30
-updated: 2026-11-20T18:20:37+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -50,3 +51,4 @@ With Zoya (street-pulse) on a window that does not start on the chorus: switch o
 2026-11-20T18:18:35+05:30 aquib N: status: open -> approved
 2026-11-20T18:20:30+05:30 aquib N: status: approved -> in_progress
 2026-11-20T18:20:37+05:30 aquib N: status: in_progress -> review — Ready switch for coldOpen directors; Versions tab chip re-cuts with coldOpen
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

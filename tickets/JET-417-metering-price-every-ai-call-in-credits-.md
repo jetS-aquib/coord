@@ -4,10 +4,11 @@ title: Metering: price every AI call in credits and tag it with feature, render 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-24T12:55:45+05:30
-updated: 2026-11-24T13:36:48+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-100, D-102
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ After one render, every GenerationLog row for that jobId has credits > 0 (or 0 b
 2026-11-24T13:36:47+05:30 aquib N: status: approved -> in_progress — building in music-jetkreate-backend
 2026-11-24T13:36:48+05:30 aquib N: Built (not committed). GenerationLog gains credits, rateCardVersion, category, feature, jobId (indexed). Metered in one place: logGenerationToDb asks billing (meterV1/chargingV1); category from aiContext or the fn name (clips, stills, planning, checks, song, lyrics, captions, stitch, other). Song read metered per audio minute and stitch/recut/reel per output second as 'video-processing' rate-card rows (seed: 1 credit/min, 0.05/s). Not done: projectId on rows (jobId links them), and legacy image.service.ts is left as is (old code; its calls still meter if they log). D-102.
 2026-11-24T13:36:48+05:30 aquib N: status: in_progress -> review — built and tested; see notes
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

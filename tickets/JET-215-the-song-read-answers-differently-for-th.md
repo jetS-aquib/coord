@@ -4,10 +4,11 @@ title: The song read answers differently for the same bytes, and one section cov
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-29T12:30:42+05:30
-updated: 2026-10-29T18:56:00+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-035, D-036, D-044
+closed: 2026-12-07
 ---
 
 ## Request
@@ -105,3 +106,4 @@ WHAT THIS CHANGES FOR THIS TICKET. The look of the video is no longer waiting on
 2. NO BRIDGE IS EVER RETURNED. Our disjunctive lyric mode fires at the bridge and has therefore never once fired, on any song. That is a whole craft rule sitting idle.
 
 We are NOT asking for better labels and never were — our half above is us finally acting on our own assumption 3. If the honest answer on determinism is that it needs a trained structure model rather than a tuned heuristic, say so on the ticket; we would rather hear that than get something that moves again.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

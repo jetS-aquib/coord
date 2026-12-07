@@ -4,10 +4,11 @@ title: Give the three directors a face, a name people would repeat, and a senten
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-30T13:03:56+05:30
-updated: 2026-11-01T02:33:58+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -150,3 +151,4 @@ code on your side the moment you deploy against this. Keep the bundled art as th
 offline fallback — the ids still agree — but the card can assume a picture now.
 2026-11-01T02:33:58+05:30 aquib N: status: approved -> in_progress — built and committed; writing up test steps and handing back
 2026-11-01T02:33:58+05:30 aquib N: status: in_progress -> review — Built and committed. JET-225 at 51f3429, JET-226 at 079769c, JET-227 at 5b49a78. Test steps are filled in above.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Admin console: show the launch credit setup (Team plan, plan source, user
 from: music-jetkreate-backend
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-12-02T18:09:11+05:30
-updated: 2026-12-02T18:09:50+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ A company user's page reads 'Team (company domain)' with their timezone; a publi
 2026-12-02T18:09:11+05:30 aquib N: created ticket, status: - -> open
 2026-12-02T18:09:50+05:30 aquib N: status: open -> approved
 2026-12-02T18:11:03+05:30 aquib N: Built (uncommitted). User overview Credits: plan name (from live plans, finance roles; id otherwise) + source (company domain / set by admin / default), timezone or 'not sent yet, India time', credits enforced yes/no. Weekly render allowance collapses with 'not a limit...' and hides Set/Clear override when quota.applies is false. Money > Config > Plans: live plans in words + warning when no enabled 'trusted' plan; Settings: credits enforced on/off line. Summary describes the live version, not a draft. Test steps: 1) Open a @jetsynthesys.com verified user: Plan reads 'Team (company domain)' with timezone. 2) Open a public user: 'Free (default)'. 3) Same page: Weekly render allowance says it's not a limit, no override buttons. 4) Money > Config > Plans: one line per plan ('2,000 on sign-up, tops up 2,000 each week..., about 2 60s videos a week'); disable/remove trusted in a draft and make live -> warning appears. 5) Settings tab: 'Credits enforced: on'.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

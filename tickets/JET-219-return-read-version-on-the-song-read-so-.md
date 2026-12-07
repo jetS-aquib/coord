@@ -4,10 +4,11 @@ title: Return read_version on the song read, so a caller holding a stored one ca
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-29T15:48:16+05:30
-updated: 2026-10-29T15:54:33+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-038
+closed: 2026-12-07
 ---
 
 ## Request
@@ -63,3 +64,4 @@ A call to /api/v1/song-read returns read_version alongside the existing fields, 
 2026-10-29T15:52:44+05:30 aquib N: status: open -> approved
 2026-10-29T15:53:11+05:30 aquib N: status: approved -> in_progress
 2026-10-29T15:54:33+05:30 aquib N: status: in_progress -> review — Done as asked, with one thing narrowed and one declined. read_version is READ_VERSION alone, not the cache key: app_version moves every release and would make your warning fire on every deploy. It is set from the constant at response time rather than stored in the cached payload, so a cached answer and a fresh one agree by construction — the field cannot drift from the thing it describes. Declined the transcript half for now and said why on the contract: its key is the whole transcription config including app_version, so the only honest value there cries wolf, and D-038 leaves TranscriptV1 unversioned anyway. One line the day that changes.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

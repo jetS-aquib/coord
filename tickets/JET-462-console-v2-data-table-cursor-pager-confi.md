@@ -4,10 +4,11 @@ title: Console v2: data table, cursor pager, confirm dialog levels and re-auth (
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T15:48:50+05:30
-updated: 2026-11-27T15:51:13+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -47,3 +48,4 @@ An admin who signed in > 10 minutes ago and deletes a test user is asked to sign
 2026-11-26T15:48:50+05:30 aquib N: created ticket, status: - -> open
 2026-11-27T15:51:13+05:30 aquib N: status: open -> approved
 2026-11-27T16:12:47+05:30 aquib N: BUILT (uncommitted). ActionButton = confirm levels C1 (target echo, reason, fields) / C2 (type-to-confirm + impact); 401 REAUTH_REQUIRED opens sign-in inside the dialog and retries once (backend.ts no longer bounces it to /login); PERMISSION_DENIED shows 'needs <permission>'; contract codes in words. Table: sticky header, th scope, sticky first column on phones, density cookie (user menu). CsvButton logs POST /audit/export before saving. Login now accepts all 5 roles (was role==='admin' only). TEST: 1) wait >10 min after sign-in, Users > a test user > Delete (type email) -> asked to sign in again, then it deletes. 2) as support, Grant 600 -> blocked at 500 / 'needs billing.write'. 3) download any CSV -> Audit log shows admin.export.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

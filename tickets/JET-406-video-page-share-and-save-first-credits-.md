@@ -4,10 +4,11 @@ title: Video page: Share and Save first, credits with faces, Scenes and Versions
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-23T15:50:04+05:30
-updated: 2026-11-24T13:00:38+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-099
+closed: 2026-12-07
 ---
 
 ## Request
@@ -55,3 +56,4 @@ Share is the first button; Save puts the video in the gallery; tapping a face fi
 2026-11-24T12:19:36+05:30 aquib N: linked decision D-099 (expo-media-library and expo-clipboard for Save to phone and Copy caption)
 2026-11-24T13:00:38+05:30 aquib N: status: approved -> in_progress
 2026-11-24T13:00:38+05:30 aquib N: status: in_progress -> review — Built and committed (3fff167); Test steps filled
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

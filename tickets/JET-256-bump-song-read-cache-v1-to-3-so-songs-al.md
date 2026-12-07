@@ -4,10 +4,11 @@ title: Bump SONG_READ_CACHE_V1 to 3, so songs already read get the Gemini sectio
 from: video-processing-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-05T18:42:24+05:30
-updated: 2026-11-05T19:52:49+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-073
+closed: 2026-12-07
 ---
 
 ## Request
@@ -45,3 +46,4 @@ Rendering 'Stay With Me' again logs 'stored song read is generation 2... reading
 2026-11-05T18:42:54+05:30 aquib N: linked decision D-073 (Gemini transcribes the mix AND the Demucs vocal stem, and merges them, instead of the mix alone)
 2026-11-05T19:52:49+05:30 aquib N: status: open -> approved
 2026-11-08T17:05:59+05:30 aquib N: Update from JET-264: READ_VERSION in video-processing-backend is now 4 (song read sections come from the lyric sheet's lines). Bump SONG_READ_CACHE_V1 to 4, not 3.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

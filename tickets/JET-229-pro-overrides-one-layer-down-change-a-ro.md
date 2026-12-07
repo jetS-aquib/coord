@@ -4,10 +4,11 @@ title: Pro overrides, one layer down: change a row, lock a face, and never make 
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-10-30T16:20:46+05:30
-updated: 2026-10-30T16:56:29+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-055
+closed: 2026-12-07
 ---
 
 ## Request
@@ -93,3 +94,4 @@ THE HOLD IS NOT BOUNDED PROPERLY ON OUR SIDE and I want this on the record rathe
 Overridden rows carry a mark on the row, so a plan a person edited reads differently from one the director made alone. Cast locks are a lock glyph per member, their own target rather than the whole card, so nobody locks a face while reading one.
 
 tsc clean. NOT VERIFIED on a device, and no override has been round-tripped against a live plan.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

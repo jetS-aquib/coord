@@ -4,10 +4,11 @@ title: Sign-in through jetsynth: /api/auth/jetsynth start, callback, exchange; r
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-12-01T17:39:59+05:30
-updated: 2026-12-01T17:44:13+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-117
+closed: 2026-12-07
 ---
 
 ## Request
@@ -48,3 +49,4 @@ A Google account signs in through jetsynth and gets our tokens; an existing acco
 2026-12-01T17:39:59+05:30 aquib N: created ticket, status: - -> open
 2026-12-01T17:40:22+05:30 aquib N: linked decision D-117 (Sign-in through jetsynth with the backend as the confidential client)
 2026-12-01T17:44:13+05:30 aquib N: status: open -> approved
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

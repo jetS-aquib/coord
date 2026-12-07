@@ -4,10 +4,11 @@ title: Song read quick wins: per-song lock, whole-mix Gemini at t=0, persisted c
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-25T12:57:55+05:30
-updated: 2026-11-25T15:41:45+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-105
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ On staging, a [READ-PERF] lock_wait under 1s for a read of a new song while anot
 2026-11-25T15:17:47+05:30 aquib N: status: open -> approved
 2026-11-25T15:41:45+05:30 aquib N: linked decision D-105 (Song reads: a lock per song, re-asks join the work in flight, and gates only around Demucs and Whisper)
 2026-11-25T15:41:45+05:30 aquib N: Built: re-asks join the work in flight (deferred.same_audio_key: object path + language + engine), per-song transcript lock, separator.gate + whisper_gate, download writes on their own executor, default pool 64, whole-mix Gemini read started before Demucs, volumes for torch cache + transcripts + song-reads. Skipped: stem cache (the transcript cache already keys on the bytes and now survives deploys) and DSP beside the transcript (1-4s in the logs). 738 tests pass. Expect on staging: lock_wait ~0 between different songs, one [READ-PERF] per song instead of 8-28, each song ~its own work time (Demucs queued one at a time).
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Detailed reference before filming: a plate for every place, and inside, o
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T15:30:12+05:30
-updated: 2026-11-18T16:00:45+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -49,3 +50,4 @@ In a stills preview of a metro or car song, every still in a section shows the s
 2026-11-18T15:52:53+05:30 aquib N: status: open -> approved
 2026-11-18T16:00:45+05:30 aquib N: status: approved -> in_progress
 2026-11-18T16:00:45+05:30 aquib N: status: in_progress -> review — locationPlates ON, new vehiclePlates flag: a vehicle place draws interior, exterior (people scale) and a second interior angle, the last two against the first. Each still picks a plate from its shot text; interior shots alternate angles. Plates now stored through durableUrl. Needs a stills preview.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

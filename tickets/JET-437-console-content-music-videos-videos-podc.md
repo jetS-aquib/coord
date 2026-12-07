@@ -4,10 +4,11 @@ title: Console content: music videos, videos, podcasts, feedback, public assets 
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-24T17:05:09+05:30
-updated: 2026-11-26T12:39:08+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -45,3 +46,4 @@ Taking a video down from the console breaks its share link; restoring brings it 
 2026-11-24T17:05:09+05:30 aquib N: created ticket, status: - -> open
 2026-11-26T12:39:08+05:30 aquib N: status: open -> approved
 2026-11-26T12:57:02+05:30 aquib N: BUILT (uncommitted). /content Music videos + Podcasts (search, user, status, visibility filters, takedown with reason / restore), detail with player, renders and feedback; /content/feedback; /content/assets (filters, approve/reject/delete, create from JSON with an https URL); /content/elements (edit via JSON, delete). No file upload: the backend takes a hosted URL only. TEST: take down a shared video -> share link 404; restore -> back.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

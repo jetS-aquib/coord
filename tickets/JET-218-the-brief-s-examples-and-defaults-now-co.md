@@ -4,10 +4,11 @@ title: The brief's examples and defaults now come from the song — POST /api/v1
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-29T13:26:21+05:30
-updated: 2026-10-29T13:32:12+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-037
+closed: 2026-12-07
 ---
 
 ## Request
@@ -97,3 +98,4 @@ Opening the Direction screen for a track with a song read shows examples that ma
 3. ASKED ONCE PER TRACK, at mount on the Direction screen, with the title as it stands then. Editing the title afterwards does not re-ask. Changing the TRACK clears the brief, so one song's suggestions can never be submitted against another. A failure or a slow call shows the generic form and is never surfaced — the screen has a complete form of its own.
 2026-10-29T13:32:12+05:30 aquib N: status: in_progress -> review — built, unrun on device — needs a real track with a read to verify
 2026-10-29T18:40:26+05:30 aquib N: Verified from this side: brief.tsx calls fetchBrief once per track and uses song?.placeholder and song?.hint per question, falling back to its own constants. Ready to close.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

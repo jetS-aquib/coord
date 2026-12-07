@@ -4,10 +4,11 @@ title: Ask, don't guess: understand the special request and return guided questi
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-09T03:23:56+05:30
-updated: 2026-11-09T23:31:12+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-077
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ src/services/render/briefV1.ts, treatmentV1.ts, promptSafetyV1.ts, renderOrchest
 (2) 'make it Dhurandhar style' -> understood:true, kind named_title, wants unsure, needs [] and recommendation null. That is the case the endpoint exists for, and it returned nothing to ask and nothing to suggest. Likely the model's needs were dropped by normalizeSpecialV1 (no question / <2 options) and the prompt told it not to write a recommendation. Ask: when ask would be true but needs came back unusable, fall back to a fixed question ('Like <reference> how?' with look_and_colour / action_and_pace / genre / all_of_it), so a named reference always gets either a question or a recommendation.
 (3) The reference came back as 'Dhurandhar Francis Barretto style film action thrillers from 1990s Goa setting or high-octane espionage action aesthetic', invented detail, and the contract says 'exactly as written'. Mask in normalizeSpecialV1 uses it, so a bloated reference also stops the real name being masked out of ingredients. Ask: keep reference to the words actually in the request.
 Mobile now handles (2) without the backend: a named reference with no question and no recommendation shows 'We could not work out what to film from that' with a 'Describe the feel instead' field. (1) still goes as written, per the contract.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

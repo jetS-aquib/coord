@@ -4,10 +4,11 @@ title: Console v2: say where admin data comes from (PostHog, database or live se
 from: music-jetkreate-web
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-27T16:25:34+05:30
-updated: 2026-11-27T16:29:54+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -50,3 +51,4 @@ Every /api/admin response has X-Data-Source; GET /flags, /killswitches, /ops/pro
 2026-11-27T16:29:54+05:30 aquib N: status: approved -> in_progress
 2026-11-27T16:29:54+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
 2026-11-27T16:32:43+05:30 aquib N: Web side done (uncommitted): api() reads X-Data-Source + asOf per request (lib/sources.ts recordSource/sourceOf, React request cache); labels show 'as of HH:MM UTC' on PostHog answers; mixed answers use 'sources' per field (Controls spend breaker); fallback table updated to your corrections (/flags server,db; /config/:bundle db,server; /meta db,server; POST killswitch/activate posthog). Checked live: Analytics 15 PostHog tags with asOf, Controls tiles Database/Live server/Live server. Verified working from the web side.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

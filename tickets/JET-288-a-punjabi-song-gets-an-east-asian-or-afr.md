@@ -4,10 +4,11 @@ title: A Punjabi song gets an East Asian or African cast: ground casting and eve
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-10T01:57:41+05:30
-updated: 2026-11-10T20:44:16+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-080
+closed: 2026-12-07
 ---
 
 ## Request
@@ -54,3 +55,4 @@ A Punjabi song with no casting choice produces a Punjabi cast, wardrobe and sett
 2026-11-10T20:44:16+05:30 aquib N: status: approved -> in_progress
 2026-11-10T20:44:16+05:30 aquib N: status: in_progress -> review — Built and checked live: a Punjabi song now casts Sikh/Punjabi people in pagri, salwar kameez and phulkari in Malwa bazaars (before: 'Hardy' in a denim jacket). Band of four gets 4; an English song gets no block. songContext is on the summary (D-080).
 2026-11-10T21:10:50+05:30 aquib N: Added the last fallback: a song that gives no region at all (instrumental, generic lyrics, no title) now uses the creator's country from the app locale (MusicVideo.language, e.g. en-IN -> India) as a weak default. en-US is ignored: it is the phone's factory default and most en-US projects here are Indian testers. Order is: artist's own choices > lyrics/region > language heard > creator country > nothing. Checked on made-up songs with no internet trace: Punjabi and Bengali lyrics still placed (Malwa, Kolkata), generic Hindi gets language only.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

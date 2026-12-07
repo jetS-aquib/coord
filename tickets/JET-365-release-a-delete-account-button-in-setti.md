@@ -4,10 +4,11 @@ title: Release: a Delete account button in settings that calls DELETE /api/users
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-19T12:27:10+05:30
-updated: 2026-11-19T17:27:25+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ Backend on JET-364. Use a throwaway account.
 2026-11-19T17:22:49+05:30 aquib N: status: open -> approved
 2026-11-19T17:27:00+05:30 aquib N: status: approved -> in_progress
 2026-11-19T17:27:25+05:30 aquib N: status: in_progress -> review — Settings → Account → Delete account (red), Alert confirm stating it is permanent, DELETE /api/users/me, then tokens cleared, PostHog reset, back to sign-in. No separate pre-refresh: api() already refreshes and retries once on a 401, which covers REAUTH_REQUIRED. Failure shows inline and keeps the account. Uncommitted.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Console v2: shell, grouped navigation by role (GET /me), ⌘K search (GET
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T15:48:51+05:30
-updated: 2026-11-27T15:51:18+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -48,3 +49,4 @@ A viewer account sees no Money group and no write buttons; pasting a jobId in �
 2026-11-27T15:51:18+05:30 aquib N: status: open -> approved
 2026-11-27T16:12:48+05:30 aquib N: BUILT (uncommitted). Grouped sidebar from lib/nav.ts filtered by GET /me permissions (Money = finance.read, so viewer sees none); ⌘K over GET /search + page names; env badge (CONSOLE_ENV or guessed from BACKEND_URL); user menu with theme + density; phone sheet nav; billing/ -> money/, control/ -> system/ with redirects; hard-coded lists replaced by GET /meta. TEST: 1) ⌘K, type part of an email, Enter -> user page; paste a jobId -> render. 2) sign in as viewer -> no Money group, no write buttons. 3) 390px wide window -> no sideways scroll (checked 20 pages in Chrome).
 2026-11-27T16:28:32+05:30 aquib N: Data source labels added (dev's ask): every data block shows PostHog / Database / Live server via SourceTag; map in apps/admin/lib/sources.ts (+test) until backend JET-476 sends the source per response. TEST: Home tiles: renders/users = PostHog, AI cost = Database; Health: loops = Live server, alerts = PostHog.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

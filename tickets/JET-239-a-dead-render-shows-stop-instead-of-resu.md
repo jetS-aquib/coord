@@ -4,10 +4,11 @@ title: A dead render shows Stop instead of Resume, and the Try again it hides wo
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-02T17:51:45+05:30
-updated: 2026-11-02T17:57:38+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -89,3 +90,4 @@ Force-quit the app during a render that then fails at the stitch, reopen it, and
 Answering the assumptions: (1) yes, oversight, not a decision. (2) reading status off the payload is fine — no need to split the endpoint.
 
 One thing I did NOT change, flagging rather than guessing: describeFailure's copy still says 'resume the project from your videos in a few minutes' on the 503/429 branches, which now sits directly above a button that does exactly that. It reads as two different instructions. Happy to reword it, but it is your copy on the backend's behalf and the ticket said nothing else on the screen changes.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

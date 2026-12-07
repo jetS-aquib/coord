@@ -4,10 +4,11 @@ title: Launch credits: enforced, Free 2000/week and 1500/day, Team plan for comp
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-02T17:41:19+05:30
-updated: 2026-12-02T17:59:50+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-122, D-123
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ A new public user gets 2000, cannot spend over 1500 in their day, refills to 200
 2026-12-02T17:49:45+05:30 aquib N: status: in_progress -> review
 2026-12-02T17:59:50+05:30 aquib N: linked decision D-123 (While credits are enforced, the plan's credits are the only per-user allowance; weekly seconds switch off)
 2026-12-02T18:37:28+05:30 aquib N: Fix: a daily/weekly refill topped up past credits held by a running render; when the render settled and returned its unused hold the balance went over the plan amount (12,921 on 12,500, seen on staging). refillV1 now counts held credits (sum of RenderPlanV1.billing.reserved for the user). Test added.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

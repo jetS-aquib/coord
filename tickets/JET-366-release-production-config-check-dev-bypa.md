@@ -4,10 +4,11 @@ title: Release: production config check — dev bypasses, R&D flags and dead rou
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-19T12:27:11+05:30
-updated: 2026-11-19T17:34:49+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -54,3 +55,4 @@ Boot log shows every bypass/flag that is on; dbBrowser.ts is gone; flags.ts matc
 2026-11-19T17:34:49+05:30 aquib N: status: approved -> in_progress
 2026-11-19T17:34:49+05:30 aquib N: status: in_progress -> review — Built and tested; release flag values need your confirmation (see note). Not committed.
 2026-11-19T17:53:14+05:30 aquib N: Decided: the release ships the current flags.ts render values (16 on; scriptWriter and shotPins off). Render flags stay in code: no render-* flags in PostHog, to keep the flag list to the kill switches. Turning one off in production = change flags.ts + RELEASE_V1 and deploy. Added a P0 Release Checklist row: film 2-3 songs on the release build with all flags on before launch.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

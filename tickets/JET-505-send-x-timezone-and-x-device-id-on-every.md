@@ -4,10 +4,11 @@ title: Send X-Timezone and X-Device-Id on every API request
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-12-02T17:41:20+05:30
-updated: 2026-12-02T17:44:24+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-122
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ Every request carries X-Timezone and X-Device-Id; a new account's credit account
 2026-12-02T17:41:33+05:30 aquib N: linked decision D-122 (Public launch: credits enforced; Free 2000/week and 1500/day; Team plan by verified company domain; windows in each user's timezone)
 2026-12-02T17:44:24+05:30 aquib N: status: open -> approved
 2026-12-02T17:48:11+05:30 aquib N: App side done, uncommitted: new src/lib/device.ts; api.ts adds X-Timezone (Intl IANA zone, per request) and X-Device-Id (iOS: random UUID in the Keychain, kept across reinstalls; Android: ANDROID_ID) to every api() call and the token refresh. uploads.ts unchanged on purpose: step 1 is api(), step 2 is a pre-signed storage PUT that must not get extra headers. Test: sign in with a fresh account on a device, check the backend log/request headers for both, and the new credit account's timezone = the device's (e.g. Asia/Kolkata). Reinstall and sign up with another email on the same device: no second grant (duplicate_device).
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Lyrics have never once burned on a v1 render, because showLyrics is hardc
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-01T02:35:44+05:30
-updated: 2026-11-02T12:15:14+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-058
+closed: 2026-12-07
 ---
 
 ## Request
@@ -70,3 +71,4 @@ ALSO FOUND, NOT FIXED, NOT YOURS. On the working screen, Render this song on an 
 tsc clean. Four checks green: lyrics, plan, answers, retry.
 
 NOT VERIFIED: nothing rendered. The only way to know this works is a song with vocals going all the way to a master, and that run still has not happened here.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

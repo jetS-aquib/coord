@@ -4,10 +4,11 @@ title: Lyrics: words show up before they are sung, lines break mid-phrase, and H
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-08T16:35:25+05:30
-updated: 2026-11-09T02:05:06+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -58,3 +59,4 @@ On the three test songs: median word-onset error under 100 ms and no word shown 
 2026-11-09T00:15:56+05:30 aquib N: Follow-up filed as JET-265: the sheet becomes the source of text and line times, so a short transcript can no longer wipe out the lyrics.
 2026-11-09T02:05:06+05:30 aquib N: status: approved -> in_progress
 2026-11-09T02:05:06+05:30 aquib N: status: in_progress -> review — Committed in 769d6bf together with JET-265 (same files). Lines from the lyric sheet, per-word reveal in golden_script.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

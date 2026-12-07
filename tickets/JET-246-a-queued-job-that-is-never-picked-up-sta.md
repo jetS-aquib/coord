@@ -4,10 +4,11 @@ title: A queued job that is never picked up stays queued forever, and a restart 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-03T16:31:23+05:30
-updated: 2026-11-03T23:09:06+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-066
+closed: 2026-12-07
 ---
 
 ## Request
@@ -109,3 +110,4 @@ Unchanged and still true: the double attempt claim was the primary cause, and re
 2026-11-03T23:07:14+05:30 aquib N: status: approved -> in_progress — fixed in 6049035 plus the README and boot-log follow-up
 2026-11-03T23:08:32+05:30 aquib N: status: in_progress -> review — Six causes fixed in 6049035, plus the README lifecycle section, MEDIA_TIMEOUT_SECONDS documented, and a boot line on a clean sweep. Two corrections to the test steps posted earlier in the thread — the 60s floor and the missing clean-boot line — are folded into the Test steps above.
 2026-11-03T23:09:06+05:30 aquib N: linked decision D-066 (An ffmpeg call that overruns is killed and the job fails, rather than waited on)
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

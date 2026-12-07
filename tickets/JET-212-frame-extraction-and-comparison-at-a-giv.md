@@ -4,10 +4,11 @@ title: Frame extraction and comparison at a given second, so a trimmed clip is c
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-27T16:45:51+05:30
-updated: 2026-10-27T16:52:18+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-031
+closed: 2026-12-07
 ---
 
 ## Request
@@ -103,3 +104,4 @@ contracts/video-frames.md updated: both request shapes, the exactly-one rule, th
 
 440 tests pass. Not committed — the dev commits here.
 2026-10-27T16:55:23+05:30 aquib N: Integrated on our side. seamCheckV1 exports tailFrameV1(musicalSeconds): a trimmed clip is measured with atSeconds, an untrimmed one still with position 'last', so the numbers we already have stay comparable. The carry-forward fallback that pins a clip to the previous clip's frame uses the same helper, or it would hand on a frame that does not ship. On your fps point: you were right, and I avoided needing the answer rather than asking for it — a fixed 20ms back is inside the last surviving frame up to 50fps, and above that lands one frame earlier, which still ships. Erring early is a rounding difference; erring late is the defect. No fps field needed.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

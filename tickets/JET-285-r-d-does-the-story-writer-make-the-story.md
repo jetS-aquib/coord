@@ -4,10 +4,11 @@ title: R&D: does the story writer make the story better? A/B it, then merge it w
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-10T01:57:39+05:30
-updated: 2026-11-10T21:56:33+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-082
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ A table per song: judge score and seconds with and without the writer, plus a de
 2026-11-10T21:56:33+05:30 aquib N: status: approved -> in_progress
 2026-11-10T21:56:33+05:30 aquib N: linked decision D-082 (Story writer off: a blind judge preferred shot lists without it in 5 of 6 pairs)
 2026-11-10T21:56:33+05:30 aquib N: status: in_progress -> review — Writer turned off (D-082). Judge: on 29.0/40, off 33.5/40, off won 5/6 pairs, orders agreed. Also fixed: hook marked by loudest section not shared label; script kept if the treatment fails; premise reaches the shot list (both only matter with the writer on). Blind read: /private/tmp/claude-504/-Users-aquib-nazmi-Desktop-codeBases-jetKreate-music-jetkreate-backend/15afb0a7-7b33-4c6b-a647-5ac52987747f/scratchpad/storyAB-blind.md
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

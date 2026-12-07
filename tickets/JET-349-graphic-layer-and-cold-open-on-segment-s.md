@@ -4,10 +4,11 @@ title: Graphic layer and cold open on segment stitches: block-grid wipe, split s
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T13:38:13+05:30
-updated: 2026-11-20T12:30:40+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -65,3 +66,4 @@ Regression sheet row TC-094.
 2026-11-20T12:30:40+05:30 aquib N: status: approved -> in_progress
 2026-11-20T12:30:40+05:30 aquib N: status: in_progress -> review — Music half built and live-checked against local video-processing. Not committed.
 2026-11-20T13:11:29+05:30 aquib N: graphicLayer is off in flags.ts (committed by mistake as true in e37e3a3, fixed). It is switched on from PostHog: boolean flag render-graphic-layer, read per user at render start by renderFlagsForV1 and stored in the render's flagSnapshot.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

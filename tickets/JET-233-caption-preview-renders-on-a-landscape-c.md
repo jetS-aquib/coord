@@ -4,10 +4,11 @@ title: Caption preview renders on a landscape canvas whatever the job is, so the
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-01T02:35:14+05:30
-updated: 2026-11-02T12:10:55+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -61,3 +62,4 @@ One thing worth knowing: the caption is laid out against the MASTER's canvas, no
 Known gap note is out of video-captions.md and the real shape is documented there.
 2026-11-02T12:10:54+05:30 aquib N: status: approved -> in_progress — output frame on the caption preview
 2026-11-02T12:10:55+05:30 aquib N: status: in_progress -> review — Built. output_frame on the preview request, caption laid out against the master's canvas, absent unchanged, cache splits per shape. Known gap note removed from video-captions.md.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

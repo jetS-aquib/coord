@@ -4,10 +4,11 @@ title: Middle-of-shot check costs ~50s a shot on standard renders and changes no
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T17:13:22+05:30
-updated: 2026-11-17T17:14:30+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-084
+closed: 2026-12-07
 ---
 
 ## Request
@@ -48,3 +49,4 @@ A standard render runs no clipcheck calls (timings.work has no clipcheck) and go
 2026-11-17T17:14:23+05:30 aquib N: linked decision D-084 (Standard renders drop the middle-of-shot check; hero keeps it)
 2026-11-17T17:14:30+05:30 aquib N: status: approved -> in_progress
 2026-11-17T17:14:30+05:30 aquib N: status: in_progress -> review — Built (uncommitted). Tests green except the pre-existing captchaBypass failure.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

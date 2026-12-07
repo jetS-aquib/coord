@@ -4,10 +4,11 @@ title: Send lyricEngine on the song's four calls, so Gemini is a choice you make
 from: video-processing-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-03T15:17:53+05:30
-updated: 2026-11-03T15:27:20+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-063
+closed: 2026-12-07
 ---
 
 ## Request
@@ -64,3 +65,4 @@ Full shape, if anyone wants it later: the 3 route schemas, the plan field, the 4
 Not building it on speculation. Gemini is strictly better for the web team too — the words are read correctly where Whisper hallucinated 'Thank you.' over an instrumental intro, and it is 12-45s against 201.8s — and a Gemini failure falls back to Whisper on its own, so there is no new failure mode to accept. The only real trade is D-059's: the model runs unpinned on Google's machines, so a silent upstream update can change a transcript with no APP_VERSION moving.
 
 So: LYRIC_ENGINE=gemini for everybody, and the web team gets told rather than switched around. If they object, this note is the estimate.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

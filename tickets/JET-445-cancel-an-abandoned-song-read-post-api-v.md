@@ -4,10 +4,11 @@ title: Cancel an abandoned song read: POST /api/v1/song-read/cancel stops the wo
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-25T17:21:48+05:30
-updated: 2026-11-25T17:47:26+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-107
+closed: 2026-12-07
 ---
 
 ## Request
@@ -49,3 +50,4 @@ Cancelling a read mid-Demucs frees the separator within ~6s (one segment); the n
 2026-11-25T17:47:26+05:30 aquib N: linked decision D-107 (Song reads stop cooperatively on cancel; the caller decides when nobody wants a song)
 2026-11-25T18:02:14+05:30 aquib N: Built (uncommitted), 743 tests pass. POST /api/v1/song-read/cancel {audioUrl[, language, lyricEngine]} -> {cancelled, reads}; flags every running read of that object (both routes; re-signed URLs match). Cooperative stop via a context flag, ReadCancelled is a BaseException so no Exception fallback (Whisper, Demucs subprocess, bars-only) turns a cancel into more work (D-107). Checks: after the transcript lock, before Demucs (queued song skipped), Demucs per-segment callback, every Gemini HTTP call, before the Whisper fallback. Callbacks go out with status 'cancelled'; inline callers get 409. Nothing cached. Contract video-song-read.md has the new section. Measured locally on two real songs: cancelled A 26s in, mid-Demucs; A ended 2s later (outcome=cancelled), B's separation started at once (separation_wait = the 26s A held it), only B cached. A run aborted 10s in stops within 0.3s.
 2026-11-25T18:35:11+05:30 aquib N: Local e2e with Node JET-446: cancel received at ~185s stopped Ashke instantly (outcome=cancelled, 6 callbacks 'cancelled', nothing cached) and the queued song's Demucs started the same second. Remaining delay was Node's 2-min idle window (note on JET-446). Demucs itself: 293s for a 354s song at load ~10 on the dev Mac; staging numbers pending.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

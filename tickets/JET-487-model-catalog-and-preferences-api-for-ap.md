@@ -4,10 +4,11 @@ title: Model catalog and preferences API for apps; render accepts a model choice
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T12:29:04+05:30
-updated: 2026-12-01T14:50:27+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-115
+closed: 2026-12-07
 ---
 
 ## Request
@@ -54,3 +55,4 @@ Old app without models field renders exactly as before; a disallowed id gets 409
 2026-12-01T14:50:27+05:30 aquib N: status: approved -> in_progress
 2026-12-01T14:50:27+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled
 2026-12-01T17:14:33+05:30 aquib N: Seen live: a local user's saved Advanced pick stillLook=gemini-2.5-flash-image. That model sometimes answers with no image (4 of 24 stills failed in one render). generateSceneImage now asks once more when an answer has no image and no safety reason.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

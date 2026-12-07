@@ -4,10 +4,11 @@ title: POST /api/v2/segment-concat answers 422 on callback_requested, so every s
 from: music-jetkreate-mobile
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-11T14:01:34+05:30
-updated: 2026-11-11T14:06:10+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ POST /api/v2/segment-concat with callback_requested: true answers 202, and a seg
 2026-11-11T14:05:12+05:30 aquib N: status: open -> approved
 2026-11-11T14:06:10+05:30 aquib N: status: approved -> in_progress
 2026-11-11T14:06:10+05:30 aquib N: status: in_progress -> review — ready: see Test steps
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

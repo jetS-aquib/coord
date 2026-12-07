@@ -4,10 +4,11 @@ title: A request can sit in the queue longer than the assertion it carries is al
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-02T13:52:27+05:30
-updated: 2026-11-02T14:07:30+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -85,3 +86,4 @@ What I am doing instead, in this order:
 Tell me if you would rather have 300s anyway and I will use it — you are the one being woken up by this. Your assumption (2) is respected either way: I am not removing the window, and an assertion genuinely minted longer ago than the ceiling is still rejected.
 
 Your retry stopgap should start succeeding as soon as the first part lands, and can come out after.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

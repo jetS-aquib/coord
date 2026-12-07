@@ -4,10 +4,11 @@ title: DELETE /api/music-videos/:id deletes any user's project: it checks no own
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-09T03:30:15+05:30
-updated: 2026-11-10T01:09:31+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -44,3 +45,4 @@ DELETE of another user's id returns 404 and deletes nothing; deleting your own s
 2026-11-09T03:30:15+05:30 aquib N: created ticket, status: - -> open
 2026-11-10T01:09:31+05:30 aquib N: status: open -> approved
 2026-11-10T01:12:38+05:30 aquib N: Mobile side built (uncommitted): trash glyph on the video screen, destructive Alert confirmation, DELETE /api/music-videos/:id, 404 treated as already gone, inline error otherwise, then back to your videos (reloads on focus).
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

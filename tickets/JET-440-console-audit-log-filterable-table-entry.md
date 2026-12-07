@@ -4,10 +4,11 @@ title: Console audit log: filterable table, entry detail, links from users and r
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-24T17:05:13+05:30
-updated: 2026-11-26T12:39:19+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -45,3 +46,4 @@ Every action taken in the other console modules appears here with the right acto
 2026-11-24T17:05:13+05:30 aquib N: created ticket, status: - -> open
 2026-11-26T12:39:19+05:30 aquib N: status: open -> approved
 2026-11-26T12:57:02+05:30 aquib N: BUILT (uncommitted). /audit with actor, action prefix (with suggestions), target, date filters and cursor paging; /audit/[id] detail with payload JSON; CSV of the current page. The same AuditTable is embedded in user detail (target=user) and render detail (target=jobId). TEST: do an action elsewhere, it appears here with your admin:<id> and the right target.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Film finish on the stitched master: one grade over the edit, matched grai
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T17:34:08+05:30
-updated: 2026-11-20T12:30:40+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -60,3 +61,4 @@ Regression sheet row TC-095.
 2026-11-20T12:30:40+05:30 aquib N: status: approved -> in_progress
 2026-11-20T12:30:40+05:30 aquib N: status: in_progress -> review — Music half built; live check found two video-side issues (size 4x, magenta grade) — see note. Not committed.
 2026-11-20T12:39:22+05:30 aquib N: Video side fixed both findings (uncommitted, video-processing-backend app/pipeline/stitch_pipeline.py FILM_FINISH): (2) magenta = bug: eq=saturation ran while frames were gbrp, and eq treats planes as Y/U/V, so it pulled R and B toward mid-grey on every pixel. Now cut after the return to yuv420p; grey patches 25..200 come out U/V 127 (neutral), only near-white highlights warm by 1-2 from the halation. Curve also gentler (0.25->0.24, 0.75->0.78 instead of 0.21/0.80), so night scenes no longer go darker; measured YAVG on a dark clip is +3 (lifted blacks). (1) size = grain 14 against the final burn's crf 20: 11x the bitrate of no finish on a real clip. Grain now 6 (FILM_GRAIN): +18% bitrate on the same clip, grain still visible. No bitrate cap needed at that level. New test: film finish keeps grey grey. Retest: same song mvr_1795085795309_80e429b5, concat with finish:'film' — expect master within ~1.2-1.3x of the plain one's size and no colour cast at 0:02 and 1:00.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

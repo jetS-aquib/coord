@@ -4,10 +4,11 @@ title: Console v2: Money overview, costs, credits and unit economics (costs, uni
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T15:48:57+05:30
-updated: 2026-11-27T15:51:33+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -47,3 +48,4 @@ Costs total for 7 days equals /billing/reports within $0.01; nothing labelled pr
 2026-11-26T15:48:57+05:30 aquib N: created ticket, status: - -> open
 2026-11-27T15:51:33+05:30 aquib N: status: open -> approved
 2026-11-27T16:12:48+05:30 aquib N: BUILT (uncommitted). /money overview, /money/costs (groupBy, drill-down links, unit costs, waste, reconcile note vs /billing/reports), /money/credits (liability, breakage, waterfall, pack price reference 2.5x / 0.85), /money/ledger. Old /billing/account removed (⌘K covers it). TEST: 1) /money/costs 7 days -> note says totals match the report. 2) nothing labelled profit; revenue panel explains free credits phase. 3) ledger CSV downloads and is logged.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

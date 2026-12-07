@@ -4,10 +4,11 @@ title: Clip adapter interface with start/status and the Omni adapter; re-attach 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T12:29:07+05:30
-updated: 2026-12-01T15:40:10+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -56,3 +57,4 @@ Kill the server mid-clip, restart: the clip completes from the same provider ope
 2026-12-01T15:40:10+05:30 aquib N: status: approved -> in_progress
 2026-12-01T15:40:10+05:30 aquib N: status: in_progress -> review — Built, not committed; Test steps filled
 2026-12-01T17:14:33+05:30 aquib N: Fix after a live render failed every clip: Omni create() now answers in_progress, so the poll ran, and it called interactions.get({name}) — SDK 2.17 is get(id). The URL became interactions/name,<id> → 400 on every clip. Now get(id) in the adapter and in the gated proxy; id taken from interaction.id. Test now asserts get('<id>'). Verified on the emulator: resumed mvr_1796120668217_21e710ad, 23/23 clips done, 0 failed; operation ids stored while in flight even with clipBackground off.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

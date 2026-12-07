@@ -4,10 +4,11 @@ title: Performance and the hook move: emotion and intensity per shot from the so
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T17:10:49+05:30
-updated: 2026-11-18T17:51:54+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -49,3 +50,4 @@ Eval renders: no staring shots; hook has a clean repeatable move you'd post as a
 2026-11-18T17:12:50+05:30 aquib N: status: open -> approved
 2026-11-18T17:51:54+05:30 aquib N: status: approved -> in_progress
 2026-11-18T17:51:54+05:30 aquib N: status: in_progress -> review — Built behind its flag; see docs/rnd/02-realism-plan.md 'Built' section for what was measured.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

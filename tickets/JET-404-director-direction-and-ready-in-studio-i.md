@@ -4,10 +4,11 @@ title: Director, Direction and Ready in Studio Ink: top 3 directors with why, ar
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: done
 created: 2026-11-23T15:50:01+05:30
-updated: 2026-11-23T18:11:55+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -54,3 +55,4 @@ Director shows 3 avatars with reasons; Direction fits the picks in one sentence 
 2026-11-23T18:10:46+05:30 aquib N: status: open -> approved
 2026-11-23T18:11:55+05:30 aquib N: status: approved -> in_progress — Working on it
 2026-11-23T18:23:22+05:30 aquib N: Built, not committed. Director: 76dp rows, avatars, top 3 with server why, More directors, I'll direct myself. Direction: director's note, style frames (colour swatches until JET-413 config stills), picks as one tappable sentence opening a Sheet per group, special request always visible. Ready: frame-icon shape choice, flat quality rows with typical prices, lyric looks as 'Zaaya' frames in app fonts (JET-233 previews pending), 9:16 position grid with 44pt cells; caption-style-sheet.tsx removed. No 'director's pick' on styles: the brief returns no style recommendation.
+2026-12-07T15:22:58+05:30 aquib N: status: in_progress -> done — bulk close requested by aquib N

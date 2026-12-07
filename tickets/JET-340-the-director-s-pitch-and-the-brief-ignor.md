@@ -4,10 +4,11 @@ title: The director's pitch and the brief ignore the song window: a 32s hook is 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T18:19:30+05:30
-updated: 2026-11-17T18:31:47+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -49,3 +50,4 @@ With a 32s window the pitch describes a short piece around that part; without on
 2026-11-17T18:23:32+05:30 aquib N: status: open -> approved
 2026-11-17T18:31:46+05:30 aquib N: status: approved -> in_progress
 2026-11-17T18:31:47+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

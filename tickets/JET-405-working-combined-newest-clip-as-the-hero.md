@@ -4,10 +4,11 @@ title: Working, combined: newest clip as the hero, five-stage rail, one count, s
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-23T15:50:03+05:30
-updated: 2026-11-24T13:00:38+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -54,3 +55,4 @@ During a 5-shot render the headline and strip always agree; the call sheet's cas
 2026-11-24T12:12:17+05:30 aquib N: status: open -> approved
 2026-11-24T13:00:38+05:30 aquib N: status: approved -> in_progress
 2026-11-24T13:00:38+05:30 aquib N: status: in_progress -> review — Built and committed (3fff167); Test steps filled
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

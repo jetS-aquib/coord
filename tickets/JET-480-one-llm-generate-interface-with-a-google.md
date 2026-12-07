@@ -4,10 +4,11 @@ title: One llm.generate() interface with a Google adapter; move render text step
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T12:28:55+05:30
-updated: 2026-12-01T13:01:20+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -49,3 +50,4 @@ No render step imports @google/genai; planScoreV1 within noise on 3 songs; costs
 2026-12-01T13:01:19+05:30 aquib N: Built. src/services/models/llm.ts: generateV1({step, fn, parts, schema, json, thinking, webSearch, temperature, maxOutputTokens, modelKey, jobType}) returns {text, model, usage, finishReason}. The Google adapter goes through the shared client (gate, timeouts, failure rows unchanged), maps JSON Schema to Gemini's upper-case types and sends contents {parts} exactly as before. All 10 render text steps, the frame gate and clip QA, storyboard and cast are moved; none imports the Google SDK. generateV1 logs usage itself under the same fn names. Not run: evalPlans on 3 songs (costs real calls), in Test steps.
 2026-12-01T13:01:20+05:30 aquib N: status: approved -> in_progress
 2026-12-01T13:01:20+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

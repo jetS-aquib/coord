@@ -4,10 +4,11 @@ title: Song read writes Bhojpuri lyrics in Bengali script; Hindi-belt languages 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T17:12:18+05:30
-updated: 2026-11-26T17:20:12+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ Song read of a Bhojpuri track returns lines[].text in Devanagari, lines[].roman 
 2026-11-26T17:12:18+05:30 aquib N: created ticket, status: - -> open
 2026-11-26T17:20:12+05:30 aquib N: status: open -> approved
 2026-11-26T17:32:27+05:30 aquib N: Cause was not the sheet: it came back in good Devanagari. The transcript pieces (no prompt) came back mostly in Bengali script, so only 23 of 121 words matched the sheet, the 50% veto threw the sheet out, and the Bengali transcript lines shipped. Fix: (1) _match_key reads any Indic script as Devanagari (same Unicode layout, 0x80 apart); (2) a transcript in another script than the sheet no longer vetoes it; (3) with a Devanagari sheet, lines only the transcript heard are moved to Devanagari; (4) language = main Indic script of the result (hi/bn/pa/ta...), not Devanagari-or-en; (5) prompt names the Hindi-belt languages and says never copy the transcripts' script. TRANSCRIPT_VERSION 11, READ_VERSION 13. Skipped: sheet language field + re-ask (sheet was already right), 'bho' code (reports 'hi', acceptance allows), lyric_eval case (needs a reference .lrc). Verified: Heroine x2 all Devanagari, Sent Gamkauwa unchanged, 749 tests pass. No Bengali song tested.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

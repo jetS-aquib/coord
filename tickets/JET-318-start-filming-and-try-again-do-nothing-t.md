@@ -4,10 +4,11 @@ title: 'Start filming' and 'Try again' do nothing: they reload the render screen
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-13T13:07:29+05:30
-updated: 2026-11-13T15:25:41+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -45,3 +46,4 @@ Start filming on an idle project starts a render; Try again on a failed one star
 ## Thread
 2026-11-13T13:07:29+05:30 aquib N: created ticket, status: - -> open
 2026-11-13T15:25:41+05:30 aquib N: status: open -> approved
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Render screen freezes on cancel and hides lost contact: the poll ignores 
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-13T13:07:30+05:30
-updated: 2026-11-13T15:25:44+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ A cancel from another device shows 'Stopped' within one poll. Airplane mode show
 ## Thread
 2026-11-13T13:07:30+05:30 aquib N: created ticket, status: - -> open
 2026-11-13T15:25:44+05:30 aquib N: status: open -> approved
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

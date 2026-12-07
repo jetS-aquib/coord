@@ -4,10 +4,11 @@ title: Lyrics: karaoke view with the sung line large, coral underline, and edit 
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: done
 created: 2026-11-23T15:49:57+05:30
-updated: 2026-11-23T18:11:55+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ Playing Zaaya, the current line is 26px with a coral underline advancing; tappin
 2026-11-23T18:10:43+05:30 aquib N: status: open -> approved
 2026-11-23T18:11:55+05:30 aquib N: status: approved -> in_progress — Working on it
 2026-11-23T18:23:22+05:30 aquib N: Built, not committed. Karaoke lyrics: live line lyricLive with a growing cue underline (UI thread), neighbours inkMuted, rest inkSubtle (colours instead of 60%/30% opacity, to stay >= 3:1). Tap a line plays from it; dock with cue play, mini SongTimeline (tap to seek), Looks right. Edit in place opens on the tapped line; undo and saveLyrics unchanged. Typed lyrics say they are spread evenly. Reduced motion jumps.
+2026-12-07T15:22:58+05:30 aquib N: status: in_progress -> done — bulk close requested by aquib N

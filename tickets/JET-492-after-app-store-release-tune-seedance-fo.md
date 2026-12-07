@@ -4,10 +4,11 @@ title: [After App Store release] Tune Seedance for v1: pinning prompt, seam thre
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T17:20:28+05:30
-updated: 2026-12-02T15:41:40+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-116, D-120
+closed: 2026-12-07
 ---
 
 ## Request
@@ -55,3 +56,4 @@ A full render on Seedance completes with re-renders within budget. Its seam thre
 2026-12-02T15:24:52+05:30 aquib N: 2026-12-02 probe on seedance-2-5 (--probe 2, 4 clips of 6s, ~$5.50 at $0.231/s), shots 0-1 of mvr_1796120668217_21e710ad, 16:9. Opening score (still vs first frame, lower = closer; Omni 2.6-3.3): Omni's pin wording 2.42 / 2.36, candidate wording 2.64 / 2.35. All 4 open on their still; the wording makes no measurable difference, so no pinStartInstruction is needed. No bad opening was seen, so the data gives no split for a threshold: keep Omni's 9.0. Speed: BytePlus took 138-300 s per 6 s clip (23-50 s per output second), vs 9.3 in the registry and 5.3 for Omni. That is the real cost of this model for a 20-30 clip song, together with its price (3.3x Omni).
 2026-12-02T15:41:10+05:30 aquib N: linked decision D-120 (Seedance 2.5 onboarded as a preview clip model; 1.5 Pro dropped)
 2026-12-02T15:41:40+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

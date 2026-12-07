@@ -4,10 +4,11 @@ title: Nobody can sign in to a TestFlight build: the captcha gate rejects an emp
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-03T15:47:50+05:30
-updated: 2026-11-03T16:39:24+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-065
+closed: 2026-12-07
 ---
 
 ## Request
@@ -64,3 +65,4 @@ Checks: src/shared/services/captchaBypass.test.ts, 6 cases. The first is the one
 One trap the test caught, worth knowing if you touch it: deleting process.env.NODE_ENV does NOT simulate production here. env.ts calls dotenv.config(), .env carries NODE_ENV=development, and dotenv refills anything unset — so the module gets development back and IS_DEV_MACHINE skips the captcha before the new code is reached. The test names 'production' explicitly instead.
 
 Nothing committed.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

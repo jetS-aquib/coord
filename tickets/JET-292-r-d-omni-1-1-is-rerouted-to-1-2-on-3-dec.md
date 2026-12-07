@@ -4,10 +4,11 @@ title: R&D: Omni 1.1 is rerouted to 1.2 on 3 Dec; check its price and whether 15
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-10T01:57:44+05:30
-updated: 2026-11-10T21:36:31+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-081
+closed: 2026-12-07
 ---
 
 ## Request
@@ -49,3 +50,4 @@ A table 8s vs 15s for one song, and the model pinned before 3 Dec with correct c
 2026-11-10T21:36:31+05:30 aquib N: status: approved -> in_progress
 2026-11-10T21:36:31+05:30 aquib N: linked decision D-081 (Renders use Omni 1.2 at $0.07/s and keep 4-8s shots; 10s and 15s clips are not worth it)
 2026-11-10T21:36:31+05:30 aquib N: status: in_progress -> review — Pinned gemini-omni-1.2-flash at $0.07/s, shots kept at 4-8s (D-081). 8s vs 10s vs 15s table in the thread decision; 15s is refused when pinned, 10s saves under 5%. Dead Veo ids removed. No mobile change.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

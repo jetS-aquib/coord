@@ -4,10 +4,11 @@ title: Sign in, sign up and verify in Studio Ink: purpose line, live password ch
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: done
 created: 2026-11-23T15:50:06+05:30
-updated: 2026-11-23T18:11:55+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -56,3 +57,4 @@ On staging a new account receives its code, Resend works with a countdown, Forgo
 2026-11-23T18:10:51+05:30 aquib N: status: open -> approved
 2026-11-23T18:11:55+05:30 aquib N: status: approved -> in_progress — Working on it
 2026-11-23T18:23:23+05:30 aquib N: Built, not committed. Studio Ink sign in / create account / verify on a shared AuthScreen (features/auth/auth-screen.tsx): mark, purpose line, Fields with Show, actions kept above the keyboard. Live password rule checks (PASSWORD_RULES, JET-413 later). Verify: 30s resend countdown then 'Get a new code' -> sign in (no resend route yet, JET-385); Wrong email?. Forgot password opens WEB_URL/login?view=reset. Email remembered across restarts (AsyncStorage). Google button behind GOOGLE_SIGN_IN=false (JET-384). Settings About: version/build; privacy/terms/contact rows hidden until URLs exist. Backdrop is a colour fade until a render image is added.
+2026-12-07T15:22:58+05:30 aquib N: status: in_progress -> done — bulk close requested by aquib N

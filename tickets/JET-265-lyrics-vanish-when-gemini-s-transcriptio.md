@@ -4,10 +4,11 @@ title: Lyrics vanish when Gemini's transcription misses verses: make the written
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-09T00:15:51+05:30
-updated: 2026-11-09T02:05:19+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -56,3 +57,4 @@ Lutt Putt Gaya: captions cover every sung section (no sung stretch over 8s witho
 2026-11-09T01:24:26+05:30 aquib N: Follow-up from dev: vocables ('dhum chik pak dhum') were missing. Cause: the sheet ran on the Demucs stem, which moves chants out of the vocals (stem: 0 of 6, mix: 6 of 6). Sheet now runs on the mix. Also fixed: one global word match paired chorus 1 with chorus 2 (28s apart) and threw the sheet away (Oye Hoye 107/236); now each sheet line is matched only near its own time, in order. The sheet writes the chant all-or-nothing (4 runs of 6), so two sheet calls run in parallel and the fuller is kept. Lutt Putt: 6/6 dhum lines in both final runs. Oye Hoye chorus 79-93% over 3 runs. Audio sent: 3x the song (pieces + 2 sheets).
 2026-11-09T02:05:06+05:30 aquib N: status: approved -> in_progress
 2026-11-09T02:05:19+05:30 aquib N: status: in_progress -> review — Committed in 769d6bf. Vocals in 30s pieces; two sheets on the mix; sheet is the source of lines/times/chants/Roman. Eval harness for measuring further changes: JET-270 (638af64).
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

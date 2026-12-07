@@ -4,10 +4,11 @@ title: Finished-video detail: store feedback, keep every re-cut and reel, one de
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-20T15:37:13+05:30
-updated: 2026-11-20T15:45:55+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-091, D-092
+closed: 2026-12-07
 ---
 
 ## Request
@@ -57,3 +58,4 @@ Backend on this branch. Re-cuts need PostHog `render-recut` on; captions need `p
 2026-11-20T15:45:32+05:30 aquib N: linked decision D-092 (Finished-video feedback stored per person, every cut kept as a version, post caption from chosen facts only)
 2026-11-20T15:45:55+05:30 aquib N: status: approved -> in_progress
 2026-11-20T15:45:55+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

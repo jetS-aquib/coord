@@ -4,10 +4,11 @@ title: Over-the-air updates with EAS Update: ship JS fixes and UI changes withou
 from: music-jetkreate-mobile
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-23T16:05:13+05:30
-updated: 2026-11-23T16:50:46+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-094
+closed: 2026-12-07
 ---
 
 ## Request
@@ -56,3 +57,4 @@ Needs a preview build (a dev build does not download updates by itself).
 2026-11-23T16:27:00+05:30 aquib N: Implemented (uncommitted): expo-updates ~58.0.22; app.json runtimeVersion {policy:'fingerprint'} + updates.url; eas.json channel per profile; app.config.ts adds extra.otaCritical from OTA_CRITICAL=1; fingerprint.config.js = balanced + ExpoConfigExtraSection (verified: same fingerprint with/without the flag); src/lib/updates.ts (check+fetch on launch/foreground, critical -> ConfirmSheet Restart/Later in _layout); npm scripts update:preview / update:production gated on tsc; docs/ota-runbook.md; D-094. Lint is NOT in the gate: expo lint fails (ESLint not installed). eas update:configure had duplicated the Android permissions; deduped. Test steps: build preview APK; change one string; npm run update:preview -- --message test; kill + relaunch twice -> new string; eas update:rollback -> old string after two cold launches; OTA_CRITICAL=1 publish -> Restart sheet appears.
 2026-11-23T16:50:46+05:30 aquib N: status: approved -> in_progress
 2026-11-23T16:50:46+05:30 aquib N: status: in_progress -> review — Implemented; Test steps filled in. Committed on v1-render-and-design-pass.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

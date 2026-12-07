@@ -4,10 +4,11 @@ title: Console v2: Security (audit log v2 with kinds, diffs, export logging; adm
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-26T15:49:04+05:30
-updated: 2026-11-27T15:52:02+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -45,3 +46,4 @@ Opening the audit log shows only writes; a grant shows balance before and after 
 2026-11-26T15:49:04+05:30 aquib N: created ticket, status: - -> open
 2026-11-27T15:52:02+05:30 aquib N: status: open -> approved
 2026-11-27T16:12:49+05:30 aquib N: BUILT (uncommitted). /audit default kind=write, kind tabs, filters (actor id, action prefix from /meta, target, dates), field diff detail, IP/UA only with audit.sensitive, retention note, logged CSV. /admins lists admin roles with revoke sessions and role change (owner, C2), rules shown. No last sign-in column (would need a logged per-admin read). TEST: 1) /audit shows writes only. 2) a billing.grant detail shows balance before/after. 3) non-owner sees no IP column. 4) /admins lists every admin.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

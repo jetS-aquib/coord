@@ -4,10 +4,11 @@ title: Guided direction: structured choices in, prompts baked from templates, br
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-09T03:23:39+05:30
-updated: 2026-11-09T23:31:08+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-077
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ A project saved with a direction object renders with baked prompts (logged); two
 (1) The ranking contradicts the pitch. Seen on a real song with Dev: the pitch said 'two rival crowds ... a huge courtyard battle ... nobody stands alone', but ranked.cast[0] was 'solo' (and place came back city_night for a courtyard). The app preselects ranked[0], so the screen tells the person the opposite of what the director just said. Ask: rank in the same call as the pitch and make the pitch consistent with the top choice of every group (or write the pitch from the top choices), so pitch and preselection never disagree. A check that flags cast/place/mood words in the pitch that contradict ranked[0] would catch regressions.
 (2) Wording: the server labels read as fragments under a heading ('A story' rendered as 'A'; 'Just one' under "Who's in it" is a count). The app now owns its wording and keys only on ids: story = The artist performing / Performing and a story / A story with actors (heading 'Artist or story'); cast = Just one / Two / Three or four / A crowd (heading 'How many people'). No backend change needed for mobile; align GET /direction-options labels if the web will use them, so both say the same.
 Mobile no longer calls GET /direction-options.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

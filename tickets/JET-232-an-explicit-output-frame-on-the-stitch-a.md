@@ -4,10 +4,11 @@ title: An explicit output frame on the stitch and segment requests, because the 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-01T02:34:47+05:30
-updated: 2026-11-02T12:10:50+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -75,3 +76,4 @@ callbackRequested sits immediately before outputFrame in clipStitching, clipStit
 tsc flagged all three lines. `npm run dev` is ts-node-dev --transpile-only and `npm test` was vitest only, so nothing failed on it. `npm test` now runs `tsc --noEmit` first — that is the check, and it is why this was findable at all.
 
 So JET-232 is only testable end to end as of now. Worth re-checking a short (sub-2-segment) portrait render before `coord done`.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

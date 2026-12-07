@@ -4,10 +4,11 @@ title: Push over FCM: notifications module; one push when the final video is rea
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-12-01T19:55:19+05:30
-updated: 2026-12-02T13:43:16+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-119
+closed: 2026-12-07
 ---
 
 ## Request
@@ -57,3 +58,4 @@ With a dev build registered (mobile request), start a short render and backgroun
 2026-12-02T11:58:31+05:30 aquib N: Added at the dev's request: the push is personalised and carries an image. Title '🎬 <song> is ready', body '<first name>, your music video just finished. Tap to watch it.' (fallbacks when either is missing). Image = MusicVideo.posterUrl (first still, public https, same URL the share page uses) as notification.imageUrl; iOS gets mutable-content + fcm_options.image, so it only shows once the app has a notification service extension (JET-501). notifyUser also accepts a function of the user, so callers can personalise without loading the user twice. Contract updated.
 2026-12-02T13:43:16+05:30 aquib N: status: approved -> in_progress
 2026-12-02T13:43:16+05:30 aquib N: status: in_progress -> review — Committed eb075a8 on feat/director-rnd, not pushed.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

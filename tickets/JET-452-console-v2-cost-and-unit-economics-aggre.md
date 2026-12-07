@@ -4,10 +4,11 @@ title: Console v2: cost and unit-economics aggregates (AI cost by provider/featu
 from: music-jetkreate-web
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-26T15:07:29+05:30
-updated: 2026-11-26T15:42:45+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-109, D-110
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ Totals reconcile with /billing/reports within $0.01; per-render cost for a jobId
 2026-11-26T15:38:11+05:30 aquib N: status: approved -> in_progress
 2026-11-26T15:38:11+05:30 aquib N: status: in_progress -> review — built; see the BUILT note and Test steps
 2026-11-26T15:42:45+05:30 aquib N: linked decision D-110 (Go-to-market business defaults for the console: money, finance inputs, roles, retention, metric definitions, view-as, monitoring)
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

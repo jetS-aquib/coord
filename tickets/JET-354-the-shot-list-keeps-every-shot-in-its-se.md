@@ -4,10 +4,11 @@ title: The shot list keeps every shot in its section's place; a vehicle section 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-18T15:30:15+05:30
-updated: 2026-11-18T16:00:45+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -47,3 +48,4 @@ On the Zoya song, no shot's action contradicts its section's place.
 2026-11-18T15:52:56+05:30 aquib N: status: open -> approved
 2026-11-18T16:00:45+05:30 aquib N: status: approved -> in_progress
 2026-11-18T16:00:45+05:30 aquib N: status: in_progress -> review — GEN_V2 shot rule: every shot happens in its row's place; vehicle rows stay inside or outside. placeConflictsV1 logs shots that break it. Tested.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

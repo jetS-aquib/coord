@@ -4,10 +4,11 @@ title: Shots open on a split-panel grid, the still check passes it, and the edit
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T18:19:29+05:30
-updated: 2026-11-17T18:31:46+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-085, D-086
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ A render's stills are single frames (a panel still is redrawn by the gate); typi
 2026-11-17T18:31:02+05:30 aquib N: linked decision D-086 (The still gate redraws split-panel stills)
 2026-11-17T18:31:46+05:30 aquib N: status: approved -> in_progress
 2026-11-17T18:31:46+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

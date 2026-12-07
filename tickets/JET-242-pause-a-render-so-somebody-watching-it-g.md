@@ -4,10 +4,11 @@ title: Pause a render, so somebody watching it go wrong can stop the spend witho
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-03T15:19:52+05:30
-updated: 2026-11-03T23:42:21+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-067
+closed: 2026-12-07
 ---
 
 ## Request
@@ -65,3 +66,4 @@ Pausing a render mid-flight stops new clips being dispatched, the clips already 
 2026-11-03T23:41:33+05:30 aquib N: status: approved -> in_progress — picked it up
 2026-11-03T23:42:21+05:30 aquib N: status: in_progress -> review — Built: POST .../render/:jobId/pause, a non-terminal 'paused' status that resume accepts, and one stop-check both cancel and pause go through (D-067). Contract api-music-videos.md updated. Test steps filled in by hand - the CLI only takes --test at filing time. Mobile half is yours: widen the RenderStatus union before shipping, or a paused render reads as one that never started.
 2026-11-04T00:13:27+05:30 aquib N: Found on a device, after build: Pause works but Pick it up straight after is refused with 409 'Only a stopped render can be resumed; this one is paused.' Cause (renderOrchestratorV1.ts): pauseRenderV1 sets status 'paused' at once, but the run loop stays in the in-process 'running' set until in-flight clips land, and resumeRenderV1 refuses on running.has(jobId). So 'paused' and 'resumable: true' are on the payload while resume is still refused, which contradicts the contract's own 'resumable' meaning. Mobile now stays on the paused screen with 'try again in a moment' on that 409 (no failure shown), so it is not blocking. Backend fix filed as a separate request.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

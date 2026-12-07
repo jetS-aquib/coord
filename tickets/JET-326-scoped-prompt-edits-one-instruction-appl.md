@@ -4,10 +4,11 @@ title: Scoped prompt edits: one instruction applied to a shot, a selection, a se
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T15:36:21+05:30
-updated: 2026-11-17T15:56:01+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-083
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ src/services/render/renderOrchestratorV1.ts, src/services/render/renderPromptsV1
 2026-11-17T15:40:15+05:30 aquib N: status: open -> approved
 2026-11-17T15:56:01+05:30 aquib N: status: approved -> in_progress
 2026-11-17T15:56:01+05:30 aquib N: status: in_progress -> review — Built in music-jetkreate-backend (uncommitted). Contract api-music-videos updated. Render tests green.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

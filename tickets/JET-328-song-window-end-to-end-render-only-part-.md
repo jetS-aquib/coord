@@ -4,10 +4,11 @@ title: Song window end to end: render only part of a song with picture, audio an
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T15:36:22+05:30
-updated: 2026-11-17T16:05:04+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-083
+closed: 2026-12-07
 ---
 
 ## Request
@@ -51,3 +52,4 @@ A render with trim 60-90s produces a ~30s video whose audio and captions start a
 2026-11-17T15:40:24+05:30 aquib N: status: open -> approved
 2026-11-17T16:05:04+05:30 aquib N: status: approved -> in_progress
 2026-11-17T16:05:04+05:30 aquib N: status: in_progress -> review — Built in music-jetkreate-backend (uncommitted): exact window cut (applyTrimV1), window sent to every stitch (JET-329 fields), /estimate takes trim, treatment told the window. Contract updated. Render + module tests green.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

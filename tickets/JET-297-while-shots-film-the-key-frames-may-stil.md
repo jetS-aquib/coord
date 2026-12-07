@@ -4,10 +4,11 @@ title: While shots film, the key frames may still be drawing: show both on the p
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-10T15:04:53+05:30
-updated: 2026-11-10T15:06:47+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -44,3 +45,4 @@ During a render, the progress line shows key frame progress until the last still
 2026-11-10T15:04:53+05:30 aquib N: created ticket, status: - -> open
 2026-11-10T15:06:47+05:30 aquib N: status: open -> approved
 2026-11-10T15:35:28+05:30 aquib N: Backend side is built and committed (JET-296). What the app sees now: status turns 'rendering' while anchorsDone < anchorsTotal; both counters keep updating during 'rendering' and reach equal before 'verifying'. No new fields. The only change is the 'rendering' case in describeRender (src/lib/generation.ts, ~line 1419): append ' Key frames {anchorsDone} of {anchorsTotal}.' when anchorsDone < anchorsTotal && anchorsTotal > 0 (anchorsTotal is 0 on a model without end frames). Once equal, the line must read exactly as today. 'anchoring' now only lasts until the first shot starts (usually the plate plus the first two stills), so its 'Setting the look. N of M key frames.' line is still right. Contract note added under the clip-status section of api-music-videos.md.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

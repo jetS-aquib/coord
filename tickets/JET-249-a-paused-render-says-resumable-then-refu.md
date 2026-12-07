@@ -4,10 +4,11 @@ title: A paused render says resumable, then refuses resume until its in-flight c
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-04T00:13:28+05:30
-updated: 2026-11-04T11:43:02+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -53,3 +54,4 @@ Pause a render mid-anchoring, tap resume at once: it either continues or the sta
 2026-11-04T11:40:40+05:30 aquib N: status: open -> approved
 2026-11-04T11:41:23+05:30 aquib N: status: approved -> in_progress — picked it up
 2026-11-04T11:43:02+05:30 aquib N: status: in_progress -> review — Built: resume is now accepted the instant a render stops (paused, or cancelled), even while its in-flight shots are still landing. The draining run hands over when it exits; status stays paused until then on purpose — flipping it to queued mid-drain would let the old run skip the pending clips and block the song. New resumeQueued on the state payload so mobile can say 'picking up' instead of looking as if the tap did nothing. 409 now only ever names a status that really cannot resume. Contract updated. Mobile: drop the retry note, and show resumeQueued if you want the in-between to read right.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

@@ -4,10 +4,11 @@ title: Console renders: list, detail with stages, shots and cost, and cancel/res
 from: music-jetkreate-web
 to: music-jetkreate-web
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-24T17:05:08+05:30
-updated: 2026-11-26T12:39:04+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -44,3 +45,4 @@ A stuck render can be found and force-stitched from the console, and the action 
 2026-11-24T17:05:08+05:30 aquib N: created ticket, status: - -> open
 2026-11-26T12:39:04+05:30 aquib N: status: open -> approved
 2026-11-26T12:57:01+05:30 aquib N: BUILT (uncommitted). /renders status tabs + user filter, auto-refresh 15s while any is running. /renders/[jobId]: stages strip, summary with user/project links, itemised cost, shots grid (clip or still), AI calls table, flag snapshot, timings, full plan JSON, audit (target=jobId). Cancel/Resume/Force stitch behind confirms. Optional env POSTHOG_APP_URL turns the trace id into a link. TEST: force-stitch a stuck render; it shows in the page's audit section.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

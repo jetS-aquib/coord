@@ -4,10 +4,11 @@ title: A director screen before the brief, so handing over the song is the hero 
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-30T11:55:12+05:30
-updated: 2026-10-30T16:12:01+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -79,3 +80,4 @@ NOT verified on a device by the implementer: three cards plus the manual row at
 2026-10-30T11:59:02+05:30 aquib N: status: open -> approved
 2026-10-30T16:11:36+05:30 aquib N: status: approved -> in_progress — mobile half built: director screen, the brief as the director's plan, the avatar through the flow
 2026-10-30T16:12:01+05:30 aquib N: status: in_progress -> review — mobile half is in: director screen, the brief as a plan rather than a form, the avatar through the flow, and the manual path. JET-227 is the follow-up for names, art, a per-song pitch and traits.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

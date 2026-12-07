@@ -4,10 +4,11 @@ title: The library routes, and a trackId that works everywhere an audioUrl works
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-10-30T12:02:31+05:30
-updated: 2026-11-01T02:33:58+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-049, D-050
+closed: 2026-12-07
 ---
 
 ## Request
@@ -218,3 +219,4 @@ which a phone cannot reach — minting from it would have handed you three unloa
 URLs and reinvented JET-194 from the other end.
 2026-11-01T02:33:58+05:30 aquib N: status: approved -> in_progress — built and committed; writing up test steps and handing back
 2026-11-01T02:33:58+05:30 aquib N: status: in_progress -> review — Built and committed. JET-225 at 51f3429, JET-226 at 079769c, JET-227 at 5b49a78. Test steps are filled in above.
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

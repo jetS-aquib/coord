@@ -4,10 +4,11 @@ title: Release: alert someone when a render fails or the API returns 5xx
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-19T12:27:11+05:30
-updated: 2026-11-19T18:02:09+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -67,3 +68,4 @@ B) Crashes (Error tracking):
  3. Destination: Email (or a destination such as a webhook if Teams is set up later). Save.
  4. Test: the test issue 'jet367-live-check: test error' already exists; any new unhandled server error creates a new issue and an email.
 Notes: alerts only fire while PostHog keys are set and flags.posthog.events is on. Teams later: set ALERT_WEBHOOK_URL (needs a small payload change for Teams).
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

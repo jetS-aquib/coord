@@ -4,10 +4,11 @@ title: Almost every Hindi/Punjabi song is shot as two people in a yellow-flower 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: review
+status: done
 created: 2026-11-17T18:23:49+05:30
-updated: 2026-11-17T18:38:53+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: D-087
+closed: 2026-12-07
 ---
 
 ## Request
@@ -52,3 +53,4 @@ Five different Hindi/Punjabi songs rendered with defaults land in places drawn f
 2026-11-17T18:38:53+05:30 aquib N: linked decision D-087 (Places come from the lyrics; a picked place is a commitment)
 2026-11-17T18:38:53+05:30 aquib N: status: approved -> in_progress
 2026-11-17T18:38:53+05:30 aquib N: status: in_progress -> review
+2026-12-07T15:22:58+05:30 aquib N: status: review -> done — bulk close requested by aquib N

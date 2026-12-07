@@ -4,10 +4,11 @@ title: Approve the storyboard before we spend: shots, prompts, cast stills and t
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-10T01:57:45+05:30
-updated: 2026-11-10T20:30:41+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -46,3 +47,4 @@ A creator sees every shot's prompt and the price before paying, can change one, 
 2026-11-10T01:57:45+05:30 aquib N: created ticket, status: - -> open
 2026-11-10T20:30:41+05:30 aquib N: status: open -> approved
 2026-11-10T21:05:23+05:30 aquib N: Most of this is already built (plan screen, price, ShotOverride, accept). The two missing routes are filed for the backend as the request just created. Failed-shots-free needs a decision from the person.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N

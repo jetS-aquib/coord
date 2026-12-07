@@ -4,10 +4,11 @@ title: The video list says Rendering for every render that failed, paused or got
 from: music-jetkreate-mobile
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: done
 created: 2026-11-06T13:27:02+05:30
-updated: 2026-11-06T13:27:44+05:30
+updated: 2026-12-07T15:22:58+05:30
 decisions: 
+closed: 2026-12-07
 ---
 
 ## Request
@@ -42,3 +43,4 @@ List response includes renderStatus and resumable for every project that has a r
 2026-11-06T13:27:02+05:30 aquib N: created ticket, status: - -> open
 2026-11-06T13:27:44+05:30 aquib N: status: open -> approved
 2026-11-06T13:32:10+05:30 aquib N: Part 1 built (renderStatus, resumable, read-only stalled flag on GET /api/music-videos). Deliberately NOT flipping stalled jobs to failed: 'running' is per-process (JET-254 may run several instances), a stitch can go ~12 min with no write, and failed lets a second render start over a live one (double spend). Needs a cross-instance heartbeat first; suggest its own ticket.
+2026-12-07T15:22:58+05:30 aquib N: status: approved -> done — bulk close requested by aquib N
