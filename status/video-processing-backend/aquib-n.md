@@ -1,9 +1,9 @@
 # video-processing-backend — aquib N
 
-- **Current task:** Stitch perf + hardening measured (2026-12-07 local render); filed JET-509..513, waiting for approval. JET-473 still needs Test steps + review.
+- **Current task:** JET-509 + JET-510 code done, uncommitted. 509 needs a docker run with the new limits; 510 needs a dev's call on a look change to reach 3x (exact-only gave ~1.9x). JET-473 still needs Test steps + review.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-07T15:45:00+05:30
+- **Last updated:** 2026-12-07T16:40:00+05:30
 
 ## Handoff notes
 
