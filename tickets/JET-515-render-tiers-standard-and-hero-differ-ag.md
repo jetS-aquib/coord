@@ -4,9 +4,9 @@ title: Render tiers: standard and hero differ again; retake prompts say what sho
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-07T17:06:11+05:30
-updated: 2026-12-07T17:14:41+05:30
+updated: 2026-12-07T17:21:09+05:30
 decisions: D-124
 ---
 
@@ -51,3 +51,5 @@ Standard and hero log different re-render caps on the same song; /estimate stand
 2026-12-07T17:10:31+05:30 aquib N: status: open -> approved
 2026-12-07T17:14:41+05:30 aquib N: linked decision D-124 (Hero tier = best of 2 takes per shot, stricter clip QA, up to 3 attempts; tiers own their retake budget again)
 2026-12-07T17:21:04+05:30 aquib N: Built. rerenderBudgetV1 returns the tier's own budget (clip QA still runs on all tiers). Drift retakes now go through positiveCorrectionV1 (render.edits step, LOW thinking), falling back to the old quoted text. The seam retake never quoted failures, so it is unchanged. Also fixed: revertTakeV1 now restores status 'done' when it puts back a good take, so a retake whose generation fails can no longer leave a finished shot blocking the render at the completeness gate. Standard's retake cap drops from half the song to a fifth, as planned.
+2026-12-07T17:21:09+05:30 aquib N: status: approved -> in_progress
+2026-12-07T17:21:09+05:30 aquib N: status: in_progress -> review — Code done, tests pass; ready for the test steps
