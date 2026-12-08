@@ -4,9 +4,9 @@ title: Frozen frames before cuts: generate each clip ~1s longer than its slot so
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: in_progress
 created: 2026-12-08T16:43:37+05:30
-updated: 2026-12-08T16:43:37+05:30
+updated: 2026-12-08T16:49:00+05:30
 decisions: 
 ---
 
@@ -45,3 +45,11 @@ Same song rendered flag off vs on: freezedetect on the final finds the frozen-be
 
 ## Thread
 2026-12-08T16:43:37+05:30 aquib N: created ticket, status: - -> open
+2026-12-08T16:44:21+05:30 aquib N: status: open -> approved
+2026-12-08T16:49:00+05:30 aquib N: status: approved -> in_progress
+2026-12-08T16:49:07+05:30 aquib N: Built (uncommitted). flags.render.clipHeadroom (PostHog render-clip-headroom, default off): generatedSecondsV1 in cutPlanV1 asks ceil(musical+1s) capped at the model max; used by the cut plan, trim/fold and a per-clip length change. Out point already trims to musical. Credits charged at ceil(musical), so the headroom is ours (renderCreditsV1). Baseline via scripts/rnd/freezeCheck.ts on mvr_1796726846785_429e66e8: 5/37 clips freeze on screen, 2.8s total. TEST STEPS — please paste into ticket:
+1. Turn render-clip-headroom on for yourself in PostHog.
+2. Render the same song (4 Kilo, standard). Its clip list shows 5s slots generated as 6s and 7s slots as 8s; the credit charge equals the flag-off render's.
+3. npx ts-node --transpile-only scripts/rnd/freezeCheck.ts <new jobId> mvr_1796726846785_429e66e8 -> new render freezes on screen in fewer clips (target <=2) than the baseline's 5/37.
+4. Watch the final around the old freeze points (0:18, 0:24): no hold before the cut.
+Post-deploy: none (flag off by default).
