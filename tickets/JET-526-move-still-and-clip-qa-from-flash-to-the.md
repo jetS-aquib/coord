@@ -48,3 +48,18 @@ With still/clip = 'shadow', a standard render behaves as today and records both 
 ## Thread
 2026-12-08T13:32:44+05:30 aquib N: created ticket, status: - -> open
 2026-12-08T13:32:56+05:30 aquib N: linked decision D-126 (Render QA reads with the Gemini Decisions API, not flash; shadow first)
+2026-12-08T13:35:03+05:30 aquib N: REVISED (aquib N asked for config, not a flag). Not yet approved, so this note REPLACES the Understanding and Plan above; coord has no command to rewrite them in place.
+
+UNDERSTANDING (revised): which model reads QA should be configuration, chosen per check, not a code flag. The model catalog already does this: it is the published 'models' config bundle (changed through the admin model routes, live without a deploy), it resolves each step to a model by request, then user pick, then tier, then step default, and it pins the result on the render. So gemini-decision-1 becomes one more vision model in the catalog, and the QA steps read with whatever model resolves. The deterministic checks (seam, dark clip, grid, the new scene jump) stay in flags.ts with their on/off and thresholds, which is where they are configured today. Assumptions: (1) pickTakeV1 moves to its own step (render.takePick) so that choosing Decisions for clip QA does not move the take pick, which stays on flash; (2) shadow is configured in the catalog too, as an optional per-step 'shadow' model: the resolved model acts and the shadow one is only logged; (3) the seed keeps flash as default with Decisions as shadow, and switching means publishing a catalog with Decisions as default; a tier can differ (e.g. hero on flash); (4) the raw fetch, the 0.5 cut-off, one read on hero when Decisions reads, and the scdet threshold measured on the labelled clips are unchanged from the original.
+
+PLAN (revised):
+1. Catalog seed: add gemini-decision-1 (kind vision, adapter google-decisions, capabilities input.image + output.decision, pricing $0.10/M in, $0 out); add the adapter to ADAPTERS_BY_KIND_V1.vision; MODEL_PRICING entry.
+2. Steps: render.frameGate and render.clipQa accept output.json_schema OR output.decision; new step render.takePick for pickTakeV1 (json_schema only).
+3. Policy: optional steps[step].shadow, validated like 'allowed' in catalogV1 and its payload schema; seed sets it to gemini-decision-1 for both QA steps.
+4. src/services/models/decisionsV1.ts: the raw-fetch adapter through the existing call gate, with token logging.
+5. Move the answer mapping and DECISION_CRITERIA_V1 from the spike into src; readFramesV1 branches on the resolved model's adapter; runs the shadow model alongside when set and records both verdicts plus disagreements (anchor/clip record, PostHog eval event).
+6. Hero strict: one read when the resolved reader is a decisions adapter.
+7. Scene-jump: ffmpeg scdet in the clip check, flags.render.sceneJump (on/off) and its threshold in flags.ts, a new 'jump' failure kind acted on like reversal.
+8. The spike script imports from src; unit tests for mapping, policy validation (shadow) and the scdet parse; one standard render with shadow on, then compare.
+
+ACCEPTANCE (revised): with the seed, renders behave as today and record both readers' verdicts. Publishing a catalog with gemini-decision-1 as the render.clipQa default (or for one tier) changes the reader for new renders only, with no deploy, and GenerationLog shows it at about $0.0005 per clip check. The take pick stays on flash whatever clipQa resolves to. scdet flags b02f6925#c9 and 40be4d85#c0 and none of the 10 fine labelled clips.
