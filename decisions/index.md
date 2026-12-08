@@ -129,3 +129,4 @@
 | D-125 | Load limits stay in-process (semaphore + pending-job counter + caller retry), no Pub/Sub, until the video service scales horizontally | 2026-12-08 | active | video-processing-backend music-jetkreate-backend | JET-511 JET-512 |
 | D-126 | Render QA reads with the Gemini Decisions API, not flash; shadow first | 2026-12-08 | superseded by D-127 | music-jetkreate-backend | JET-525 JET-526 |
 | D-127 | Render QA reader is chosen in the model catalog (config), with Decisions available and shadowed first | 2026-12-08 | active | music-jetkreate-backend | JET-525 JET-526 |
+| D-128 | Bhojpuri gets its own director; reference images are QA'd; the special request is never baked raw | 2026-12-08 | active | music-jetkreate-backend | JET-527 |
