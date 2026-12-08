@@ -126,3 +126,4 @@
 | D-122 | Public launch: credits enforced; Free 2000/week and 1500/day; Team plan by verified company domain; windows in each user's timezone | 2026-12-02 | active | music-jetkreate-backend music-jetkreate-mobile | JET-504 JET-505 |
 | D-123 | While credits are enforced, the plan's credits are the only per-user allowance; weekly seconds switch off | 2026-12-02 | active | music-jetkreate-backend | JET-504 |
 | D-124 | Hero tier = best of 2 takes per shot, stricter clip QA, up to 3 attempts; tiers own their retake budget again | 2026-12-07 | active | music-jetkreate-backend | JET-515 JET-516 |
+| D-125 | Load limits stay in-process (semaphore + pending-job counter + caller retry), no Pub/Sub, until the video service scales horizontally | 2026-12-08 | active | video-processing-backend music-jetkreate-backend | JET-511 JET-512 |
