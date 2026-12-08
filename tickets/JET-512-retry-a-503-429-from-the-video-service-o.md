@@ -44,3 +44,4 @@ With the video service stubbed to answer 503 + Retry-After: 5 twice, a render wa
 ## Thread
 2026-12-07T15:22:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-08T11:54:40+05:30 aquib N: linked decision D-125 (Load limits stay in-process (semaphore + pending-job counter + caller retry), no Pub/Sub, until the video service scales horizontally)
+2026-12-08T11:54:44+05:30 aquib N: D-125: when the busy retry goes into post(), also put '// D-125' on the jobWaiters map in postWithCallback. It is in-memory too and breaks with more than one music-backend instance.
