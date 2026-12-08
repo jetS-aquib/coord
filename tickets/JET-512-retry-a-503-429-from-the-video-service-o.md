@@ -4,9 +4,9 @@ title: Retry a 503/429 from the video service on submit, honouring Retry-After, 
 from: video-processing-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-07T15:22:06+05:30
-updated: 2026-12-08T11:55:07+05:30
+updated: 2026-12-08T12:23:29+05:30
 decisions: D-125
 ---
 
@@ -39,10 +39,15 @@ With the video service stubbed to answer 503 + Retry-After: 5 twice, a render wa
 
 ## Test steps
 
-—
+1. `npx vitest run src/modules/video/busyRetry.test.ts`: 4 pass (503 then 429 then accepted; busy message after 10 min; 502 not retried; Retry-After parsing).
+2. Start the video service locally with `MAX_PENDING_JOBS=1` and this backend pointed at it.
+3. Start two renders at once. The second one's log shows `[VideoApiService] busy on /api/v1/segment-stitch, retrying in 30s` (or song-read) and the render still completes once the first frees up.
+4. Cancel a render while it is waiting on busy: it stops straight away and does not resend.
 
 ## Thread
 2026-12-07T15:22:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-08T11:54:40+05:30 aquib N: linked decision D-125 (Load limits stay in-process (semaphore + pending-job counter + caller retry), no Pub/Sub, until the video service scales horizontally)
 2026-12-08T11:54:44+05:30 aquib N: D-125: when the busy retry goes into post(), also put '// D-125' on the jobWaiters map in postWithCallback. It is in-memory too and breaks with more than one music-backend instance.
 2026-12-08T11:55:07+05:30 aquib N: status: open -> approved
+2026-12-08T12:23:29+05:30 aquib N: status: approved -> in_progress
+2026-12-08T12:23:29+05:30 aquib N: status: in_progress -> review — Built: every video-service POST goes through post(), which now waits out a 503/429 (Retry-After, default 15s, max 60s) and resends, for up to 10 min, then fails with 'Video service busy'. 502/504 are not retried, since the job may have been accepted. Song-read and transcription are covered by the same path, so plan step 3 was dropped and renderOrchestratorV1.ts was not touched. Cancelling stops the wait. Marked D-125 on jobWaiters. Uncommitted.
