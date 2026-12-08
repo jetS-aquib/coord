@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-514 done in code + eval passed (timing 0.78->0.87 within 1s); also scorer fix and JET-473 language follow-up; cache versions bumped (TRANSCRIPT 12 / READ 14). Waiting on: commit go, Node SONG_READ_CACHE_V1 9->10, JET-509 docker check, JET-510 look-change call. Nothing committed.
+- **Current task:** JET-511 code done, uncommitted (heavy-work gate in media_timeout.run, -threads on every x264, opt-in MAX_PENDING_JOBS 503, Mongo off the loop; 763 tests pass). 509/510/514 committed on staging (not pushed). Waiting on: commit go for 511, load test, Node SONG_READ_CACHE_V1 9->10.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-07T17:20:00+05:30
+- **Last updated:** 2026-12-08T12:30:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-08T12:30:00+05:30
+
+Committed 509/510/514 + eval scorer on staging (d148094..cd8b252, not pushed). JET-511 code done, uncommitted: gate + nice in media_timeout.run, Demucs takes a slot, -threads on trims/burn/compositor/finish, MAX_PENDING_JOBS (off by default) -> 503 Retry-After 30, submit_workflow async with Mongo in to_thread, new tests/test_load_limits.py. Next: commit go, load test (4 renders + 3 song picks), then JET-512 on music side before turning the cap on.
+
 ### 2026-12-07T17:20:00+05:30
 
 JET-509/510/514 code done, uncommitted. 514: _pin picks lines by evidence (repeated openings no longer stolen), unheard lines fit between neighbours, captions keep lines whole. Eval fixed (difflib mis-anchored on choruses) and passes; lutt-putt line_recall dip is Gemini drift (HEAD scores the same today). JET-473 follow-up: stray Indic letter no longer flips language. Cache bumped TRANSCRIPT 12 / READ 14. Next: dev commits; bump music backend SONG_READ_CACHE_V1 to 10 (renderOrchestratorV1.ts:4551); render GmjHindi-Song3 to check sync.
