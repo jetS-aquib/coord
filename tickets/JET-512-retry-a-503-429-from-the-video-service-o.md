@@ -4,9 +4,9 @@ title: Retry a 503/429 from the video service on submit, honouring Retry-After, 
 from: video-processing-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-07T15:22:06+05:30
-updated: 2026-12-08T11:54:40+05:30
+updated: 2026-12-08T11:55:07+05:30
 decisions: D-125
 ---
 
@@ -45,3 +45,4 @@ With the video service stubbed to answer 503 + Retry-After: 5 twice, a render wa
 2026-12-07T15:22:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-08T11:54:40+05:30 aquib N: linked decision D-125 (Load limits stay in-process (semaphore + pending-job counter + caller retry), no Pub/Sub, until the video service scales horizontally)
 2026-12-08T11:54:44+05:30 aquib N: D-125: when the busy retry goes into post(), also put '// D-125' on the jobWaiters map in postWithCallback. It is in-memory too and breaks with more than one music-backend instance.
+2026-12-08T11:55:07+05:30 aquib N: status: open -> approved

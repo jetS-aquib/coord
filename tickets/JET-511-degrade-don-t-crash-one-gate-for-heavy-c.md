@@ -4,9 +4,9 @@ title: Degrade, don't crash: one gate for heavy CPU work (trims, encodes, burns,
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-07T15:21:51+05:30
-updated: 2026-12-08T11:54:40+05:30
+updated: 2026-12-08T11:55:04+05:30
 decisions: D-125
 ---
 
@@ -48,3 +48,4 @@ Load test of 4 renders + 3 song reads at once: no OOM, /health answers under 1s 
 2026-12-07T15:22:04+05:30 aquib N: Correction to Files: Demucs lives in app/processors/lyrics/separator.py, not app/processors/audio/separator.py.
 2026-12-08T11:54:40+05:30 aquib N: linked decision D-125 (Load limits stay in-process (semaphore + pending-job counter + caller retry), no Pub/Sub, until the video service scales horizontally)
 2026-12-08T11:54:44+05:30 aquib N: D-125: these limits are deliberately in-process. Put a '# D-125: per-process, replace before scaling out' comment on heavy_gate, the MAX_PENDING_JOBS counter and preview_slot, so a grep for D-125 finds every one when we scale horizontally.
+2026-12-08T11:55:04+05:30 aquib N: status: open -> approved
