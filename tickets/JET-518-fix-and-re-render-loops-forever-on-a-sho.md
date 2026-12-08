@@ -4,9 +4,9 @@ title: Fix and re-render loops forever on a shot Omni fails with no reason
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-07T18:56:33+05:30
-updated: 2026-12-07T18:56:33+05:30
+updated: 2026-12-08T15:05:04+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ A shot that failed with failed: {} shows the silent-filter explanation and a rew
 
 ## Thread
 2026-12-07T18:56:33+05:30 aquib N: created ticket, status: - -> open
+2026-12-08T15:05:04+05:30 aquib N: status: open -> approved
