@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-08T13:32:44+05:30
-updated: 2026-12-08T13:32:56+05:30
-decisions: D-126
+updated: 2026-12-08T13:35:04+05:30
+decisions: D-126, D-127
 ---
 
 ## Request
@@ -63,3 +63,4 @@ PLAN (revised):
 8. The spike script imports from src; unit tests for mapping, policy validation (shadow) and the scdet parse; one standard render with shadow on, then compare.
 
 ACCEPTANCE (revised): with the seed, renders behave as today and record both readers' verdicts. Publishing a catalog with gemini-decision-1 as the render.clipQa default (or for one tier) changes the reader for new renders only, with no deploy, and GenerationLog shows it at about $0.0005 per clip check. The take pick stays on flash whatever clipQa resolves to. scdet flags b02f6925#c9 and 40be4d85#c0 and none of the 10 fine labelled clips.
+2026-12-08T13:35:04+05:30 aquib N: linked decision D-127 (Render QA reader is chosen in the model catalog (config), with Decisions available and shadowed first)

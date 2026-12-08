@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-08T12:36:44+05:30
-updated: 2026-12-08T13:32:56+05:30
-decisions: D-126
+updated: 2026-12-08T13:35:04+05:30
+decisions: D-126, D-127
 ---
 
 ## Request
@@ -51,3 +51,4 @@ Table per QA site and failure kind: agreement with stored verdict vs the flash n
 2026-12-08T13:09:44+05:30 aquib N: Human check (aquib N): clips 9lefcz, ek7iaq, 8csxx5 and mcot26, all stored as re-render fails by flash, are NOT broken; Decisions was right to pass them. Still 1796649299880 (orphan limb) is a Decisions false alarm: both arms are raised and attached. Still 1796712646129 (location) can't be judged: the plan says balcony but the shot line says wooden paneling. Added per-question true/false criteria (DECISION_CRITERIA_V1; --bare turns them off) and reran Decisions on the same sample. STILLS: same redraw decision 95% (flash 88%, bare Decisions 87%); 3 unneeded redraws (flash 7); the orphan-limb false alarm is gone. CLIPS on frames: verdict agreement 78% (flash 80%); kept 8/20 stored re-render decisions, but every disagreement checked by eye so far was a flash false alarm. People count 7/7. Panels false alarms down from 10 to 2. Sending whole video is worse (panels 24): drop it. Still to label: 5 clips (e0cko5, pux440, noh395, jrbhm8, 27f53c) plus the 5 location clips.
 2026-12-08T13:26:23+05:30 aquib N: Human labels, round 2 (aquib N), on 13 clips that flash stored as re-render fails. Really broken (3): b02f6925#c9 (location right for 1-2s, then changes completely), 0cff679c#c2 (inside a bus, not a rooftop parking lot), 40be4d85#c0 (a glitch teleports the character backwards and shrinks them). Fine (10): 40be4d85#c9/c11/c12, 502cf0a3#c1, b02d63e7#c19/c21, 21e710ad#c15, 6edf904d#c3 (close-up, can't judge the room, so pass), 98761404#c6, d6b97845#c1 (only the red banners missing). Re-asked Decisions with criteria on those 13 (--ids): it caught the bus (location) and passed all 10 fine clips. It missed c9 (answered panels, which we don't act on) and c0. Flash: 3/3 caught, 10/10 false alarms. Score on these 13: Decisions 11 right, flash 3 right. Both misses are mid-clip jumps (a place change, a one-frame teleport); a deterministic scene-cut check (ffmpeg scdet) may catch those for free. Also found: the reference sheet is cast only, with no location in it; hand-object misses (jrbhm8: hands grab at air) are a kind nobody asks about.
 2026-12-08T13:32:56+05:30 aquib N: linked decision D-126 (Render QA reads with the Gemini Decisions API, not flash; shadow first)
+2026-12-08T13:35:04+05:30 aquib N: linked decision D-127 (Render QA reader is chosen in the model catalog (config), with Decisions available and shadowed first)

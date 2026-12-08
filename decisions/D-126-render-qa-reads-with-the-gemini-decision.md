@@ -2,8 +2,8 @@
 id: D-126
 title: Render QA reads with the Gemini Decisions API, not flash; shadow first
 date: 2026-12-08
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-127
 repos: music-jetkreate-backend
 tickets: JET-525, JET-526
 ---

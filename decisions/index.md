@@ -127,4 +127,5 @@
 | D-123 | While credits are enforced, the plan's credits are the only per-user allowance; weekly seconds switch off | 2026-12-02 | active | music-jetkreate-backend | JET-504 |
 | D-124 | Hero tier = best of 2 takes per shot, stricter clip QA, up to 3 attempts; tiers own their retake budget again | 2026-12-07 | active | music-jetkreate-backend | JET-515 JET-516 |
 | D-125 | Load limits stay in-process (semaphore + pending-job counter + caller retry), no Pub/Sub, until the video service scales horizontally | 2026-12-08 | active | video-processing-backend music-jetkreate-backend | JET-511 JET-512 |
-| D-126 | Render QA reads with the Gemini Decisions API, not flash; shadow first | 2026-12-08 | active | music-jetkreate-backend | JET-525 JET-526 |
+| D-126 | Render QA reads with the Gemini Decisions API, not flash; shadow first | 2026-12-08 | superseded by D-127 | music-jetkreate-backend | JET-525 JET-526 |
+| D-127 | Render QA reader is chosen in the model catalog (config), with Decisions available and shadowed first | 2026-12-08 | active | music-jetkreate-backend | JET-525 JET-526 |
