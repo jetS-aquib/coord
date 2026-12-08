@@ -54,3 +54,4 @@ A song read as Bhojpuri lists the Bhojpuri director first and as defaultId; chha
 4. Same render's log shows '[FrameGate] plate pass|fixed|fail', one per cast portrait and one per location plate.
 5. In PostHog turn render-shot-craft on for yourself, render the same song again; shot list lines are 25-40 words and clip prompts end with 'Motion: ...'. Compare seam scores against the flag-off render; if seams get worse, leave the flag off.
 Post-deploy: re-publish the config bundle so the Desi Bhojpuri starter points at 'bhojpuri'; run scripts/generate-director-avatars.ts bhojpuri for the card art. Decision D-128.
+2026-12-08T15:45:36+05:30 aquib N: Correction to post-deploy: seeds are versioned, so the change ships as starters v3 (Bhojpuri starter -> 'bhojpuri') and directors v2 (with Suraj). Run scripts/seed-config.ts after deploy; it publishes only the new versions.
