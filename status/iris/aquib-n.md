@@ -3,9 +3,13 @@
 - **Current task:** music-video in iris: silent account link (JET-529), music credits, iris design language (D-130)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-09T16:16:13+05:30
+- **Last updated:** 2026-12-09T17:05:00+05:30
 
 ## Handoff notes
+
+### 2026-12-09 17:05
+Done (uncommitted): D-131 render-phase.ts (one tested function for the render lifecycle; fixes paused rail/verb, resumeQueued freeze, orphan "Starting" cards, confirm fall-through, stale reading flag); sweeping waveform (mobile planning-stage grammar, iris colours); finished/detail screen polish; action bar pinned; busy text in footer; balance refresh after refund. Two 20s renders watched end to end.
+Next: aquib to approve JET-530 (backend payload fixes) and JET-531 (remaining iris state bugs); commit on go.
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
 ### 2026-12-09T16:55:06+05:30
