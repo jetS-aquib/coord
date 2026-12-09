@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-09T15:28:28+05:30
-updated: 2026-12-09T15:29:58+05:30
-decisions: 
+updated: 2026-12-09T16:48:46+05:30
+decisions: D-131
 ---
 
 ## Request
@@ -48,3 +48,4 @@ With IRIS_PARTNER_SECRET set on both sides, opening /music-video in iris links t
 2026-12-09T15:29:58+05:30 aquib N: status: open -> approved
 2026-12-09T15:32:42+05:30 aquib N: Built (uncommitted). Wire format iris must send: POST /api/auth/partner/iris, JSON body {email, sub?, name?, ts: unix seconds, nonce: 16-128 chars [A-Za-z0-9_-]}, header x-partner-signature = hex HMAC-SHA256(IRIS_PARTNER_SECRET, exact raw body bytes). Sign the exact string you send. Response = jetsynth/exchange shape {user, accessToken, refreshToken}. 404 if secret unset; 401 invalid_signature for bad sig, ts off by >60s, bad/replayed nonce; 400 no email; 403 signups_closed; 401 inactive account. Existing user found by email keeps its jetsynthSub; new users get id jet_<sub> (or iris_<uuid> without sub). TEST STEPS: 1) Without IRIS_PARTNER_SECRET: POST /api/auth/partner/iris -> 404. 2) Set it (>=32 chars), restart, send a signed body for an existing mobile user's email -> 200, same user id as their mobile login; sign in on mobile again -> still works. 3) Resend the identical request -> 401. 4) Change one byte of the body without re-signing -> 401. 5) Signed body with a new email -> 200, new user in Mongo.
 2026-12-09T15:44:35+05:30 aquib N: iris side done (uncommitted): linkMusicAccount in lib/music-studio/server.ts calls POST /api/auth/partner/iris from GET /api/music-studio/session; falls back to the old connect flow when IRIS_PARTNER_SECRET is unset or the link fails. Signs the raw body, ts in seconds, 24-byte base64url nonce. Tests: pnpm test:music-studio, 29/29 pass. Backend tests partner+jetsynth 10/10 pass. Needs a backend restart with IRIS_PARTNER_SECRET set before end-to-end check.
+2026-12-09T16:48:46+05:30 aquib N: linked decision D-131 (Music render lifecycle is one typed function in iris (render-phase))

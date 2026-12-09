@@ -132,3 +132,4 @@
 | D-128 | Bhojpuri gets its own director; reference images are QA'd; the special request is never baked raw | 2026-12-08 | active | music-jetkreate-backend | JET-527 |
 | D-129 | Onboarded iris to coordination | 2026-12-09 | active | iris |  |
 | D-130 | Music module inside iris follows the iris design language | 2026-12-09 | active | iris |  |
+| D-131 | Music render lifecycle is one typed function in iris (render-phase) | 2026-12-09 | active | iris | JET-529 |
