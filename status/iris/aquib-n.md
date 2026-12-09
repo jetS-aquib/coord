@@ -3,9 +3,12 @@
 - **Current task:** music-video in iris: silent account link (JET-529), music credits, iris design language (D-130)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-09T17:05:00+05:30
+- **Last updated:** 2026-12-09T18:30:00+05:30
 
 ## Handoff notes
+
+### 2026-12-09 18:30
+Failed renders split from blocked in render-phase (D-131): "Your shots are safe" / "Filming stopped", honest footer. JET-531 all 9 items done, in review. JET-532 filed to video-processing-backend (empty lyrics window crashes the stitch). Next: user verifies JET-531 and approves JET-530/532; nothing committed.
 
 ### 2026-12-09 17:05
 Done (uncommitted): D-131 render-phase.ts (one tested function for the render lifecycle; fixes paused rail/verb, resumeQueued freeze, orphan "Starting" cards, confirm fall-through, stale reading flag); sweeping waveform (mobile planning-stage grammar, iris colours); finished/detail screen polish; action bar pinned; busy text in footer; balance refresh after refund. Two 20s renders watched end to end.

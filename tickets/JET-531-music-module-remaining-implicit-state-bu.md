@@ -4,9 +4,9 @@ title: Music module: remaining implicit-state bugs after D-131
 from: iris
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-09T16:54:37+05:30
-updated: 2026-12-09T17:45:55+05:30
+updated: 2026-12-09T18:12:37+05:30
 decisions: 
 ---
 
@@ -44,8 +44,14 @@ No blank screen reachable; refused clips show why; Browse songs disabled when th
 
 ## Test steps
 
-—
+1. Open /music-video, open a render, reload the page: it comes back to that render, not Home. A new tab still opens Home.
+2. Open a failed render (e.g. mvr_1796816580438_d0fd62c8): title "Your shots are safe", footer "Stopped at 96% · your 3 shots are saved", buttons "Try the cut again" and "Back to home". Home card says "Stopped".
+3. Start a new video with the song library off (tracks returns 503 catalogue_off): Browse songs is disabled and says the library is closed.
+4. While an action is running, trigger another (e.g. Stop from the confirm): a "Still finishing the last step" notice appears instead of nothing.
+5. A render with a refused shot lists "Shot N: <reason>" under the shot grid.
 
 ## Thread
 2026-12-09T16:54:37+05:30 aquib N: created ticket, status: - -> open
 2026-12-09T17:45:55+05:30 aquib N: status: open -> approved
+2026-12-09T18:12:37+05:30 aquib N: status: approved -> in_progress
+2026-12-09T18:12:37+05:30 aquib N: status: in_progress -> review — All 9 items done in music-studio.tsx/types.ts/css; also split failed vs blocked in render-phase (D-131). Verified in browser: failed render copy and reload-returns-to-render.
