@@ -4,9 +4,9 @@ title: Music render/video payload fixes seen in iris end-to-end runs
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-09T16:54:24+05:30
-updated: 2026-12-09T16:54:24+05:30
+updated: 2026-12-09T17:45:52+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ Opening any project listed as in_production reaches a render or shows its start 
 
 ## Thread
 2026-12-09T16:54:24+05:30 aquib N: created ticket, status: - -> open
+2026-12-09T17:45:52+05:30 aquib N: status: open -> approved

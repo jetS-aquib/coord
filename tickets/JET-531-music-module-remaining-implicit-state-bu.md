@@ -4,9 +4,9 @@ title: Music module: remaining implicit-state bugs after D-131
 from: iris
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-09T16:54:37+05:30
-updated: 2026-12-09T16:54:37+05:30
+updated: 2026-12-09T17:45:55+05:30
 decisions: 
 ---
 
@@ -48,3 +48,4 @@ No blank screen reachable; refused clips show why; Browse songs disabled when th
 
 ## Thread
 2026-12-09T16:54:37+05:30 aquib N: created ticket, status: - -> open
+2026-12-09T17:45:55+05:30 aquib N: status: open -> approved
