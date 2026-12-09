@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-24T17:03:17+05:30",
+  "updated": "2026-12-09T13:48:45+05:30",
   "repos": [
     {
       "name": "creater-ai-backend",
@@ -51,28 +51,18 @@
     },
     {
       "name": "iris",
-      "stack": "pnpm + Turborepo",
+      "remote": "git@github.com:jet-ai-task-force/iris.git",
+      "stack": "pnpm + Turborepo monorepo: Next.js + TypeScript + eve (apps/iris, apps/experience), static www, hangar MCP bridge, packages/do-ui; bundled Python FastAPI services (video-processing, lipsync)",
       "contracts": [
-        "/api/billing",
-        "/api/chats",
-        "/api/director",
-        "/api/films",
-        "/api/ideas",
-        "/api/remix",
-        "/api/rollstock",
-        "/api/script",
-        "/api/studio",
-        "/api/tools",
-        "/api/youtube"
+        "/api/hangar",
+        "/api/partner"
       ],
       "depends_on": [
-        "creater-ai-backend",
-        "creater-ai-frontend"
+        "video-processing-backend",
+        "music-jetkreate-backend"
       ],
       "onboarded": "2026-10-14",
-      "status": "offboarded",
-      "remote": "git@github.com:jet-ai-task-force/iris.git",
-      "offboarded": "2026-11-12"
+      "status": "active"
     },
     {
       "name": "music-jetkreate-backend",
