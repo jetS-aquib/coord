@@ -197,14 +197,14 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   { video: { id, title, createdAt, completedAt, durationSeconds, aspectRatio, tier, cutStyle,
              finalVideoUrl, posterUrl, renderJobId, currentVersionId },
     director: { id, name, avatarUrl, tagline },          // tagline: the card's traits, " · "-joined
-    direction: { story?, cast?, place?, mood?, look?, where? },   // labels as the person saw them
+    direction: { story?, cast?, place?, mood?, look?, where? },   // labels as the person saw them; place is absent when where is set (where replaced it)
     song: { title, durationSeconds, bpm, language, window: { startSeconds, endSeconds } | null },
     feedback: { rating: "up"|"down", reasons[], note, versionId, updatedAt } | null,
-    publish: { status: "ready"|"writing"|"failed", caption, hashtags[] } | null,
+    publish: { status: "ready"|"writing"|"failed", caption, hashtags[] } | null,   // hashtags never carry "#": add it to show them
     assets: {
       shots: [{ index, startSeconds, endSeconds, sectionLabel, lyricLines[], shotSize, videoUrl, stillUrl }],
       stills: [{ kind: "opening"|"closing"|"plate"|"location", url, shotIndex?, label }],
-      cast: [{ tag, name, imageUrl }],
+      cast: [{ tag, name, imageUrl, summary }],   // imageUrl: the portrait, else the opening still of a shot they are alone in, else ''
       versions: [{ id, kind: "original"|"recut"|"reel", cutStyle, url, posterUrl, durationSeconds,
                    aspectRatio, status: "stitching"|"ready"|"failed", error, createdAt, isCurrent }] } }
   ```
@@ -388,6 +388,9 @@ parser.
               "error": "" }],
   "warnings": [{ "sceneIndex": 3, "reason": "…", "rewritten": "…" }],
   "stage": "filming", "stageCount": 12, "stageTotal": 31,
+  "director": { "id": "zoya", "name": "Zoya" },   // '' for the house style
+  "crew": [{ "at": "2026-10-23T…", "chair": "music supervisor",   // the crew's handoffs, oldest first,
+             "line": "Heard the track: 164 BPM, 1 section" }],   // written for people; show as-is
   "updatedAt": "2026-10-23T…" }
 ```
 
