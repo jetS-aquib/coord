@@ -4,9 +4,9 @@ title: Server-to-server account link for iris (POST /api/auth/partner/iris)
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-09T15:28:28+05:30
-updated: 2026-12-09T15:28:28+05:30
+updated: 2026-12-09T15:29:58+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ With IRIS_PARTNER_SECRET set on both sides, opening /music-video in iris links t
 
 ## Thread
 2026-12-09T15:28:28+05:30 aquib N: created ticket, status: - -> open
+2026-12-09T15:29:58+05:30 aquib N: status: open -> approved
