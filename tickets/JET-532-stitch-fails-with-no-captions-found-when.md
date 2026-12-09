@@ -4,9 +4,9 @@ title: Stitch fails with 'No captions found' when the song window has no lyrics;
 from: iris
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-09T18:06:11+05:30
-updated: 2026-12-09T18:08:27+05:30
+updated: 2026-12-09T18:11:20+05:30
 decisions: 
 ---
 
@@ -39,8 +39,14 @@ A lyric render with audio window 32.37..47.01 on the 'Sajan Sajan' remix (or any
 
 ## Test steps
 
-—
+1. Restart the video service, then in iris hit Resume on render mvr_1796816580438_d0fd62c8 (or start a new lyric render on 'Sajan Sajan' with the window 32.37–47.01s).
+2. The Python console prints `[CAPTIONS] none in window — skipping (...)`; the job finishes `completed`.
+3. Open the output video: clips and audio play, no lyrics on screen.
+4. Make any job fail (e.g. submit with a dead clip URL): the console prints `[JOB <id>] failed: ...` and a traceback.
+5. `pytest tests/test_empty_caption_window.py` passes (spark, fire, glow, classic, classic+kinetic).
 
 ## Thread
 2026-12-09T18:06:11+05:30 aquib N: created ticket, status: - -> open
 2026-12-09T18:08:27+05:30 aquib N: status: open -> approved
+2026-12-09T18:11:07+05:30 aquib N: status: approved -> in_progress
+2026-12-09T18:11:20+05:30 aquib N: status: in_progress -> review — Empty SRT now writes a header-only ASS at all 3 sites (renderer, engine glow, engine positioned classic); plain-SRT classic and fire-style overlays take the ASS path when empty. job_service prints failures + traceback. 768 tests pass. Uncommitted.

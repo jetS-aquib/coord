@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-511 code done, uncommitted (heavy-work gate in media_timeout.run, -threads on every x264, opt-in MAX_PENDING_JOBS 503, Mongo off the loop; 763 tests pass). 509/510/514 committed on staging (not pushed). Waiting on: commit go for 511, load test, Node SONG_READ_CACHE_V1 9->10.
+- **Current task:** JET-532 done, uncommitted, handed back for review (empty lyrics window -> header-only ASS, no-caption render; failed jobs print traceback; 768 tests pass). JET-511 committed (dc93257).
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-08T12:30:00+05:30
+- **Last updated:** 2026-12-09T18:12:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-09T18:12:00+05:30
+
+JET-532: 'No captions found' raise removed at caption_style_renderer._render_ass_impl and both ffmpeg_engine ASS builders; empty SRT writes a header-only ASS so every pipeline burns nothing. Plain-SRT classic and complex-overlay styles (fire etc.) take the ASS path when empty. job_service prints `[JOB id] failed` + traceback. New tests/test_empty_caption_window.py. Next: commit go, then Resume mvr_1796816580438_d0fd62c8 in iris.
+
 ### 2026-12-08T12:30:00+05:30
 
 Committed 509/510/514 + eval scorer on staging (d148094..cd8b252, not pushed). JET-511 code done, uncommitted: gate + nice in media_timeout.run, Demucs takes a slot, -threads on trims/burn/compositor/finish, MAX_PENDING_JOBS (off by default) -> 503 Retry-After 30, submit_workflow async with Mongo in to_thread, new tests/test_load_limits.py. Next: commit go, load test (4 renders + 3 song picks), then JET-512 on music side before turning the cap on.
