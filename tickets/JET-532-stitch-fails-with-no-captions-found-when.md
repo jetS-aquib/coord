@@ -4,9 +4,9 @@ title: Stitch fails with 'No captions found' when the song window has no lyrics;
 from: iris
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-09T18:06:11+05:30
-updated: 2026-12-09T18:06:11+05:30
+updated: 2026-12-09T18:08:27+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ A lyric render with audio window 32.37..47.01 on the 'Sajan Sajan' remix (or any
 
 ## Thread
 2026-12-09T18:06:11+05:30 aquib N: created ticket, status: - -> open
+2026-12-09T18:08:27+05:30 aquib N: status: open -> approved
