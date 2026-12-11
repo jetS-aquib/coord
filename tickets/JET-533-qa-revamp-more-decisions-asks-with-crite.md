@@ -1,0 +1,50 @@
+---
+id: JET-533
+title: QA revamp: more Decisions asks with criteria, cross-shot continuity, per-tier cuts and budgets, QA/reshoot cost measured with a charge switch
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-11T17:55:03+05:30
+updated: 2026-12-11T17:55:03+05:30
+decisions: 
+---
+
+## Request
+
+Stricter QA so finished renders stop shipping AI-slop defects: wrong character scale, continuity breaks between shots, background changing mid-shot, head turning 180/360, bad hand/object contact, and the rest of a 65-mode taxonomy from community complaints and benchmarks. Measure QA and reshoot cost; charging stays configurable.
+
+## Understanding
+
+Phases 0,1,2,4,5,6 of the approved plan (~/.claude/plans/the-quality-checks-that-vast-emerson.md). Assumptions: (a) Decisions stays the default reader; flash prompt is rendered from the same registry. (b) QA checks stay charged by default (chargeQaChecks=true) and reshoots stay free (existing freeReshoots=true) — both live billing settings, frozen per render. (c) Reshoot budget/attempts/takes per tier move into billing settings with today's values as defaults, so nothing changes until someone publishes new values. (d) Cross-shot check only compares adjacent clips in the same location; intended location/wardrobe changes are skipped. (e) Continuity fails reshoot the later clip; when budget is spent the clip is kept (a jump beats a hole). (f) New asks/cuts ship behind flags and are tuned against a hand-labelled set before default-on. (g) Pixel checks (freeze, motion, faces, head yaw) are a separate request to video-processing-backend.
+
+## Plan
+
+1. docs/strategic-audit/17-qa-hallucination-taxonomy.md: 65 failure modes -> detector, severity, preventable.
+2. scripts/rnd/qaEval.ts: old vs new question set on recent clips, CSV for labelling, per-kind precision/recall; QaVerdict collection (one row per check, TTL 90d).
+3. qaRegistryV1: kinds become data {ask, criteria, severity, cut per tier}; asksOfV1/DECISION_CRITERIA_V1/flash prompt read from it; fill 5 missing criteria.
+4. New clip asks: headTwisted always, backgroundChanges, objectsAppear, gripWrong, structureWarps, faceBroken, unrequestedCut; stills gain faceBroken + scale anchor. 8 frames + first/last; location plate shown to clip QA. Behind render-qa-v2.
+5. continuityV1.checkNeighboursV1: adjacent same-scene pairs, one Decisions call, samePeople/Wardrobe/Place/scale/lighting; reshoot later clip via positiveCorrectionV1. Step render.continuity. Behind render-continuity.
+6. Severity drives action (severe reshoot/drop, major reshoot-if-budget, minor record). qa.tiers.{demo,standard,hero} budgets in settingsSchemaV1, frozen at reserve. Persist qaSummary on the plan.
+7. GenerationLog metadata clipIndex/attempt/reason; chargeQaChecks in settings + renderChargeV1 (qaCredits, no double multiplier); settle writes qaCostUsd/reshootCostUsd/reshootsByReason; admin render detail + /costs groupBy=reason; renderCostV1 qa line.
+8. Preventive shot-prompt clauses behind render-shot-craft.
+9. Tests + decision record.
+
+## Reason
+
+Today clip QA sees 6 mid-clip frames only, never compares neighbouring clips, asks head-twist only on spin shots, never asks background change / objects appearing / grip / warping, 5 asks have no Decisions criteria, one global 0.5 cut, hero lost its two-read agreement, and reshoot cost can't be joined to a clip or reason.
+
+## Related files
+
+src/services/render/{qaRegistryV1,clipQaV1,clipCheckV1,frameGateV1,continuityV1,renderOrchestratorV1,renderCostV1}.ts, src/modules/billing/{billingConfigV1,chargingV1,seedBillingV1,costsV1}.ts, src/config/{flags,videoModelsV1}.ts, src/models/{QaVerdict,RenderPlanV1}.ts, src/routes/admin.ts, scripts/rnd/qaEval.ts, docs/strategic-audit/17-*.md
+
+## Acceptance criteria
+
+Labelled eval: new set catches >= old per kind, false reshoots on clean clips <= 10%. Flag-on render of the same song visibly fewer of the five reported defects. Render detail shows QA and reshoot cost by reason. chargeQaChecks and tier budgets change the next render without a deploy.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-11T17:55:03+05:30 aquib N: created ticket, status: - -> open
