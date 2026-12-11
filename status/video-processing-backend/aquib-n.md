@@ -28,35 +28,3 @@ Session ended. Touched: app/processors/lyrics/gemini_transcriber.py, tests/test_
 
 Measured a full 2:15 render on the emulator against local backends (M5): total 396s, stitch 72s = segments 24s x2 in parallel (download+trim 13-14s, encode 6s) + concat 44.6s (ass_generation 9.4s + spark burn 32.1s with 353,002 ASS events). Song pick = Demucs 31s at ~4.5 cores (Gemini 64s is network). Filed JET-509 (config hardening + trim label), JET-510 (caption event count), JET-511 (heavy-work gate + 503 cap), JET-512 (music retries 503 on submit), JET-513 (fold trims into segment encode); measurement noted on JET-443. Suggested order: 509, 510, 443, 511+512, 513. No code changed. Next: dev approves, then start JET-509.
 
-### 2026-12-07T13:18:17+05:30
-
-Session ended while on JET-362. Touched: i-was-doing-some-cozy-firefly.md. Nothing committed. (written automatically — no one said what is next)
-
-### 2026-12-04T16:58:17+05:30
-
-Session ended while on JET-362. Touched: README.md. Nothing committed. (written automatically — no one said what is next)
-
-### 2026-12-04T16:47:29+05:30
-
-Session ended while on JET-362. Touched: README.md. Nothing committed. (written automatically — no one said what is next)
-
-### 2026-11-26T18:30:00+05:30
-
-JET-473: cause was the transcript pieces coming back in Bengali script, so the (good, Devanagari) sheet failed the 50% match veto and the Bengali transcript shipped. Fixed in gemini_transcriber.py (Indic scripts read as Devanagari for matching, other-script transcript cannot veto, language from main script, prompt), TRANSCRIPT_VERSION 11 / READ_VERSION 13. Uncommitted. Next: dev fills Test steps + coord review, commit, deploy; check a real Bengali song when one turns up.
-
-### 2026-11-25T16:00:00+05:30
-
-JET-442/443 built from JET-441's staging numbers (4 songs at once: 16-17 min each, 15 failed downloads; thread starvation on one global lock). Re-asks join in-flight work, per-song lock, Demucs/Whisper gates, own download executor, whole-mix read before Demucs, cache volumes (D-105). Demucs in-process on all vCPUs, preloaded (D-106). Pieces-from-mix measured and rejected (Lutt Putt 0.72 -> 0.57). Fixed lyric_eval.py for JET-329. Next: commit, deploy, upload 3-4 songs at once, run read_perf_report; if Demucs is still the pain, an ONNX vocals model is the next request.
-
-### 2026-11-25T15:34:11+05:30
-
-Session ended while on JET-362. Touched: app/processors/lyrics/separator.py. Nothing committed. (written automatically — no one said what is next)
-
-### 2026-11-25T12:58:27+05:30
-
-Session ended while on JET-362. Touched: lets-do-an-optimisation-woolly-hanrahan.md, staging-logs-only.md, MEMORY.md, app/processors/lyrics/lyric_extractor.py, scripts/read_perf_report.py, tests/test_read_perf.py. Nothing committed. (written automatically — no one said what is next)
-
-### 2026-11-25T00:00:00+05:30
-
-Song-read latency (8-9 min on staging). Planned the optimisation, then, at the dev's direction, built logs only (JET-441, uncommitted, 734 tests pass): [READ-PERF] per read, [GEMINI-CALL], [DEMUCS], [LOCK], [BOOT-CONFIG], scripts/read_perf_report.py. Filed JET-442 (per-song lock, whole-mix at t=0, volumes, stem cache), JET-443 (Demucs off the read path or an ONNX vocals model, eval-gated on JET-270), JET-444 (Whisper fallback). Staging is 4 vCPU / 16 GB, not 2/4. Next: commit, deploy, upload 3-5 songs, run the report; the numbers decide the order of 442-444.
-

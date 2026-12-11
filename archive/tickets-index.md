@@ -18,3 +18,7 @@
 | JET-209 | Tell the server the song exists as soon as it has uploaded, so transcription can start | video-processing-backend | music-jetkreate-mobile | 2026-10-27 | — |
 | JET-210 | The seam rule is applied across scene changes too, which is where it enforces the jump cut it exists to prevent | video-processing-backend | music-jetkreate-backend | 2026-10-27 | D-029 |
 | JET-211 | Return the transcript text, so the lyrics we already paid to make can be kept and used | music-jetkreate-backend | video-processing-backend | 2026-10-27 | D-030 |
+| JET-263 | Hindi captions spell English words letter by letter: सीन comes out as 'sin', वॉक as 'vaॉk' | music-jetkreate-backend | video-processing-backend | 2026-11-09 | — |
+| JET-279 | Five people rendering at once fail each other: no limit across renders, and no timeout on any planning or video call | music-jetkreate-backend | music-jetkreate-backend | 2026-11-10 | D-078 |
+| JET-280 | One busy job lane: a running transcription stalls every stitch, and segments that look parallel run one at a time | music-jetkreate-backend | video-processing-backend | 2026-11-10 | D-079 |
+| JET-281 | A restart resumes every unfinished render with no owner, so two instances render the same clips and pay for them twice | music-jetkreate-backend | music-jetkreate-backend | 2026-11-10 | — |
