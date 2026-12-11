@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-11T11:56:43+05:30
+
+Session ended while on JET-531. 2 commits. (written automatically — no one said what is next)
+
 ### 2026-12-09 18:30
 Failed renders split from blocked in render-phase (D-131): "Your shots are safe" / "Filming stopped", honest footer. JET-531 all 9 items done, in review. JET-532 filed to video-processing-backend (empty lyrics window crashes the stitch). Next: user verifies JET-531 and approves JET-530/532; nothing committed.
 
