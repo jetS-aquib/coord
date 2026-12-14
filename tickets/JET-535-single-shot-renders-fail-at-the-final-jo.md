@@ -4,9 +4,9 @@ title: Single-shot renders fail at the final join (422: stitch needs >=2 clips) 
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-14T13:02:27+05:30
-updated: 2026-12-14T13:03:58+05:30
+updated: 2026-12-14T13:11:15+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ A 7s Hook (one shot) render finishes with a playable final video that has the so
 2026-12-14T13:02:27+05:30 aquib N: created ticket, status: - -> open
 2026-12-14T13:03:58+05:30 aquib N: status: open -> approved
 2026-12-14T13:11:11+05:30 aquib N: RCA: stitchMasterV1 (renderOrchestratorV1.ts) tries editV2, which throws 'only N pieces' for a single segment. segmentClipsV1 gives 1 segment, so the segment path is skipped. That leaves stitchDirectV1, which sends 1 clip to clip-stitching-with-lyrics, and video-processing refuses it: min_length=2 in app/schemas/jobs.py:155, and its pipeline also assumes 2+ (stitch_pipeline.py:327, ffmpeg_engine.py:370). Nothing on the music side guards the count. The music side cannot fix it cleanly: duplicating or splitting the clip means crossfade artefacts or a fragile hard-cut hack. FIX: video-processing accepts one clip (filed as JET-537, strictly backward compatible). The music call needs no change: once JET-537 is live, the same one-clip request succeeds. DONE HERE: planFailureV1 marks a 400/413/422 join refusal (all shots filmed) as retryable:false with its own message, cause still 'error', so the mobile enum and shape are unchanged. Re-cuts and reels of a one-shot video still fail ('only N pieces'): they need 2+ segments for segment-concat, which is out of scope. Waiting on JET-537 before the test steps can pass.
+2026-12-14T13:11:15+05:30 aquib N: status: approved -> in_progress

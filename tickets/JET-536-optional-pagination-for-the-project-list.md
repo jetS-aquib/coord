@@ -4,9 +4,9 @@ title: Optional pagination for the project list (GET /api/music-videos), fully b
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-14T13:02:46+05:30
-updated: 2026-12-14T13:10:41+05:30
+updated: 2026-12-14T13:11:16+05:30
 decisions: D-132
 ---
 
@@ -46,3 +46,5 @@ GET /api/music-videos with no params returns exactly what it returns today. With
 2026-12-14T13:02:46+05:30 aquib N: created ticket, status: - -> open
 2026-12-14T13:04:00+05:30 aquib N: status: open -> approved
 2026-12-14T13:10:41+05:30 aquib N: linked decision D-132 (List paging: plain array always, next cursor in X-Next-Cursor, keyset on updatedAt+id)
+2026-12-14T13:11:15+05:30 aquib N: status: approved -> in_progress
+2026-12-14T13:11:16+05:30 aquib N: status: in_progress -> review — Optional ?limit/?cursor. No params gives the old query and the old response (mobile sends ?userId only). Body is always a plain array; next cursor in X-Next-Cursor (CORS-exposed). D-132. Contract updated. Iris: its music-studio proxy must forward the X-Next-Cursor header to the browser, or read it server-side.
