@@ -17,6 +17,12 @@ truth — and their shapes remain undocumented.
   render's song window), absent until one finishes. Show this on a card, not
   `totalSongDuration` — that is the whole song (a Hook render of a 5:15 song is ~30s)
   and is stale on some older projects.
+  **Optional paging (JET-536, D-132).** With no `limit` and no `cursor` the response
+  is exactly as above: every project, newest-updated first. Pass `?limit=1..50` (and
+  `?cursor=` to continue) to get one page. The body is still a plain array. The
+  next page's cursor is the `X-Next-Cursor` response header, absent on the last page.
+  Treat it as opaque. A bad `limit` or `cursor` is a 400. A project updated during a
+  walk moves to page one, so that walk skips it; it never appears twice.
 - `GET /api/music-videos/:id`
 - `POST /api/music-videos`
   `status` and `finalVideoUrl` are the server's (JET-315). `status` in the body is
@@ -680,6 +686,11 @@ All new fields are optional; nothing existing changed shape.
   until they land. A failed start leaves the project `draft` with `startError:
   { code, message, details, at }`; a credit or limit refusal keeps its own `code` and fields
   in `details` (api-billing.md, JET-425). Limit refusals are the same as `/:id/render`. JET-391.
+- JET-535: when every shot was filmed but video-processing refused the join request
+  (400/413/422), `failure` is `{ cause: 'error', retryable: false }` with its own message.
+  Same shape, no new cause value. A one-shot render (e.g. a short Hook) fails this way
+  until video-processing accepts a single clip (JET-537), and then it finishes normally.
+  No client change is needed for either.
 - Render poll (`GET render/:jobId`, `GET /:id/render`) — `failure: { cause:
   refused|timeout|no_video|quota|provider_credit|error, refusalCause?, clipsAffected,
   retryable, message } | null`, set on failed/blocked. Limit refusals (429/503 on

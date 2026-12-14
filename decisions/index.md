@@ -133,3 +133,4 @@
 | D-129 | Onboarded iris to coordination | 2026-12-09 | active | iris |  |
 | D-130 | Music module inside iris follows the iris design language | 2026-12-09 | active | iris |  |
 | D-131 | Music render lifecycle is one typed function in iris (render-phase) | 2026-12-09 | active | iris | JET-529 |
+| D-132 | List paging: plain array always, next cursor in X-Next-Cursor, keyset on updatedAt+id | 2026-12-14 | active | music-jetkreate-backend iris | JET-536 |

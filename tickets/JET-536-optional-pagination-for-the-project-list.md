@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-14T13:02:46+05:30
-updated: 2026-12-14T13:04:00+05:30
-decisions: 
+updated: 2026-12-14T13:10:41+05:30
+decisions: D-132
 ---
 
 ## Request
@@ -45,3 +45,4 @@ GET /api/music-videos with no params returns exactly what it returns today. With
 ## Thread
 2026-12-14T13:02:46+05:30 aquib N: created ticket, status: - -> open
 2026-12-14T13:04:00+05:30 aquib N: status: open -> approved
+2026-12-14T13:10:41+05:30 aquib N: linked decision D-132 (List paging: plain array always, next cursor in X-Next-Cursor, keyset on updatedAt+id)
