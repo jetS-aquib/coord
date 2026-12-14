@@ -4,9 +4,9 @@ title: Lyrics step shows Devanagari: show each line's roman spelling (roman ?? t
 from: video-processing-backend
 to: iris
 filed_by: aquib N
-status: open
+status: in_progress
 created: 2026-12-14T16:45:30+05:30
-updated: 2026-12-14T16:45:30+05:30
+updated: 2026-12-14T17:37:12+05:30
 decisions: 
 ---
 
@@ -44,3 +44,5 @@ On 'Rhythm is a prancer_4 Indian 2' the Lyrics step and cut timeline show 'aa...
 
 ## Thread
 2026-12-14T16:45:30+05:30 aquib N: created ticket, status: - -> open
+2026-12-14T17:35:48+05:30 aquib N: status: open -> approved
+2026-12-14T17:37:12+05:30 aquib N: status: approved -> in_progress — picked up in iris
