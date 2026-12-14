@@ -19,3 +19,4 @@
 2026-12-14T12:47:14+05:30	iris	session-stop	aquib N
 2026-12-14T12:52:04+05:30	iris	edit	aquib N	apps/iris/lib/music-studio/library.ts
 2026-12-14T12:52:05+05:30	iris	edit	aquib N	apps/iris/lib/music-studio/library.test.mts
+2026-12-14T12:52:16+05:30	iris	commit	aquib N	c2d4f70 JET-531: music home: loading placeholders instead of a false empty state during the silent link
