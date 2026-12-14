@@ -109,3 +109,5 @@
 2026-12-14T16:59:48+05:30	iris	session-start	aquib N
 2026-12-14T17:03:50+05:30	iris	commit	aquib N	a1f13f5 JET-531: music song read waits for the song's length + 5 min, survives brief network errors, and stops its animation with a clear message when it gives up
 2026-12-14T17:04:45+05:30	iris	session-stop	aquib N
+2026-12-14T17:06:06+05:30	iris	edit	aquib N	apps/iris/components/music-studio/fix-shots.tsx
+2026-12-14T17:08:53+05:30	iris	session-stop	aquib N
