@@ -11,6 +11,7 @@ aquib N changed iris and music-jetkreate-backend in the same sitting.
   - JET-531: music song read waits for the song's length + 5 min, survives brief network errors, and stops its animation with a clear message when it gives up
   - JET-531: music blocked renders open a fix screen (why each shot failed, suggested wording, re-film only those or cut without them) wired through the proxy; failed tiles open their reason; quality check rests when nothing is filming and shows every re-shot shot that fits; re-shooting stamp no longer collides with the spinner; "I'll direct myself" never waits on or overwrites the person's picks; header named Music-video
   - JET-538: lyrics show each line's roman spelling (roman || text) on the Lyrics step, edit boxes and cut timeline, as mobile; an edited line drops its stale roman
+  - JET-531: music-video uses the side pane like Director (new, your videos, drafts, in progress with status, recent, credits); in-page brand bar removed, steps bar only while creating
   - JET-531: music-studio proxy: compare Origin to the request's own origin
   - JET-531: music home: loading placeholders instead of a false empty state during the silent link
   - JET-531: music home: library filters, uniform tiles, show more, real video length
@@ -23,6 +24,9 @@ aquib N changed iris and music-jetkreate-backend in the same sitting.
 **music-jetkreate-backend** — iris-is-platform-wallet.md, now-we-have-integrated-iridescent-kay.md, src/modules/musicVideo/musicVideo.controller.ts, src/index.ts, src/modules/musicVideo/listPaging.test.ts, src/services/render/renderOrchestratorV1.ts, src/services/render/planFailureV1.test.ts, api-music-videos.md
 
 _Written automatically from the activity log._
+
+Why they moved together is not recorded here. If you know, write it under this line —
+that sentence is the whole point, and the rest is only there so you recognise the change.
 
 Why they moved together is not recorded here. If you know, write it under this line —
 that sentence is the whole point, and the rest is only there so you recognise the change.
