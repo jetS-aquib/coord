@@ -4,9 +4,9 @@ title: Single-shot renders fail at the final join (422: stitch needs >=2 clips) 
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-14T13:02:27+05:30
-updated: 2026-12-14T13:02:27+05:30
+updated: 2026-12-14T13:03:58+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ A 7s Hook (one shot) render finishes with a playable final video that has the so
 
 ## Thread
 2026-12-14T13:02:27+05:30 aquib N: created ticket, status: - -> open
+2026-12-14T13:03:58+05:30 aquib N: status: open -> approved
