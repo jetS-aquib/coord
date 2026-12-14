@@ -95,3 +95,4 @@
 2026-12-14T16:17:21+05:30	iris	commit	aquib N	da014aa JET-531: music create flow (playback bar, named steps, production card, clean titles) + library paging via X-Next-Cursor (JET-536)
 2026-12-14T16:17:28+05:30	iris	commit	aquib N	b8e84bc JET-531: music song step: title and shape while the song is read (like mobile)
 2026-12-14T16:17:36+05:30	iris	commit	aquib N	105549b JET-531: music render screens: shot timeline on call sheet and finished video, call-sheet progress rail and honest cost line, filming start time
+2026-12-14T16:17:43+05:30	iris	commit	aquib N	d74ee49 JET-531: music quality checks made visible (script supervisor card, tile scans and stamps, take bars, wrap badge) and an edit bay for the cut stage
