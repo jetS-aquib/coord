@@ -71,6 +71,16 @@ contracts/video-transcription.md for what Gemini changes and what it does not.
   window are dropped and a line across an edge is cut at it. `lyricLines`
   keep the song read's times. Send them unchanged; they are applied before the shift.
 
+## One clip
+
+`clips` takes 1 to `MAX_CLIPS` entries on `clip-stitching`, `clip-stitching-with-audio`
+and `clip-stitching-with-lyrics`, on v1 and v2 (JET-537). A single clip renders
+the way a multi-clip stitch does: the same frame, trims, master audio, window,
+captions and finish. It has no transitions. If the audio is longer than the
+clip, the last frame is held. Zero clips is still a 422. `segment-stitch` and
+`segment-concat` still need at least 2. Requests with 2 or more clips are
+rendered exactly as before.
+
 ## Per-clip in and out points
 
 Each entry of `clips` is `{ "url": ..., "order": ... }` and may also carry

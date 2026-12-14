@@ -4,9 +4,9 @@ title: Accept a single clip on the three single-call stitch endpoints (strictly 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-14T13:10:30+05:30
-updated: 2026-12-14T13:10:44+05:30
+updated: 2026-12-14T13:13:36+05:30
 decisions: 
 ---
 
@@ -39,8 +39,15 @@ A one-clip clip-stitching-with-lyrics request returns a playable video with the 
 
 ## Test steps
 
-—
+1. Restart the video service. In the music app (or iris), start a render whose song window yields one shot, e.g. a 7s Hook. It should reach 100% instead of failing at 96%.
+2. Play the output. You should see the one shot framed as usual, with the song's audio for the chosen window and the lyrics burnt in. If the window is longer than the shot, the last frame holds.
+3. Send `POST /api/v1/clip-stitching-with-lyrics` with `"clips": []`. It should return 422, as before.
+4. Send `POST /api/v1/segment-stitch` with one clip. It should return 422, as before.
+5. Re-run any normal multi-clip render. It should look the same as before, with crossfades between shots.
+6. Run `pytest tests/test_single_clip.py`. All 6 tests should pass.
 
 ## Thread
 2026-12-14T13:10:30+05:30 aquib N: created ticket, status: - -> open
 2026-12-14T13:10:44+05:30 aquib N: status: open -> approved
+2026-12-14T13:13:26+05:30 aquib N: status: approved -> in_progress
+2026-12-14T13:13:36+05:30 aquib N: status: in_progress -> review — One clip: schema min 1 on BaseJobRequest only (SegmentStitch keeps 2), pipeline skips similarity/transition when there is one clip, engine needs no transition plan when there is one clip. The 2+ path is untouched (transitions still load, same filter graph). Contract video-stitching.md has a 'One clip' section. 774 tests pass. Uncommitted.
