@@ -130,3 +130,4 @@
 2026-12-14T17:41:23+05:30	iris	context	aquib N	together-iris-music-jetkreate-backend-2026-12-14
 2026-12-14T17:44:08+05:30	iris	session-stop	aquib N
 2026-12-14T17:44:08+05:30	iris	context	aquib N	together-iris-music-jetkreate-backend-2026-12-14
+2026-12-14T17:46:09+05:30	iris	commit	aquib N	a54c54e JET-531: music blocked renders open a fix screen (why each shot failed, suggested wording, re-film only those or cut without them) wired through the proxy; failed tiles open their reason; quality check rests when nothing is filming and shows every re-shot shot that fits; re-shooting stamp no longer collides with the spinner; "I'll direct myself" never waits on or overwrites the person's picks; header named Music-video
