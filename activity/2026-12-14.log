@@ -149,3 +149,4 @@
 2026-12-14T18:09:21+05:30	iris	session-stop	aquib N
 2026-12-14T18:16:06+05:30	iris	session-stop	aquib N
 2026-12-14T18:20:37+05:30	iris	commit	aquib N	5d082f5 JET-531: music keeps one draft (replacing asks first), drops it once the server owns the video or after a week untouched; create steps live in the URL and a reload reopens them only for a recent draft; style row leads with the chosen look; "Below:" hint no longer carries over
+2026-12-14T18:21:33+05:30	iris	session-stop	aquib N
