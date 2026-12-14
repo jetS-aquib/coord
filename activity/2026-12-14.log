@@ -143,3 +143,4 @@
 2026-12-14T17:55:39+05:30	iris	edit	aquib N	apps/iris/components/music-studio/music-studio.tsx
 2026-12-14T17:55:40+05:30	iris	edit	aquib N	apps/iris/components/music-studio/music-studio.tsx
 2026-12-14T17:57:09+05:30	iris	session-stop	aquib N
+2026-12-14T18:00:04+05:30	iris	commit	aquib N	ec7f75e JET-531: music pick-a-track redesigned: one clickable drop zone (permission box nudges instead of disabling), looks moved into the side column; Browse songs card removed
