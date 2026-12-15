@@ -48,3 +48,4 @@ Dropping a face photo shows 'Face · man' (or woman) within ~3 s without the per
 ## Thread
 2026-12-15T18:26:52+05:30 aquib N: created ticket, status: - -> open
 2026-12-15T18:27:14+05:30 aquib N: status: open -> approved
+2026-12-15T18:29:50+05:30 aquib N: iris built (uncommitted): tray is a row of 96px thumbnails + small Add tile, drop anywhere on the section; each upload calls POST elements/read and shows '<Role> · <name>' (role is a tap-to-change select; 'Face?' when unsure, 'What is this?' when null; changing it re-reads with that role). Worn-by only with 2+ faces. POST /api/elements sends read name+description. A render is refused client-side while any photo has no role. Not yet verified against a live read.
