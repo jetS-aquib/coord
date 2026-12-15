@@ -82,3 +82,28 @@ src/services/render/renderOrchestratorV1.ts, src/services/render/renderStageV1.t
 ## Thread
 2026-12-15T12:27:07+05:30 aquib N: created ticket, status: - -> open
 2026-12-15T12:27:23+05:30 aquib N: status: open -> approved
+2026-12-15T12:31:09+05:30 aquib N: PHASE 0 RCA (read-only, no code changed). VERDICT: NO-GO for now — the mechanism is confirmed in code, but the trigger for this render is NOT confirmed, and the request says stop in that case.
+
+CAUSE
+- Mechanism CONFIRMED (code): moveStatusV1 (renderOrchestratorV1.ts:5516) is a $set filtered only by lease + not paused/cancelled, so the last write wins. setPhase('anchoring') (2870) and the memoised setPhase('rendering') (3458) can both be in flight inside the Promise.all at 2713. If anchoring lands or resolves last, the stored status stays anchoring and the stored stage stays drawing_frames. Nothing else writes status/stage until 'checking' (3473, once every shot is in) or verifying. That matches 21/34 shots done showing Frames 35/35.
+- When both writes can happen: only when some stills are already drawn and renderAnchorsV1 still has work to do. anchorReadinessV1 releases drawn stills at once. Two ways this happens: (a) resume / restart / lease takeover with some stills drawn; (b) every opening still drawn but closing stills still owed under shotPins/motionPins (owesClose, 2868). On a fresh run it is safe: the anchoring write is awaited before any still settles.
+- Ordering: anchoring is sent first, and rendering is sent at least one findOne round trip later (stoppedSince). So anchoring landing last needs an out-of-order Mongo completion. That is possible (pool, write-conflict retry under load: three renders at once) but uncommon. This is why I won't call it confirmed without the data.
+- NOT CONFIRMED for mv_1797314557492_pbweny: it is not in local Mongo (I checked every local DB), and I have no access to the DB/logs of the backend iris was using.
+- How to confirm: on that DB, db.renderplanv1.findOne({musicVideoId:'mv_1797314557492_pbweny'},{status:1,stage:1,'timings.resumed':1,'timings.phases':1,'anchors.status':1,'clips.status':1,'clips.closeAnchor.imageUrl':1}). Plus the server log for its jobId: 'is leased by', 'lease lost', 'timing:'. CONFIRMED if status=anchoring while clips are done/generating AND (timings.resumed=true OR closing stills were owed).
+- Side finding (not verified, not in scope): in case (b), a shot's lane waits only for its OPENING still (shotPins skips stillReady(index+1)), so a shot can start before its own closing still is drawn.
+
+CONSUMER AUDIT (reporting rendering/filming instead of anchoring/drawing_frames)
+- iris render-phase.ts: renderStep checks stage first, so filming gives step 3 (Film). PAUSABLE has both anchoring and rendering, so the Pause button is unchanged. The home card label (renderStatusLabel) reads renderStatus: Drawing frames becomes Filming. Display only.
+- mobile generation.ts: canPause has both, so unchanged. The ~1557 status line: 'rendering' already narrates key frames still being drawn (JET-296/297), so it was built for this overlap. Home index.tsx ~314: FRAMES becomes FILMING n/m. Display only, and old builds behave the same way.
+- music-jetkreate-web, music-jetkreate-frontend: no reference to anchoring/drawing_frames/previewing.
+- Server: PAUSABLE/WORKER/STUCK_STATUSES all list both statuses. No route compares status to 'rendering' vs 'anchoring'. Gates are unaffected.
+- No field, enum value or shape change is needed. NO client change is needed.
+
+TWO CORRECTIONS TO THE PLANNED FIX (for whenever Phase 1 goes)
+1. Fix 2 must NOT rewrite 'previewing'. A preview run never films, and previewing is not pausable while rendering is. On a re-preview of a render with done clips, iris/mobile would show Pause, and the server would reject the pause. So rewrite only 'anchoring', and only while a clip is generating, regenerating, done or refused.
+2. The project list must correct renderStatus as well as progress.stage. iris's home card label reads renderStatus (latestRenderStatesV1 ~713).
+Also: setPhase must skip markPhaseV1 on a backwards move, so timings stay right.
+
+Step 2 (failing race test) is not written: it needs moveStatusV1 exported plus a Mongo test DB, which is a production change. I'll write it first thing in Phase 1.
+
+NEXT: send me the plan doc/log lines above (or tell me to treat the code mechanism as enough), and I'll proceed with Phase 1 including the two corrections.
