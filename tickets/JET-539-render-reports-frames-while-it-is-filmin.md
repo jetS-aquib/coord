@@ -4,9 +4,9 @@ title: Render reports Frames while it is filming: phase write race; fix server-s
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-15T12:27:07+05:30
-updated: 2026-12-15T12:27:07+05:30
+updated: 2026-12-15T12:27:23+05:30
 decisions: 
 ---
 
@@ -81,3 +81,4 @@ src/services/render/renderOrchestratorV1.ts, src/services/render/renderStageV1.t
 
 ## Thread
 2026-12-15T12:27:07+05:30 aquib N: created ticket, status: - -> open
+2026-12-15T12:27:23+05:30 aquib N: status: open -> approved
