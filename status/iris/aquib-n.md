@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** music-video in iris: silent account link (JET-529), music credits, iris design language (D-130)
+- **Current task:** JET-544 Director v2 batch 2: live render over SSE, newest shot leads, notify on finish
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-09T18:30:00+05:30
+- **Last updated:** 2026-12-15T17:30:00+05:30
 
 ## Handoff notes
+
+### 2026-12-15T17:30:00+05:30
+
+JET-544 batch 2 built, uncommitted, waiting on a manual test: SSE follow in music-studio.tsx, events path allowlisted in protocol.ts, just-in tile reveal, notify-on-finish button. Next JET-544 parts wait on JET-541/542/543/533.
 
 ### 2026-12-14T17:57:09+05:30
 
