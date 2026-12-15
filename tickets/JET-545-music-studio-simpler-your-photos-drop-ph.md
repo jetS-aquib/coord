@@ -4,9 +4,9 @@ title: Music studio: simpler 'Your photos' — drop photos, the backend says wha
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-15T18:26:52+05:30
-updated: 2026-12-15T18:26:52+05:30
+updated: 2026-12-15T18:27:14+05:30
 decisions: 
 ---
 
@@ -47,3 +47,4 @@ Dropping a face photo shows 'Face · man' (or woman) within ~3 s without the per
 
 ## Thread
 2026-12-15T18:26:52+05:30 aquib N: created ticket, status: - -> open
+2026-12-15T18:27:14+05:30 aquib N: status: open -> approved
