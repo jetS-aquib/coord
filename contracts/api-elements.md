@@ -17,6 +17,11 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
 - `PUT /api/elements/:id`
 - `DELETE /api/elements/:id`
 
+- JET-542: `POST /api/elements` takes optional `role: face|wardrobe|place`, `consent: true`
+  (required for `face`; stored as `{ by, at }` by the server, never writable by a client)
+  and `source: 'upload'`. Upload the image first with `GET /api/ai/gcs-presign`. Elements
+  without these fields behave as before.
+
 ## Notes
 
 Request and response shapes are not documented yet. All paths mount under `/api`

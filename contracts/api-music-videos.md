@@ -719,6 +719,23 @@ All new fields are optional; nothing existing changed shape.
 - `GET /directors` with a read song — each card has `why` (70 chars at most).
   JET-395.
 
+- Director v2, all additive (D-135). JET-541: render poll and `GET …/call-sheet` add
+  `motif` ('' on older plans); a section where someone changes outfit carries a note
+  "<name> changes into …" in its existing `notes[]`. JET-542: `POST /:id/render` and
+  `POST /create-and-render` take optional `references: [{ elementId, role:
+  face|wardrobe|place, castTag?: '@imageN', forElementId? }]` (max 4 per role); absent =
+  the project's saved `references`, then none (identical render). 400 for an element
+  that is not yours, a face without consent, or over the cap; 403 `references_off` when
+  not offered. A refused render with an uploaded face keeps `refusalCause: real-person`
+  with a kinder `message`. JET-543 (404 while not offered): `GET
+  render/:jobId/treatment` → `{ treatment: { logline, motif, language, sections: [{ index,
+  label, beat, place, timeOfDay }], editable } }`; `PATCH render/:jobId/treatment {
+  logline?, motif?, sections?: [{ index, beat?, place?, timeOfDay? }] }` → `{ edit }`, a
+  dry run in the same shape as `POST …/edits` (plus `kind: 'treatment'`, `sections`),
+  applied/undone with `edits/:editId/apply|undo`; only shots in changed sections are
+  re-planned; before filming only (409 after). `GET|POST render/:jobId/director/messages
+  { text }` → `{ reply, edit | null, notDone, messages }`; history keeps the newest 40.
+
 ## Notes
 
 Request and response shapes are not documented yet. All paths mount under `/api`
