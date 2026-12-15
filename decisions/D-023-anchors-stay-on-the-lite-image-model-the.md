@@ -2,8 +2,8 @@
 id: D-023
 title: Anchors stay on the lite image model; the tier is a known ceiling on continuity
 date: 2026-10-26
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-136
 repos: music-jetkreate-backend
 tickets: JET-203
 ---

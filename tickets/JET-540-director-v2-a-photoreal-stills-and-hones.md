@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-15T13:21:00+05:30
-updated: 2026-12-15T13:26:46+05:30
-decisions: D-134
+updated: 2026-12-15T13:37:46+05:30
+decisions: D-134, D-136
 ---
 
 ## Request
@@ -49,3 +49,5 @@ Same 3 songs (Hindi romance, Bhojpuri, English with US locale) on old commit vs 
 2026-12-15T13:21:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-15T13:22:00+05:30 aquib N: linked decision D-134 (Feature flags only gate user-facing availability; quality and prompt fixes ship directly)
 2026-12-15T13:26:46+05:30 aquib N: status: open -> approved
+2026-12-15T13:37:46+05:30 aquib N: linked decision D-136 (Standard and hero stills draw on Nano Banana 2; demo stays on lite)
+2026-12-15T13:38:37+05:30 aquib N: Built in the tree (uncommitted). Files: thumbnails.ts, videoService.ts, renderPromptsV1.ts, renderOrchestratorV1.ts, songContextV1.ts, directorsV1.ts, aiModels.ts, catalogSeedV1.ts, renderCostV1.ts, RenderPlanV1.ts (+ tests). D-136 supersedes D-023. Wire: only optional cast fields identity/photoUrl; no iris or mobile change needed. Steps 7 (Omni re-probe) and the 3-song comparison wait on an OK to spend.

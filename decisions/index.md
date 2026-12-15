@@ -24,7 +24,7 @@
 | D-020 | Lyric transcription is cached on the audio's bytes, not a transcript id | 2026-10-26 | superseded by D-021 | video-processing-backend music-jetkreate-backend | JET-201 |
 | D-021 | Lyric transcription is cached on the audio's bytes, not a transcript id | 2026-10-26 | active | video-processing-backend music-jetkreate-backend | JET-201 |
 | D-022 | Segments are jobs of their own; the finalise call is the one that settles the attempt | 2026-10-26 | active | video-processing-backend music-jetkreate-backend | JET-202 |
-| D-023 | Anchors stay on the lite image model; the tier is a known ceiling on continuity | 2026-10-26 | active | music-jetkreate-backend | JET-203 |
+| D-023 | Anchors stay on the lite image model; the tier is a known ceiling on continuity | 2026-10-26 | superseded by D-136 | music-jetkreate-backend | JET-203 |
 | D-024 | Seams are measured as each clip lands, and the budget is spent first-come | 2026-10-26 | active | music-jetkreate-backend | JET-200 JET-202 |
 | D-025 | video-processing-backend keeps job state in the platform's Mongo, connecting to it directly | 2026-10-27 | active | video-processing-backend music-jetkreate-backend |  |
 | D-026 | The output frame is chosen per render by the caller, not by a deployment flag | 2026-10-27 | active | video-processing-backend music-jetkreate-mobile music-jetkreate-backend creater-ai-backend | JET-196 |
@@ -137,3 +137,4 @@
 | D-133 | Reported render phase never trails the shots; fixed server-side only | 2026-12-15 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-539 |
 | D-134 | Feature flags only gate user-facing availability; quality and prompt fixes ship directly | 2026-12-15 | active | music-jetkreate-backend iris | JET-540 JET-541 JET-542 JET-543 JET-533 JET-544 |
 | D-135 | Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state | 2026-12-15 | active | music-jetkreate-backend iris | JET-542 JET-543 JET-544 |
+| D-136 | Standard and hero stills draw on Nano Banana 2; demo stays on lite | 2026-12-15 | active | music-jetkreate-backend | JET-540 |
