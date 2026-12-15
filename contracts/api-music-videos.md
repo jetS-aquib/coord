@@ -403,6 +403,10 @@ parser.
 `anchoring` and `rendering` overlap (JET-296): a shot starts as soon as the two key
 frames it is pinned to are drawn and checked, so the status turns `rendering` while
 `anchorsDone < anchorsTotal`. Keep showing key-frame progress until they are equal.
+Guarantee (JET-539): once any clip is `generating`, `regenerating`, `done` or
+`refused`, `status` is never `anchoring` and `stage` is never `drawing_frames`, on the
+state payload, the SSE stream, or the project list (`renderStatus`, `progress.stage`).
+`previewing` is unaffected. No new values: the server only stops reporting an earlier phase.
 
 Clip status is `pending | generating | done | regenerating | failed | refused`, and
 `state` is what to actually put on a tile: `queued | generating | checking |

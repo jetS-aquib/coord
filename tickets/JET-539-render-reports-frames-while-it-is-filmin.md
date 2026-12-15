@@ -4,10 +4,10 @@ title: Render reports Frames while it is filming: phase write race; fix server-s
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-15T12:27:07+05:30
-updated: 2026-12-15T12:27:23+05:30
-decisions: 
+updated: 2026-12-15T12:43:18+05:30
+decisions: D-133
 ---
 
 ## Request
@@ -77,7 +77,11 @@ src/services/render/renderOrchestratorV1.ts, src/services/render/renderStageV1.t
 
 ## Test steps
 
-—
+1. Automated: `MONGO_TEST_URI=mongodb://localhost:27017 npx vitest run src/services/render/renderPhaseRaceV1 src/services/render/renderStageV1`. All pass (the two race tests fail on the code before this change).
+2. Stuck render, read-time fix: on a local plan, `db.renderplanv1.updateOne({jobId:'<id>'},{$set:{status:'anchoring',stage:'drawing_frames'}})` while at least one clip is `done`. Then GET `/api/v1/music-videos/render/<id>`: `status` is `rendering` and `stage` is `filming`, with `stageCount` = shots done. Open it in iris: the rail shows Film, and the Pause button is still there.
+3. Same plan, project list: GET `/api/music-videos`. The item's `renderStatus` is `rendering`, `progress.stage` is `filming`, and the iris home card says Filming.
+4. Not touched: set `status:'previewing'` on a plan with done clips. The payload still says `previewing` / `drawing_frames`, with no Pause button. A fresh render still shows Frames until its first shot starts, then Film.
+5. Pause, resume and stop on a running render behave as before (iris and an installed mobile build).
 
 ## Thread
 2026-12-15T12:27:07+05:30 aquib N: created ticket, status: - -> open
@@ -108,3 +112,6 @@ Step 2 (failing race test) is not written: it needs moveStatusV1 exported plus a
 
 NEXT: send me the plan doc/log lines above (or tell me to treat the code mechanism as enough), and I'll proceed with Phase 1 including the two corrections.
 2026-12-15T12:39:23+05:30 aquib N: Requester (aquib N): no access to staging DB or logs, so the trigger cannot be confirmed. Proceed with backend-only changes that are safe for installed mobile builds. Scope: (1) a late 'anchoring' write can no longer overwrite a later phase, and the skip does not stop the run; (2) at read time, anchoring with any shot started/done reports status rendering + stage filming on the state payload and the list's renderStatus/progress. 'previewing' is untouched. setStageV1 guard skipped (optional).
+2026-12-15T12:42:55+05:30 aquib N: linked decision D-133 (Reported render phase never trails the shots; fixed server-side only)
+2026-12-15T12:43:18+05:30 aquib N: status: approved -> in_progress
+2026-12-15T12:43:18+05:30 aquib N: status: in_progress -> review — Implemented backend-only (D-133): forward-only anchoring write + read-time status/stage correction. previewing untouched, no new fields/values, no client change. Race test fails on old code, passes now. Uncommitted.
