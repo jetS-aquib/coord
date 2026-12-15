@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** JET-544 Director v2 batch 2: live render over SSE, newest shot leads, notify on finish
+- **Current task:** JET-544 Director v2 batches 3-5 in iris: motif, reference tray + casting board, writers' room + director chat
 - **Status:** waiting on human
 - **Blockers:** —
 - **Last updated:** 2026-12-15T17:30:00+05:30
 
 ## Handoff notes
+
+### 2026-12-15T19:30:00+05:30
+
+Batch 2 committed (2c10ea1). Batches 3-5 iris side built, uncommitted, endpoints checked through the proxy; needs a manual run on a fresh call sheet. Batch 6 blocked on JET-533. Gaps needing backend: three pitches, per-portrait note on recast.
 
 ### 2026-12-15T17:30:00+05:30
 
