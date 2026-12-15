@@ -107,3 +107,4 @@ Also: setPhase must skip markPhaseV1 on a backwards move, so timings stay right.
 Step 2 (failing race test) is not written: it needs moveStatusV1 exported plus a Mongo test DB, which is a production change. I'll write it first thing in Phase 1.
 
 NEXT: send me the plan doc/log lines above (or tell me to treat the code mechanism as enough), and I'll proceed with Phase 1 including the two corrections.
+2026-12-15T12:39:23+05:30 aquib N: Requester (aquib N): no access to staging DB or logs, so the trigger cannot be confirmed. Proceed with backend-only changes that are safe for installed mobile builds. Scope: (1) a late 'anchoring' write can no longer overwrite a later phase, and the skip does not stop the run; (2) at read time, anchoring with any shot started/done reports status rendering + stage filming on the state payload and the list's renderStatus/progress. 'previewing' is untouched. setStageV1 guard skipped (optional).
