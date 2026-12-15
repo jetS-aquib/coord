@@ -4,9 +4,9 @@ title: Director v2 B: director skills - logline, motif, song map, variety by len
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-15T13:21:24+05:30
-updated: 2026-12-15T13:22:00+05:30
+updated: 2026-12-15T17:27:17+05:30
 decisions: D-134
 ---
 
@@ -45,3 +45,4 @@ A 5-min song gets >= 5 places and >= 2 wardrobe looks per lead; the call sheet s
 ## Thread
 2026-12-15T13:21:24+05:30 aquib N: created ticket, status: - -> open
 2026-12-15T13:22:00+05:30 aquib N: linked decision D-134 (Feature flags only gate user-facing availability; quality and prompt fixes ship directly)
+2026-12-15T17:27:17+05:30 aquib N: status: open -> approved
