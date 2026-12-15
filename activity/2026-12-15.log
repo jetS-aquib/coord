@@ -54,3 +54,4 @@
 2026-12-15T17:22:48+05:30	iris	session-stop	aquib N
 2026-12-15T17:24:21+05:30	iris	session-stop	aquib N
 2026-12-15T17:25:56+05:30	iris	commit	aquib N	2c10ea1 JET-544: music render follows the live event stream (uncompressed; a quiet stream re-checks, a failed one falls back to polling, status checks retry 3 times), newest finished shot leads with a reveal, optional notify when filming ends
+2026-12-15T17:26:07+05:30	iris	session-stop	aquib N
