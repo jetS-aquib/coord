@@ -47,3 +47,4 @@ Contract published; endpoint returns all six signals for a 8s 1080p clip in < 3s
 
 ## Thread
 2026-12-11T17:55:18+05:30 aquib N: created ticket, status: - -> open
+2026-12-15T13:21:47+05:30 aquib N: Director v2 (artifact 'Director v2 plan', JET-542): please also cover a face match against a supplied reference image - input: clip + up to 3 reference face images per person; output per person: match score and the frames where it fails. Used to catch 'face does not match your photo' and identity drift across shots. Additive to the same POST /api/v1/clip-analysis.

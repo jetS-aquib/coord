@@ -1,0 +1,49 @@
+---
+id: JET-540
+title: Director v2 A: photoreal stills and honest casting (one consistent person per character, no stereotypes)
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-15T13:21:00+05:30
+updated: 2026-12-15T13:21:00+05:30
+decisions: 
+---
+
+## Request
+
+Frames look unrealistic and casts are stereotyped or mix ethnicities (East Asian + Black features in one person). Fix at the root, no flags (no real users yet).
+
+## Understanding
+
+Prompt and model fixes only; API shape unchanged except an optional identity object on each plan.cast member (additive). No feature flags: per the dev's rule, flags are only for user-facing availability, and with no real users we change behaviour directly and compare old commit vs new. ASSUMPTION (dev did not answer yet): standard and hero stills move to gemini-3.1-flash-image (Nano Banana 2, image output ~2x lite); demo stays on lite. That is a catalog publish and easy to revert. 'De-stereotype' means: each character is one specific individual with a reason in the story; regional directors describe a range (modern to traditional), never mandatory props; region still decides who is cast unless the artist says otherwise.
+
+## Plan
+
+1. generateSceneImage: 'artistic' branch only for real art styles (reuse the isArtStyle check stillBriefV1 uses); everything else gets realismBriefV1.
+2. Portraits, cast sheet and closing-still edits go through stillBriefV1.
+3. Model catalog: render.still = gemini-3.1-flash-image for standard/hero; update D-023 with a superseding decision.
+4. Cast identity: autoGenerateCast returns identity {ancestry, skinTone, age, face, hair, build}; castBlockV1 and the cast sheet write one labelled line per person, verbatim in every still and clip prompt; only the shot's own cast photos are sent.
+5. songContextV1: castLook rewritten as one specific person; English + no locale gets an explicit choice from the story, recorded in the treatment as a casting reason; extras line carries the region.
+6. directorsV1: rewrite punjabi-pop, bhojpuri, devotional voice/craft as ranges without mandated props; neutral example names.
+7. Re-probe Omni 1.2 on 10 shots (scripts/rnd/omni12.ts) and record.
+8. Tests: directorsV1.test.ts, prompt snapshot tests for the identity lines and the absence of 'Do NOT generate photorealistic' on photo styles.
+
+## Reason
+
+Audit (artifact 'Director v2 plan'): generateSceneImage adds 'Do NOT generate photorealistic' whenever style is not literally realistic/cinematic (thumbnails.ts:273); plan style is look-bible text so cast portraits (renderOrchestratorV1.ts:3241), the cast sheet every still copies (:3299) and closing stills (:3024) are told to be non-photoreal (since eed581f). Stills use gemini-3.1-flash-lite-image (aiModels.ts:28, D-023). songContextV1.castLook asks 'how people from here usually look'; director voices mandate turbans/pagri/thumkas/village; cast example names Maya/Kael/Elena; castBlockV1 joins all people in one sentence; extras name no region; every user photo goes into every still.
+
+## Related files
+
+src/services/ai/thumbnails.ts, src/services/render/renderPromptsV1.ts, src/services/render/renderOrchestratorV1.ts, src/services/render/songContextV1.ts, src/services/render/directorsV1.ts, src/services/ai/videoService.ts, src/config/aiModels.ts / model catalog
+
+## Acceptance criteria
+
+Same 3 songs (Hindi romance, Bhojpuri, English with US locale) on old commit vs new: portraits, cast sheet and 5 stills read as photographs; each person keeps one ethnicity and face across all shots; no turbans/village unless the song or request asks; vitest render suite passes.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-15T13:21:00+05:30 aquib N: created ticket, status: - -> open

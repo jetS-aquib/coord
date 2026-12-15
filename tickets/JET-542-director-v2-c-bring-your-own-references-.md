@@ -1,0 +1,48 @@
+---
+id: JET-542
+title: Director v2 C: bring your own references - upload face, wardrobe, place photos and film from them
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-15T13:21:26+05:30
+updated: 2026-12-15T13:21:26+05:30
+decisions: 
+---
+
+## Request
+
+Let users (the pitch client) upload character and background reference images and have frames drawn from them.
+
+## Understanding
+
+Strictly additive. Upload reuses /api/ai/gcs-presign with image/jpeg|png|webp, 10MB cap. References are Elements with new optional role (face|wardrobe|place|prop|style), consent {by, at} and source:'upload'; existing Elements unchanged. Projects and create-and-render take optional references[] {elementId, role, castTag?, placeTag?}; absent = today. One availability flag (referencesUpload) because this is a user-facing feature. Faces become the cast portrait drawn from the photo (Nano Banana identity edit) and locked; places become location plates; clips with no pinned start use Omni reference_to_video (max 2 people x 3 refs). Google blocks recognisable people even with consent: we surface a friendly refusal, never retry. Uploads are deletable and go with the project. OPEN: whether the pitch client's artist is a public figure (may need a Vertex allowlist).
+
+## Plan
+
+1. Presign accepts image types; Element schema optional fields.
+2. references[] on MusicVideo + create-and-render validation (ownership, max counts per role).
+3. Cast resolution: face refs -> portrait from photo, locked; wardrobe refs into the identity line.
+4. Location plates from place refs.
+5. omniVideoService: reference_to_video mode when references exist and the start is not pinned.
+6. Refusal mapping (celebrity/minor) to a plain message on the shot and on the reference.
+7. Contract + tests (no references = identical request shape).
+
+## Reason
+
+Element {character|background|object, imageUrl} exists but only selectedCharacters[].imageUrl reaches renders; backgrounds are ignored; no image upload (URLs only); Omni gets first/last frame only, its reference mode (up to 6 images, 2 people x 3) is unused.
+
+## Related files
+
+src/modules/element/*, src/models/Element.ts, src/models/MusicVideo.ts, src/modules/musicVideo/*, src/services/ai/omniVideoService.ts, src/services/ai/thumbnails.ts, src/services/render/renderOrchestratorV1.ts, contract music-videos/elements
+
+## Acceptance criteria
+
+Upload 2 faces + 1 place, render: call sheet portraits match the photos, stills keep those faces, the place matches; a render without references sends exactly today's request.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-15T13:21:26+05:30 aquib N: created ticket, status: - -> open

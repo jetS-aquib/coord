@@ -1,0 +1,46 @@
+---
+id: JET-543
+title: Director v2 D: co-direct - edit the treatment and talk to the director before filming
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-15T13:21:28+05:30
+updated: 2026-12-15T13:21:28+05:30
+decisions: 
+---
+
+## Request
+
+Users who want to should be able to work with the director to plan and finalise the story before filming.
+
+## Understanding
+
+New endpoints only, inside the existing review state (no new plan status; JET-539 showed unknown states break clients). GET/PATCH /render/:jobId/treatment edits logline, beats, places, wardrobe and re-plans only changed sections, showing credits first. POST /render/:jobId/director/messages is a chat that returns a proposal (diff + credits) applied through the existing edits/:id/apply and undo. Both optional; Film now unchanged. One availability flag (coDirect). Builds on JET-541 song map fields.
+
+## Plan
+
+1. Treatment read/patch with dry-run + apply via the edits pattern.
+2. Partial re-plan of changed sections only.
+3. Director messages endpoint: history on the plan (capped), proposal output reusing edit proposals.
+4. Contract, iris proxy allowlist paths listed for the iris request.
+5. Tests: patch one beat re-plans only that section; undo restores.
+
+## Reason
+
+Today the call sheet allows cast lock/regenerate, shot regenerate and one-turn edits; the treatment (story) cannot be edited and there is no conversation.
+
+## Related files
+
+src/modules/musicVideo/*, src/services/render/editsV1 (existing edits code), renderOrchestratorV1.ts, contract music-videos
+
+## Acceptance criteria
+
+Edit a chorus beat: proposal shows diff and credits; apply changes only that section's shots; undo restores; old clients unaffected.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-15T13:21:28+05:30 aquib N: created ticket, status: - -> open
