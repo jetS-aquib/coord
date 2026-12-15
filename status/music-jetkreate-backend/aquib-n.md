@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-15T16:12:02+05:30
+
+Session ended while on JET-539. Touched: there-is-an-observation-enchanted-mango.md, src/services/render/cinematographyV1.ts, src/services/render/clipQaV1.test.ts, src/services/render/cinematographyV1.test.ts, src/services/render/shotCastV1.test.ts, scripts/rnd/jet540Redraw.ts. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-15T14:10:00+05:30
 JET-540 code done (16 files, tests green bar 13 pre-existing posthog/captcha failures), D-136. Smoke scripts/rnd/jet540Smoke.ts: photoreal portraits, one origin per person. Next: b1-11 Omni re-probe and b1-12 3-song comparison once the dev OKs the spend; then batch 3 (JET-541) or batch 2 (iris, JET-544) on approval.
 
