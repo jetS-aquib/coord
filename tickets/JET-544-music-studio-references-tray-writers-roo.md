@@ -4,9 +4,9 @@ title: Music studio: references tray, writers' room, casting board, live dailies
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-15T13:21:47+05:30
-updated: 2026-12-15T13:22:00+05:30
+updated: 2026-12-15T16:32:37+05:30
 decisions: D-134, D-135
 ---
 
@@ -47,3 +47,4 @@ Upload 2 faces + 1 place, see portraits from them on the call sheet; edit a beat
 2026-12-15T13:21:47+05:30 aquib N: created ticket, status: - -> open
 2026-12-15T13:22:00+05:30 aquib N: linked decision D-134 (Feature flags only gate user-facing availability; quality and prompt fixes ship directly)
 2026-12-15T13:22:00+05:30 aquib N: linked decision D-135 (Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state)
+2026-12-15T16:32:37+05:30 aquib N: status: open -> approved
