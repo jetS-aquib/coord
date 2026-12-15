@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-15T13:21:28+05:30
-updated: 2026-12-15T13:21:28+05:30
-decisions: 
+updated: 2026-12-15T13:22:00+05:30
+decisions: D-134, D-135
 ---
 
 ## Request
@@ -44,3 +44,5 @@ Edit a chorus beat: proposal shows diff and credits; apply changes only that sec
 
 ## Thread
 2026-12-15T13:21:28+05:30 aquib N: created ticket, status: - -> open
+2026-12-15T13:22:00+05:30 aquib N: linked decision D-134 (Feature flags only gate user-facing availability; quality and prompt fixes ship directly)
+2026-12-15T13:22:00+05:30 aquib N: linked decision D-135 (Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state)

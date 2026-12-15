@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-15T13:21:00+05:30
-updated: 2026-12-15T13:21:00+05:30
-decisions: 
+updated: 2026-12-15T13:22:00+05:30
+decisions: D-134
 ---
 
 ## Request
@@ -47,3 +47,4 @@ Same 3 songs (Hindi romance, Bhojpuri, English with US locale) on old commit vs 
 
 ## Thread
 2026-12-15T13:21:00+05:30 aquib N: created ticket, status: - -> open
+2026-12-15T13:22:00+05:30 aquib N: linked decision D-134 (Feature flags only gate user-facing availability; quality and prompt fixes ship directly)

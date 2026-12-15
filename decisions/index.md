@@ -135,3 +135,5 @@
 | D-131 | Music render lifecycle is one typed function in iris (render-phase) | 2026-12-09 | active | iris | JET-529 |
 | D-132 | List paging: plain array always, next cursor in X-Next-Cursor, keyset on updatedAt+id | 2026-12-14 | active | music-jetkreate-backend iris | JET-536 |
 | D-133 | Reported render phase never trails the shots; fixed server-side only | 2026-12-15 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-539 |
+| D-134 | Feature flags only gate user-facing availability; quality and prompt fixes ship directly | 2026-12-15 | active | music-jetkreate-backend iris | JET-540 JET-541 JET-542 JET-543 JET-533 JET-544 |
+| D-135 | Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state | 2026-12-15 | active | music-jetkreate-backend iris | JET-542 JET-543 JET-544 |

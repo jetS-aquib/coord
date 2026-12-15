@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-11T17:55:03+05:30
-updated: 2026-12-11T17:55:03+05:30
-decisions: 
+updated: 2026-12-15T13:22:00+05:30
+decisions: D-134
 ---
 
 ## Request
@@ -49,3 +49,4 @@ Labelled eval: new set catches >= old per kind, false reshoots on clean clips <=
 ## Thread
 2026-12-11T17:55:03+05:30 aquib N: created ticket, status: - -> open
 2026-12-15T13:21:47+05:30 aquib N: Revision from Director v2 (Phase E), plus the dev's new rule: flags only for user-facing availability. So: drop render-qa-v2 / render-continuity as flags - new checks just run. Add: (1) keep rejected takes: clip.rejectedTakes[] {url, stillUrl, reason, rule, severity, at} and the same for stills, in the project's GCS folder, removed with the project; (2) GET /render/:jobId/quality: catches with before/after URLs and a plain sentence per reason ('her arm bent the wrong way, so we filmed it again'), no scores; one availability flag qaShowcase for exposing it; (3) new checks: face vs uploaded reference (JET-534 note), same person across shots, cliche/repetition check on the treatment; (4) a golden set of ~20 labelled renders, one per configured hallucination; a check counts as working at >= 90% caught on its own set. I will rewrite Understanding and Plan in place once you confirm this belongs in JET-533 rather than a new request.
+2026-12-15T13:22:00+05:30 aquib N: linked decision D-134 (Feature flags only gate user-facing availability; quality and prompt fixes ship directly)
