@@ -727,7 +727,9 @@ All new fields are optional; nothing existing changed shape.
   the project's saved `references`, then none (identical render). 400 for an element
   that is not yours, a face without consent, or over the cap; 403 `references_off` when
   not offered. A refused render with an uploaded face keeps `refusalCause: real-person`
-  with a kinder `message`. JET-543 (404 while not offered): `GET
+  with a kinder `message`. Face photos are the leads (`@image1..` in the order sent);
+  when there are fewer than the director's cast range, the director casts the rest
+  around them (call sheet `cast` then has more people than faces sent). JET-543 (404 while not offered): `GET
   render/:jobId/treatment` → `{ treatment: { logline, motif, language, sections: [{ index,
   label, beat, place, timeOfDay }], editable } }`; `PATCH render/:jobId/treatment {
   logline?, motif?, sections?: [{ index, beat?, place?, timeOfDay? }] }` → `{ edit }`, a
