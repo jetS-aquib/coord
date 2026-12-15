@@ -4,9 +4,9 @@ title: Music: the person's own face photo is cast but never used — make it the
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-15T18:50:30+05:30
-updated: 2026-12-15T18:50:30+05:30
+updated: 2026-12-15T18:51:02+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ A render with one face photo: the call sheet logline is about that person, @imag
 
 ## Thread
 2026-12-15T18:50:30+05:30 aquib N: created ticket, status: - -> open
+2026-12-15T18:51:02+05:30 aquib N: status: open -> approved
