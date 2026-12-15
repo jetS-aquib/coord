@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-15T18:16:28+05:30
+
+Session ended while on JET-539. Touched: src/services/render/referencesV1.ts. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-15 17:42
 Built JET-541 (motif, places by length, outfit change per act, self-review), JET-542 (references[] -> cast faces, outfits, place plates; Element role/consent), JET-543 (treatment GET/PATCH as edits, director chat). Contracts api-music-videos + api-elements updated. JET-533 deferred (note on it). Next: user review, commit, a test render with references; iris side is JET-544.
 
