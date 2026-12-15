@@ -138,3 +138,4 @@
 | D-134 | Feature flags only gate user-facing availability; quality and prompt fixes ship directly | 2026-12-15 | active | music-jetkreate-backend iris | JET-540 JET-541 JET-542 JET-543 JET-533 JET-544 |
 | D-135 | Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state | 2026-12-15 | active | music-jetkreate-backend iris | JET-542 JET-543 JET-544 |
 | D-136 | Standard and hero stills draw on Nano Banana 2; demo stays on lite | 2026-12-15 | active | music-jetkreate-backend | JET-540 |
+| D-137 | Camera and light are chosen per shot from its action and place, within the director's own vocabulary | 2026-12-15 | active | music-jetkreate-backend | JET-540 |

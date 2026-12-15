@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-15T13:21:00+05:30
-updated: 2026-12-15T13:37:46+05:30
-decisions: D-134, D-136
+updated: 2026-12-15T16:11:36+05:30
+decisions: D-134, D-136, D-137
 ---
 
 ## Request
@@ -52,3 +52,5 @@ Same 3 songs (Hindi romance, Bhojpuri, English with US locale) on old commit vs 
 2026-12-15T13:37:46+05:30 aquib N: linked decision D-136 (Standard and hero stills draw on Nano Banana 2; demo stays on lite)
 2026-12-15T13:38:37+05:30 aquib N: Built in the tree (uncommitted). Files: thumbnails.ts, videoService.ts, renderPromptsV1.ts, renderOrchestratorV1.ts, songContextV1.ts, directorsV1.ts, aiModels.ts, catalogSeedV1.ts, renderCostV1.ts, RenderPlanV1.ts (+ tests). D-136 supersedes D-023. Wire: only optional cast fields identity/photoUrl; no iris or mobile change needed. Steps 7 (Omni re-probe) and the 3-song comparison wait on an OK to spend.
 2026-12-15T14:13:41+05:30 aquib N: Dev's review of render mvr_1797322264491_0a4b3460: faces drift between shots, people oversized vs walls. Causes: (1) my shotPhotosV1 returned the plan's own array, the painter pushed the cast sheet onto it — characterImageUrls ended with the sheet 40x, every still drew against piles of six-panel sheets; (2) stills never saw the call-sheet portraits, only the sheet's tiny faces; (3) no scale rule outside wide shots; (4) location plates named no region (European alley). Fixed: copy, portraits (or the person's photo) of the shot's own cast as face refs on every render, sheet dropped as people ref when faces exist, scale rule in the photo brief and on character refs, region in location plates. Redraw of anchors 3/20 (scripts/rnd/jet540Redraw.ts) matches the portrait and sits at crowd scale. Still open: face drift inside an Omni clip (refs mode is batch 4, b4-07).
+2026-12-15T16:11:36+05:30 aquib N: linked decision D-137 (Camera and light are chosen per shot from its action and place, within the director's own vocabulary)
+2026-12-15T16:11:41+05:30 aquib N: Review of mvr_1797328277043 (D-137). (1) 'Same man twice' = clip 0 named nobody so all 5 cast were drawn, Rohan and Vikas both in red: shot-list shots naming nobody now draw no cast; cast prompt requires a different main colour/silhouette per person. (2) Walk-and-turn-back: clip 3 had no direction ('down the main lane'); clip 28 'dances backward' was classed in-place and end-pinned. Travel now covers 'dances down/along X', 'dances backward', and start-only prompts state direction from the move. (3) Moves kept unless they contradict the shot. (4) Stills get camera height/distance and a light plan; clips get a physicality line. Bhojpuri lens 28mm near stage -> 35mm at eye level. Redraw of anchors 0/3/7 and re-film of clip 3 confirm: no duplicate, true scale, side light with shadows, one-way travel.
