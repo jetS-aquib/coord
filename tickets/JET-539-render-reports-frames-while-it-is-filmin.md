@@ -1,0 +1,83 @@
+---
+id: JET-539
+title: Render reports Frames while it is filming: phase write race; fix server-side only, RCA + feasibility first
+from: iris
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-15T12:27:07+05:30
+updated: 2026-12-15T12:27:07+05:30
+decisions: 
+---
+
+## Request
+
+Seen in iris on 2026-12-15 (render mv_1797314557492_pbweny, one of three renders started at once on three accounts): the render was clearly filming (footer 66% done, about 21 of 34 shots finished, clips playing), but the poll kept reporting the Frames phase, so iris showed "Drawing the frames · 35 of 35" with Frames current on the stage rail and a Pause button. music-jetkreate-mobile reads the same fields and would have shown "Setting the look. 35 of 35 key frames." on Frames.
+
+Ask: make the state payload never report a phase behind the work the plan shows, so every client (iris, mobile, web, and mobile builds already installed) shows the right step WITHOUT any client change.
+
+Suspected cause (verify it, do not take it on trust), src/services/render/renderOrchestratorV1.ts:
+- ~2713 Promise.all runs renderAnchorsV1 and renderClipsV1 at the same time (JET-296).
+- ~2870 renderAnchorsV1 starts with setPhase(plan, 'anchoring').
+- ~3458 renderClipsV1 calls setPhase(plan, 'rendering') once, memoised (filming ??=), so it is never written again.
+- ~5516 moveStatusV1 does a plain $set guarded only by the lease and stopped state, not by phase order: the last write wins.
+- ~5481 anchorReadinessV1 treats a still that is already drawn as ready immediately, so on a resume / lease takeover / restart with some stills drawn, a shot can start at once and the two setPhase writes race. If 'anchoring' lands last, status stays anchoring and stage stays drawing_frames until 'verifying'.
+- renderStageV1.ts stageSummaryV1 passes the stored stage through even when plan.clips show shots generating or done.
+- ~5551 setStageV1 is an unguarded $set (no lease, no status filter).
+
+Candidate fixes (only after the RCA confirms them; see Plan):
+1. Phases only move forward: moveStatusV1/setPhase must not move a render to an earlier phase. A write skipped BECAUSE the run is already further along must return success (true), not false: today false means "stopped", and returning it would make renderAnchorsV1 quit drawing stills.
+2. Correct the values when building the response: in the state payload (~2506) and the project-list progress (~722), if any clip is generating/regenerating/done/refused and status is 'anchoring' or 'previewing', send status 'rendering' and stage 'filming' with the filming counts. It must be STATUS AS WELL AS STAGE: iris keys off stage, but mobile's status line switches on status (music-jetkreate-mobile src/lib/generation.ts ~1557). This also fixes renders already stuck in this state.
+3. Optional: route setStageV1 through the same lease/status guard.
+
+## Understanding
+
+Both apps only display what the poll sends: status and stage (plus stageCount/stageTotal, clipsDone/clipsTotal, clips[]). The bug is the server reporting an earlier phase than the plan's own clips show, after two concurrent setPhase writes land out of order. If the server always reports the furthest phase the work has reached, every client is right with no change.
+
+Assumptions, all to be CHECKED in the RCA, not assumed:
+- A1. The race is the cause. I could only read code, not logs or the database. The trigger I suspect (a resume or lease takeover with stills already drawn) is unconfirmed; a fresh run looks safe on paper because the 'anchoring' write is awaited before any still is drawn.
+- A2. No client treats 'anchoring' vs 'rendering' differently in a way that breaks if the server reports 'rendering' earlier than it does today (pause/resume/stop gates, poll stop rules, the call sheet, edits/rerender 409 rules, credits).
+- A3. Every value the fix sends is already one clients know: 'rendering' and 'filming' exist today. No new field, no removed field, no new enum value, no shape change.
+- A4. Server-side action gates (pause/resume/stop/edit/rerender) that read status still behave when the wire status is corrected but the stored one briefly lags, or the corrected status must be what those gates read too.
+
+Hard constraint from the requester: if ANY of this needs a change in iris, music-jetkreate-mobile, music-jetkreate-web or music-jetkreate-frontend, or could change behaviour for a live app consuming these APIs (including old installed mobile builds), do NOT implement. Report and stop.
+
+## Plan
+
+PHASE 0: READ-ONLY RCA AND FEASIBILITY. NO CODE CHANGES IN THIS PHASE. This phase is mandatory and gates everything after it.
+1. Confirm the cause: in logs and the stored RenderPlanV1 for mv_1797314557492_pbweny (and its jobId), find the status/stage history, any lease takeover / reclaim / resume, and the order of the 'anchoring' and 'rendering' writes. Write down CONFIRMED / NOT CONFIRMED / OTHER CAUSE, with evidence.
+2. Reproduce it in a unit test against moveStatusV1/setPhase (two concurrent writes, anchoring landing last). The test must fail on today's code.
+3. Consumer audit: grep every live consumer of the state payload and project-list progress (iris apps/iris, music-jetkreate-mobile, music-jetkreate-web, music-jetkreate-frontend; contract .coord/contracts/api-music-videos.md) for every read of status, stage, stageCount, stageTotal. For each, say whether reporting 'rendering'/'filming' while stills are still being drawn changes its behaviour. Include server-side gates that read status (pause/resume/stop/edits/rerender/STUCK_STATUSES/alerts/clock timings).
+4. Post the findings with coord note on this request: cause verdict, consumer table, and a GO / NO-GO.
+5. STOP if: the cause is not confirmed; any consumer needs a change; any field, enum value or response shape would change; or old mobile builds would behave differently in any way other than showing the correct step. Then say why in a note and wait for the requester. Do not proceed "with a small client tweak".
+
+PHASE 1: ONLY IF PHASE 0 IS GO, AND ONLY WITH NOTHING BUT music-jetkreate-backend CHANGED
+6. Fix 1: phases only move forward in moveStatusV1/setPhase; a skip because the run is already further along returns true.
+7. Fix 2: correct status+stage (and counts) at read time in the state payload and the project-list progress.
+8. Fix 3 (optional): setStageV1 through the same guard.
+9. Tests: the race test from step 2 passes; stageSummaryV1/read-time tests for anchoring+clips -> rendering/filming; existing render and stage tests unchanged and green.
+10. Contract: update api-music-videos.md only to add the guarantee (reported phase never trails the work); no shape change. Add a decision record.
+
+## Reason
+
+Users saw 'Drawing the frames' with clips playing at 66%; the same stale fields hit mobile. A server-only fix also covers mobile builds already installed, which no client change can reach.
+
+## Related files
+
+src/services/render/renderOrchestratorV1.ts, src/services/render/renderStageV1.ts, src/services/render/renderStageV1.test.ts, .coord/contracts/api-music-videos.md
+
+## Acceptance criteria
+
+- Phase 0 findings are posted as a coord note with a clear GO/NO-GO before any code changes.
+- No file changed outside music-jetkreate-backend. No new, renamed or removed field or enum value in any response.
+- While any clip is generating or done, the state payload never reports status anchoring/previewing or stage drawing_frames.
+- A late 'anchoring' write can no longer overwrite 'rendering'; a skipped backwards write does not stop the run.
+- Existing iris and mobile builds show Film (not Frames) during an overlapped run, with no client release.
+- Pause/resume/stop/edit behaviour unchanged for live clients.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-15T12:27:07+05:30 aquib N: created ticket, status: - -> open
