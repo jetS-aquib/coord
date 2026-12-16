@@ -109,7 +109,8 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   and `POST …/render/:jobId/accept` takes `{ mode: 'preview' | 'film' }` (empty body =
   `film`, as before). `preview` draws every still and no clip: status `previewing` →
   `review`, with each call-sheet row carrying `openingStillUrl`, `closingStillUrl` and
-  `stillStatus` (`drawn|pending|failed|none`), and the sheet `preview`, `stillsDone`,
+  `stillStatus` (`drawn|pending|failed|none`) and `stillError` (one plain line on a
+  `failed` row, else `''`; JET-548), and the sheet `preview`, `stillsDone`,
   `stillsTotal`. The poll has `preview`. Any edit before filming (PATCH row, regenerate
   shot, recast, plain-words edit) marks only the stills it touched stale; on a previewed
   plan those are redrawn at once and it waits at `review` again. `film` afterwards reuses
