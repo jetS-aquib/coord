@@ -1,0 +1,47 @@
+---
+id: JET-553
+title: Director v3 phase 2: fewer people per shot, entrances and continuity between shots
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-16T18:08:39+05:30
+updated: 2026-12-16T18:08:39+05:30
+decisions: 
+---
+
+## Request
+
+Stop shots from filling with people who pop in for no reason; make consecutive shots follow each other.
+
+## Understanding
+
+'A crowd' forces 4-6 named cast (directionV1.ts:33,144); no per-shot cap; shot 3 asked 1 person, QA counted 7 and it shipped. Cast changes shot to shot on the same set with no entrance (clips 8-10). Shot list has no continuity grammar (shotListV1.ts:552); each still is drawn alone against the plate; each still is told 'moment N of 34' (RenderPlanV1.ts:830). 21/34 clips failed clip QA and were stitched anyway. Assumption: caps are close 1 / medium 2 / wide 3 named, extras background only.
+
+## Plan
+
+1. Enforce the people cap in code after the shot list returns; crowd = extras, not named leads.
+2. Shot N+1 gets shot N action, cast and screen direction; new people enter or are revealed; fixed eyeline side per pair per scene.
+3. Store a per-scene blocking (who, where, who enters when) on the plan.
+4. Later stills in a scene use the scene first still as reference.
+5. Drop moment N of 34; verify the photo lead is in every section.
+6. Cast/people/wardrobe failures redraw the still before filming; clips still failing after budget are reported, not silently shipped.
+
+## Reason
+
+—
+
+## Related files
+
+src/services/render/shotListV1.ts, directionV1.ts, renderPromptsV1.ts, renderOrchestratorV1.ts, src/models/RenderPlanV1.ts
+
+## Acceptance criteria
+
+No shot has more named people than its size allows; no named person appears mid-scene without an entrance; clip-check pass rate on the golden set rises from 13/34.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-16T18:08:39+05:30 aquib N: created ticket, status: - -> open

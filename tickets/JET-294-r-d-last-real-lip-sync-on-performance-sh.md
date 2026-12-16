@@ -42,3 +42,4 @@ Three side-by-side shots per provider with cost and time, and a decision record.
 
 ## Thread
 2026-11-10T01:57:46+05:30 aquib N: created ticket, status: - -> open
+2026-12-16T18:08:54+05:30 aquib N: 2026-12-16 re-plan (Director v3, phase 6, last): build on the existing routes, Omni paced singing + retime (scripts/rnd/lipsync) and Seedance with the vocal slice as reference audio. Demucs stem -> align.py word timings -> singing shots lift NO_MOUTHING_V1 only there. Dubbing fallback only if both fail on held notes/profiles: Kling LipSync ~$3/song, sync-3 ~$19/song. CodeFormer ruled out (non-commercial licence). Starts after JET-552..555.
