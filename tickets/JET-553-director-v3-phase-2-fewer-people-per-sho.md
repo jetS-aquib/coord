@@ -4,9 +4,9 @@ title: Director v3 phase 2: fewer people per shot, entrances and continuity betw
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-16T18:08:39+05:30
-updated: 2026-12-16T18:08:39+05:30
+updated: 2026-12-16T18:35:45+05:30
 decisions: 
 ---
 
@@ -46,3 +46,5 @@ No shot has more named people than its size allows; no named person appears mid-
 ## Thread
 2026-12-16T18:08:39+05:30 aquib N: created ticket, status: - -> open
 2026-12-16T18:35:06+05:30 aquib N: Acceptance added by the user (2026-12-16): must not break the music-jetkreate-mobile build live in TestFlight. API changes additive only (no renamed/removed/retyped fields or routes); mobile/src grepped for every touched route and field before review.
+2026-12-16T18:35:45+05:30 aquib N: status: open -> approved
+2026-12-16T18:44:24+05:30 aquib N: Built (uncommitted). (1) people cap in code after the shot list: close/medium close 1, medium/medium wide 2, wide 3 named; lead first, then people the scene already showed; dropped tags become 'someone in the background'. Crowd option now 3-4 named + extras (id unchanged). (2) scene = section: anyone the section has not shown yet gets 'walks into frame' in shots wider than a close-up unless the line already gives an entrance; shot-list rules ask for pick-up-where-it-left-off, entrances, fixed screen side, people-per-shot. (4) a later still in a section with the same place and exactly the same people is drawn from that section's first still (two drawing waves). (6) still gate now redraws on wardrobe (all 12 Heroine wardrobe fails were real); the script supervisor's crew line names each shot shipped with flaws. Not built: (3) stored per-scene blocking, nothing would read it; entrances live in the shot lines. (5) 'moment N of 34' was a misread: it counts within a sceneIndex group (1-2 shots), left as is. TestFlight: no route or response shape changed; mobile only sends cast id 'crowd' (unchanged).
