@@ -4,9 +4,9 @@ title: Music studio: a character/location sheet upload becomes one reference per
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-16T15:37:31+05:30
-updated: 2026-12-16T15:37:31+05:30
+updated: 2026-12-16T15:38:33+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ Dropping a sheet with two people and a place shows 2 faces, their outfits linked
 
 ## Thread
 2026-12-16T15:37:31+05:30 aquib N: created ticket, status: - -> open
+2026-12-16T15:38:33+05:30 aquib N: status: open -> approved
