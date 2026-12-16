@@ -46,3 +46,4 @@ Re-filmed shots show drifting clouds / flowing water / moving foliage where the 
 ## Thread
 2026-12-16T18:08:16+05:30 aquib N: created ticket, status: - -> open
 2026-12-16T18:17:30+05:30 aquib N: status: open -> approved
+2026-12-16T18:24:17+05:30 aquib N: Built (uncommitted): environmentMotionV1 line on every clip path incl. seam retakes (which now keep the shot line); closing-still edit + PIN_FRAMES_INSTRUCTION let clouds/water/leaves move; a place photo is used for ONE place, other spots of it drawn with the photo as reference; castForSectionV1 swaps the '; Wears' outfit text; clip QA 'frozen' = top-band grey diff < 6/255 on places with sky/water/plants (Heroine: 11 shots 1.0-4.6, rest 11+), reshot within budget, never dropped from the cut. Tests: render suite 550 pass; full suite has the same 13 PostHog env failures as before the change. Left: re-film Heroine 21/23/26 (Iris has no re-film UI; needs a paid run, asked the user).
