@@ -44,3 +44,4 @@ Dropping a sheet with two people and a place shows 2 faces, their outfits linked
 ## Thread
 2026-12-16T15:37:31+05:30 aquib N: created ticket, status: - -> open
 2026-12-16T15:38:33+05:30 aquib N: status: open -> approved
+2026-12-16T15:40:32+05:30 aquib N: Built in iris (uncommitted): elements/read items swap the dropped sheet for one reference per item (expandSheet in lib/music-studio/director-v2.ts, tested). Outfits map the sheet's forFace to the face's place in the whole list; an item over the per-role cap of 4, a duplicate picture, or an outfit whose face was left out is dropped and the person is told how many. A place item fills 'where' like a place photo. Camera photos (no items) unchanged. Not run end to end yet: needs the JET-548 backend running.
