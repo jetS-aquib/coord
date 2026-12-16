@@ -4,9 +4,9 @@ title: Video model picker (Omni / Seedance) on the music-video Ready screen
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-16T18:08:45+05:30
-updated: 2026-12-16T18:08:45+05:30
+updated: 2026-12-16T18:55:54+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ Picking Seedance changes the estimate and the render's plan shows modelKey seeda
 
 ## Thread
 2026-12-16T18:08:45+05:30 aquib N: created ticket, status: - -> open
+2026-12-16T18:55:54+05:30 aquib N: status: open -> approved

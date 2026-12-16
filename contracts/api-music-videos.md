@@ -110,7 +110,8 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   `film`, as before). `preview` draws every still and no clip: status `previewing` →
   `review`, with each call-sheet row carrying `openingStillUrl`, `closingStillUrl` and
   `stillStatus` (`drawn|pending|failed|none`) and `stillError` (one plain line on a
-  `failed` row, else `''`; JET-548), and the sheet `preview`, `stillsDone`,
+  `failed` row, else `''`; JET-548) and `promptParts` (the last sent prompt as
+  `[{ skill, text }]`, `skill` like `environment-motion@1`; `[]` before filming; JET-555), and the sheet `preview`, `stillsDone`,
   `stillsTotal`. The poll has `preview`. Any edit before filming (PATCH row, regenerate
   shot, recast, plain-words edit) marks only the stills it touched stale; on a previewed
   plan those are redrawn at once and it waits at `review` again. `film` afterwards reuses
@@ -612,11 +613,10 @@ render whose size is a choice: what is spent checking the work and doing it agai
 `standard` is what every render did before tiers existed, down to the arithmetic, which
 is what makes omitting `tier` safe.
 
-**All three resolve to `omni` today.** It is the only model the v1 pipeline can render,
-so the tier is not yet a choice of model — `demo` on a cheaper provider is where the
-real difference in money is, and it needs that provider wired into the clip path
-first. The field is read, not assumed, so the day a second model is renderable the
-change is one row.
+**The tier does not pick the model.** Omni and Seedance 2.5 both render; a client
+picks with `models.clip` on estimate and render (see `api-models.md`), and the options
+come from `GET /api/v1/models?tier=`. Omitting it keeps the project's model, as before.
+Updated JET-556.
 
 **Both numbers are available before anything is bought**, on the state payload and on
 the call sheet the review gate shows (D-051): they are arithmetic over a plan that
