@@ -4,9 +4,9 @@ title: Music: when a frame fails, the shot is filmed from words alone and the le
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-16T15:25:20+05:30
-updated: 2026-12-16T15:25:20+05:30
+updated: 2026-12-16T15:26:58+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ Re-run with the same sheet: no failed stills, or each failed row shows stillErro
 
 ## Thread
 2026-12-16T15:25:20+05:30 aquib N: created ticket, status: - -> open
+2026-12-16T15:26:58+05:30 aquib N: status: open -> approved
