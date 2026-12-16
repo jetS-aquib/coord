@@ -4,9 +4,9 @@ title: Clip QA misses a body that flips front-to-back mid-walk (mv_1797417149897
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: review
 created: 2026-12-16T16:24:47+05:30
-updated: 2026-12-16T16:24:47+05:30
+updated: 2026-12-16T16:33:55+05:30
 decisions: 
 ---
 
@@ -39,7 +39,13 @@ Re-checking mvr_1797417149897_7d551bec fails shot 0 with flip and passes the oth
 
 ## Test steps
 
-—
+1. Restart the music backend and render any song with a walking shot.
+2. In the backend log, a checked shot prints nothing extra, or `[ClipQaV1] flip claimed at Xs (...) — confirmed / not seen in the frame pair`.
+3. On a confirmed flip, that shot's clip check shows `fail flip` and the shot is reshot once.
+4. Shots without a flip pass as before.
 
 ## Thread
 2026-12-16T16:24:47+05:30 aquib N: created ticket, status: - -> open
+2026-12-16T16:33:37+05:30 aquib N: status: open -> approved
+2026-12-16T16:33:55+05:30 aquib N: status: approved -> in_progress
+2026-12-16T16:33:55+05:30 aquib N: status: in_progress -> review — built and measured before approval; test steps filled in
