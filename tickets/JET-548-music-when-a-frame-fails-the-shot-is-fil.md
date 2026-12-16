@@ -42,8 +42,13 @@ Re-run with the same sheet: no failed stills, or each failed row shows stillErro
 
 ## Test steps
 
-—
+1. Restart the music backend, then in Iris render the same project again (hero, the character sheet as Rohan's face photo).
+2. In the backend log, a still that fails now prints `anchor N failed (...) — once more with only the faces`, then either draws or fails a second time with the finishReason in the message.
+3. If every still draws: Rohan's face should match the sheet in every shot he is in, and the video is delivered as usual.
+4. If a still with Rohan still fails: GET the call sheet; that row shows `stillStatus: failed` and a plain `stillError`. That shot is not filmed: the render stops as blocked before stitching, the shot shows the "could not be drawn with the face from your photo" reason, and nothing is charged for it.
+5. Press Try again: the failed still is drawn again and only that shot is filmed.
 
 ## Thread
 2026-12-16T15:25:20+05:30 aquib N: created ticket, status: - -> open
 2026-12-16T15:26:58+05:30 aquib N: status: open -> approved
+2026-12-16T15:33:09+05:30 aquib N: RCA: this job is not in the staging DB this repo points at (mcn_staging's newest render is from 12-15), so I could not read anchor.error or the logs; please paste the 'anchor N failed' lines from the box that ran it. From code: (a) image calls go through AI Studio, same as your repro, so Vertex safety is ruled out; (b) drawCloseStillV1 catches its own errors, so it cannot fail the opening still; (c) the gate could throw after a still was drawn and mark it failed - now guarded; (d) the likely cause is generateSceneImage returning no picture (IMAGE_SAFETY was not even named in the error) on the full call with plate + wardrobe + location plate. Built: failed still is retried once with faces only (no outfit, no plate); finishReason now in the error; stillError on call-sheet rows (contract updated); a shot whose still failed and has someone from their own photo is held (failed, not filmed, not charged) and the render blocks before stitch; Try again redraws. Step 6 (crop the sheet's front headshot) skipped: the retry may be enough, add it if the face-only retry still fails. Step 7: the 5 'wandered' takes are almost certainly the 5 still-less shots (wrong man = identity drift); reshoots are capped by the hero budget and attempts, and those shots are no longer filmed at all.
