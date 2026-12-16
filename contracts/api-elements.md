@@ -29,6 +29,15 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
   `unreadable_image`. `role: null` = could not tell, the person picks; `sure: false` = a guess to
   confirm. Send `name` and `description` back on `POST /api/elements` so a render never reads the
   photo again (one without a description is read at render time anyway). About 1-3 s, cheap.
+- JET-548: the read also recognises a reference / character sheet (several views, labels, one
+  or many people and/or places), even when sent with `role: 'face'`. It then adds `items:
+  [{ role, name, description, imageUrl, forFace? }]`, one per thing to save: each person's
+  front headshot crop as a `face`, their front full-length crop as a `wardrobe` (`forFace` = that
+  person's position among the faces in `items`), each place's picture as a `place`. Crops are new
+  uploads in our bucket; one that could not be cut is the sheet's own `imageUrl`. At most 4 faces
+  and 4 places. Save one element per item instead of the sheet. Top-level `role/name/description`
+  are the first item's, so a client that ignores `items` behaves as before. A camera photo of one
+  person has no `items`. A sheet read is a few seconds longer.
 
 ## Notes
 
