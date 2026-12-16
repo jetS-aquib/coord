@@ -44,3 +44,4 @@ Golden-set renders open on a hook, have varied shot lengths, and chorus sections
 
 ## Thread
 2026-12-16T18:08:41+05:30 aquib N: created ticket, status: - -> open
+2026-12-16T18:35:06+05:30 aquib N: Acceptance added by the user (2026-12-16): must not break the music-jetkreate-mobile build live in TestFlight. API changes additive only (no renamed/removed/retyped fields or routes); mobile/src grepped for every touched route and field before review.
