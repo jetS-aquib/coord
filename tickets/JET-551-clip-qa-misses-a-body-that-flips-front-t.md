@@ -49,3 +49,4 @@ Re-checking mvr_1797417149897_7d551bec fails shot 0 with flip and passes the oth
 2026-12-16T16:33:37+05:30 aquib N: status: open -> approved
 2026-12-16T16:33:55+05:30 aquib N: status: approved -> in_progress
 2026-12-16T16:33:55+05:30 aquib N: status: in_progress -> review — built and measured before approval; test steps filled in
+2026-12-16T17:12:46+05:30 aquib N: Browser audit: 2 flips fired on mvr_1797339797036_bc902253 (shot 5 dance, shot 12 glance); both were real fast turns. Confirm step now uses 5 frames 0.1s apart and asks for a side-on frame in between: real flip confirmed 2/2, both false ones rejected 2/2.
