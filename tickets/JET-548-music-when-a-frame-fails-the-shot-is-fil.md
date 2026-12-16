@@ -4,9 +4,9 @@ title: Music: when a frame fails, the shot is filmed from words alone and the le
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-16T15:25:20+05:30
-updated: 2026-12-16T15:26:58+05:30
+updated: 2026-12-16T15:33:12+05:30
 decisions: 
 ---
 
@@ -52,3 +52,5 @@ Re-run with the same sheet: no failed stills, or each failed row shows stillErro
 2026-12-16T15:25:20+05:30 aquib N: created ticket, status: - -> open
 2026-12-16T15:26:58+05:30 aquib N: status: open -> approved
 2026-12-16T15:33:09+05:30 aquib N: RCA: this job is not in the staging DB this repo points at (mcn_staging's newest render is from 12-15), so I could not read anchor.error or the logs; please paste the 'anchor N failed' lines from the box that ran it. From code: (a) image calls go through AI Studio, same as your repro, so Vertex safety is ruled out; (b) drawCloseStillV1 catches its own errors, so it cannot fail the opening still; (c) the gate could throw after a still was drawn and mark it failed - now guarded; (d) the likely cause is generateSceneImage returning no picture (IMAGE_SAFETY was not even named in the error) on the full call with plate + wardrobe + location plate. Built: failed still is retried once with faces only (no outfit, no plate); finishReason now in the error; stillError on call-sheet rows (contract updated); a shot whose still failed and has someone from their own photo is held (failed, not filmed, not charged) and the render blocks before stitch; Try again redraws. Step 6 (crop the sheet's front headshot) skipped: the retry may be enough, add it if the face-only retry still fails. Step 7: the 5 'wandered' takes are almost certainly the 5 still-less shots (wrong man = identity drift); reshoots are capped by the hero budget and attempts, and those shots are no longer filmed at all.
+2026-12-16T15:33:12+05:30 aquib N: status: approved -> in_progress
+2026-12-16T15:33:12+05:30 aquib N: status: in_progress -> review — built, uncommitted; test steps filled in
