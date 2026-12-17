@@ -45,3 +45,4 @@ Seedance picked: the switch shows; on, a render stops at review with Who sings f
 ## Thread
 2026-12-17T19:13:30+05:30 aquib N: created ticket, status: - -> open
 2026-12-17T19:15:35+05:30 aquib N: status: open -> approved
+2026-12-17T19:19:12+05:30 aquib N: Built in iris, uncommitted, not tried end to end (needs JET-560 + JET-561 running). Lip sync switch under VIDEO MODEL when the picked (or automatic) model is seedance-2-5; on, create-and-render sends lipSync: true and review: true, and Film now is hidden. Call sheet: WHO SINGS panel from render GET singers (voice, gender, description, first 2 lines in English), picker of cast + Off screen, PATCH render/:jobId/singers then reload. Lip-synced shots carry a mic + singer name. Proxy allows PATCH singers. Backend 400 text shows as-is (existing error path). tsc, oxlint clean; tests 57/57.
