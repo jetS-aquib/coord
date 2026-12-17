@@ -4,9 +4,9 @@ title: Prompts per provider: one shot intent, Omni/Seedance/Nano Banana builders
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-17T12:04:19+05:30
-updated: 2026-12-17T12:04:19+05:30
+updated: 2026-12-17T12:05:32+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ Builder unit tests with word caps; no identity paragraphs/negative-priming strin
 
 ## Thread
 2026-12-17T12:04:19+05:30 aquib N: created ticket, status: - -> open
+2026-12-17T12:05:32+05:30 aquib N: status: open -> approved
