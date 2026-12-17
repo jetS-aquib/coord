@@ -4,9 +4,9 @@ title: Lip sync on Seedance (opt-in): the right singer on every sung line
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-17T18:38:05+05:30
-updated: 2026-12-17T18:38:05+05:30
+updated: 2026-12-17T18:38:56+05:30
 decisions: 
 ---
 
@@ -48,3 +48,4 @@ A 30 s duet section on Seedance with lip sync on: the call sheet shows who sings
 
 ## Thread
 2026-12-17T18:38:05+05:30 aquib N: created ticket, status: - -> open
+2026-12-17T18:38:56+05:30 aquib N: status: open -> approved
