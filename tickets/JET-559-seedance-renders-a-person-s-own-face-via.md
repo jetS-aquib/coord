@@ -4,9 +4,9 @@ title: Seedance renders a person's own face via a temporary BytePlus portrait as
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-17T15:35:20+05:30
-updated: 2026-12-17T15:35:20+05:30
+updated: 2026-12-17T16:59:40+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ Seedance render with a face photo is not refused, the face holds, the music: ass
 ## Thread
 2026-12-17T15:35:20+05:30 aquib N: created ticket, status: - -> open
 2026-12-17T15:38:05+05:30 aquib N: Built, uncommitted (user approved the plan in chat; still needs coord approve). New src/services/ai/byteplusAssetsV1.ts (port of iris assets client, never creates groups) and src/services/render/faceAssetsV1.ts (temporary asset per face photo, max 2 per render, named music:<jobId>, deleted when the run ends, hourly sweep of music: assets older than 24 h, clear messages for library full / rate limit / review failed). Seedance shots with someone's own face: no start frame, asset:// as reference_image; still-failed hold skipped on Seedance. RenderPlanV1.faceAssets added (additive). Startup refuses Seedance+face only when the asset keys are missing. Probe: asset Active in 5 s, Seedance 2.5 clip accepted, face held, asset deleted. Tests: 5 new; suite = baseline. Needs BYTEPLUS_ACCESS_KEY/SECRET_KEY/PROJECT_NAME (+ optional BYTEPLUS_VIRTUAL_PORTRAIT_GROUP_ID) in backend env, same values as Iris.
+2026-12-17T16:59:40+05:30 aquib N: status: open -> approved
