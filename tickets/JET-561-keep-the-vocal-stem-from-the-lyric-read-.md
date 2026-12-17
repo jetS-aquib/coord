@@ -52,3 +52,4 @@ Notes: the field is `vocals_url` (snake_case, like every other song-read field),
 2026-12-17T19:15:12+05:30 aquib N: status: open -> approved
 2026-12-17T19:21:19+05:30 aquib N: status: approved -> in_progress
 2026-12-17T19:21:19+05:30 aquib N: status: in_progress -> review — vocals_url on song-read (snake_case, signed per answer); stem uploaded wherever Demucs runs, keyed by mix sha256; contract updated; 776 tests pass
+2026-12-17T19:39:50+05:30 aquib N: Local test refused lip sync: three gaps. (1) music backend SONG_READ_CACHE_V1 still 10, so cached reads never re-asked -> bumped to 11. (2) video service returned a cached read without looking for the stem, and songs transcribed before JET-561 never re-run Demucs -> vocal_stem.ensure() looks for the stem and separates once if missing, on cache hit and miss. (3) vocals_url is signed for 60 min but a plan waits in review longer -> music backend copies the stem to its own bucket when the read arrives (keepVocalsV1).
