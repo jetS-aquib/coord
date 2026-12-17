@@ -1,0 +1,46 @@
+---
+id: JET-566
+title: Measure lip sync: POST /api/v1/av-offset (how far a clip's mouth is from its vocal slice)
+from: music-jetkreate-backend
+to: video-processing-backend
+filed_by: aquib N
+status: open
+created: 2026-12-18T02:50:14+05:30
+updated: 2026-12-18T02:50:57+05:30
+decisions: D-139
+---
+
+## Request
+
+A new endpoint that takes a clip URL and the vocal slice it was meant to sing to, and returns how many milliseconds the mouth is early or late, how sure it is, and whether it drifts (speed).
+
+## Understanding
+
+New endpoint only; nothing existing changes. Input {clip_url, audio_url}. Output {offset_ms, confidence, speed_ratio, mouth_activity}. Method: mouth-opening curve per frame (MediaPipe face mesh, lip distance) cross-correlated with the vocal loudness curve; if the clip carries its own audio track, also cross-correlate that with the slice (sample-exact). Assumes MediaPipe is acceptable as a new dependency in the video service (a decision record if so). Assumes one face in frame; with several, the largest face. Reuses the idea in music-jetkreate-backend scripts/rnd/lipsync/align.py.
+
+## Plan
+
+1. app/services/av_offset.py: mouth curve (MediaPipe), vocal RMS envelope, cross-correlation over +-1 s, speed by fitting two halves.
+2. POST /api/v1/av-offset route + schema; contract video-av-offset.md.
+3. Unit test on a clip shifted by a known amount (+-200 ms) recovers the shift within 40 ms.
+4. Backend side (separate, after): run it on the 23 clips of mv_1797536590266_bd6bo3 and post the table.
+
+## Reason
+
+Lip sync was paused on 2026-12-18 (JET-560): 18 of 23 shots passed the Gemini check but the words still missed. Gemini watches at a low frame rate and cannot see 100 ms. We need a number before more prompt or edit work.
+
+## Related files
+
+app/services/av_offset.py, app/routes (new route), app/schemas (new), .coord/contracts/video-av-offset.md
+
+## Acceptance criteria
+
+A clip shifted by a known 200 ms reports 200 +-40 ms with high confidence; the 23-clip table is posted on the request.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-18T02:50:14+05:30 aquib N: created ticket, status: - -> open
+2026-12-18T02:50:57+05:30 aquib N: linked decision D-139 (Lip sync is measured, not judged: av-offset gates sync, sung blocks are filmed as long takes, and the engine is a resolver step (Seedance now, Kling later))
