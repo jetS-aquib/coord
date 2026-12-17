@@ -4,9 +4,9 @@ title: Music studio: Lip sync toggle and a 'Who sings' panel on the call sheet (
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-17T19:13:30+05:30
-updated: 2026-12-17T19:13:30+05:30
+updated: 2026-12-17T19:15:35+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ Seedance picked: the switch shows; on, a render stops at review with Who sings f
 
 ## Thread
 2026-12-17T19:13:30+05:30 aquib N: created ticket, status: - -> open
+2026-12-17T19:15:35+05:30 aquib N: status: open -> approved

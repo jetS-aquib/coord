@@ -4,9 +4,9 @@ title: Keep the vocal stem from the lyric read and return its URL (for Seedance 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-17T18:51:29+05:30
-updated: 2026-12-17T18:51:29+05:30
+updated: 2026-12-17T19:15:12+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ A song read with separation on returns vocalsUrl; the file is the vocal stem of 
 
 ## Thread
 2026-12-17T18:51:29+05:30 aquib N: created ticket, status: - -> open
+2026-12-17T19:15:12+05:30 aquib N: status: open -> approved
