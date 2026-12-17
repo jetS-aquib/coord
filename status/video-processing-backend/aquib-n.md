@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-537 done, uncommitted, handed back for review (one clip on the three clip-stitching endpoints; 2+ path untouched; 774 tests pass). JET-532 committed 8b2f35a (no JET prefix — hook not installed here).
+- **Current task:** JET-561 done, uncommitted, handed back for review (song-read returns `vocals_url`, the signed Demucs vocal stem; 776 tests pass). JET-537 already committed as ddf6b1e.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-14T13:30:00+05:30
+- **Last updated:** 2026-12-17T19:45:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-17T19:45:00+05:30
+
+JET-561: new app/services/vocal_stem.py. LyricExtractor uploads the Demucs stem (128k MP3) to GCS `<prefix>/vocals/<mix sha256>.mp3` whenever separation runs. Song-read looks it up on a cache miss, stores the unsigned URL in the read cache, and signs it per answer as `vocals_url` (absent when there is none). Contract video-song-read.md updated. Next: requester verifies on staging (needs USE_VOCAL_SEPARATION on), then commit. One flaky failure in the first full run (test_a_captionless_stitch_is_not_refused); it passed on the next two runs.
+
 ### 2026-12-14T16:45:36+05:30
 
 Session ended while on JET-537. Touched: tests/test_single_clip.py, video-stitching.md, JET-537-accept-a-single-clip-on-the-three-single.md. Nothing committed. (written automatically — no one said what is next)

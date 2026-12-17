@@ -4,9 +4,9 @@ title: Keep the vocal stem from the lyric read and return its URL (for Seedance 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-17T18:51:29+05:30
-updated: 2026-12-17T19:15:12+05:30
+updated: 2026-12-17T19:21:19+05:30
 decisions: 
 ---
 
@@ -39,8 +39,16 @@ A song read with separation on returns vocalsUrl; the file is the vocal stem of 
 
 ## Test steps
 
-—
+1. On staging (USE_VOCAL_SEPARATION=true), POST /api/v1/song-read with a song not read since this deploy. The 200 has `vocals_url`, and the log shows `[VOCALS] kept stem …/vocals/<sha256>.mp3`.
+2. Open `vocals_url` in a browser. It plays the whole song with vocals only, and its length matches `duration_seconds`.
+3. POST the same song again. `cached: true`, and `vocals_url` is a freshly signed URL to the same object that also plays.
+4. With USE_VOCAL_SEPARATION=false (or a song whose stem was never kept), the read has no `vocals_url` key and is otherwise unchanged.
+5. Offline: `.venv/bin/python -m pytest tests/test_song_read.py -q` passes, and the full suite (776) passes.
+
+Notes: the field is `vocals_url` (snake_case, like every other song-read field), not `vocalsUrl` as written in the plan. The URL is signed per answer (GCS_SIGNED_URL_MINUTES, default 60), so fetch it when the read arrives and don't store it. The response model is in app/schemas/song_read.py, not app/main.py.
 
 ## Thread
 2026-12-17T18:51:29+05:30 aquib N: created ticket, status: - -> open
 2026-12-17T19:15:12+05:30 aquib N: status: open -> approved
+2026-12-17T19:21:19+05:30 aquib N: status: approved -> in_progress
+2026-12-17T19:21:19+05:30 aquib N: status: in_progress -> review — vocals_url on song-read (snake_case, signed per answer); stem uploaded wherever Demucs runs, keyed by mix sha256; contract updated; 776 tests pass

@@ -49,7 +49,8 @@ Requires `X-Service-Assertion`, minted exactly as for stitching
     { "label": "chorus", "start": 34.0, "end": 55.7, "lines": [ … ] }
   ],
   "cached": false,
-  "read_version": "6"
+  "read_version": "6",
+  "vocals_url": "https://storage.googleapis.com/…/vocals/<sha256>.mp3?X-Goog-…"  // optional, JET-561
 }
 ```
 
@@ -164,6 +165,22 @@ sections are read from the transcript's words, so a different engine is a
 different read, and the engine is part of this cache's key as well as the
 transcript's. Everything that does not come from words — `bpm`, `downbeats`, `energy`, `duration_seconds` — is unaffected
 either way; it never read the transcript.
+
+## `vocals_url` — the vocal stem, for lip sync (JET-561)
+
+A signed GET URL for the **whole song's** vocal stem, 128k MP3, on the
+song's own timeline (cut a shot's slice at the same seconds as the mix).
+Seedance sings to the stem and not to the mix (D-138). It is the stem Demucs
+already separated for the transcript, kept in GCS under the sha256 of the
+mix's bytes, so any run that separated the song — this read, a
+`lyric-transcription` warm-up, a stitch — leaves the same object.
+
+- **Absent, not null**, when there is no stem: `USE_VOCAL_SEPARATION` off,
+  Demucs unavailable, or the upload failed. The rest of the read is
+  unchanged either way.
+- **Signed per answer**, valid `GCS_SIGNED_URL_MINUTES` (default 60). Fetch
+  it when you get the read; a cached read is re-signed, so asking again gives
+  a fresh URL to the same object. Do not store the URL for later.
 
 ## An instrumental still answers
 
