@@ -1,0 +1,50 @@
+---
+id: JET-560
+title: Lip sync on Seedance (opt-in): the right singer on every sung line
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-17T18:38:05+05:30
+updated: 2026-12-17T18:38:05+05:30
+decisions: 
+---
+
+## Request
+
+Plan lip sync with Seedance properly: only when the person asks for it, and with which lyric is sung by which cast member worked out correctly, not just lip sync everything.
+
+## Understanding
+
+A render opts in with lipSync (Seedance 2.5 only; off = today exactly, mobile never sends it). Singers are detected from the song by Gemini (voice per line: lead/backing/group, gender), mapped to cast (own-face lead = main voice, then gender; extra voices off screen; backing never mouthed), and shown in the Iris call sheet where the person can fix them before filming. Sung sections are cut where the singer changes so a shot never has two singers. Only performance shots with sung words lip-sync; story shots stay mouths-closed. Seedance gets the song slice for the shot as reference_audio. Assumption: Seedance 2.5 reference_audio works in Hindi and beside an asset:// face; never tried live, so step 0 is a paid probe that can stop the whole thing.
+
+## Plan
+
+0. Probe (~$4): asset face + full-mix slice; + vocal-only slice; start frame + slice; duo with only one singer. Go/no-go; fail = decision record and the dubbing fallback on JET-294.
+1. voicesV1.ts: Gemini voice per line, cached per song on SongReadV1; manual lyrics refused.
+2. singersForCastV1: voices to cast, stored on plan.singers, clip.singer, clip.lipSync.
+3. cutPlanV1: cut at the singer change in sung sections; clips still spanning two voices do not lip-sync.
+4. Shot list: performance share 0.55 with lip sync; SINGS: @imageN rows; singer in frame, MS or closer.
+5. lip-sync@1 prompt skill replaces mouths-closed on those shots; song slice cut and sent as reference_audio; in-point 0 kept at stitch.
+6. Clip QA: one Gemini sync check, one retake, else a note (never refilm an own face from words).
+7. API: lipSync?: boolean on render and create-and-render (400 if not Seedance or instrumental); PATCH /render/:jobId/singers while in review.
+8. Iris (separate request): Lip sync toggle when Seedance is picked, Who sings panel in the call sheet.
+
+## Reason
+
+Lip sync is the last Director v3 phase (JET-294); Seedance is the only model we have that takes the real song as audio.
+
+## Related files
+
+src/services/render/voicesV1.ts, cutPlanV1.ts, shotListV1.ts, promptBuildersV1.ts, skillsV1.ts, renderOrchestratorV1.ts, src/services/ai/omniVideoService.ts, graphicLayerV1.ts, src/models/RenderPlanV1.ts, src/modules/musicVideo/musicVideoV1.routes.ts, scripts/rnd/lipsync/seedanceProbe.ts
+
+## Acceptance criteria
+
+A 30 s duet section on Seedance with lip sync on: the call sheet shows who sings, a fix there is honoured, and the right person sings on the words. The same render with it off is unchanged.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-17T18:38:05+05:30 aquib N: created ticket, status: - -> open
