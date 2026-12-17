@@ -45,3 +45,16 @@ Builder unit tests with word caps; no identity paragraphs/negative-priming strin
 ## Thread
 2026-12-17T12:04:19+05:30 aquib N: created ticket, status: - -> open
 2026-12-17T12:05:32+05:30 aquib N: status: open -> approved
+2026-12-17T12:12:13+05:30 aquib N: Step 1 probes done (scripts/rnd/jet557Probes.ts, render mvr_1797341569218_87d55d17, @image1 = real front photo, 2 shots, ~$6.5 spent). Outputs + contact sheets: scratchpad p557/ (sheet_s0, sheet_s3, sheet_face, sheet_stills).
+| Probe | Result |
+| Seedance: real-face still as first_frame (x2) | REFUSED 'may contain real person' |
+| Seedance: face photo as reference_image | REFUSED same |
+| Seedance: still as reference_image ('Image 1 is the first frame') | REFUSED same |
+| Omni: face photo only, task reference_to_video | accepted, good likeness (not blocked as recognizable; he is not a public figure) |
+| Omni: start only, with vs without task image_to_video | both open on the still, no visible difference |
+| Omni: start + face ref, no task | opens on still, holds face, 0 cuts. Best route |
+| Omni: start + face ref, task image_to_video | WRONG: face photo used as the final frame, clip ends in his office (2/2) |
+| Omni: start + end + face ref | accepted (refs combine with frames) but s0 no longer opened on the still |
+| NB2 vs NB3, labelled face + place refs | both hold the face; NB3 ~2x slower (29-32 s vs 15-17 s), dropped the outfit once; NB2 too once. No clear winner |
+Caveat: this render was start-only, so anchors[i+1] is the next shot's still; the both-frames probes were cross-shot morphs and do not test same-shot pins. Vision judge scored everything 7/10, useless; read by eye.
+Decisions for step 4: Omni = send face photo(s) as references beside the start frame, NO task field, role of each image in words. Pinned clips: do not add face refs (third image loosens the opening pin) until a same-shot pin probe says otherwise. Seedance: off for real-face renders; asset:// authorized-person flow needs its own request. Stills: stay on NB2.
