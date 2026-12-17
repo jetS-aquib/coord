@@ -39,3 +39,4 @@
 2026-12-17T16:33:06+05:30	music-jetkreate-backend	session-start	aquib N
 2026-12-17T16:56:41+05:30	music-jetkreate-backend	session-stop	aquib N
 2026-12-17T16:57:51+05:30	music-jetkreate-backend	session-stop	aquib N
+2026-12-17T16:59:12+05:30	iris	commit	aquib N	c6b3439 JET-549: music reference sheet becomes one photo per person, outfit and place (outfits stay with their face); with JET-548: call sheet warns when stills failed and the film button says "Film anyway"; JET-538: call sheet lyrics in English, shot strip drops lyric captions; JET-556: video model choice on Ready; a render that fails to start says so in place (reason, change your choices / try again); consent and unlabelled photos checked on Continue, at the checkbox
