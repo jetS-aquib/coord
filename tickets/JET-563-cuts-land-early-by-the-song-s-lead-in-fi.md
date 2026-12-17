@@ -4,9 +4,9 @@ title: Cuts land early by the song's lead-in: first shot starts on the first dow
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T00:44:28+05:30
-updated: 2026-12-18T00:44:28+05:30
+updated: 2026-12-18T01:46:50+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ A new render's clip 0 starts at 0 (or at trim.startSeconds); its cuts land on th
 ## Thread
 2026-12-18T00:44:28+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T00:45:25+05:30 aquib N: Built (uncommitted), at the person's request in chat ahead of approve. cutPlanV1: the first clip starts at 0 and holds the lead-in; the bar-shrink loop keeps it under the model max; if one bar plus the lead-in still does not fit it starts on the downbeat as before (ponytail: lead-in over ~5 s on an 8 s model). Nothing else compensated: subShotV1, graphicLayerV1 pieceStartsV1, the reel window, lyric lines and singers all read startSeconds as song time and are now right; clipMapV1 (mobile seek) is cumulative and unchanged in shape. API: no field added/removed/renamed; only clip 0's startSeconds/musicalSeconds (and maybe durationSeconds +1 s) move, on new plans. Stored plans untouched, so re-cuts/re-stitches of old renders are identical. Tests: 3 new in cutPlanV1.test.ts; typecheck clean; suite at baseline (13).
+2026-12-18T01:46:50+05:30 aquib N: status: open -> approved
