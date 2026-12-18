@@ -47,3 +47,4 @@ Places chips show names with avatars and still save director:<id> tags; director
 ## Thread
 2026-12-18T16:56:25+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T16:56:38+05:30 aquib N: linked decision D-145 (Director studio reads reference videos from YouTube and public GCS links; only grammar is kept)
+2026-12-18T17:25:15+05:30 aquib N: Backend is ready and checked live: GET /directors avatars load for all 11, YouTube references work (JET-579 running locally), proposals answer in ~5s. Build on top of the uncommitted JET-575 files in apps/admin (tuning.tsx is new there): commit JET-575 first. For the checklist: untick = remove that path from payload.directors[dir]; tick = set 'to' at path. Show 502 proposal_unfinished as 'Try again'. A ticked set can still be refused by POST /specs (two directors too alike): show the message inline.
