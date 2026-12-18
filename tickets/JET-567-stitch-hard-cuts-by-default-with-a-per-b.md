@@ -43,3 +43,4 @@ Old requests unchanged; a render with transitions all 'cut' has no blended frame
 
 ## Thread
 2026-12-18T02:50:16+05:30 aquib N: created ticket, status: - -> open
+2026-12-18T13:00:45+05:30 aquib N: Not needed, found 2026-12-18: hard cuts already ship (EDIT_V2 stitches with cut_style 'hard', JET-344/345), and the finishing pass already exists (JET-362 'film' finish: grade, grain, halation on segment-concat) behind backend flag filmFinish=false. Turning that flag on is a quality change, so it goes with soul (JET-569), no video-service work. Suggest dropping this request.
