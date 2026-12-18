@@ -738,6 +738,12 @@ All new fields are optional; nothing existing changed shape.
   applied/undone with `edits/:editId/apply|undo`; only shots in changed sections are
   re-planned; before filming only (409 after). `GET|POST render/:jobId/director/messages
   { text }` → `{ reply, edit | null, notDone, messages }`; history keeps the newest 40.
+- JET-573 (404 while `qaShowcase` is not offered): `GET render/:jobId/quality` →
+  `{ success, jobId, catches: [{ what: 'clip'|'still', index, kind, reason, before, after, at }] }`,
+  oldest first: each take QA caught and replaced, `before` the rejected take's URL, `after`
+  the take that stands now, `reason` one plain sentence per kind (no scores, no cast tags).
+  `[]` when nothing was reshot. Clips and anchors in `GET render/:jobId` may now carry
+  `rejectedTakes: [{ url, kind, reason, at }]` (additive; `reason` there is the checker's own words).
 
 ## Notes
 

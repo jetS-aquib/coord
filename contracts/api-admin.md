@@ -265,6 +265,25 @@ Audit actions: `models.save`, `models.test` and `models.activate`.
 - `render.models`: the render's pinned model snapshot, or null for a render from before JET-478.
 - `step`, `modelId` and `catalogVersion` on each call.
 
+## QA lab (JET-533, D-143). qa.read: everyone; qa.write, qa.activate: owner and ops
+
+- `GET /qa/verdicts?jobId&target&verdict=pass|fail&kind&labelled=true|false&limit&before` → `{ verdicts, next }`
+  (one row per QA check on a render: target, step, model, rulesVersion, answer, failures[{kind, sentence}], verdict, assetUrl, context; kept 90 days).
+- `POST /qa/verdicts/:id/label { expected: { <kind>: bool }, note? }` → 201 `{ caseId }` (copies the asset into qa-cases/; seam is 422).
+- `GET /qa/cases`, `POST /qa/cases { target, assetUrl (our bucket only), context, expected, note? }`, `PATCH /qa/cases/:id { expected?, note?, archived? }`.
+- `GET /qa/rules` → `{ live, versions, seed: { acts, criteria, cut, kinds } }`; `GET /qa/rules/:version`;
+  `POST /qa/rules { payload: { asks?, acts?, note? } }` → saved version; `POST /qa/rules/:version/activate` (re-auth, C2).
+- `POST /qa/runs { rulesVersion: n|'seed'|'live', caseIds? }` → 202 `{ runId }`; `GET /qa/runs` (a run 'running' over 2h shows 'stalled');
+  `GET /qa/runs/:id` → `{ run (byKind: { <kind>: { tp, fp, fn, tn, precision, recall } }, costUsd, durationMs), baseline, deltas }`.
+
+## Location library (JET-571, D-142). content.read / content.write
+
+- `GET /library/places?tag&limit` → `{ places: [{ id, name, description, imageUrl, tags, licence, credit: { author, sourceUrl, licenceUrl }, uses }] }`.
+- `POST /library/places { imageUrl (our bucket only), tags, licence, credit, name?, description? }` → 201 `{ place }`.
+  Tags: `director:<id>|any`, `place:<kebab>`, `region:<slug>`, `time:dawn|day|golden|dusk|night`; at least one `director:`.
+  Missing name/description are read from the photo.
+- `PATCH /library/places/:id` (same fields, partial) → `{ place }`; `DELETE /library/places/:id` → 204 (renders keep their plate).
+
 ## Billing (JET-430, JET-452)
 
 - `GET /billing/users/:id` now answers `404` for a user that doesn't exist, instead of creating an account.
