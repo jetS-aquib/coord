@@ -1,13 +1,16 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-575 (Tuning: QA lab, Places, Directors) built, uncommitted; JET-506 and JET-485 built, uncommitted.
+- **Current task:** JET-580 (director avatars, reference links + reports, takeaway checklist) built on top of JET-575, both uncommitted; JET-506 and JET-485 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-18T15:30:00+05:30
+- **Last updated:** 2026-12-18T17:50:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+
+### 2026-12-18T17:50:00+05:30
+Built JET-580 on top of uncommitted JET-575: avatars + names from GET /directors on Places chips/badges and director cards; reference links (videoUrls, up to 10) with a report card per video; Propose shows takeaways as a checklist and saves exactly the ticked ones (lib/takeaways.ts + test). Typecheck + 30 tests green; pages checked in Chrome, paid calls (links, proposals) not run. Test steps in a note on 580. Next: commit 575 then 580 (go-ahead), run test steps, coord review.
 
 ### 2026-12-18T15:30:00+05:30
 Built JET-575: Tuning nav group. /tuning/qa (inbox of checks with picture/clip previews, label by tapping chips -> case; cases; rules chips + score + make live/roll back; runs scoreboard), /tuning/places (photo grid, add/edit/delete, tags built from plain fields), /tuning/directors (versions, test-render, make live; reference videos + propose -> save; test renders + score). Uploads via server route app/api/upload (signed presign + PUT). Typecheck + tests green; every screen loads against local backend; writes not clicked through. Test steps in a note on JET-575 (no coord command to set them). Next: run them, commit go-ahead, then coord review 575.
