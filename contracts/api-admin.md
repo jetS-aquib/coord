@@ -296,6 +296,7 @@ Audit actions: `models.save`, `models.test` and `models.activate`.
 - `POST /directors/references { videoUrl (our bucket), title?, note?, directorId? }` → 202 `{ referenceId }`; read in the background, then
   the upload is deleted. `GET /directors/references?directorId`, `GET|DELETE /directors/references/:id`
   (`status: analysing|done|failed`, `analysis: { measured, grammar: { shotTypes, cameraMoves, placeKinds, storyBeats, ... }, suggested }`).
+  `measured` is video-processing's `/api/v1/video-analysis` answer (contract `video-analysis.md`, JET-577); a full read (measure + frames + one vision call) took ~20s on a finished render.
 - `POST /directors/proposals { directorId, referenceIds, base?: n|'seed'|'live' }` → `{ override, why, problem ('' = valid), payload (ready for POST /specs) }`. Not saved.
 - `POST /directors/specs/:version|seed|live/tests { projectId }` → 202 `{ testId, jobId, directorId }`: a full (paid) render of that project
   under that version; the project's own director is the one tested. `GET /directors/tests?specsVersion&directorId`;
