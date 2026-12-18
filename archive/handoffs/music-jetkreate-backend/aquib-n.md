@@ -1,5 +1,151 @@
 # Archived handoff notes — music-jetkreate-backend/aquib-n
 
+### 2026-12-18T16:05:00+05:30
+JET-533 committed (24b7e55). JET-571 steps 1-5 built, uncommitted: library places are Elements (source 'library', userId 'library', tags director:/place:/region:/time:, licence, credit); matcher in src/pipeline/casting/libraryV1.ts runs once per render inside renderLocationPlatesV1 and stores plan.libraryPlaces; admin API /api/admin/library/places; scripts/import-location-library.ts <folder>. 6 photos imported into LOCAL Mongo (bucket shared); staging needs the script run with the staging MONGO_URI. Next: commit, more Bhojpuri photos (orchestra stage, courtyard, market, wedding), then the Heroine re-render (paid, ask first). Then JET-573, JET-572.
+
+### 2026-12-18T15:10:00+05:30
+JET-533 steps 2-5 built, uncommitted: QaCase/QaRun models, qaRules server-only bundle (asks wording/criteria/cut + acts per asset, seed v1 in seedV1), live rules pinned in runPlanV1, qaLabV1 (copy to qa-cases/, background runs, scoring), /api/admin/qa/* with qa.* permissions (activate = C2). tsc clean, 877 pass / 13 pre-existing. Next: commit, then JET-571 location library.
+
+### 2026-12-18T13:45:00+05:30
+JET-533 scope confirmed by the dev; Understanding/Plan rewritten in place. Step 1 built, uncommitted: src/models/QaVerdict.ts (TTL 90d), recordQaVerdictV1 in qaRegistryV1 (fire-and-forget, jobId from aiContext, skips feature 'qa-run'), written by checkFrameV1 (target still/plate/castPortrait/...), checkClipV1, seamScoreV1 (scene breaks never fail). tsc clean, 873 pass / 13 pre-existing. Next after commit: QaCase, qaRules bundle, POST qa/runs, then JET-571.
+
+### 2026-12-18T17:30:00+05:30
+Dev approved JET-571/572/573/575. Next session: JET-533 QA lab step 1 (QaVerdict on every check) first so labelled data accumulates, then QaCase/rules bundle/runs, then JET-571 location library. Screens JET-575 after APIs; JET-572 after the QA lab. JET-574 to be dropped (replaced by 575). JET-533 new scope is in its thread, not yet rewritten.
+
+### 2026-12-18T17:00:00+05:30
+Lip sync parked (D-141). Planned admin tuning (plan: before-we-turn-off-swift-starfish.md): QA lab = JET-533 revised (note, waiting dev's confirm), JET-571 location library, JET-572 director studio, JET-573 rejected takes + quality (split from 533), JET-574 Atlas Music screens (iris); D-142. All waiting on approve. Order: 533 + 571 together, then 574 screens, 572 last.
+
+### 2026-12-18T16:05:00+05:30
+Committed 0672057 (JET-566 sync check). Found JET-567 already built (hard cuts JET-344/345, film finish JET-362 behind filmFinish=false): noted, suggested drop. Revised JET-568 by note (shift by offset, in-sync seconds only, bake-off; long takes dropped). Tracker + decide box updated. Next: JET-569 soul once approved; bake-off needs spend OK.
+
+### 2026-12-18T15:40:00+05:30
+JET-566 built backend-side, uncommitted: src/pipeline/performance/syncCheckV1.ts (+tests), scripts/rnd/lipsync/syncReport.ts, syncProbe.ts. bd6bo3 37% of sung seconds in sync; paid probe ($11, 3 songs): Heroine 0%, Rhythm 0% (Seedance re-orders words / doesn't sing sparse English), Lutt Putt one take +200 ms steady. Check agrees with Whisper transcripts. Next: commit on the dev's say; then shift in-point by measured offset + lip-sync engine bake-off (batch 15). Not wired into renders (JET-568 waiting).
+
+### 2026-12-18T12:30:00+05:30
+Batch 15 direction check (free) on bd6bo3's 20 lip-sync clips: Seedance returns its own re-sung audio that drifts from our slice inside a clip (up to ~170 ms, some ~1 s jumps); MediaPipe mouth-vs-loudness is too weak on singing (r 0.1-0.4). Proposed: measure Seedance audio vs our slice in the backend (no endpoint, no MediaPipe) and drop JET-566; validate on 3 songs (~$11 Seedance). Waiting on the dev's call. Findings in JET-566 thread; files in scratchpad avcheck/.
+
+
+### 2026-12-18T03:35:00+05:30
+Committed 46bf05d (reorg, no behaviour change). Filed JET-566..570 and decisions D-139 (lip sync measured, takes, engine step) and D-140 (providers + capabilities). Tracker artifact recompiled: batches 14-20 (clean, measure, lip sync, soul, studio UX, prove it, waiting on you); old open items moved in, b13 retired. Next: after approval of JET-566, build av-offset in video-processing, run it on mv_1797536590266_bd6bo3.
+
+### 2026-12-18T03:15:00+05:30
+Tests moved into a tests/ folder in each src/pipeline/<layer>/ and src/providers/ (50 files, imports and vi.mock paths rewritten). Same 869 pass / 13 pre-existing fails. Still uncommitted, staged. Next: commit, then Phase 1a.
+
+### 2026-12-18T03:05:00+05:30
+Provider layer split (uncommitted, staged with Phase 0). New src/providers/: clipTypesV1 (ClipFrameV1 was OmniFrame, ClipCapsV1), clipAdaptersV1 (registry + clipCapsV1), google/interactionsClipV1, byteplus/seedanceClipV1, plus moved byteplusService, byteplusAssetsV1, omniVideo, v0 providers, magicroll, circuitBreaker. generation/omniVideoService -> generation/clipGenerationV1 (provider-neutral). The 9 adapter==='byteplus' branches in pipeline now ask clipCapsV1 (ownFaceAsAsset, referenceAudio, castAsReferenceImages, promptDialect); same answers for every adapter. A Kling adapter = one file + one registry line. Next: commit, then Phase 1a.
+
+### 2026-12-18T02:45:00+05:30
+v3 plan (~/.claude/plans/before-we-turn-off-swift-starfish.md) Phase 0 done, uncommitted, staged. 95 files moved from services/render, services/music, ai/omniVideoService, ai/byteplusAssetsV1 into src/pipeline/<layer>/; renderOrchestratorV1 (6271 -> 2131 lines) split into run/renderStateV1, run/resumeV1, run/failuresV1, run/telemetryV1, direction/directV1, casting/stillsV1, qa/verifyV1, generation/clipsV1, song/songReadV1, assembly/stitchV1; orchestrator re-exports everything it exported, so routes/admin/scripts are unchanged. Bodies verified identical to HEAD; compiled build loads with all 89 exports defined. Deleted dead: shared/middleware/validate, shared/utils/pagination, models/QuotaLog, video.repository, root check_sdk.*, debug_omni.js. Next: commit, then file Phase 1a (av-offset) request.
+
+### 2026-12-17T18:42:25+05:30
+
+Session ended while on JET-551. Touched: scripts/rnd/lipsync/seedanceProbe.ts. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-17T18:30:00+05:30
+JET-559 built: byteplusAssetsV1.ts + faceAssetsV1.ts, Seedance shots with an own face use asset:// refs and no start frame; assets released at run end + hourly sweep. Probe passed. Also uncommitted: startError now carries ValidationError text (musicVideoV1.routes.ts). Next: user adds BytePlus asset keys to backend .env, renders on Seedance, commits.
+
+### 2026-12-17T17:15:00+05:30
+JET-557 option 1 done: no closing stills/end pins under motionPins; re-filmed 0,6,11,15 — backgrounds move again, face holds. Next: user commits.
+
+### 2026-12-17T16:45:00+05:30
+JET-557 step 5: re-filmed mvr_1797341569218_87d55d17 (edit_aa5c6d95 + a 5-shot follow-up) and mvr_1797428425829_6192a21f (edit_9ca9e7b1) with new stills and prompts; results on JET-557 thread; sheets in scratchpad golden/. Fixed: no physicality on empty shots; pinned camera never locked off. Open: frozen backgrounds on clips pinned at both ends (closing still is a near-exact edit). Next: user picks fix, then re-film shots 0,6,11,15 of the face render.
+
+### 2026-12-17T15:30:00+05:30
+JET-557 steps 2-4 built, uncommitted: src/services/render/promptBuildersV1.ts (Omni/Seedance builders from one ShotIntentV1), renderOneClipV1 + salvage use them, Omni face refs beside the start frame, generateSceneImage opts (labels, edit, raw), closing still true edit, positive redraws, place-only plate brief, Seedance+face photo -> 400. Details on the request thread. Suite = baseline. Next: step 5 (golden set old vs new + fresh render with a real face photo), paid; waiting on the user.
+
+### 2026-12-17T13:45:00+05:30
+JET-557 step 1 probes run (scripts/rnd/jet557Probes.ts, ~$6.5). Results on the request thread. Omni: send face refs beside the start frame with NO task field (task image_to_video turns the face photo into the end frame); refs beside both frames loosen the opening pin. Seedance refuses any real-face image, generated stills included. NB2 vs NB3 no clear winner, stay NB2. Next: step 2 (ShotIntentV1 + builders), then conflict fixes. Nothing committed.
+
+### 2026-12-17T12:30:00+05:30
+JET-557 filed (waiting on `coord approve JET-557`). Plan: ~/.claude/plans/precious-splashing-dewdrop.md (approved in chat). Research done: code map (16 prompt conflicts), Google Omni/NB2 docs, Seedance docs (extracts in scratchpad/bp/). Next: step 1 probes in scripts/rnd/ (spend approved, ~Rs 1,500-2,500; use the face photos already uploaded in earlier renders), then builders + conflict fixes after approval. Still uncommitted: JET-555/556 backend, JET-549 + JET-556 iris (JET-549 diff saved at scratchpad/jet549-iris.patch). Nothing pushed since bf0d381..63a6cc2.
+
+### 2026-12-16T20:30:00+05:30
+JET-554 committed (63a6cc2). JET-555 (skillsV1.ts, promptParts, writerPrompts, version-pin test) and JET-556 (Seedance reference photos; Iris VIDEO MODEL row behind Advanced, models.clip on estimate and render) built, uncommitted. Iris also holds uncommitted JET-549; its diff is saved at /private/tmp/claude-504/s/411647457810/scratchpad/jet549-iris.patch. Next: commits, PostHog flags, fresh end-to-end render, then lip sync (JET-294) needs its decision record first.
+
+### 2026-12-16T19:45:00+05:30
+JET-553 committed (e60a28c). JET-554 built, uncommitted: shotCraft flag removed (always on), treatment + shot list open on a hook in 3 s, HOOK LINE rows are hero shots (hookV1.test.ts). Not built, with reasons on JET-554: script writer (D-082), chorus relabel, edit rhythm (EDIT_V2 has it), crossfade/loudnorm (video-processing). Next: commit 554, then JET-555 once approved. Whole end-to-end test after all batches land.
+
+### 2026-12-16T18:24:38+05:30
+
+Session ended while on JET-551. Touched: src/services/render/lookBibleV1.ts, src/services/render/directorSkillsV1.test.ts, src/services/render/cinematographyV1.ts. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-16T18:09:01+05:30
+Resumed Heroine on fixed code: 34/34 filmed. Audit: frozen backgrounds (no environment motion in clip prompts, closing stills pin "same background", one plate for all places); outfit-per-act broken by JET-540 "; Wears" format. Filed JET-552..556 per approved plan ~/.claude/plans/precious-splashing-dewdrop.md. Next: approvals, commit 548/551, then JET-552.
+
+### 2026-12-16T18:08:54+05:30
+Resumed Heroine render on the fixed code: all 34 filmed. Audit found frozen backgrounds (no environment motion in prompts, closing stills pin "same background", one plate for all places) and the outfit-per-act swap broken by the JET-540 "; Wears" format. Filed JET-552..556 per the approved plan (~/.claude/plans/precious-splashing-dewdrop.md). Next: approvals, commit 548/551, then JET-552.
+
+### 2026-12-16T16:30:00+05:30
+JET-551: clip QA missed a front/back body flip (shot 0 of mvr_1797417149897_7d551bec). Added bodyFlipV1 (video watch at 8 fps + frame-pair confirm), kind 'flip', reshot via CLIP_QA_ON_V1; generateV1 parts take fps. Measured on 4 renders. Next: approve, commit, watch the reshoot rate on the next renders.
+
+### 2026-12-16T15:40:00+05:30
+JET-548: RCA from code only (job not in mcn_staging). Built: bare retry of a failed still (faces only, no outfit/plate), gate throw keeps a drawn still, finishReason in image errors, stillError on call-sheet rows + contract, own-face shot whose still failed is held (clip failed, cause error, STILL_HELD_MESSAGE_V1) so the render blocks before stitch. Next: user re-renders, pastes logs; maybe crop the front headshot from multi-view sheets (step 6, skipped).
+
+### 2026-12-15 18:30
+Committed c689f11 (JET-541/542/543 + fixes from the first reference render: faces/places read from the photo, Decisions for faces and photo type, brought places always used, cast filled around one face, POST /api/elements/read). Filed JET-545 (iris: simpler Your photos tray). Next: push when asked, re-render with one face + one place.
+
+### 2026-12-15T18:16:28+05:30
+
+Session ended while on JET-539. Touched: src/services/render/referencesV1.ts. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-15 17:42
+Built JET-541 (motif, places by length, outfit change per act, self-review), JET-542 (references[] -> cast faces, outfits, place plates; Element role/consent), JET-543 (treatment GET/PATCH as edits, director chat). Contracts api-music-videos + api-elements updated. JET-533 deferred (note on it). Next: user review, commit, a test render with references; iris side is JET-544.
+
+
+### 2026-12-15T16:12:02+05:30
+
+Session ended while on JET-539. Touched: there-is-an-observation-enchanted-mango.md, src/services/render/cinematographyV1.ts, src/services/render/clipQaV1.test.ts, src/services/render/cinematographyV1.test.ts, src/services/render/shotCastV1.test.ts, scripts/rnd/jet540Redraw.ts. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-15T14:10:00+05:30
+JET-540 code done (16 files, tests green bar 13 pre-existing posthog/captcha failures), D-136. Smoke scripts/rnd/jet540Smoke.ts: photoreal portraits, one origin per person. Next: b1-11 Omni re-probe and b1-12 3-song comparison once the dev OKs the spend; then batch 3 (JET-541) or batch 2 (iris, JET-544) on approval.
+
+### 2026-12-15T13:25:00+05:30
+Filed JET-540..544 + notes on JET-533/534, D-134/D-135; artifact updated. Next: once JET-540 is approved, build it first (thumbnails.ts:273 realism branch, stillBriefV1 on portraits/sheet/closing stills, cast identity lines, de-stereotype directors/songContext).
+
+### 2026-12-15T13:15:00+05:30
+Director v2 audit and plan (no code). Artifact "Director v2 plan" + plan file ~/.claude/plans/there-is-an-observation-enchanted-mango.md. Next: on go, file Phase A–D (backend), F (iris), JET-534 extension, note on JET-533 for Phase E; then build Phase A behind flags realismRefs/castIdentity.
+
+### 2026-12-15T13:00:00+05:30
+JET-539 Phase 0 (read-only): cause verdict, consumer audit (no client change needed), two corrections to the fix plan (do not rewrite previewing; correct renderStatus in the list too) posted as a note. No code changed. Then the requester waived the evidence. Phase 1 done: renderStageV1.ts reportedStatusV1, moveStatusV1 notOver guard, renderPhaseRaceV1.test.ts (real Mongo, skipIf), contract guarantee, D-133. Moved to review. Next: commit when asked.
+
+### 2026-12-14T16:56:54+05:30
+
+Session ended while on JET-535. Touched: now-we-have-integrated-iridescent-kay.md. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-14T13:15:00+05:30
+JET-536: listPageV1/listCursorV1 in musicVideo.controller.ts, X-Next-Cursor CORS-exposed, listPaging.test.ts, contract + D-132; moved to review. JET-535: planFailureV1 marks a 400/413/422 join refusal non-retryable (cause still 'error'); RCA note on the ticket; filed JET-537 at video-processing for one-clip stitch. Next: commit both (two commits suggested), approve JET-537, then verify a one-shot Hook after JET-537 deploys. Iris must forward X-Next-Cursor through its proxy.
+
+### 2026-12-11T17:55:41+05:30
+
+Session ended while on JET-528. Touched: the-quality-checks-that-vast-emerson.md. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-11T12:00:00+05:30
+Researched AI-video failure modes (65, community + VBench/VideoPhy/Movie Gen) against our QA code. Plan: ~/.claude/plans/the-quality-checks-that-vast-emerson.md. Filed JET-533 (ours) and JET-534 (VPB sidecar). Next: once approved, start with phase 0 (taxonomy doc 17, qaEval labelled set, QaVerdict) before changing any cut.
+
+### 2026-12-09T18:30:00+05:30
+JET-529 committed (8768769). Staging verified on Decisions for still+clip QA (84/84 calls since the 8 Dec deploy; console badge wrongly says Production; Health "API" panel 500s on r.buckets). JET-530 built, uncommitted; details and Test steps in its thread. src/index.ts has an uncommitted localhost:5001 CORS line that is not mine.
+
+### 2026-12-09T15:40:00+05:30
+JET-529 built, uncommitted (env.ts, AuthFlowV1.ts, auth.service.ts partnerUserId, auth.routes.ts, partner.ts + partner.test.ts, jetsynth.ts non-null asserts after the schema change). Wire format and Test steps are in JET-529's thread. Next: commit, then the iris side (its music-studio proxy calls this instead of the Connect button) — that is iris's work.
+
+### 2026-12-09T13:38:12+05:30
+
+Session ended while on JET-528. Touched: i-was-thinking-about-structured-pretzel.md, content-engine-mcp-experiment.md. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-09T12:00:00+05:30
+Audit 16 (docs only, uncommitted): a general content engine behind MCP.
+- Research: Gemini 3.8 TTS covers 10+ Indian languages. Omni 1.2 and Seedance 2.x lip sync are solid in English but unproven in Hindi. Next.js 16.5 route.go is experimental, self-host only, and Go doesn't speed up ffmpeg, so the plan is a separate Go worker.
+- Safe shipping: one `npm run up` command (next on 127.0.0.1, worker, cloudflared), OAuth via better-auth with CIMD (DCR off), a JetSynth sign-in with an email allow-list, per-person and global caps, a pause switch, and no arbitrary URL fetches.
+- Found: `PUT /api/ai/local-upload` has no auth (src/routes/index.ts:114-120), and `audioUrl` SSRF. That needs its own request.
+- Next: the user commits, then on go: create and onboard the new repo, a lip-sync spike (Omni vs Seedance with reference audio), the engine, then MCP and rollout.
+
+### 2026-12-08T23:55:00+05:30
+Feasibility audit, docs only: docs/strategic-audit/15-admin-composer-atlas-feasibility.md.
+- Atlas is `/atlas` inside Iris (Next 16, Postgres, JetSynth). Iris already proxies to us through /api/auth/jetsynth/* and /api/music-studio. The bridge is independent of which JetSynth client each side uses, but `externalUserId` overwrites jetsynthSub on an email match: that needs fixing before both apps' users reach us.
+- Google-only is lifted for these paid features.
+- Recommended order: Atlas bridge, then QA labels, then director tuning; the composer vendor spike runs in parallel.
+Committed 3cc0131 on 2026-12-09, parked by the user to take up later. No requests filed.
+
 ### 2026-12-08T23:30:00+05:30
 JET-527 built and tested, uncommitted (D-128).
 - New director `bhojpuri` (Suraj) and a rescored `rankDirectorsV1`.

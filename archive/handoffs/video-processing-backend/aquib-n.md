@@ -1,5 +1,37 @@
 # Archived handoff notes — video-processing-backend/aquib-n
 
+### 2026-12-14T16:08:19+05:30
+
+Session ended while on JET-537. Touched: tests/test_single_clip.py, video-stitching.md, JET-537-accept-a-single-clip-on-the-three-single.md. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-14T13:13:52+05:30
+
+Session ended while on JET-537. Touched: tests/test_single_clip.py, video-stitching.md, JET-537-accept-a-single-clip-on-the-three-single.md. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-14T13:30:00+05:30
+
+JET-537: BaseJobRequest.clips min_length 1 (Segment* keep 2); get_ordered_clips needs 1; _run_impl skips similarity/transition at 1 clip; engine loads no transition plan at 1 clip. Builder already handled one input (xfade loop runs 0 times). New tests/test_single_clip.py; 'One clip' section in contracts/video-stitching.md. Next: commit go; music side JET-535 can then send one clip.
+
+### 2026-12-09T18:12:00+05:30
+
+JET-532: 'No captions found' raise removed at caption_style_renderer._render_ass_impl and both ffmpeg_engine ASS builders; empty SRT writes a header-only ASS so every pipeline burns nothing. Plain-SRT classic and complex-overlay styles (fire etc.) take the ASS path when empty. job_service prints `[JOB id] failed` + traceback. New tests/test_empty_caption_window.py. Next: commit go, then Resume mvr_1796816580438_d0fd62c8 in iris.
+
+### 2026-12-08T12:30:00+05:30
+
+Committed 509/510/514 + eval scorer on staging (d148094..cd8b252, not pushed). JET-511 code done, uncommitted: gate + nice in media_timeout.run, Demucs takes a slot, -threads on trims/burn/compositor/finish, MAX_PENDING_JOBS (off by default) -> 503 Retry-After 30, submit_workflow async with Mongo in to_thread, new tests/test_load_limits.py. Next: commit go, load test (4 renders + 3 song picks), then JET-512 on music side before turning the cap on.
+
+### 2026-12-07T17:20:00+05:30
+
+JET-509/510/514 code done, uncommitted. 514: _pin picks lines by evidence (repeated openings no longer stolen), unheard lines fit between neighbours, captions keep lines whole. Eval fixed (difflib mis-anchored on choruses) and passes; lutt-putt line_recall dip is Gemini drift (HEAD scores the same today). JET-473 follow-up: stray Indic letter no longer flips language. Cache bumped TRANSCRIPT 12 / READ 14. Next: dev commits; bump music backend SONG_READ_CACHE_V1 to 10 (renderOrchestratorV1.ts:4551); render GmjHindi-Song3 to check sync.
+
+### 2026-12-07T16:58:03+05:30
+
+Session ended. Touched: app/processors/lyrics/gemini_transcriber.py, tests/test_gemini_transcriber.py. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-07T15:45:00+05:30
+
+Measured a full 2:15 render on the emulator against local backends (M5): total 396s, stitch 72s = segments 24s x2 in parallel (download+trim 13-14s, encode 6s) + concat 44.6s (ass_generation 9.4s + spark burn 32.1s with 353,002 ASS events). Song pick = Demucs 31s at ~4.5 cores (Gemini 64s is network). Filed JET-509 (config hardening + trim label), JET-510 (caption event count), JET-511 (heavy-work gate + 503 cap), JET-512 (music retries 503 on submit), JET-513 (fold trims into segment encode); measurement noted on JET-443. Suggested order: 509, 510, 443, 511+512, 513. No code changed. Next: dev approves, then start JET-509.
+
 ### 2026-12-07T13:18:17+05:30
 
 Session ended while on JET-362. Touched: i-was-doing-some-cozy-firefly.md. Nothing committed. (written automatically — no one said what is next)
