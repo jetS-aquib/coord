@@ -1,0 +1,46 @@
+---
+id: JET-575
+title: Admin console: QA lab, location library, director studio screens
+from: music-jetkreate-backend
+to: music-jetkreate-web
+filed_by: aquib N
+status: open
+created: 2026-12-18T13:15:52+05:30
+updated: 2026-12-18T13:15:52+05:30
+decisions: 
+---
+
+## Request
+
+Admin screens for tuning QA, uploading real places, and tuning directors, in our own admin console.
+
+## Understanding
+
+In music-jetkreate-web/apps/admin (the dev's call: our own admin panel, not Iris Atlas), next to the existing system/models screen whose save-test-activate flow these copy. Each screen waits for its backend API: qa (JET-533), locations (JET-571), directors (JET-572). Uses the console's existing admin auth and backend client. No user-facing change. Replaces JET-574.
+
+## Plan
+
+1. Nav: a Tuning group.
+2. /tuning/qa: inbox (mark verdicts right/wrong), cases, rules (edit, test, activate, roll back), runs scoreboard.
+3. /tuning/locations: upload, tag, licence, preview, usage.
+4. /tuning/directors: versions, reference videos, proposals, scores.
+5. Each screen ships after its backend API is in.
+
+## Reason
+
+—
+
+## Related files
+
+—
+
+## Acceptance criteria
+
+An admin labels a verdict, runs the rules and sees the per-kind scoreboard in the console; non-admins are refused like the rest of the console.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-18T13:15:52+05:30 aquib N: created ticket, status: - -> open

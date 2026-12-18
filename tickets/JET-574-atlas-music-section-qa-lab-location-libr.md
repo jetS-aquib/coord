@@ -45,3 +45,4 @@ An admin labels a verdict, runs the rules, and sees the per-kind scoreboard in A
 ## Thread
 2026-12-18T13:15:18+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T13:15:24+05:30 aquib N: Linked: D-142.
+2026-12-18T13:15:55+05:30 aquib N: Replaced by JET-575: the dev wants these screens in our own admin console (music-jetkreate-web/apps/admin), not Atlas. Please drop this one.
