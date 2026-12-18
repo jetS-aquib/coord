@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-11T17:55:03+05:30
-updated: 2026-12-15T17:27:25+05:30
-decisions: D-134
+updated: 2026-12-18T13:15:18+05:30
+decisions: D-134, D-142
 ---
 
 ## Request
@@ -53,3 +53,4 @@ Labelled eval: new set catches >= old per kind, false reshoots on clean clips <=
 2026-12-15T17:27:25+05:30 aquib N: status: open -> approved
 2026-12-15T17:42:25+05:30 aquib N: Not picked up in this round: its overlap with Director v2 (cliche check on the treatment) shipped as JET-541's self-review. Keeping rejected takes + quality endpoint is next if wanted; the registry/billing phases are independent.
 2026-12-18T13:14:51+05:30 aquib N: Revised scope proposed 2026-12-18 (dev's direction: a QA tuning panel in admin with test cases). 1. QaVerdict: one row per check (jobId, target, step, model, rules version, answer, failures, asset, prompt), TTL 90d, written by frameGateV1/clipCheckV1/seamCheckV1. 2. QaCase: test cases (asset copied to our bucket, context, expected answer per failure kind, note, source). 3. qaRegistryV1 kinds become a versioned config bundle qaRules (ask, criteria, severity, redraw, cut per tier); publish/activate/rollback like configBundlesV1; TS stays seed and fallback. 4. Runs: POST /api/admin/qa/runs re-asks cases with a rules version via checkClipV1/gate code, stores precision/recall per kind, cost, time, vs active. 5. Admin API qa/verdicts (+label -> case), qa/cases, qa/rules, qa/runs; additive, requireAdmin + auditAdmin. 6. New checks (face broken, background change, objects appear, neighbour continuity) only once >=90% on their own cases. Split out: rejected takes + quality endpoint, and QA billing, as their own requests. Atlas screens filed to iris separately. Confirm and I rewrite Understanding/Plan.
+2026-12-18T13:15:18+05:30 aquib N: linked decision D-142 (QA rules and directors become versioned config bundles, edited in Atlas; real places only from team-uploaded licensed photos)
