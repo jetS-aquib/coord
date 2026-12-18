@@ -1,13 +1,16 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-506 (launch credit setup in console) built, uncommitted; JET-485 built, uncommitted. Test steps on both.
+- **Current task:** JET-575 (Tuning: QA lab, Places, Directors) built, uncommitted; JET-506 and JET-485 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-02T18:40:00+05:30
+- **Last updated:** 2026-12-18T15:30:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+
+### 2026-12-18T15:30:00+05:30
+Built JET-575: Tuning nav group. /tuning/qa (inbox of checks with picture/clip previews, label by tapping chips -> case; cases; rules chips + score + make live/roll back; runs scoreboard), /tuning/places (photo grid, add/edit/delete, tags built from plain fields), /tuning/directors (versions, test-render, make live; reference videos + propose -> save; test renders + score). Uploads via server route app/api/upload (signed presign + PUT). Typecheck + tests green; every screen loads against local backend; writes not clicked through. Test steps in a note on JET-575 (no coord command to set them). Next: run them, commit go-ahead, then coord review 575.
 
 ### 2026-12-02T18:40:00+05:30
 Built JET-506: user Credits shows plan name + source, timezone, credits enforced; weekly render allowance collapses (no override buttons) when quota.applies is false; Plans tab lists live plans in words (~700 credits per 60s video hint) and warns when no enabled 'trusted' plan; Settings tab shows credits enforced on/off. Typecheck + 28 tests green; not clicked through live. Next: run test steps, commit go-ahead, coord review 485/506.
