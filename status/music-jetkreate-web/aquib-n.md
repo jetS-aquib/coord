@@ -1,11 +1,14 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-580 (director avatars, reference links + reports, takeaway checklist) built on top of JET-575, both uncommitted; JET-506 and JET-485 built, uncommitted.
+- **Current task:** JET-581 (QA lab: Review + Problems we look for) built on top of JET-580 and JET-575, all uncommitted; JET-506 and JET-485 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-18T17:50:00+05:30
+- **Last updated:** 2026-12-18T19:10:00+05:30
 
 ## Handoff notes
+
+### 2026-12-18T19:10+05:30
+Built JET-581: QA lab reworked into Review (one at a time, keys, undo) and Problems we look for (switch per problem with accuracy, save+use with re-sign-in, undo, accuracy check). lib/qa.ts holds the plain words and the switch->acts logic (tested). Old URLs redirect. Next: commit go-ahead for 575/580/581; real answering/saving/accuracy run not tried yet.
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
 
