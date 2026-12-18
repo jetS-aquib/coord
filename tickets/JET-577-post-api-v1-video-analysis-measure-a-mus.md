@@ -4,10 +4,10 @@ title: POST /api/v1/video-analysis: measure a music video (cuts, shots, motion, 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-18T14:48:05+05:30
-updated: 2026-12-18T14:49:06+05:30
-decisions: 
+updated: 2026-12-18T14:54:10+05:30
+decisions: D-144
 ---
 
 ## Request
@@ -40,8 +40,17 @@ The backend's director studio reads a reference video and scores a test render t
 
 ## Test steps
 
-—
+1. Offline: `.venv/bin/python -m pytest tests/test_video_analysis.py -q` passes (6). The full suite passes (782).
+2. Locally or on staging, POST /api/v1/video-analysis with a signed `videoUrl` to a music video. The 200 has `durationSeconds`, `cuts`, `shots`, `motion` and `palette` in the shape of .coord/contracts/video-analysis.md.
+3. Run `npx ts-node --transpile-only scripts/rnd/analyzeVideo.ts <same file>` in music-jetkreate-backend. Every field matches except `cuts.hard`, where the endpoint is higher: the script reads each detection's time twice and its score once, so it undercounts. On a 45s sample with two clean cuts, the endpoint says 2 and the script says 1.
+4. Fire 3 requests at once. The third gets 503 with `Retry-After` (ANALYSIS_MAX_PENDING=2). While two are running, a stitch submitted at the same time still starts encoding: the logs show its ffmpeg running beside one analysis pass, not after them.
+5. POST a `videoUrl` that points at a non-video file: 422. POST without the assertion: 401.
+
+Notes: the limiter is the existing JET-511 gate plus an ANALYSIS_SLOTS sub-cap, not a new asyncio limiter (D-144). Slots stay at HEAVY_SLOTS (memory-sized), not the CPU count. The caption-preview background encode now goes through the gate too. The Node side (JET-572, calling this and deleting its own ffmpeg) is not part of this request.
 
 ## Thread
 2026-12-18T14:48:05+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T14:49:06+05:30 aquib N: status: open -> approved
+2026-12-18T14:53:53+05:30 aquib N: linked decision D-144 (Video analysis reuses the JET-511 heavy-slot gate (threads), not a new asyncio subprocess limiter)
+2026-12-18T14:54:10+05:30 aquib N: status: approved -> in_progress
+2026-12-18T14:54:10+05:30 aquib N: status: in_progress -> review — POST /api/v1/video-analysis; passes gated by JET-511 slots + ANALYSIS_SLOTS sub-cap (D-144); cuts.hard fixed vs the script; 782 tests pass

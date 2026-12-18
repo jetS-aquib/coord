@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-561 done, uncommitted, handed back for review (song-read returns `vocals_url`, the signed Demucs vocal stem; 776 tests pass). JET-537 already committed as ddf6b1e.
+- **Current task:** JET-577 done, uncommitted, handed back for review (POST /api/v1/video-analysis, D-144; 782 tests pass). JET-561 committed 21cc5d2, waiting on staging check.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-17T19:45:00+05:30
+- **Last updated:** 2026-12-18T15:40:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-18T15:40:00+05:30
+
+JET-577: new app/services/video_analysis.py, routes/video_analysis.py and schemas/video_analysis.py, a port of analyzeVideo.ts. Passes go through the JET-511 heavy gate plus an ANALYSIS_SLOTS sub-cap (default HEAVY_SLOTS-1), with a 503 past ANALYSIS_MAX_PENDING (default 2); see D-144. The caption-preview background encode is now gated too. Contract video-analysis.md written and registered. The script's cuts.hard undercounts (pts_time printed twice); ours is correct. Next: requester checks on staging, then commit; JET-572 wires the Node side.
+
 ### 2026-12-17T19:45:00+05:30
 
 JET-561: new app/services/vocal_stem.py. LyricExtractor uploads the Demucs stem (128k MP3) to GCS `<prefix>/vocals/<mix sha256>.mp3` whenever separation runs. Song-read looks it up on a cache miss, stores the unsigned URL in the read cache, and signs it per answer as `vocals_url` (absent when there is none). Contract video-song-read.md updated. Next: requester verifies on staging (needs USE_VOCAL_SEPARATION on), then commit. One flaky failure in the first full run (test_a_captionless_stitch_is_not_refused); it passed on the next two runs.

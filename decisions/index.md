@@ -145,3 +145,4 @@
 | D-141 | Lip sync parked until we have a dedicated lip-sync model; code and requests kept | 2026-12-18 | active | music-jetkreate-backend iris | JET-568 JET-566 JET-560 JET-565 |
 | D-142 | QA rules and directors become versioned config bundles, edited in Atlas; real places only from team-uploaded licensed photos | 2026-12-18 | superseded by D-143 | music-jetkreate-backend iris | JET-533 JET-571 JET-572 |
 | D-143 | QA rules and directors become versioned config bundles, edited in our admin console (music-jetkreate-web); real places only from team-uploaded licensed photos | 2026-12-18 | active | music-jetkreate-backend music-jetkreate-web | JET-533 JET-571 JET-572 JET-575 |
+| D-144 | Video analysis reuses the JET-511 heavy-slot gate (threads), not a new asyncio subprocess limiter | 2026-12-18 | active | video-processing-backend | JET-577 |
