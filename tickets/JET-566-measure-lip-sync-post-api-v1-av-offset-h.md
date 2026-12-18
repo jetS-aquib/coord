@@ -6,8 +6,8 @@ to: video-processing-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-18T02:50:14+05:30
-updated: 2026-12-18T12:02:17+05:30
-decisions: D-139
+updated: 2026-12-18T13:04:16+05:30
+decisions: D-139, D-141
 ---
 
 ## Request
@@ -47,3 +47,4 @@ A clip shifted by a known 200 ms reports 200 +-40 ms with high confidence; the 2
 2026-12-18T12:02:17+05:30 aquib N: status: open -> approved
 2026-12-18T12:07:54+05:30 aquib N: Direction check, 2026-12-18, free, on the 20 lip-sync clips of mv_1797536590266_bd6bo3: (1) Seedance returns its OWN sung audio (32 kHz AAC), not a copy of our slice: waveform match 0.3-0.5, and its timing drifts inside one 8 s clip (clip 3: +33 to -141 ms; clip 15 jumps ~1 s; clip 10 steady +200 ms). (2) Mouth (MediaPipe lip gap) vs loudness is a weak signal on singing, r 0.1-0.4, so the planned mouth-tracker measurement would be noisy. (3) Where it does lock, the mouth sits within one frame of Seedance's own audio on 9/16 clips; against our vocal the lags scatter. Proposal: measure Seedance's audio against our slice (audio vs audio, per 1 s window), in the backend with ffmpeg, no new endpoint and no MediaPipe. Language and song independent; nothing tuned to one song. If the dev agrees, this request is not needed.
 2026-12-18T12:54:05+05:30 aquib N: Built in backend instead (no video-service endpoint): src/pipeline/performance/syncCheckV1.ts compares Seedance's own audio with our slice, 4-band loudness via ffmpeg, 3 s windows each second, ±1.5 s. Usable = within 80 ms and match >= 0.55 (on bd6bo3: 61% of true windows, 3% of wrong-clip windows). Reports: scripts/rnd/lipsync/syncReport.ts <jobId> (free) and syncProbe.ts (paid). bd6bo3: 40/109 sung seconds usable (37%). Paid probe, 6 takes x 8 s on 3 more songs: Heroine (Bhojpuri) 0/12, Seedance sang the words out of order; Rhythm is a prancer (English dance, sparse vocal) 0/12, Seedance sang 'aaah' or nothing; Lutt Putt Gaya (Hindi ballad) take 0 steady +200 ms (match 0.9; one shift fixes it), take 1 +40 ms then jumps to +1060 ms. Transcripts (Whisper) agree with every verdict, so the check holds across songs; Seedance is the weak link.
+2026-12-18T13:04:16+05:30 aquib N: linked decision D-141 (Lip sync parked until we have a dedicated lip-sync model; code and requests kept)

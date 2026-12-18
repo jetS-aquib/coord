@@ -142,3 +142,4 @@
 | D-138 | Lip sync on Seedance sends the vocal stem as reference_audio and films lip-sync shots from portrait-asset references, never a start frame | 2026-12-17 | active | music-jetkreate-backend video-processing-backend | JET-560 |
 | D-139 | Lip sync is measured, not judged: av-offset gates sync, sung blocks are filmed as long takes, and the engine is a resolver step (Seedance now, Kling later) | 2026-12-18 | active | music-jetkreate-backend video-processing-backend | JET-568 JET-566 |
 | D-140 | Providers live in src/providers; the pipeline asks clip capabilities, never provider names | 2026-12-18 | active | music-jetkreate-backend |  |
+| D-141 | Lip sync parked until we have a dedicated lip-sync model; code and requests kept | 2026-12-18 | active | music-jetkreate-backend iris | JET-568 JET-566 JET-560 JET-565 |

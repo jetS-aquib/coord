@@ -6,8 +6,8 @@ to: iris
 filed_by: aquib N
 status: open
 created: 2026-12-18T01:49:32+05:30
-updated: 2026-12-18T01:49:32+05:30
-decisions: 
+updated: 2026-12-18T13:04:16+05:30
+decisions: D-141
 ---
 
 ## Request
@@ -43,3 +43,4 @@ No Lip sync switch anywhere in the studio; requests never carry lipSync; Seedanc
 
 ## Thread
 2026-12-18T01:49:32+05:30 aquib N: created ticket, status: - -> open
+2026-12-18T13:04:16+05:30 aquib N: linked decision D-141 (Lip sync parked until we have a dedicated lip-sync model; code and requests kept)
