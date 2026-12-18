@@ -16,19 +16,17 @@ Stricter QA so finished renders stop shipping AI-slop defects: wrong character s
 
 ## Understanding
 
-Phases 0,1,2,4,5,6 of the approved plan (~/.claude/plans/the-quality-checks-that-vast-emerson.md). Assumptions: (a) Decisions stays the default reader; flash prompt is rendered from the same registry. (b) QA checks stay charged by default (chargeQaChecks=true) and reshoots stay free (existing freeReshoots=true) — both live billing settings, frozen per render. (c) Reshoot budget/attempts/takes per tier move into billing settings with today's values as defaults, so nothing changes until someone publishes new values. (d) Cross-shot check only compares adjacent clips in the same location; intended location/wardrobe changes are skipped. (e) Continuity fails reshoot the later clip; when budget is spent the clip is kept (a jump beats a hole). (f) New asks/cuts ship behind flags and are tuned against a hand-labelled set before default-on. (g) Pixel checks (freeze, motion, faces, head yaw) are a separate request to video-processing-backend.
+A QA lab in our admin console: the checks get ground truth (human-labelled cases) and versioned rules, so a QA change is scored before it is activated instead of judged by eye on one render. Revised 2026-12-18, confirmed by the dev. Assumptions: (a) every check (still gate, reference-image gate, clip check, seam) writes one QaVerdict row next to the verdict it already records; writing fails soft and never touches the render. (b) The rules version is 'seed' (qaRegistryV1 + frameGateV1 constants) until a qaRules bundle is activated; the TS stays seed and fallback, so a render with no bundle behaves exactly as today. (c) qaRules reuses configBundlesV1 publish/activate/rollback, server-only, not shipped to clients. (d) A run re-asks cases through the same checkClipV1/checkFrameV1 code with the chosen version; its own reads are not written to the verdicts inbox. (e) Admin API is additive under /api/admin/qa/* behind requireAdmin + auditAdmin; no mobile-facing response changes. (f) New checks (broken faces, background change, objects appearing, neighbour continuity) are added only once they score >= 90% on their own cases. Split out: rejected takes + quality endpoint (JET-573), QA billing (own request when wanted). Screens: JET-575 (music-jetkreate-web/apps/admin). No flags (D-134).
 
 ## Plan
 
-1. docs/strategic-audit/17-qa-hallucination-taxonomy.md: 65 failure modes -> detector, severity, preventable.
-2. scripts/rnd/qaEval.ts: old vs new question set on recent clips, CSV for labelling, per-kind precision/recall; QaVerdict collection (one row per check, TTL 90d).
-3. qaRegistryV1: kinds become data {ask, criteria, severity, cut per tier}; asksOfV1/DECISION_CRITERIA_V1/flash prompt read from it; fill 5 missing criteria.
-4. New clip asks: headTwisted always, backgroundChanges, objectsAppear, gripWrong, structureWarps, faceBroken, unrequestedCut; stills gain faceBroken + scale anchor. 8 frames + first/last; location plate shown to clip QA. Behind render-qa-v2.
-5. continuityV1.checkNeighboursV1: adjacent same-scene pairs, one Decisions call, samePeople/Wardrobe/Place/scale/lighting; reshoot later clip via positiveCorrectionV1. Step render.continuity. Behind render-continuity.
-6. Severity drives action (severe reshoot/drop, major reshoot-if-budget, minor record). qa.tiers.{demo,standard,hero} budgets in settingsSchemaV1, frozen at reserve. Persist qaSummary on the plan.
-7. GenerationLog metadata clipIndex/attempt/reason; chargeQaChecks in settings + renderChargeV1 (qaCredits, no double multiplier); settle writes qaCostUsd/reshootCostUsd/reshootsByReason; admin render detail + /costs groupBy=reason; renderCostV1 qa line.
-8. Preventive shot-prompt clauses behind render-shot-craft.
-9. Tests + decision record.
+1. QaVerdict model (jobId, target, step, model, rulesVersion, answer, failures, assetUrl, prompt; TTL 90d), written from frameGateV1, clipCheckV1, seamCheckV1; jobId from aiContext; fails soft.
+2. QaCase model: asset copied to our bucket, context (prompt, plate/cast sheet), expected answer per failure kind (true/false/not judged), note, source (verdict/upload/render shot).
+3. qaRules config bundle: kinds as data {ask, criteria, severity, redraw, cut per tier}; seed from qaRegistryV1/DECISION_CRITERIA_V1; renders read the active version, TS as fallback.
+4. POST /api/admin/qa/runs {rulesVersion, caseIds?}: background job (runCappedV1) re-asks cases, stores precision/recall per kind, cost, time, and the diff vs the active version (pattern: scripts/rnd/decisionsQa.ts).
+5. Admin API: GET qa/verdicts, POST qa/verdicts/:id/label (-> case); GET/POST/PATCH qa/cases; GET/POST qa/rules, POST qa/rules/:v/activate; GET/POST qa/runs.
+6. New checks only after >= 90% on their own cases.
+7. Tests (pure parts), tsc, vitest, mobile grep.
 
 ## Reason
 
@@ -36,11 +34,11 @@ Today clip QA sees 6 mid-clip frames only, never compares neighbouring clips, as
 
 ## Related files
 
-src/services/render/{qaRegistryV1,clipQaV1,clipCheckV1,frameGateV1,continuityV1,renderOrchestratorV1,renderCostV1}.ts, src/modules/billing/{billingConfigV1,chargingV1,seedBillingV1,costsV1}.ts, src/config/{flags,videoModelsV1}.ts, src/models/{QaVerdict,RenderPlanV1}.ts, src/routes/admin.ts, scripts/rnd/qaEval.ts, docs/strategic-audit/17-*.md
+src/pipeline/qa/{qaRegistryV1,frameGateV1,clipCheckV1,seamCheckV1}.ts, src/models/{QaVerdict,QaCase}.ts, src/modules/config/configBundlesV1.ts, src/routes/admin.ts
 
 ## Acceptance criteria
 
-Labelled eval: new set catches >= old per kind, false reshoots on clean clips <= 10%. Flag-on render of the same song visibly fewer of the five reported defects. Render detail shows QA and reshoot cost by reason. chargeQaChecks and tier budgets change the next render without a deploy.
+A render writes one QaVerdict row per check. 20 verdicts labelled into cases; a run of the active rules shows precision/recall per kind; changing one criterion and re-running shows the difference; activating a version changes the next render's rulesVersion, rollback restores it. No bundle published = today's behaviour.
 
 ## Test steps
 
@@ -55,3 +53,4 @@ Labelled eval: new set catches >= old per kind, false reshoots on clean clips <=
 2026-12-18T13:14:51+05:30 aquib N: Revised scope proposed 2026-12-18 (dev's direction: a QA tuning panel in admin with test cases). 1. QaVerdict: one row per check (jobId, target, step, model, rules version, answer, failures, asset, prompt), TTL 90d, written by frameGateV1/clipCheckV1/seamCheckV1. 2. QaCase: test cases (asset copied to our bucket, context, expected answer per failure kind, note, source). 3. qaRegistryV1 kinds become a versioned config bundle qaRules (ask, criteria, severity, redraw, cut per tier); publish/activate/rollback like configBundlesV1; TS stays seed and fallback. 4. Runs: POST /api/admin/qa/runs re-asks cases with a rules version via checkClipV1/gate code, stores precision/recall per kind, cost, time, vs active. 5. Admin API qa/verdicts (+label -> case), qa/cases, qa/rules, qa/runs; additive, requireAdmin + auditAdmin. 6. New checks (face broken, background change, objects appear, neighbour continuity) only once >=90% on their own cases. Split out: rejected takes + quality endpoint, and QA billing, as their own requests. Atlas screens filed to iris separately. Confirm and I rewrite Understanding/Plan.
 2026-12-18T13:15:18+05:30 aquib N: linked decision D-142 (QA rules and directors become versioned config bundles, edited in Atlas; real places only from team-uploaded licensed photos)
 2026-12-18T13:15:55+05:30 aquib N: linked decision D-143 (QA rules and directors become versioned config bundles, edited in our admin console (music-jetkreate-web); real places only from team-uploaded licensed photos)
+2026-12-18T13:34:07+05:30 aquib N: Dev confirmed the revised scope 2026-12-18. Understanding, Plan, files and acceptance rewritten in place to the QA lab (QaVerdict, QaCase, qaRules bundle, runs, admin API). Rejected takes + quality endpoint = JET-573; QA billing split out; screens = JET-575.
