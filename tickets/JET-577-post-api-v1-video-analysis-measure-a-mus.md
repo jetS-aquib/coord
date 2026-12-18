@@ -4,9 +4,9 @@ title: POST /api/v1/video-analysis: measure a music video (cuts, shots, motion, 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T14:48:05+05:30
-updated: 2026-12-18T14:48:05+05:30
+updated: 2026-12-18T14:49:06+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ The backend's director studio reads a reference video and scores a test render t
 
 ## Thread
 2026-12-18T14:48:05+05:30 aquib N: created ticket, status: - -> open
+2026-12-18T14:49:06+05:30 aquib N: status: open -> approved
