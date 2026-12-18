@@ -286,18 +286,28 @@ Audit actions: `models.save`, `models.test` and `models.activate`.
 
 ## Director studio (JET-572, D-143). config.read / config.write; activate: config.activate + re-auth (C2)
 
-- `GET /directors/specs` → `{ live (null = the TypeScript), versions: [{ version, note, directors, publishedBy, createdAt, live }], seed: [{ id, name, knownFor, ...tunable }] }`.
+- `GET /directors` → `{ directors: [{ id, name, knownFor, avatarUrl }] }`: live names and pictures, for chips and pickers (places, references).
+  `avatarUrl` is '' when no art exists. Show the name, never the id.
+- `GET /directors/specs` → `{ live (null = the TypeScript), versions: [{ version, note, directors, publishedBy, createdAt, live }], seed: [{ id, name, avatarUrl, knownFor, ...tunable }] }`.
 - `GET /directors/specs/:version|seed|live` → `{ version, directors: { <id>: override }, resolved: [every director as it renders] }`.
 - `POST /directors/specs { payload: { directors: { <id>: override }, note } }` → 201 saved (not live). Refused (400) when a field is out of
   range or two directors would share a lane ratio, cut percentile or camera vocabulary. Overridable: name, intro, knownFor,
   performanceRatio, cutFastPercentile, ladderShift, narrativeMoves, performanceMoves, illustrateOnHook, disjunctiveOnBridge,
   locations, cast (max 3), traits, voice, craft{motion,atmosphere,blocking}, spec{pace,motifShare,heroColour,paletteArc,banned,camera,graphics}.
 - `POST /directors/specs/:version/activate` (C2) → `{ version, was }`; making an older version live is the rollback. New renders only.
-- `POST /directors/references { videoUrl (our bucket), title?, note?, directorId? }` → 202 `{ referenceId }`; read in the background, then
-  the upload is deleted. `GET /directors/references?directorId`, `GET|DELETE /directors/references/:id`
-  (`status: analysing|done|failed`, `analysis: { measured, grammar: { shotTypes, cameraMoves, placeKinds, storyBeats, ... }, suggested }`).
+- `POST /directors/references { videoUrl? (an upload to our bucket), videoUrls?: [up to 10 public YouTube or public storage.googleapis.com links], title?, note?, directorId? }`
+  → 202 `{ referenceId, status, references: [{ referenceId, source: upload|gcs|youtube, sourceUrl, status }] }`: one reference per video,
+  read one at a time in the background. An upload is deleted once read; a public GCS link is read where it is and kept; a YouTube
+  link is copied into our bucket by video-processing (`/api/v1/video-fetch`, JET-579), read, then the copy is deleted.
+  Until JET-579 ships, a YouTube reference ends `failed` with the reason in `error`. `GET /directors/references?directorId`, `GET|DELETE /directors/references/:id`
+  (`status: analysing|done|failed`, `source`, `sourceUrl`, `analysis: { measured, grammar: { summary, shotTypes, cameraMoves, placeKinds, storyBeats, ... }, suggested }`).
+  `grammar.summary` is the video's report: 2-3 plain sentences on what stands out and what is worth taking.
   `measured` is video-processing's `/api/v1/video-analysis` answer (contract `video-analysis.md`, JET-577); a full read (measure + frames + one vision call) took ~20s on a finished render.
-- `POST /directors/proposals { directorId, referenceIds, base?: n|'seed'|'live' }` → `{ override, why, problem ('' = valid), payload (ready for POST /specs) }`. Not saved.
+- `POST /directors/proposals { directorId, referenceIds, base?: n|'seed'|'live' }` → `{ override, takeaways, why, problem ('' = valid), payload (ready for POST /specs) }`. Not saved.
+  `takeaways: [{ path, from, to, why, references: [referenceId], conflict, recommended }]`: one per field the references suggest
+  changing, at most one per field (so two never fight). `path` is a field or `craft.x` / `spec.x`. `recommended` = no conflict with
+  who the director is and valid on its own; `override` and `payload` hold the recommended ones only. To take others, set `to` at
+  `path` in `payload.directors[directorId]` (or drop one) and POST /specs, which validates the whole version.
 - `POST /directors/specs/:version|seed|live/tests { projectId }` → 202 `{ testId, jobId, directorId }`: a full (paid) render of that project
   under that version; the project's own director is the one tested. `GET /directors/tests?specsVersion&directorId`;
   `POST /directors/tests/:id/score` → the test with `score: { qa: { checks, fails, byKind }, video: { cuts, shots, motion, palette } }` (409 until the video exists).
