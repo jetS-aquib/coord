@@ -4,9 +4,9 @@ title: Measure lip sync: POST /api/v1/av-offset (how far a clip's mouth is from 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T02:50:14+05:30
-updated: 2026-12-18T02:50:57+05:30
+updated: 2026-12-18T12:02:17+05:30
 decisions: D-139
 ---
 
@@ -44,3 +44,5 @@ A clip shifted by a known 200 ms reports 200 +-40 ms with high confidence; the 2
 ## Thread
 2026-12-18T02:50:14+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T02:50:57+05:30 aquib N: linked decision D-139 (Lip sync is measured, not judged: av-offset gates sync, sung blocks are filmed as long takes, and the engine is a resolver step (Seedance now, Kling later))
+2026-12-18T12:02:17+05:30 aquib N: status: open -> approved
+2026-12-18T12:07:54+05:30 aquib N: Direction check, 2026-12-18, free, on the 20 lip-sync clips of mv_1797536590266_bd6bo3: (1) Seedance returns its OWN sung audio (32 kHz AAC), not a copy of our slice: waveform match 0.3-0.5, and its timing drifts inside one 8 s clip (clip 3: +33 to -141 ms; clip 15 jumps ~1 s; clip 10 steady +200 ms). (2) Mouth (MediaPipe lip gap) vs loudness is a weak signal on singing, r 0.1-0.4, so the planned mouth-tracker measurement would be noisy. (3) Where it does lock, the mouth sits within one frame of Seedance's own audio on 9/16 clips; against our vocal the lags scatter. Proposal: measure Seedance's audio against our slice (audio vs audio, per 1 s window), in the backend with ffmpeg, no new endpoint and no MediaPipe. Language and song independent; nothing tuned to one song. If the dev agrees, this request is not needed.
