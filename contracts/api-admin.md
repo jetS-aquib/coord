@@ -284,6 +284,23 @@ Audit actions: `models.save`, `models.test` and `models.activate`.
   Missing name/description are read from the photo.
 - `PATCH /library/places/:id` (same fields, partial) → `{ place }`; `DELETE /library/places/:id` → 204 (renders keep their plate).
 
+## Director studio (JET-572, D-143). config.read / config.write; activate: config.activate + re-auth (C2)
+
+- `GET /directors/specs` → `{ live (null = the TypeScript), versions: [{ version, note, directors, publishedBy, createdAt, live }], seed: [{ id, name, knownFor, ...tunable }] }`.
+- `GET /directors/specs/:version|seed|live` → `{ version, directors: { <id>: override }, resolved: [every director as it renders] }`.
+- `POST /directors/specs { payload: { directors: { <id>: override }, note } }` → 201 saved (not live). Refused (400) when a field is out of
+  range or two directors would share a lane ratio, cut percentile or camera vocabulary. Overridable: name, intro, knownFor,
+  performanceRatio, cutFastPercentile, ladderShift, narrativeMoves, performanceMoves, illustrateOnHook, disjunctiveOnBridge,
+  locations, cast (max 3), traits, voice, craft{motion,atmosphere,blocking}, spec{pace,motifShare,heroColour,paletteArc,banned,camera,graphics}.
+- `POST /directors/specs/:version/activate` (C2) → `{ version, was }`; making an older version live is the rollback. New renders only.
+- `POST /directors/references { videoUrl (our bucket), title?, note?, directorId? }` → 202 `{ referenceId }`; read in the background, then
+  the upload is deleted. `GET /directors/references?directorId`, `GET|DELETE /directors/references/:id`
+  (`status: analysing|done|failed`, `analysis: { measured, grammar: { shotTypes, cameraMoves, placeKinds, storyBeats, ... }, suggested }`).
+- `POST /directors/proposals { directorId, referenceIds, base?: n|'seed'|'live' }` → `{ override, why, problem ('' = valid), payload (ready for POST /specs) }`. Not saved.
+- `POST /directors/specs/:version|seed|live/tests { projectId }` → 202 `{ testId, jobId, directorId }`: a full (paid) render of that project
+  under that version; the project's own director is the one tested. `GET /directors/tests?specsVersion&directorId`;
+  `POST /directors/tests/:id/score` → the test with `score: { qa: { checks, fails, byKind }, video: { cuts, shots, motion, palette } }` (409 until the video exists).
+
 ## Billing (JET-430, JET-452)
 
 - `GET /billing/users/:id` now answers `404` for a user that doesn't exist, instead of creating an account.
