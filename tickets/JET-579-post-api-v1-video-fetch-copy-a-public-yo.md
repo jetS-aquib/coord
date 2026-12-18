@@ -4,9 +4,9 @@ title: POST /api/v1/video-fetch: copy a public YouTube video into our bucket for
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T16:56:08+05:30
-updated: 2026-12-18T16:56:38+05:30
+updated: 2026-12-18T16:58:32+05:30
 decisions: D-145
 ---
 
@@ -46,3 +46,4 @@ POST /api/v1/video-fetch with a public YouTube link returns a bucket URL that /a
 ## Thread
 2026-12-18T16:56:08+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T16:56:38+05:30 aquib N: linked decision D-145 (Director studio reads reference videos from YouTube and public GCS links; only grammar is kept)
+2026-12-18T16:58:32+05:30 aquib N: status: open -> approved
