@@ -48,3 +48,4 @@ Edit a chorus beat: proposal shows diff and credits; apply changes only that sec
 2026-12-15T13:22:00+05:30 aquib N: linked decision D-135 (Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state)
 2026-12-15T17:27:21+05:30 aquib N: status: open -> approved
 2026-12-15T17:42:25+05:30 aquib N: Built, uncommitted. GET/PATCH render/:jobId/treatment and GET/POST render/:jobId/director/messages, flag render.coDirect. A story change is an edit (kind treatment): dry run with credits, only changed sections re-planned (locked shots kept), applied/undone via the existing edits apply/undo; undo puts the story back too; only the newest story change is undoable; a proposal against an older story is refused. No new plan status. Tests: coDirectV1.test.ts.
+2026-12-18T13:07:13+05:30 aquib N: Committed in c689f11 (JET-541/542/543), flag coDirect on, tests coDirectV1.test.ts. Ready for done.
