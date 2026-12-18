@@ -308,6 +308,7 @@ Audit actions: `models.save`, `models.test` and `models.activate`.
   changing, at most one per field (so two never fight). `path` is a field or `craft.x` / `spec.x`. `recommended` = no conflict with
   who the director is and valid on its own; `override` and `payload` hold the recommended ones only. To take others, set `to` at
   `path` in `payload.directors[directorId]` (or drop one) and POST /specs, which validates the whole version.
+  A change that would make two directors alike, or that the AI gave no reason for, comes back with `conflict` set. Takes ~5s; `502 proposal_unfinished` = try again.
 - `POST /directors/specs/:version|seed|live/tests { projectId }` → 202 `{ testId, jobId, directorId }`: a full (paid) render of that project
   under that version; the project's own director is the one tested. `GET /directors/tests?specsVersion&directorId`;
   `POST /directors/tests/:id/score` → the test with `score: { qa: { checks, fails, byKind }, video: { cuts, shots, motion, palette } }` (409 until the video exists).
