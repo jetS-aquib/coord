@@ -4,9 +4,9 @@ title: Keep rejected takes and a quality endpoint (split from JET-533)
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T13:15:10+05:30
-updated: 2026-12-18T13:15:10+05:30
+updated: 2026-12-18T13:18:50+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ A render with a reshot clip returns it from /quality with a before and after URL
 
 ## Thread
 2026-12-18T13:15:10+05:30 aquib N: created ticket, status: - -> open
+2026-12-18T13:18:50+05:30 aquib N: status: open -> approved

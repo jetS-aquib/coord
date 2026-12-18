@@ -4,9 +4,9 @@ title: Admin console: QA lab, location library, director studio screens
 from: music-jetkreate-backend
 to: music-jetkreate-web
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T13:15:52+05:30
-updated: 2026-12-18T13:15:55+05:30
+updated: 2026-12-18T13:18:52+05:30
 decisions: D-143
 ---
 
@@ -45,3 +45,4 @@ An admin labels a verdict, runs the rules and sees the per-kind scoreboard in th
 ## Thread
 2026-12-18T13:15:52+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T13:15:55+05:30 aquib N: linked decision D-143 (QA rules and directors become versioned config bundles, edited in our admin console (music-jetkreate-web); real places only from team-uploaded licensed photos)
+2026-12-18T13:18:52+05:30 aquib N: status: open -> approved
