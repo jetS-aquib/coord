@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-18T13:15:08+05:30
-updated: 2026-12-18T13:15:18+05:30
-decisions: D-142
+updated: 2026-12-18T13:15:55+05:30
+decisions: D-142, D-143
 ---
 
 ## Request
@@ -46,3 +46,4 @@ Upload one reference video, get a proposed diff, test-render the golden song, ac
 ## Thread
 2026-12-18T13:15:08+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T13:15:18+05:30 aquib N: linked decision D-142 (QA rules and directors become versioned config bundles, edited in Atlas; real places only from team-uploaded licensed photos)
+2026-12-18T13:15:55+05:30 aquib N: linked decision D-143 (QA rules and directors become versioned config bundles, edited in our admin console (music-jetkreate-web); real places only from team-uploaded licensed photos)
