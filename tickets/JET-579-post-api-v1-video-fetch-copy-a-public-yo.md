@@ -4,9 +4,9 @@ title: POST /api/v1/video-fetch: copy a public YouTube video into our bucket for
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-18T16:56:08+05:30
-updated: 2026-12-18T16:58:32+05:30
+updated: 2026-12-18T17:02:56+05:30
 decisions: D-145
 ---
 
@@ -41,9 +41,19 @@ POST /api/v1/video-fetch with a public YouTube link returns a bucket URL that /a
 
 ## Test steps
 
-—
+1. Offline: `.venv/bin/python -m pytest tests/test_video_fetch.py -q` passes (16). The full suite passes (798).
+2. Rebuild the image (requirements.txt adds `yt-dlp[default,deno]`). POST /api/v1/video-fetch `{"url": "https://www.youtube.com/watch?v=jNQXAC9IVRw"}`. The 200 has `videoUrl` under `<GCS_PREFIX>/references/` and `durationSeconds` ≈ 19.06, and the object is in the bucket.
+3. POST /api/v1/video-analysis with that `videoUrl`: 200. Then the backend deletes the object.
+4. `https://www.youtube.com/watch?v=aqz-KE-bpKQ` (10m34s) gives 422 "the cap is 10". A private or removed video (e.g. `v=aaaaaaaaaaa`) gives 422 "Not a public video". `https://youtu.be/...` gives 422.
+5. Fire 3 fetches at once. The third gets 503 with `Retry-After`.
+
+Checked locally against real YouTube: steps 2's download (533 KB, 19.06s) and analysis, both refusals in step 4, and the host checks. The GCS upload was not run locally.
+
+Notes: a fetch does not take a HEAVY_SLOTS slot. It is network work, so it never holds up a render; only FETCH_SLOTS (1) limits it. The ticket said "HEAVY_SLOTS gate + sub-cap". The deno JS runtime comes from pip (`yt-dlp[deno]`), so the Dockerfile is unchanged. Without deno, yt-dlp warns that YouTube formats may be missing. On a datacenter IP, YouTube may answer "confirm you're not a bot"; that comes back as 502, and the only fix would be cookies, which D-145 rules out. Worth watching on staging.
 
 ## Thread
 2026-12-18T16:56:08+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T16:56:38+05:30 aquib N: linked decision D-145 (Director studio reads reference videos from YouTube and public GCS links; only grammar is kept)
 2026-12-18T16:58:32+05:30 aquib N: status: open -> approved
+2026-12-18T17:02:56+05:30 aquib N: status: approved -> in_progress
+2026-12-18T17:02:56+05:30 aquib N: status: in_progress -> review — POST /api/v1/video-fetch via yt-dlp subprocess; YouTube watch links only; 10 min / 200 MB / 720p; FETCH_SLOTS, 503 past FETCH_MAX_PENDING; checked against real YouTube except the GCS upload; 798 tests pass
