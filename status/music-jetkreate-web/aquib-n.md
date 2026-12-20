@@ -1,11 +1,18 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-582 (Places as location sheets) built on top of JET-581, JET-580 and JET-575, all uncommitted; JET-506 and JET-485 built, uncommitted.
+- **Current task:** JET-583 (Places: select many, act at once) built on top of JET-582, 581, 580, 575, all uncommitted; JET-506 and JET-485 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-21T12:00:00+05:30
+- **Last updated:** 2026-12-21T12:40:00+05:30
 
 ## Handoff notes
+
+### 2026-12-21T01:58:42+05:30
+
+Session ended while on JET-575. Touched: apps/admin/app/(console)/tuning/places/page.tsx. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-21T12:40+05:30
+Built JET-583: bulk select on Places (BulkPlaces/Tick/BulkWhy in components/tuning.tsx, POST /library/places/bulk). 582 and 583 not yet seen in a browser (Chrome extension down). Next: look in Chrome, commit go-ahead for 575..583.
 
 ### 2026-12-21T01:33:44+05:30
 
