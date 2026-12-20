@@ -4,9 +4,9 @@ title: Admin Places: select many and act at once (Use it, Stop using, Redraw, Th
 from: music-jetkreate-backend
 to: music-jetkreate-web
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-21T01:56:38+05:30
-updated: 2026-12-21T01:56:38+05:30
+updated: 2026-12-21T01:57:17+05:30
 decisions: 
 ---
 
@@ -44,3 +44,5 @@ Select all on Needs a look, press Use it: every place moves to In use in one go,
 
 ## Thread
 2026-12-21T01:56:38+05:30 aquib N: created ticket, status: - -> open
+2026-12-21T01:57:17+05:30 aquib N: status: open -> approved
+2026-12-21T01:58:35+05:30 aquib N: Built (uncommitted, on top of 582). Tick box on every card + 'Select all (N)' per tab (loaded cards on the current tab and director filter); shift-click ticks a range. A bar at the bottom shows 'N selected' with Needs a look: Use it / Redraw / Throw away; In use: Stop using / Redraw; Clear. Throw away asks once inline ('Throw away 12 places? This can't be undone.'). Sends POST /library/places/bulk in chunks of 200, then 'Done 10, 2 couldn't'; failed cards stay ticked with a plain reason on the card. Page refreshes after; redrawn cards show the spinner and the 5 s refresh picks up the new pictures. Typecheck + 33 tests green. NOT checked in a browser (Chrome extension not connected), no writes run. TEST STEPS: 1) Places > Needs a look: Select all, Use it: all move to In use; any that couldn't say why on the card and stay ticked. 2) Tick 2, shift-click a later card: everything between is ticked. 3) Throw away: asks once, then they're gone. 4) In use: tick 2, Redraw: they go to Needs a look with spinners and new pictures appear without reloading.
