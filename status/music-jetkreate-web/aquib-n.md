@@ -1,11 +1,18 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-581 (QA lab: Review + Problems we look for) built on top of JET-580 and JET-575, all uncommitted; JET-506 and JET-485 built, uncommitted.
+- **Current task:** JET-582 (Places as location sheets) built on top of JET-581, JET-580 and JET-575, all uncommitted; JET-506 and JET-485 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-18T19:10:00+05:30
+- **Last updated:** 2026-12-21T12:00:00+05:30
 
 ## Handoff notes
+
+### 2026-12-21T01:33:44+05:30
+
+Session ended while on JET-575. Touched: apps/admin/app/(console)/tuning/places/page.tsx. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-21T12:00+05:30
+Built JET-582: /tuning/places is Needs a look / In use / Add a place over location sheets (SheetForm, EditSheet in components/tuning.tsx). Not seen in a browser yet (Chrome extension was down); no writes run. Next: look at it in Chrome, commit go-ahead for 575/580/581/582.
 
 ### 2026-12-18T19:10+05:30
 Built JET-581: QA lab reworked into Review (one at a time, keys, undo) and Problems we look for (switch per problem with accuracy, save+use with re-sign-in, undo, accuracy check). lib/qa.ts holds the plain words and the switch->acts logic (tested). Old URLs redirect. Next: commit go-ahead for 575/580/581; real answering/saving/accuracy run not tried yet.
