@@ -4,9 +4,9 @@ title: Admin: one simple Places screen for location sheets (review, use, add)
 from: music-jetkreate-backend
 to: music-jetkreate-web
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-20T22:50:28+05:30
-updated: 2026-12-20T22:50:36+05:30
+updated: 2026-12-21T01:29:47+05:30
 decisions: D-146
 ---
 
@@ -45,3 +45,4 @@ A new teammate can add a place from photos, watch it draw, approve it, and see i
 ## Thread
 2026-12-20T22:50:28+05:30 aquib N: created ticket, status: - -> open
 2026-12-20T22:50:36+05:30 aquib N: linked decision D-146 (Library places: real photos are inspiration, renders use approved four-view sheets; credits kept on every sheet)
+2026-12-21T01:29:47+05:30 aquib N: status: open -> approved
