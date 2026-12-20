@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-20T15:25:19+05:30
+
+Session ended while on JET-573. Touched: location-library-prompt.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-18T17:43
 Local Mongo only: copied 284 stored checks from the last 12 finished renders into qaverdicts (context.backfilled), answered 36 (createdBy admin:claude-code, note asks a person to check), ran the built-in rules on them. Finding: a run scores what the checker reports, never `acts`, so changing the chips can't change a score. Filed JET-581. Next: user approves JET-581, checks the 36 answers, commits the 4 proposal files.
 
