@@ -4,9 +4,9 @@ title: video-analysis and video-fetch: answer 202 with a job, so long videos sto
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-21T16:02:47+05:30
-updated: 2026-12-21T16:03:06+05:30
+updated: 2026-12-22T00:43:49+05:30
 decisions: D-148, D-149
 ---
 
@@ -53,3 +53,4 @@ In the console (Tuning > Directors > References) the 2:41 YouTube video https://
 2026-12-21T16:02:47+05:30 aquib N: created ticket, status: - -> open
 2026-12-21T16:02:53+05:30 aquib N: linked decision D-148 (Video reads go async (202 + job poll) instead of raising the load balancer timeout)
 2026-12-21T16:03:06+05:30 aquib N: linked decision D-149 (Video reads go async (202 + job poll) instead of raising the load balancer timeout)
+2026-12-22T00:43:49+05:30 aquib N: status: open -> approved
