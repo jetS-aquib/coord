@@ -63,3 +63,4 @@ Renders hold/settle on Iris with mvideo: keys and USD cost; crash replays to the
 2026-12-21T18:26:04+05:30 aquib N: status: open -> approved
 2026-12-21T19:14:06+05:30 aquib N: linked decision D-153 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
 2026-12-21T19:14:18+05:30 aquib N: linked decision D-154 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
+2026-12-21T19:14:18+05:30 aquib N: Settled with iris (D-154): Omni is the last fallback and used even if Access locks it; never refuse for a locked model or quality. The contract api-music-wallet.md is updated to match.
