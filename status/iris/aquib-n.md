@@ -3,9 +3,13 @@
 - **Current task:** JET-585 Iris owns music billing: internal music wallet API, music_link + music_limits, music-tier features
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-21T19:30:00+05:30
+- **Last updated:** 2026-12-21T19:10:30+05:30
 
 ## Handoff notes
+
+### 2026-12-21T19:10:30+05:30
+
+JET-585 committed in iris (37e4a9c6) and handed back for review. Migration run on Neon branch ep-crimson-thunder-auqo30za; the Atlas pages were checked in the browser; the signed API smoke test passed 23/23. Next: the music backend switches to the wallet per api-music-wallet.md. Before the prod deploy, confirm the untracked prod migrations (newer than git) with the team, reset the neondb_owner password, and delete the test branch.
 
 ### 2026-12-21T19:30:00+05:30
 

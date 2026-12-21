@@ -4,9 +4,9 @@ title: Iris owns music billing: internal music wallet API returning plan Access 
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-21T15:17:14+05:30
-updated: 2026-12-21T18:25:59+05:30
+updated: 2026-12-21T19:10:20+05:30
 decisions: D-147, D-150, D-151, D-152
 ---
 
@@ -46,7 +46,18 @@ Existing Iris flows unchanged (regression gate). The account call reflects Acces
 
 ## Test steps
 
-—
+Iris commit 37e4a9c6. Run against a Neon branch, not production.
+
+1. In apps/iris: `pnpm db:migrate`, then `pnpm dev`. Check that `music_limits` has one row per plan: 3 a day on Free, 10 on paid plans.
+2. Open Atlas → Plans → Access. A "Music qualities" group lists Music demo, standard and hero, included on every plan. Seedance 2.5 is locked on Free.
+3. Open Atlas → Plans → Free → Pricing. A music limits card shows 3 renders a day. Edit it, freeze it with a note and save; the card updates and the change is audited. The same card appears on a customer's Pricing tab, with a reset.
+4. Send signed calls to `/api/internal/music/*` (signing is in the contract). Expected results:
+   - Unsigned → 401. Unlinked → 404 `not_linked`. `users/ensure` with an unverified email → 422; with a verified one → a Free user with 50 credits, and the same user on a repeat call.
+   - `hold` $0.50 → 50 held, and a repeat doesn't hold more. `settle` $0.30 → 30 charged and the hold released; a repeat doesn't charge twice.
+   - `hold` $1000 → 402. `settle` $1000 → charges what's left, the rest goes in `uncollected`, the balance is 0 and never negative.
+   - A key without `mvideo:` → 400. After `users/unlink`, `account` → 404.
+   (Run by aquib N on 2026-12-21 against branch ep-crimson-thunder-auqo30za: all 23 checks passed.)
+5. Regression: `pnpm --filter iris test:billing`, `test:studio` and `test:atlas` pass, and Studio renders and charges as before.
 
 ## Thread
 2026-12-21T15:17:14+05:30 aquib N: created ticket, status: - -> open
@@ -60,3 +71,5 @@ Existing Iris flows unchanged (regression gate). The account call reflects Acces
 2026-12-21T18:25:59+05:30 aquib N: status: open -> approved
 2026-12-21T18:39:13+05:30 aquib N: Built in iris (uncommitted, awaiting commit OK). Deviations from the plan: (1) Assumption 1 half-true: Seedance 2.5 and Nano Banana 2 are in Iris's catalog, but gemini-omni-1.2-flash is not, so it never shows in Access and is never locked; it is the fallback every plan has. (2) Tier is NOT a price dim: RateDims is kind/provider/model and pricing stays unmodified, so tier goes in usage feature + meta. A hero premium is a rule on provider jetkreate-music + the hero model. Say if you want tier as a price dim (needs a rate-rules change). (3) account returns 'factors' per music model instead of one 'factor', because factor depends on the model. (4) One catch-all route app/api/internal/music/[...op] instead of eight route files. Same paths. (5) The 7-day music hold release is a step in runRecoverySweep (isolated like the others) rather than in the sweep route. (6) Handshake sends irisUserId only. Iris's viewer has no emailVerified field, and Iris-signed handshakes are already trusted for email. (7) Atlas Music card sits on the plan and customer Pricing tabs, next to queue terms. (8) Never negative: when cost is more than hold plus balance, the usage row's cost_usd is the capped cost; the real cost is in meta.realCostUsd. Contract: .coord/contracts/api-music-wallet.md
 2026-12-21T19:01:39+05:30 aquib N: Correction to my earlier note, point 1: gemini-omni-1.2-flash IS in Iris's catalog (lib/providers/google/models.ts). It shows in Access → Video with an 'Up to 720p' ceiling on every plan. All three music models follow Access. Omni is open everywhere today but can be locked; contract updated: if every candidate is locked, music refuses with a reason.
+2026-12-21T19:10:20+05:30 aquib N: status: approved -> in_progress
+2026-12-21T19:10:20+05:30 aquib N: status: in_progress -> review — Built and committed in iris 37e4a9c6. The signed API smoke test passed 23/23 on Neon branch ep-crimson-thunder-auqo30za. Before deploy: production has drizzle migrations newer than git; 0071 is restamped so it applies after them.
