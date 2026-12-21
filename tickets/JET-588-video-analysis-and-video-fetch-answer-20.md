@@ -4,9 +4,9 @@ title: video-analysis and video-fetch: answer 202 with a job, so long videos sto
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-21T16:02:47+05:30
-updated: 2026-12-22T00:43:49+05:30
+updated: 2026-12-22T00:50:48+05:30
 decisions: D-148, D-149
 ---
 
@@ -47,10 +47,16 @@ In the console (Tuning > Directors > References) the 2:41 YouTube video https://
 
 ## Test steps
 
-—
+1. Deploy video-processing-backend first (the music backend now sends "async": true, which the old service refuses with 422), then music-jetkreate-backend.
+2. In the console open Tuning > Directors > References and add https://www.youtube.com/watch?v=n86cMw_SyWU. It should read successfully after a minute or so, with no 504.
+3. In the video-processing logs you should see POST /api/v1/video-fetch and /api/v1/video-analysis answer 202, then GET /api/v1/jobs/<id> polls every ~3 s until completed.
+4. Add a link that is not public (e.g. https://www.youtube.com/watch?v=aaaaaaaaaaa): the console shows "Couldn't read: …unavailable…", not a timeout.
+5. A call without "async" (e.g. curl with an assertion, body {"url": "<link>"}) still answers 200 with {videoUrl, durationSeconds} as before.
 
 ## Thread
 2026-12-21T16:02:47+05:30 aquib N: created ticket, status: - -> open
 2026-12-21T16:02:53+05:30 aquib N: linked decision D-148 (Video reads go async (202 + job poll) instead of raising the load balancer timeout)
 2026-12-21T16:03:06+05:30 aquib N: linked decision D-149 (Video reads go async (202 + job poll) instead of raising the load balancer timeout)
 2026-12-22T00:43:49+05:30 aquib N: status: open -> approved
+2026-12-22T00:50:47+05:30 aquib N: status: approved -> in_progress
+2026-12-22T00:50:48+05:30 aquib N: status: in_progress -> review

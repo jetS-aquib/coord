@@ -11,7 +11,7 @@ port of `scripts/rnd/analyzeVideo.ts` there: the same three passes and the same
 definitions, minus the contact sheet. For frames, use `/api/v1/frame-extraction`
 (`atSeconds` list + `maxWidth`).
 
-**Synchronous.** Expect seconds to tens of seconds for a ~6 minute music
+**Synchronous by default** (see Async below). Expect seconds to tens of seconds for a ~6 minute music
 video. Nothing is stored and nothing is cached: the download is deleted when
 the answer is sent.
 
@@ -56,6 +56,31 @@ Requires `X-Service-Assertion`, minted exactly as for stitching. The body is
 It reads each detection's time twice but its score once, so the scores fall
 out of step with the times. This endpoint pairs each time with its own score.
 Every other field matches the script on the same file.
+
+## Async — JET-588, D-149
+
+The load balancer in front of this service cuts every request at 30 s, which a
+long video's read outlasts. Add `"async": true` to the body and the answer is
+**202** with a job (the `/api/v1/jobs` shape) instead:
+
+```jsonc
+// request
+{ "videoUrl": "…", "async": true }
+// 202
+{ "job_id": "…", "workflow": "video_analysis", "status": "queued", "stage": "queued", … }
+```
+
+Poll `GET /api/v1/jobs/{job_id}` (same assertion, same workspace) every few
+seconds until `status` is `completed` or `failed`:
+
+- `completed`: `result` is exactly the 200 body above.
+- `failed`: `error` is the `detail` the synchronous call would have answered
+  with its 422/502/504.
+
+The 401, the 422 for a field not defined here, and the 503 cap still
+answer straight away, before any job exists. A job counts against the cap until
+it settles. Jobs live in the job store like renders; a job whose process dies is
+failed by the sweep (JET-321). Without `"async"`, nothing changes.
 
 ## Load
 

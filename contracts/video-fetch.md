@@ -10,7 +10,7 @@ as reference videos. This copies one into our bucket, so
 `/api/v1/video-analysis` and `/api/v1/frame-extraction` read it like any
 upload. **The caller deletes the copy** after reading; this service never does.
 
-**Synchronous.** A probe (a second or two), then the download: seconds to a
+**Synchronous by default** (see Async below). A probe (a second or two), then the download: seconds to a
 minute for a music video at 720p. Requires `X-Service-Assertion`, minted as
 for stitching. The body is `extra="forbid"`.
 
@@ -40,6 +40,31 @@ for stitching. The body is `extra="forbid"`.
 - `videoUrl` is the plain object URL, the same form an upload has, so read
   it and delete it exactly as you do an upload. `durationSeconds` is ffprobe's
   value for the copy.
+
+## Async — JET-588, D-149
+
+The load balancer in front of this service cuts every request at 30 s, which a
+long video's copy outlasts. Add `"async": true` to the body and the answer is
+**202** with a job (the `/api/v1/jobs` shape) instead:
+
+```jsonc
+// request
+{ "url": "…", "async": true }
+// 202
+{ "job_id": "…", "workflow": "video_fetch", "status": "queued", "stage": "queued", … }
+```
+
+Poll `GET /api/v1/jobs/{job_id}` (same assertion, same workspace) every few
+seconds until `status` is `completed` or `failed`:
+
+- `completed`: `result` is exactly the 200 body above.
+- `failed`: `error` is the `detail` the synchronous call would have answered
+  with its 422/502/504.
+
+The 401, the 422 for a field not defined here, the 422 for a link that is not a YouTube watch link, and the 503 cap still
+answer straight away, before any job exists. A job counts against the cap until
+it settles. Jobs live in the job store like renders; a job whose process dies is
+failed by the sweep (JET-321). Without `"async"`, nothing changes.
 
 ## Load
 

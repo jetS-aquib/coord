@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-579 done, uncommitted, handed back for review (POST /api/v1/video-fetch, yt-dlp; 798 tests pass). JET-577 committed 808ec52, JET-561 committed 21cc5d2; both waiting on staging checks.
+- **Current task:** JET-588 done, uncommitted, handed back (video-analysis / video-fetch "async": true -> 202 + job; music backend polls; 801 tests pass). JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-18T17:40:00+05:30
+- **Last updated:** 2026-12-22T12:00:00+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-22T12:00:00+05:30
+
+JET-588 (D-149): `job_service.run_or_start` + `InFlight` cap. With "async": true, video-analysis and video-fetch create a job (no attempt, no callback), run today's body as a task, and store the 200 body as `result` or the HTTP detail as `error`; JobResponse gained `result`. The cap is held until the job settles. Music backend: `readAsJob` in video-api.service.ts (polls every 3 s, 10 min), so analyzeVideo/fetchVideo callers are unchanged. Contracts video-analysis.md, video-fetch.md, video-jobs.md updated. Deploy video-processing BEFORE the music backend (old service 422s on "async"). Next: staging check with n86cMw_SyWU, then commit both repos.
+
 ### 2026-12-18T17:40:00+05:30
 
 JET-579: app/services/video_fetch.py, routes/video_fetch.py and schemas/video_fetch.py. yt-dlp runs as a subprocess (killable), deno via pip. Only https://www.youtube.com/watch?v=<id> is accepted, with a probe before downloading (10 min, public only), ≤720p mp4, ≤200 MB, upload to <prefix>/references/<uuid>.mp4. FETCH_SLOTS=1, 503 past FETCH_MAX_PENDING=2; no heavy slot (network work). Contract video-fetch.md. Checked against real YouTube locally except the GCS upload. Next: rebuild the image, run on staging, and watch for YouTube's bot check (shows as 502).
