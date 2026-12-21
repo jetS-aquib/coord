@@ -1,11 +1,14 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-584 (QA lab: Suggest a fix) built, uncommitted, on branch tuning-console (575..583 committed there as fa511c0, not pushed). JET-506 and JET-485 built, uncommitted.
+- **Current task:** JET-586 (music admin: money moved to Iris/Atlas) built, uncommitted, on branch iris-billing off main (575..584 merged to main via PR #1).
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-21T14:00:00+05:30
+- **Last updated:** 2026-12-22T12:00:00+05:30
 
 ## Handoff notes
+
+### 2026-12-22T12:00+05:30
+JET-586 on branch iris-billing: AccountPanel is a read-only Iris wallet with AtlasLink (env ATLAS_URL); grant-dialog deleted; Money drops Plans tab, liability and cost-by-plan. Rate card form untouched (backend schema still has credit fields). Next: commit go-ahead, then user tests.
 
 ### 2026-12-21T14:00+05:30
 UX pass on Tuning after user feedback: Steps component (components/ui.tsx) replaces tabs in QA lab and Directors; QA fix flow is a 3-step panel with progress bar and wrong-share verdict (lib/qa.ts verdict); Directors propose split to /tuning/directors/propose; Places intro. Uncommitted with JET-584. Not browser-checked (Chrome can't reach localhost:3100).
