@@ -1,34 +1,36 @@
 ---
 id: JET-585
-title: Iris owns music billing: internal music wallet API, music_link + music_limits tables, Atlas Music limits panels (additive only)
+title: Iris owns music billing: internal music wallet API returning plan Access rules, music_link + music_limits, three music-tier features (additive only)
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
 status: open
 created: 2026-12-21T15:17:14+05:30
-updated: 2026-12-21T18:02:07+05:30
-decisions: D-147, D-150, D-151
+updated: 2026-12-21T18:21:26+05:30
+decisions: D-147, D-150, D-151, D-152
 ---
 
 ## Request
 
-Iris becomes the one owner of music billing: credits, price, plans and music limits (D-151). Add an internal server-to-server API the music backend calls to link users, read balance + plan + limits, and hold, settle, release and charge. Add per-plan and per-person music limits editable in Atlas. Plan doc: https://claude.ai/artifact/Q7LBU3cottdK83ute6BqWw
+Iris owns music billing and plans work for music exactly as they do for Studio (D-152): shared Plans → Access model rules, queue limits and price rules. Add an internal API the music backend calls to link users, read balance + plan rules, and hold, settle, release and charge; add only what Iris lacks (renders a day, song length, freeze, music qualities). Plan doc: https://claude.ai/artifact/Q7LBU3cottdK83ute6BqWw
 
 ## Understanding
 
-Hard rule: additive and backward compatible; no existing Iris consumer (web, Studio, chat, Partner API, Hangar, Razorpay, Atlas, sweep/cron, Music studio proxy) changes behaviour. quoteCredits, reserveCredits, settleUsage, releaseCredits, recordAbsorbedUsage, startSubscription, ensureAccount, issueGrant, creditsForUsd, plan_access, queue limits and plan lists are NOT modified. Assumptions: (1) price: music sends provider cost in USD; Iris converts with creditsForUsd + price rules; music dims {kind:'video', provider:'jetkreate-music', model:'music-video:<tier>'}, so a hero premium is an ordinary price rule; (2) music_limits is a separate table, not plan_access (plan_access would need music in Studio's model catalog); (3) defaults: every plan allows demo, standard and hero, max_duration null = whole song; per day / at once seeded from today's music values (free 3/1, other plans 10/1), all editable; (4) Team/VIP/testers and freeze = person rows set in Atlas; (5) new music user lands on Iris's default plan with its starter credits unless music says skipStarter; (6) ledger keys prefix 'mvideo:' ('music:' is ElevenLabs); (7) signing key = HMAC(IRIS_PARTNER_SECRET, 'music-wallet'); (8) Apple risk accepted.
+Hard rule: additive and backward compatible; no existing Iris consumer changes behaviour. Not modified: quoteCredits, reserveCredits, settleUsage, releaseCredits, recordAbsorbedUsage, startSubscription, ensureAccount, issueGrant, creditsForUsd, plan_access table and its existing rows, resolvePlanAccess, queue limits, plan lists. Assumptions: (1) music's model ids (gemini-omni-1.2-flash, dreamina-seedance-2-5-260628, gemini-3.1-flash-image) are already in Iris's catalog, so their Access rows apply to music as they are; (2) renders at once = billing_plan.max_concurrent_videos with account_limit override; (3) price: music sends USD cost + model; dims {kind:'video', provider:'jetkreate-music', model:<api model>} plus tier so a hero premium is a price rule; (4) new lockable features music-tier-demo/standard/hero in the flag catalog, open on every plan; (5) music_limits: per plan or person: max_per_day, max_song_seconds (null = whole song), locked, note; seeded per plan (free 3/day, others 10/day, no song cap); (6) new user lands on Iris default plan with starter credits unless skipStarter; (7) keys 'mvideo:'; signing key HMAC(IRIS_PARTNER_SECRET,'music-wallet'); (8) Apple risk accepted.
 
 ## Plan
 
-1. Migration 0071_music_wallet: music_link(music_user_id PK, iris_user_id FK user cascade, source, created_at); music_limits(id PK, plan_id FK billing_plan cascade NULL, user_id FK user cascade NULL, exactly one set (CHECK), allowed_tiers text[], max_duration int, max_per_day int, max_concurrent int, locked bool default false, note, updated_by, updated_at; unique per plan_id and per user_id). Seed a row per existing plan. UsageSurface += 'music' (type only).
-2. lib/music-wallet/{auth,service,limits}.ts + app/api/internal/music/{users/ensure,users/unlink,account,hold,settle,charge,release,ledger}/route.ts (HMAC + ts, zod, 404 when secret unset, keys must start mvideo:). account returns {available, held, plan:{key,name,monthlyCredits}, periodEnd, factor, limits:{allowedTiers,maxDuration,maxPerDay,maxConcurrent,locked}} with person row over plan row, field by field.
-3. hold takes {key, costUsd ceiling, tier}: list = creditsForUsd(costUsd), then reserveCredits. settle/charge take costUsd: release extra keys, settleUsage; on InsufficientCreditsError settle at the held amount; else recordAbsorbedUsage; uncollected in usage_event.meta; every response read back by key.
-4. users/ensure: verified email only; by music_user_id, else user by email or insert; link insert on conflict do nothing + re-read; startSubscription(default plan, skipStarter) only when no subscription.
-5. Atlas: 'Music limits' panel on the plan page and on the person page (tiers checkboxes, max length, per day, at once, freeze with reason); audited in atlas_audit. Music usage visible on existing usage pages (surface music).
-6. lib/studio/recovery.ts releaseOrphanedHolds skips 'mvideo:%'; new releaseStaleMusicHolds (7 days) at the end of /api/studio/sweep in its own try/catch.
-7. lib/music-studio/server.ts handshake: optional irisUserId, emailVerified; rail copy says one balance only when billing/me has wallet:'iris'.
-8. Contract .coord/contracts/api-music-wallet.md (owner iris).
-9. Regression gate: typecheck, tests, build; no-diff checks on plan lists, plan_access, Studio/chat/Partner/Razorpay hold+settle, sweep, existing Atlas pages.
+1. Migration 0071_music_wallet: music_link(music_user_id PK, iris_user_id FK user cascade, source, created_at); music_limits(id PK, plan_id FK billing_plan cascade NULL, user_id FK user cascade NULL, CHECK exactly one, max_per_day int, max_song_seconds int, locked bool default false, note, updated_by, updated_at; unique per plan_id / user_id); seed one row per plan. UsageSurface += 'music' (type only).
+2. Flag catalog: music-tier-demo, music-tier-standard, music-tier-hero (lockable group, default on) so they show in Atlas → Plans → Access → Features.
+3. lib/music-wallet/{auth,service}.ts + app/api/internal/music/{users/ensure,users/unlink,account,hold,settle,charge,release,ledger}/route.ts (HMAC + ts, zod, 404 when secret unset, keys must start mvideo:).
+4. account returns {available, held, plan:{key,name,monthlyCredits}, periodEnd, factor, access:{models:{<id>:{locked,maxTier,maxDuration}}, lockedFeatures}, maxConcurrentVideos (account_limit over plan), music:{maxPerDay,maxSongSeconds,locked} (person over plan), catalog:[model ids known]} using loadAccessCatalog/resolvePlanAccess unchanged (admins: same as their plan, no lock bypass for music).
+5. hold {key, costUsd ceiling, model, tier}: list = creditsForUsd(costUsd), reserveCredits. settle/charge {costUsd}: release extra keys, settleUsage; on InsufficientCreditsError settle at held; else recordAbsorbedUsage; uncollected in meta; read back by key.
+6. users/ensure: verified email only; link by music_user_id else by email/insert; startSubscription(default, skipStarter) only when none.
+7. Atlas: 'Music' panel on plan page and person page for music_limits (renders a day, longest song, freeze with reason), audited. Model rules, qualities, renders at once and pricing use existing Access, plan, account limit and Pricing screens.
+8. recovery.ts releaseOrphanedHolds skips 'mvideo:%'; releaseStaleMusicHolds (7 days) at the end of /api/studio/sweep in its own try/catch.
+9. music-studio handshake: optional irisUserId, emailVerified; rail copy one balance only when billing/me has wallet:'iris'.
+10. Contract .coord/contracts/api-music-wallet.md (owner iris).
+11. Regression gate: typecheck, tests, build; no-diff on plan lists, Access grid for existing rows, Studio/chat/Partner/Razorpay hold+settle, sweep, Atlas pages.
 
 ## Reason
 
@@ -36,11 +38,11 @@ Music has its own wallet, plans and admin; one person gets two balances. No real
 
 ## Related files
 
-apps/iris/lib/db/migrations/0071_music_wallet.sql, apps/iris/lib/db/schema.ts, apps/iris/lib/music-wallet/*, apps/iris/app/api/internal/music/*, apps/iris/app/atlas/plans/*, apps/iris/app/atlas/customers/*, apps/iris/lib/studio/recovery.ts, apps/iris/app/api/studio/sweep/route.ts, apps/iris/lib/music-studio/server.ts, apps/iris/components/music-studio/music-rail.tsx
+apps/iris/lib/db/migrations/0071_music_wallet.sql, apps/iris/lib/db/schema.ts, apps/iris/lib/flags/catalog.ts, apps/iris/lib/music-wallet/*, apps/iris/app/api/internal/music/*, apps/iris/app/atlas/plans/*, apps/iris/app/atlas/customers/*, apps/iris/lib/studio/recovery.ts, apps/iris/app/api/studio/sweep/route.ts, apps/iris/lib/music-studio/server.ts, apps/iris/components/music-studio/music-rail.tsx
 
 ## Acceptance criteria
 
-Existing Iris flows unchanged (regression gate). Music can link a user, read balance/plan/limits, hold, settle, release, charge and read the ledger by key, idempotently. Balance never negative; uncollected recorded. Changing a plan's or person's music limits in Atlas changes what music allows on the next render; buying Pro changes limits immediately; a music price rule changes what a render costs.
+Existing Iris flows unchanged (regression gate). The account call reflects Access edits, account_limit and music_limits on the very next call. Music can link, hold, settle, release, charge and read the ledger by key, idempotently; never negative. Locking Seedance 2.5 on Free in Access, or locking music-tier-hero, changes what music offers that plan; a price rule on the music model changes what a render costs.
 
 ## Test steps
 
@@ -53,3 +55,5 @@ Existing Iris flows unchanged (regression gate). Music can link a user, read bal
 2026-12-21T17:29:04+05:30 aquib N: Revised before approval for D-150: one wallet only. Plans, limits, Team (PostHog) and freeze stay in music; no plan_team, music_plan_limits, music_freeze or Atlas Music pages in this step.
 2026-12-21T18:02:07+05:30 aquib N: linked decision D-151 (Iris owns all music billing: plans, credits, price and per-plan/per-person music limits; music keeps cost measurement and safety switches)
 2026-12-21T18:02:49+05:30 aquib N: Revised before approval for D-151: Iris owns plans, credits, price (music sends USD cost) and music limits (music_limits: all tiers on every plan, length configurable, per-person rows for Team/freeze). Shared server not switched while the Apple review build depends on it.
+2026-12-21T18:21:26+05:30 aquib N: linked decision D-152 (Music uses Iris plans as Studio does: shared Plans → Access model rules, queue limits and price rules; music_limits only for renders a day, song length and freeze)
+2026-12-21T18:22:02+05:30 aquib N: Revised before approval for D-152: plans work for music as in Iris (shared Access model rules with fallback, account_limit for renders at once, price rules); music_limits only renders a day, song length, freeze; three music-tier features.

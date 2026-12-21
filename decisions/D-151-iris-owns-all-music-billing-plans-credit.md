@@ -2,8 +2,8 @@
 id: D-151
 title: Iris owns all music billing: plans, credits, price and per-plan/per-person music limits; music keeps cost measurement and safety switches
 date: 2026-12-21
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-152
 repos: iris, music-jetkreate-backend, music-jetkreate-web, music-jetkreate-mobile
 tickets: JET-585, JET-586, JET-587
 ---

@@ -6,8 +6,8 @@ to: music-jetkreate-web
 filed_by: aquib N
 status: open
 created: 2026-12-21T15:17:34+05:30
-updated: 2026-12-21T18:02:07+05:30
-decisions: D-147, D-150, D-151
+updated: 2026-12-21T18:21:26+05:30
+decisions: D-147, D-150, D-151, D-152
 ---
 
 ## Request
@@ -49,3 +49,4 @@ No credit, plan, limit or freeze editing left in music admin; user page shows Ir
 2026-12-21T17:29:04+05:30 aquib N: Revised before approval for D-150: one wallet only. Plans, limits, Team (PostHog) and freeze stay in music; no plan_team, music_plan_limits, music_freeze or Atlas Music pages in this step.
 2026-12-21T18:02:07+05:30 aquib N: linked decision D-151 (Iris owns all music billing: plans, credits, price and per-plan/per-person music limits; music keeps cost measurement and safety switches)
 2026-12-21T18:02:50+05:30 aquib N: Revised before approval for D-151: Iris owns plans, credits, price (music sends USD cost) and music limits (music_limits: all tiers on every plan, length configurable, per-person rows for Team/freeze). Shared server not switched while the Apple review build depends on it.
+2026-12-21T18:21:26+05:30 aquib N: linked decision D-152 (Music uses Iris plans as Studio does: shared Plans → Access model rules, queue limits and price rules; music_limits only for renders a day, song length and freeze)
