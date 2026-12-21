@@ -1,11 +1,14 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-583 (Places: select many, act at once) built on top of JET-582, 581, 580, 575, all uncommitted; JET-506 and JET-485 built, uncommitted.
+- **Current task:** JET-584 (QA lab: Suggest a fix) built, uncommitted, on branch tuning-console (575..583 committed there as fa511c0, not pushed). JET-506 and JET-485 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-21T12:40:00+05:30
+- **Last updated:** 2026-12-21T13:10:00+05:30
 
 ## Handoff notes
+
+### 2026-12-21T13:10+05:30
+Committed 575..583 as one commit fa511c0 on new branch tuning-console (files overlap across tickets). Built JET-584: SuggestFix in components/qa.tsx, fix banner on tuning/qa/problems. Not browser-checked (Chrome can't reach localhost). Next: commit go-ahead for 584.
 
 ### 2026-12-21T01:58:42+05:30
 
