@@ -34,7 +34,7 @@ apps/admin/app/(console)/money/*, apps/admin/app/(console)/users/*
 
 ## Acceptance criteria
 
-No grant/plan editing left in music admin; user page shows Iris balance and links to Atlas; rate card and cost reports still work.
+No credit giving or zeroing left in music admin; user page shows the Iris balance and links to Atlas; plan picker, freeze, limits editor, rate card and cost reports still work.
 
 ## Test steps
 
