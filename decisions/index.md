@@ -151,4 +151,5 @@
 | D-147 | One platform wallet: Iris ledger pays every music render; Atlas manages music money and people | 2026-12-21 | superseded by D-150 | iris music-jetkreate-backend music-jetkreate-web | JET-585 JET-586 JET-587 |
 | D-148 | Video reads go async (202 + job poll) instead of raising the load balancer timeout | 2026-12-21 | superseded by D-149 | music-jetkreate-backend video-processing-backend | JET-588 |
 | D-149 | Video reads go async (202 + job poll) instead of raising the load balancer timeout | 2026-12-21 | active | music-jetkreate-backend video-processing-backend | JET-588 |
-| D-150 | Unified wallet first: Iris holds and charges every music render; plans, limits, Team and freeze stay in music | 2026-12-21 | active | iris music-jetkreate-backend music-jetkreate-web | JET-585 JET-586 JET-587 |
+| D-150 | Unified wallet first: Iris holds and charges every music render; plans, limits, Team and freeze stay in music | 2026-12-21 | superseded by D-151 | iris music-jetkreate-backend music-jetkreate-web | JET-585 JET-586 JET-587 |
+| D-151 | Iris owns all music billing: plans, credits, price and per-plan/per-person music limits; music keeps cost measurement and safety switches | 2026-12-21 | active | iris music-jetkreate-backend music-jetkreate-web music-jetkreate-mobile | JET-585 JET-586 JET-587 |

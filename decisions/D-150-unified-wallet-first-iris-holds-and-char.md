@@ -2,8 +2,8 @@
 id: D-150
 title: Unified wallet first: Iris holds and charges every music render; plans, limits, Team and freeze stay in music
 date: 2026-12-21
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-151
 repos: iris, music-jetkreate-backend, music-jetkreate-web
 tickets: JET-585, JET-586, JET-587
 ---
