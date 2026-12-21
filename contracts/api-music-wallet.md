@@ -72,8 +72,10 @@ Never changes an existing plan.
   catalog: string[]                      // model ids Iris knows (Access rows can only exist for these)
 }
 ```
-Models absent from `access.models` are open at default ceilings. `gemini-omni-1.2-flash`
-is not in Iris's catalog, so it is never locked: the fallback every plan has.
+Models absent from `access.models` are open at default ceilings. All three music models
+(`gemini-omni-1.2-flash`, `dreamina-seedance-2-5-260628`, `gemini-3.1-flash-image`) are in
+Iris's catalog and follow Access as Studio does. Omni is open on every plan today but can be
+locked like any model: if every candidate is locked, music must refuse with a reason, not invent one.
 Admins get their plan's rules (no lock bypass). Read fresh every call.
 
 ### `hold`
