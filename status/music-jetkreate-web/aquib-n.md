@@ -3,9 +3,12 @@
 - **Current task:** JET-584 (QA lab: Suggest a fix) built, uncommitted, on branch tuning-console (575..583 committed there as fa511c0, not pushed). JET-506 and JET-485 built, uncommitted.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
-- **Last updated:** 2026-12-21T13:10:00+05:30
+- **Last updated:** 2026-12-21T14:00:00+05:30
 
 ## Handoff notes
+
+### 2026-12-21T14:00+05:30
+UX pass on Tuning after user feedback: Steps component (components/ui.tsx) replaces tabs in QA lab and Directors; QA fix flow is a 3-step panel with progress bar and wrong-share verdict (lib/qa.ts verdict); Directors propose split to /tuning/directors/propose; Places intro. Uncommitted with JET-584. Not browser-checked (Chrome can't reach localhost:3100).
 
 ### 2026-12-21T13:10+05:30
 Committed 575..583 as one commit fa511c0 on new branch tuning-console (files overlap across tickets). Built JET-584: SuggestFix in components/qa.tsx, fix banner on tuning/qa/problems. Not browser-checked (Chrome can't reach localhost). Next: commit go-ahead for 584.
