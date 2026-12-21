@@ -6,8 +6,8 @@ to: iris
 filed_by: aquib N
 status: review
 created: 2026-12-21T15:17:14+05:30
-updated: 2026-12-21T19:10:20+05:30
-decisions: D-147, D-150, D-151, D-152
+updated: 2026-12-21T19:14:18+05:30
+decisions: D-147, D-150, D-151, D-152, D-153, D-154
 ---
 
 ## Request
@@ -73,3 +73,6 @@ Iris commit 37e4a9c6. Run against a Neon branch, not production.
 2026-12-21T19:01:39+05:30 aquib N: Correction to my earlier note, point 1: gemini-omni-1.2-flash IS in Iris's catalog (lib/providers/google/models.ts). It shows in Access → Video with an 'Up to 720p' ceiling on every plan. All three music models follow Access. Omni is open everywhere today but can be locked; contract updated: if every candidate is locked, music refuses with a reason.
 2026-12-21T19:10:20+05:30 aquib N: status: approved -> in_progress
 2026-12-21T19:10:20+05:30 aquib N: status: in_progress -> review — Built and committed in iris 37e4a9c6. The signed API smoke test passed 23/23 on Neon branch ep-crimson-thunder-auqo30za. Before deploy: production has drizzle migrations newer than git; 0071 is restamped so it applies after them.
+2026-12-21T19:14:06+05:30 aquib N: linked decision D-153 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
+2026-12-21T19:14:18+05:30 aquib N: linked decision D-154 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
+2026-12-21T19:14:18+05:30 aquib N: Contract changed (D-154 supersedes D-153 recorded without its body): Omni is music's floor; music uses it even if Access locks it and never refuses a render for a locked model. Use music_limits to stop music. Comment in lib/music-wallet/service.ts.

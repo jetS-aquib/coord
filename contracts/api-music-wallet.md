@@ -74,8 +74,14 @@ Never changes an existing plan.
 ```
 Models absent from `access.models` are open at default ceilings. All three music models
 (`gemini-omni-1.2-flash`, `dreamina-seedance-2-5-260628`, `gemini-3.1-flash-image`) are in
-Iris's catalog and follow Access as Studio does. Omni is open on every plan today but can be
-locked like any model: if every candidate is locked, music must refuse with a reason, not invent one.
+Iris's catalog and follow Access as Studio does, with one exception: **Omni is music's floor.**
+Music walks its fallback chain past locked models and ends at `gemini-omni-1.2-flash`, which it
+uses even if Access locks it, so music never refuses a render for a locked model or quality.
+Why: every plan must be able to render a 3-minute song (JET-587 done-when), and the mobile
+builds already in users' hands, including the one in Apple review, have no error code for
+"model locked", so a refusal would surface as a broken render. Locking Omni in Access still
+gates Studio; to stop music from rendering for a plan or a person, use `music_limits`
+(renders a day = 0, or freeze), which comes back as limits old builds already handle.
 Admins get their plan's rules (no lock bypass). Read fresh every call.
 
 ### `hold`

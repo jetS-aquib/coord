@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-21T15:17:36+05:30
-updated: 2026-12-21T18:26:04+05:30
-decisions: D-147, D-150, D-151, D-152
+updated: 2026-12-21T19:14:18+05:30
+decisions: D-147, D-150, D-151, D-152, D-153, D-154
 ---
 
 ## Request
@@ -61,3 +61,5 @@ Renders hold/settle on Iris with mvideo: keys and USD cost; crash replays to the
 2026-12-21T18:21:26+05:30 aquib N: linked decision D-152 (Music uses Iris plans as Studio does: shared Plans → Access model rules, queue limits and price rules; music_limits only for renders a day, song length and freeze)
 2026-12-21T18:22:03+05:30 aquib N: Revised before approval for D-152: plans work for music as in Iris (shared Access model rules with fallback, account_limit for renders at once, price rules); music_limits only renders a day, song length, freeze; three music-tier features.
 2026-12-21T18:26:04+05:30 aquib N: status: open -> approved
+2026-12-21T19:14:06+05:30 aquib N: linked decision D-153 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
+2026-12-21T19:14:18+05:30 aquib N: linked decision D-154 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
