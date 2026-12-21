@@ -44,3 +44,4 @@ No grant/plan editing left in music admin; user page shows Iris balance and link
 ## Thread
 2026-12-21T15:17:34+05:30 aquib N: created ticket, status: - -> open
 2026-12-21T15:17:45+05:30 aquib N: linked decision D-147 (One platform wallet: Iris ledger pays every music render; Atlas manages music money and people)
+2026-12-21T17:19:58+05:30 aquib N: Revised before approval: also drop cost-by-plan and liability (moved to Atlas Usage) and remove grant/freeze/plan buttons from the user page; backend answers 410 moved_to_atlas for those.
