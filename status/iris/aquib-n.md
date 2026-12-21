@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** JET-544 Director v2 batches 3-5 in iris: motif, reference tray + casting board, writers' room + director chat
+- **Current task:** JET-585 Iris owns music billing: internal music wallet API, music_link + music_limits, music-tier features
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-15T17:30:00+05:30
+- **Last updated:** 2026-12-21T19:30:00+05:30
 
 ## Handoff notes
+
+### 2026-12-21T19:30:00+05:30
+
+JET-585 built in iris, uncommitted: migration 0071_music_wallet (not yet run), lib/music-wallet/*, app/api/internal/music/[...op], Atlas Music card on plan/customer Pricing tabs, music-tier features in Access, sweep skips mvideo: holds plus 7-day release, contract api-music-wallet.md. Typecheck, tests, build green. Next: run the migration on a DB branch, hand-test, commit, then `coord review 585` with test steps.
 
 ### 2026-12-21T18:09:35+05:30
 
