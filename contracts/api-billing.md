@@ -6,6 +6,18 @@ status: active
 # /api/v1/billing and /api/admin/billing
 
 Written by hand (JET-421, JET-422), so it describes the API rather than defining it.
+
+**Since JET-587 (D-151, D-152): Iris is the wallet.** The user routes keep their shapes and add
+`wallet: "iris"`; amounts are Iris credits. `/me`: `enforced` is always `false` (the server holds
+what the person has when it covers the render's floor and answers 402/429 itself); `limits.day/week/month`
+are open (`limit: null`); `limits.renders` is the plan's renders a day. `/history`: Iris's music holds
+and charges, newest 100, `nextCursor` always null, `id` is the Iris key. Admin money writes
+(`users/:id/{freeze,unfreeze,zero,grant,plan}`, `plans` draft/publish/rollback, `/liability`,
+`/costs?groupBy=plan|planId=`) answer 410 `moved_to_atlas { atlasUrl }`. `GET /users/:id` returns
+`{ irisWallet: { available, held, plan, frozen, music, maxConcurrentVideos } | null, ledger }` (ledger = the
+old music wallet, read-only). Refusals at render start: `insufficient_credits`, `account_frozen`,
+`concurrent_limit`, `render_limit`, `capacity` (Iris unreachable). `tier_not_in_plan` and `video_too_long` are gone:
+a locked quality or model falls back instead (D-153).
 The source of truth is the zod schemas in
 `music-jetkreate-backend/src/modules/billing/billing.routes.ts`. Credits are the only
 unit a user sees, and no user response carries USD (D-100).

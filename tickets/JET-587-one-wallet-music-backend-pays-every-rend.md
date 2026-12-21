@@ -48,7 +48,12 @@ Renders hold/settle on Iris with mvideo: keys and USD cost; crash replays to the
 
 ## Test steps
 
-—
+Local: Iris on localhost:3000 (Neon branch), music .env has IRIS_BASE_URL=http://localhost:3000 and the same IRIS_PARTNER_SECRET.
+1. Sign in to the app (simulator or Iris web Music studio) as a new user. Atlas → Customers shows that email on Free; music's GET /api/v1/billing/me shows the same balance and `wallet: "iris"`.
+2. In Atlas, award that person enough credits for a song (a 3-min standard render holds about 1,400 credits at markup 1). Film a video. While it runs, Atlas shows a held `mvideo:reserve:<job>:start`; when it finishes, that row is settled and the balance drops by the charge, with the rest returned.
+3. Atlas → plan Access: lock Seedance 2.5 and lock `music-tier-hero`. Ask for Best quality with Seedance: the render still starts, on Omni at Standard (log line "plan locks ...").
+4. Atlas → customer → Pricing → Music: set renders a day = 1 and film again: the app shows the "no renders left today" message. Set locked: the app shows "on hold".
+5. Stop Iris and start a render: the app shows "at capacity, try again shortly", nothing is held.
 
 ## Thread
 2026-12-21T15:17:36+05:30 aquib N: created ticket, status: - -> open
