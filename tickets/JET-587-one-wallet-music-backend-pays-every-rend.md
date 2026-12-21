@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-21T15:17:36+05:30
-updated: 2026-12-21T15:17:45+05:30
-decisions: D-147
+updated: 2026-12-21T17:28:28+05:30
+decisions: D-147, D-150
 ---
 
 ## Request
@@ -53,3 +53,4 @@ Renders hold/settle on Iris with mvideo: keys; crash between Iris and music repl
 2026-12-21T15:17:36+05:30 aquib N: created ticket, status: - -> open
 2026-12-21T15:17:45+05:30 aquib N: linked decision D-147 (One platform wallet: Iris ledger pays every music render; Atlas manages music money and people)
 2026-12-21T17:19:57+05:30 aquib N: Revised before approval: plan now also covers the unstarted-render release, music admin money routes (410 moved_to_atlas), irisWallet on the admin user view, data export, liability and cost-by-plan moving to Atlas, and model flags using the Iris plan key. Assumption: PostHog flags aimed at old music plan ids get retargeted to free/team.
+2026-12-21T17:28:28+05:30 aquib N: linked decision D-150 (Unified wallet first: Iris holds and charges every music render; plans, limits, Team and freeze stay in music)

@@ -2,8 +2,8 @@
 id: D-147
 title: One platform wallet: Iris ledger pays every music render; Atlas manages music money and people
 date: 2026-12-21
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-150
 repos: iris, music-jetkreate-backend, music-jetkreate-web
 tickets: JET-585, JET-586, JET-587
 ---

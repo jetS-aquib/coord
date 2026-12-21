@@ -1,29 +1,28 @@
 ---
 id: JET-586
-title: One wallet: music admin money screens point to Atlas; user page shows Iris balance read-only
+title: Unified wallet: music admin shows the Iris balance; grants move to Atlas; plans/limits/freeze stay
 from: music-jetkreate-backend
 to: music-jetkreate-web
 filed_by: aquib N
 status: open
 created: 2026-12-21T15:17:34+05:30
-updated: 2026-12-21T15:17:45+05:30
-decisions: D-147
+updated: 2026-12-21T17:28:28+05:30
+decisions: D-147, D-150
 ---
 
 ## Request
 
-Credits and plans for music move to Atlas (JET-585). Music admin keeps production tools only.
+Music credits now live in Iris (JET-585, D-150). Music admin keeps plans, limits, plan assignment and freeze, but stops giving or zeroing credits.
 
 ## Understanding
 
-Music admin console (apps/admin) stops editing credits/plans. The backend (JET-587) keeps rate card, settings, unit costs and cost reports (our provider cost), answers 410 moved_to_atlas for grant/plan/zero/freeze/unfreeze, the 'plans' config kind, liability, and cost reports by plan, and adds irisWallet {available, held, plan, frozen} to the admin user view. No new screens; replacement notices and one read-only panel. Atlas URL comes from an env var.
+Backend (JET-587) answers 410 moved_to_atlas for grant and zero, and for liability; adds irisWallet {available, held, plan} to the admin user view. Plan editor keeps limits (allowed tiers, max seconds, renders per day, concurrent renders) but the money fields (signup grant, refill, rollover, max balance, credit caps per day/week/month) are no longer used. Plan assignment and freeze unchanged. Atlas URL comes from an env var.
 
 ## Plan
 
-1. Money -> users/grants/plans editor and liability: replace with a notice 'Credits and plans are managed in Atlas' + link (NEXT_PUBLIC_ATLAS_URL).
-2. Cost reports: drop the 'plan' group and plan filter (by plan is in Atlas Usage); other groups unchanged.
-3. User page: read-only Iris balance, held, plan, frozen from irisWallet; link to Atlas person page. Remove grant/freeze/plan buttons there.
-4. Keep rate card, settings, unit costs and the read-only ledger (old rows) unchanged.
+1. User page: replace balance/grant/zero with a read-only Iris balance, held and Iris plan from irisWallet, and a 'Give credits in Atlas' link (NEXT_PUBLIC_ATLAS_URL). Plan picker and freeze stay.
+2. Plans editor: hide signup grant, refill, rollover, max balance and the credit caps; keep limits and allowed tiers.
+3. Money overview: liability replaced by a link to Atlas; cost reports, rate card, settings, unit costs and the old ledger (read-only) unchanged.
 
 ## Reason
 
@@ -45,3 +44,4 @@ No grant/plan editing left in music admin; user page shows Iris balance and link
 2026-12-21T15:17:34+05:30 aquib N: created ticket, status: - -> open
 2026-12-21T15:17:45+05:30 aquib N: linked decision D-147 (One platform wallet: Iris ledger pays every music render; Atlas manages music money and people)
 2026-12-21T17:19:58+05:30 aquib N: Revised before approval: also drop cost-by-plan and liability (moved to Atlas Usage) and remove grant/freeze/plan buttons from the user page; backend answers 410 moved_to_atlas for those.
+2026-12-21T17:28:28+05:30 aquib N: linked decision D-150 (Unified wallet first: Iris holds and charges every music render; plans, limits, Team and freeze stay in music)
