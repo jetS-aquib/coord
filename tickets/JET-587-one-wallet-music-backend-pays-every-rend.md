@@ -4,9 +4,9 @@ title: Iris owns music billing: renders hold/charge on Iris by USD cost; models,
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-21T15:17:36+05:30
-updated: 2026-12-21T18:21:26+05:30
+updated: 2026-12-21T18:26:04+05:30
 decisions: D-147, D-150, D-151, D-152
 ---
 
@@ -60,3 +60,4 @@ Renders hold/settle on Iris with mvideo: keys and USD cost; crash replays to the
 2026-12-21T18:02:50+05:30 aquib N: Revised before approval for D-151: Iris owns plans, credits, price (music sends USD cost) and music limits (music_limits: all tiers on every plan, length configurable, per-person rows for Team/freeze). Shared server not switched while the Apple review build depends on it.
 2026-12-21T18:21:26+05:30 aquib N: linked decision D-152 (Music uses Iris plans as Studio does: shared Plans → Access model rules, queue limits and price rules; music_limits only for renders a day, song length and freeze)
 2026-12-21T18:22:03+05:30 aquib N: Revised before approval for D-152: plans work for music as in Iris (shared Access model rules with fallback, account_limit for renders at once, price rules); music_limits only renders a day, song length, freeze; three music-tier features.
+2026-12-21T18:26:04+05:30 aquib N: status: open -> approved
