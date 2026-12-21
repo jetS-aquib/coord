@@ -4,9 +4,9 @@ title: Iris owns music billing: renders hold/charge on Iris by USD cost; models,
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-21T15:17:36+05:30
-updated: 2026-12-21T19:14:18+05:30
+updated: 2026-12-22T00:55:49+05:30
 decisions: D-147, D-150, D-151, D-152, D-153, D-154
 ---
 
@@ -69,3 +69,5 @@ Local: Iris on localhost:3000 (Neon branch), music .env has IRIS_BASE_URL=http:/
 2026-12-21T19:14:06+05:30 aquib N: linked decision D-153 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
 2026-12-21T19:14:18+05:30 aquib N: linked decision D-154 (Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model)
 2026-12-21T19:14:18+05:30 aquib N: Settled with iris (D-154): Omni is the last fallback and used even if Access locks it; never refuse for a locked model or quality. The contract api-music-wallet.md is updated to match.
+2026-12-22T00:55:49+05:30 aquib N: status: approved -> in_progress
+2026-12-22T00:55:49+05:30 aquib N: status: in_progress -> review
