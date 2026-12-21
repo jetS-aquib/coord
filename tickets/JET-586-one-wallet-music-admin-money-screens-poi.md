@@ -16,13 +16,14 @@ Credits and plans for music move to Atlas (JET-585). Music admin keeps productio
 
 ## Understanding
 
-Music admin console (apps/admin) stops editing credits/plans. Assumes the backend keeps /api/admin/billing rate-card, settings and cost reports (our provider cost), and adds a read-only Iris balance/plan to the admin user view. No new screens; replacement notices and one read-only panel. Atlas URL comes from an env var.
+Music admin console (apps/admin) stops editing credits/plans. The backend (JET-587) keeps rate card, settings, unit costs and cost reports (our provider cost), answers 410 moved_to_atlas for grant/plan/zero/freeze/unfreeze, the 'plans' config kind, liability, and cost reports by plan, and adds irisWallet {available, held, plan, frozen} to the admin user view. No new screens; replacement notices and one read-only panel. Atlas URL comes from an env var.
 
 ## Plan
 
-1. Money -> users/grants/plans parts: replace with a notice 'Credits and plans are managed in Atlas' + link (NEXT_PUBLIC_ATLAS_URL).
-2. User page: read-only Iris balance, held, plan from the admin user view field irisWallet; link to Atlas person page.
-3. Keep rate card, settings, cost reports unchanged.
+1. Money -> users/grants/plans editor and liability: replace with a notice 'Credits and plans are managed in Atlas' + link (NEXT_PUBLIC_ATLAS_URL).
+2. Cost reports: drop the 'plan' group and plan filter (by plan is in Atlas Usage); other groups unchanged.
+3. User page: read-only Iris balance, held, plan, frozen from irisWallet; link to Atlas person page. Remove grant/freeze/plan buttons there.
+4. Keep rate card, settings, unit costs and the read-only ledger (old rows) unchanged.
 
 ## Reason
 
