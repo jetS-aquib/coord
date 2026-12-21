@@ -100,6 +100,13 @@ One `usage_event` per render, surface `music`, feature = tier.
 ### `charge`
 Same body and answer as `settle`, for work with no hold (`mvideo:call:…`).
 
+How a charge shows on Settings → Usage (JET-589), all under the workspace "jetKreate Music":
+- With `tier`: a render. Kind video, unit render, feature = tier, shown as "Music video · Standard".
+- Without `tier`: a call. Feature = `meta.category` (`other` if none), unit call. Kind: `clips`, `video`,
+  `stitch` → video; `stills`, `image` → image; anything else (`song`, `lyrics`, `planning`, `checks`,
+  `captions`, …) → agent & writing. So always send `meta.category`, and send `tier` only for renders.
+  The kind is also a price dim: a price rule scoped to kind applies by this kind.
+
 ### `release`
 `{ musicUserId, keys: [key…] }` → `{ released: [{ key, status }] }`.
 

@@ -4,9 +4,9 @@ title: Settings > Usage: show jetKreate Music charges under their own workspace,
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-22T01:05:32+05:30
-updated: 2026-12-22T01:05:32+05:30
+updated: 2026-12-22T01:06:35+05:30
 decisions: 
 ---
 
@@ -51,3 +51,5 @@ With one music render and one song read in the period: By workspace shows a 'jet
 
 ## Thread
 2026-12-22T01:05:32+05:30 aquib N: created ticket, status: - -> open
+2026-12-22T01:06:35+05:30 aquib N: status: open -> approved
+2026-12-22T01:09:35+05:30 aquib N: Built in iris (uncommitted). Deviations: (1) A render's feature stays its tier (demo/standard/hero), not 'music-video'. The labels map it to 'Music video · <Tier>', so rows written before this read right with no backfill. (2) Kind is also a price dim: a price rule scoped to a kind now applies to music calls by their real kind (song read = llm). Rules on provider jetkreate-music or a model are unaffected. (3) The 4 old song-read rows keep feature null and kind video, so they still read 'Unattributed' and count as Video. They exist only on local and test data, since the wallet isn't deployed. (4) 'Videos' counts kind video, so stitch and clips calls count too; renders say 'renders' in By model. (5) Usage only; Atlas also shows 'jetKreate Music' since SURFACE_LABEL is shared.
