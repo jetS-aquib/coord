@@ -50,3 +50,4 @@ Needs the music backend with JET-590 deployed (or running locally); without it t
 2026-12-22T16:06:58+05:30 aquib N: status: open -> approved
 2026-12-22T16:10:50+05:30 aquib N: status: approved -> in_progress
 2026-12-22T16:10:50+05:30 aquib N: status: in_progress -> review — Built in iris, not committed. Beyond the plan: /brief ranks the person's pick first, so remembering the new answer as the director's would lose that pick at the next director change; directorPicksAfter keeps it theirs. No picks are sent for 'I'll direct myself'. Checked in the browser with mocked calls; not against the real JET-590 backend.
+2026-12-22T16:15:00+05:30 aquib N: Committed 1de117e0. Tested on localhost against the real JET-590 backend: a one-person starter kept one person in the look's flat across Neel, Jassi and Mira; no starter sent no picks; a hand-picked crowd was sent to, and kept by, two directors in a row.
