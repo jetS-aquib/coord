@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** JET-585 Iris owns music billing: internal music wallet API, music_link + music_limits, music-tier features
+- **Current task:** JET-589 music charges on Settings → Usage (in review)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-21T19:10:30+05:30
+- **Last updated:** 2026-12-22T11:45:11+05:30
 
 ## Handoff notes
+
+### 2026-12-22T11:45:11+05:30
+
+JET-589 committed in iris (6d69335e) and handed back for review: music charges appear on Usage under jetKreate Music, with tier labels and a kind per call category. JET-585 (37e4a9c6, 3836d9ad) is also waiting on review. D-154: Omni is music's floor. Nothing pushed. Next: the reviewer closes 585 and 589; the backend works JET-587.
 
 ### 2026-12-21T19:10:30+05:30
 

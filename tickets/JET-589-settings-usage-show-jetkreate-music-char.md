@@ -4,9 +4,9 @@ title: Settings > Usage: show jetKreate Music charges under their own workspace,
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-22T01:05:32+05:30
-updated: 2026-12-22T01:06:35+05:30
+updated: 2026-12-22T11:45:06+05:30
 decisions: 
 ---
 
@@ -47,9 +47,17 @@ With one music render and one song read in the period: By workspace shows a 'jet
 
 ## Test steps
 
-—
+Iris commit 6d69335e. Run locally against a Neon branch, with the music workspaces on for you.
+
+1. Open /settings/usage. Under By workspace, a "jetKreate Music" line replaces "Other", with "Music video · Demo / Standard / Hero" under it.
+2. Make one music video. In History, the render reads "Music video · <Tier>" with kind Video. The song read reads "Song read" with kind Agent & writing. Stills calls read "Stills" with kind Images.
+3. The Videos figure goes up by the render only. Under By model, the render model shows "N renders".
+4. Kreate and Studio rows read exactly as before.
+5. `pnpm --filter iris test:billing` passes, including the JET-589 check.
 
 ## Thread
 2026-12-22T01:05:32+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T01:06:35+05:30 aquib N: status: open -> approved
 2026-12-22T01:09:35+05:30 aquib N: Built in iris (uncommitted). Deviations: (1) A render's feature stays its tier (demo/standard/hero), not 'music-video'. The labels map it to 'Music video · <Tier>', so rows written before this read right with no backfill. (2) Kind is also a price dim: a price rule scoped to a kind now applies to music calls by their real kind (song read = llm). Rules on provider jetkreate-music or a model are unaffected. (3) The 4 old song-read rows keep feature null and kind video, so they still read 'Unattributed' and count as Video. They exist only on local and test data, since the wallet isn't deployed. (4) 'Videos' counts kind video, so stitch and clips calls count too; renders say 'renders' in By model. (5) Usage only; Atlas also shows 'jetKreate Music' since SURFACE_LABEL is shared.
+2026-12-22T11:45:06+05:30 aquib N: status: approved -> in_progress
+2026-12-22T11:45:06+05:30 aquib N: status: in_progress -> review — Committed in iris 6d69335e. Verified on the local Usage page and the stored rows (render = video/render, song = llm/call, stills = image/call).
