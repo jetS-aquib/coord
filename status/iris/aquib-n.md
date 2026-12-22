@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** JET-592 and JET-593 music studio pitch, picks and sidebar (both in review)
+- **Current task:** JET-595 'Checking your shots' headline (in review)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-22T16:10:50+05:30
+- **Last updated:** 2026-12-22T19:54:30+05:30
 
 ## Handoff notes
+
+### 2026-12-22T19:54:30+05:30
+
+JET-595 built in iris, uncommitted: render-phase.ts says "Checking your shots" when the stage is "checking". Type check and 66 music studio tests pass; not watched on a live render. JET-592 and JET-593 are still waiting to be closed. Next: commit, then watch one short film reach the check.
 
 ### 2026-12-22T16:10:50+05:30
 

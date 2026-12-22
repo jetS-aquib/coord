@@ -4,9 +4,9 @@ title: Music studio: say 'Checking your shots' once every shot is filmed
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-22T19:52:02+05:30
-updated: 2026-12-22T19:52:54+05:30
+updated: 2026-12-22T19:54:31+05:30
 decisions: 
 ---
 
@@ -36,8 +36,14 @@ After the last shot is filmed and until the cut starts, the headline says the sh
 
 ## Test steps
 
-—
+1. Open /music-video and start a video (a 10 second Draft is enough), or open one that is filming.
+2. While shots are being filmed, the headline says "Filming · x of y".
+3. When the last shot is in, the headline changes to "Checking your shots" and the line under it says the director "is checking every shot". The step rail stays on Film; Pause and Stop still work.
+4. The quality check panel counts the shots still being checked under "Checking".
+5. When the cut starts, the headline changes to "Cutting it to the music".
 
 ## Thread
 2026-12-22T19:52:02+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T19:52:54+05:30 aquib N: status: open -> approved
+2026-12-22T19:54:30+05:30 aquib N: status: approved -> in_progress
+2026-12-22T19:54:31+05:30 aquib N: status: in_progress -> review — Headline and director line now say the shots are being checked. Not watched on a live render yet.
