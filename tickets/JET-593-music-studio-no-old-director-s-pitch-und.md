@@ -4,9 +4,9 @@ title: Music studio: no old director's pitch under a new name, and a new video s
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-22T16:06:02+05:30
-updated: 2026-12-22T16:07:01+05:30
+updated: 2026-12-22T16:10:50+05:30
 decisions: 
 ---
 
@@ -36,8 +36,13 @@ Change director: the pitch area shows loading until the new pitch arrives, never
 
 ## Test steps
 
-—
+1. On Direction, once a pitch is showing, press "Change director" and continue with another one. The pitch area shows loading lines, never the old text, until the new pitch arrives.
+2. Do it again and press "Choose myself instead" while it loads. No director's pitch is shown.
+3. Press "Change director", then continue with the same director whose pitch had finished: the pitch is still there, no reload.
+4. Start a video. It appears under "In progress" in the sidebar straight away, without opening Your videos.
 
 ## Thread
 2026-12-22T16:06:02+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T16:07:01+05:30 aquib N: status: open -> approved
+2026-12-22T16:10:50+05:30 aquib N: status: approved -> in_progress
+2026-12-22T16:10:50+05:30 aquib N: status: in_progress -> review — Built in iris, not committed. The pitch is cleared on every director's read except after a page reload, where it is the same director's. Checked in the browser with mocked calls: loading state, choose myself (empty pitch sent), sidebar row at once. Not tested: retry after a failed brief.

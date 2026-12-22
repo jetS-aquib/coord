@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** JET-570 music studio UX, with JET-565 lip sync switch hidden (both in review)
+- **Current task:** JET-592 and JET-593 music studio pitch, picks and sidebar (both in review)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-22T12:38:37+05:30
+- **Last updated:** 2026-12-22T16:10:50+05:30
 
 ## Handoff notes
+
+### 2026-12-22T16:10:50+05:30
+
+JET-592 and JET-593 built in iris, uncommitted, both handed back for review. Typecheck, lint and 65 tests pass; the flow was checked in the browser with mocked music calls only. JET-565 and JET-570 are committed (e3fbdad3). Next: commit, then try 592 against the JET-590 backend with a real song.
 
 ### 2026-12-22T12:38:37+05:30
 

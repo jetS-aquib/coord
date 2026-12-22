@@ -4,9 +4,9 @@ title: Music studio: send the person's own picks to /brief so the director's pit
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-22T15:25:20+05:30
-updated: 2026-12-22T16:06:58+05:30
+updated: 2026-12-22T16:10:50+05:30
 decisions: 
 ---
 
@@ -39,8 +39,14 @@ Start from a one-person starter look and change director: the new pitch talks ab
 
 ## Test steps
 
-—
+Needs the music backend with JET-590 deployed (or running locally); without it the picks are ignored.
+
+1. New video, choose a starter look with one person, go to Direction. In the browser's network tab, the `brief` request has `picks` with the look's cast and place. Press "Change director" and pick another: the new pitch is about one person in that look's place.
+2. New video without a starter look: the first `brief` request has no `picks`.
+3. In that video change "who's in it" to "A crowd", then change director twice. Both `brief` requests have `picks: { cast: "crowd" }`, and the crowd stays.
 
 ## Thread
 2026-12-22T15:25:20+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T16:06:58+05:30 aquib N: status: open -> approved
+2026-12-22T16:10:50+05:30 aquib N: status: approved -> in_progress
+2026-12-22T16:10:50+05:30 aquib N: status: in_progress -> review — Built in iris, not committed. Beyond the plan: /brief ranks the person's pick first, so remembering the new answer as the director's would lose that pick at the next director change; directorPicksAfter keeps it theirs. No picks are sent for 'I'll direct myself'. Checked in the browser with mocked calls; not against the real JET-590 backend.
