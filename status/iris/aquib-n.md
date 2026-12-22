@@ -9,7 +9,7 @@
 
 ### 2026-12-22T16:10:50+05:30
 
-JET-592 and JET-593 committed in iris (1de117e0), not pushed, both handed back for review. Pitch, picks and retry tested against the local JET-590 backend; starting a film was only tested with mocked calls. Next: one real start, stills first, to check the sidebar row and the call sheet.
+JET-592 and JET-593 live on prod (1de117e0), both handed back for review. Prod test of a 10s Draft reached a real call sheet; video 'Prod test JET-592' is waiting there with 122 credits held. Pitch, picks and retry tested against the local JET-590 backend; Next: film or cancel that test video; a real filming run (live dailies, time left) is still unwatched.
 
 ### 2026-12-22T12:38:37+05:30
 
