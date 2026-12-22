@@ -273,6 +273,13 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   (end > start, else 400), the same window `/estimate` and `/render` take. With it, the
   pitch and suggestions are written about that stretch only and the lyric sample comes
   from inside it; without it the brief is exactly as before. JET-340.
+- `POST /api/v1/music-videos/brief` accepts optional `picks: { story?, cast?, place?, mood?,
+  where? }` (option ids; `where` string <= 200): what the person already decided, from a
+  starter look or by hand. With it, and a director, the `pitch` is written to those picks
+  and each picked id comes first in `ranked`. Send only what the person chose, not what an
+  earlier director filled in. Unknown ids are ignored, never a 400. Without it the brief is
+  exactly as before. At render, when `pitch` and `direction` still disagree on who, where
+  or mood, `direction` wins. JET-590.
 - `POST /api/v1/music-videos/brief` also returns `places: [{ place, why }]` — 0 to 4
   concrete places read from the lyrics, the director's pick first; never a place this
   person's last 3 renders used. `[]` when the call failed. The place a person taps (or

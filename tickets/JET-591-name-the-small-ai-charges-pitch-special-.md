@@ -38,7 +38,11 @@ A new pitch shows as Planning and a caption rewrite as Captions in Iris Settings
 
 ## Test steps
 
-—
+Music backend deployed with this change.
+
+1. In the studio, open Direction so a director writes a pitch, then use "Write another" on a finished video's caption.
+2. In Iris Settings > Usage > History, the pitch reads "Planning" and the caption rewrite reads "Captions", not "other". Older rows still say "other".
+3. Each still costs what it did before (about 1 credit).
 
 ## Thread
 2026-12-22T15:15:53+05:30 aquib N: created ticket, status: - -> open

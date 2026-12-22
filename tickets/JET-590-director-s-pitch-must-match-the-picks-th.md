@@ -39,7 +39,11 @@ With picks 'just one' and 'a chai stall', the pitch describes one person at a ch
 
 ## Test steps
 
-—
+Music backend deployed with this change. Unit tests: `npx vitest run src/pipeline/direction/tests/fixedPicksV1.test.ts`.
+
+1. In the studio, let a director write a pitch. Change "who's in it" to "Just one" when the pitch talks about two people, then make a 10 s Draft with stills first. The call sheet has one person throughout.
+2. POST /api/v1/music-videos/brief with a directorId and `picks: { "cast": "solo", "where": "a chai stall" }`. The pitch is about one person at a chai stall, and `ranked.cast[0]` is `solo`.
+3. The same call without `picks` answers as before. The TestFlight app's brief screen still works.
 
 ## Thread
 2026-12-22T15:15:51+05:30 aquib N: created ticket, status: - -> open
