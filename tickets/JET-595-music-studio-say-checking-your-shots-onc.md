@@ -4,9 +4,9 @@ title: Music studio: say 'Checking your shots' once every shot is filmed
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-22T19:52:02+05:30
-updated: 2026-12-22T19:52:02+05:30
+updated: 2026-12-22T19:52:54+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ After the last shot is filmed and until the cut starts, the headline says the sh
 
 ## Thread
 2026-12-22T19:52:02+05:30 aquib N: created ticket, status: - -> open
+2026-12-22T19:52:54+05:30 aquib N: status: open -> approved

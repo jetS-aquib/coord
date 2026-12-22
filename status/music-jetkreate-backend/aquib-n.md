@@ -8,7 +8,7 @@
 ## Handoff notes
 
 ### 2026-12-22T19:52:13+05:30
-Flip check gives up after 60 s and a shot stays on 'checking' until its clip check is done (4 files, NOT committed). JET-595 filed at iris for the 'Checking your shots' headline, waiting on approve. Next: commit, push feat/director-rnd, deploy, one render on prod.
+Flip check gives up after 60 s and a shot stays on 'checking' until its clip check is done (committed, not pushed). JET-595 filed at iris for the 'Checking your shots' headline, waiting on approve. Next: push feat/director-rnd, deploy, one render on prod.
 
 
 ### 2026-12-22T19:18:32+05:30
