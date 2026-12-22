@@ -4,9 +4,9 @@ title: Music: the credit quote leaves out work the render is charged for, and th
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-22T17:58:56+05:30
-updated: 2026-12-22T19:18:39+05:30
+updated: 2026-12-22T19:40:44+05:30
 decisions: 
 ---
 
@@ -54,3 +54,4 @@ A 10 s Draft with no re-shoots is charged no more than the ceiling on its call s
 2026-12-22T17:58:56+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T19:12:51+05:30 aquib N: status: open -> approved
 2026-12-22T19:18:39+05:30 aquib N: status: approved -> in_progress
+2026-12-22T19:40:44+05:30 aquib N: status: in_progress -> review
