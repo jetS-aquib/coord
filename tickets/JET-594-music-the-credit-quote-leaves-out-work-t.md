@@ -4,9 +4,9 @@ title: Music: the credit quote leaves out work the render is charged for, and th
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-22T17:58:56+05:30
-updated: 2026-12-22T19:12:51+05:30
+updated: 2026-12-22T19:18:39+05:30
 decisions: 
 ---
 
@@ -44,8 +44,13 @@ A 10 s Draft with no re-shoots is charged no more than the ceiling on its call s
 
 ## Test steps
 
-—
+1. In the studio, trim a song to about 10 s, choose Draft and note the credits quoted.
+2. Film it. Stop at the call sheet if it shows one and note its ceiling.
+3. When it finishes, the credits charged are not above that ceiling.
+4. Settings > Usage: one line for the video, and no 'other' line from when it started.
+5. Repeat once on Standard.
 
 ## Thread
 2026-12-22T17:58:56+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T19:12:51+05:30 aquib N: status: open -> approved
+2026-12-22T19:18:39+05:30 aquib N: status: approved -> in_progress

@@ -60,6 +60,11 @@ unit a user sees, and no user response carries USD (D-100).
 | 429 | `rate_limited` | `retryAfter` (seconds) | Too many requests in a short time |
 
 `GET /api/v1/music-videos/estimate` returns `credits { floor, typical, ceiling }` for each tier.
+The estimate's and the call sheet's credits cover everything the render is charged for when it ends: clips, every
+still (portraits, places and redraws too), planning, checks, captions, the stitch and the storyboard. A render with no
+later edits is not charged more than `ceiling`. The extra second filmed per shot is never charged. The storyboard
+`create-and-render` writes is part of the render's one charge; if the render never starts it is its own `planning` charge.
+The USD fields (`costUsd`, `floor`, `ceiling` beside `credits`) are unchanged and still leave the metered lines out. JET-594.
 A render's state includes `credits { reserved, holding, charged, returned, reshootCredits } | null`.
 `reserved` is everything ever held for the render and stays after it settles; `holding` is what is held right now
 (0 once settled); `returned` is what came back unused. JET-425.
