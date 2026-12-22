@@ -9,7 +9,7 @@
 
 ### 2026-12-22T16:10:50+05:30
 
-JET-592 and JET-593 live on prod (1de117e0), both handed back for review. Prod test of a 10s Draft reached a real call sheet; video 'Prod test JET-592' is waiting there with 122 credits held. Pitch, picks and retry tested against the local JET-590 backend; Next: film or cancel that test video; a real filming run (live dailies, time left) is still unwatched.
+JET-592 and JET-593 live on prod (1de117e0), both handed back for review. A real 10s Draft ('Prod test JET-592') was made on prod from song to finished film; all screens worked. It was quoted about 98 credits and charged 108, plus 5 under 'other' and 2 for pitches. Next: decide whether to file the quote gap at music-jetkreate-backend; see 'time left' on a longer film.
 
 ### 2026-12-22T12:38:37+05:30
 
