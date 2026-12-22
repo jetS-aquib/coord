@@ -9,7 +9,7 @@
 
 ### 2026-12-22T16:10:50+05:30
 
-JET-592 and JET-593 built in iris, uncommitted, both handed back for review. Typecheck, lint and 65 tests pass; the flow was checked in the browser with mocked music calls only. JET-565 and JET-570 are committed (e3fbdad3). Next: commit, then try 592 against the JET-590 backend with a real song.
+JET-592 and JET-593 committed in iris (1de117e0), not pushed, both handed back for review. Pitch, picks and retry tested against the local JET-590 backend; starting a film was only tested with mocked calls. Next: one real start, stills first, to check the sidebar row and the call sheet.
 
 ### 2026-12-22T12:38:37+05:30
 
