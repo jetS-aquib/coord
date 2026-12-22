@@ -4,9 +4,9 @@ title: Music studio UX: one step shell, a visual call-sheet timeline, live daili
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T02:50:47+05:30
-updated: 2026-12-18T02:50:47+05:30
+updated: 2026-12-22T12:27:29+05:30
 decisions: 
 ---
 
@@ -16,16 +16,16 @@ Make the music studio feel like a modern product, not another AI tool, while kee
 
 ## Understanding
 
-Same steps (Song, Lyrics, Director, Direction, Ready, Working, Call sheet, Video) and same backend calls; this is UI only, no backend change. Keep Tailwind 4; replace ms-* classes with tokens. Start with an impeccable audit of the studio and work from its findings. The Lip sync toggle stays hidden (JET-565) until JET-568's lip sync v2 passes.
+Same steps and the same backend calls: UI only, no backend change. Revised 2026-12-22 with the person's approval, after the audit (12/20) and a check of the current code, because about half the first plan already exists. The ms-* classes stay: they already use the shared design tokens, and replacing them is high risk for little visible gain. Lip sync is hidden (JET-565), so there is no who-sings lane. The time estimate is a rough range worked out in the browser, because the backend sends none. Assumption: the finished-video page opened from the library is not a creation step, so it has no progress rail.
 
 ## Plan
 
-1. impeccable audit of components/music-studio; agree the findings.
-2. Split music-studio.tsx into one component per step + a StepShell (header, sticky progress rail, one Continue in a fixed place).
-3. Call sheet as a timeline: waveform with section bands, a who-sings lane per singer, shot thumbnail strip, click for details.
-4. Working: stills and clips land in the timeline as they finish, honest ETA, no bare spinner.
-5. Error copy mapped from backend causes.
-6. Design tokens, restrained step motion, dark cinematic surface, real thumbnails wherever text describes an image.
+1. Audit the studio (done). P1s: raw backend errors, a failed project shows its error over another video, no progress on phones, long shot strips overflow, low contrast and 9-10px text.
+2. Plain errors: one tested translator used by every studio request, start failures and render errors.
+3. Split music-studio.tsx into a state hook and one component per step, with no behaviour change.
+4. One progress rail from Song to Film on every creation screen, phones included.
+5. One song timeline (waveform, song parts, shots) on both the call sheet and the Working screen; it scrolls for long films, and stills and clips land in it.
+6. Rough time left while filming; one clear main button on a stopped film; contrast and text size fixes.
 
 ## Reason
 
@@ -45,3 +45,5 @@ Upload to finished video in Iris on desktop and mobile widths with only Continue
 
 ## Thread
 2026-12-18T02:50:47+05:30 aquib N: created ticket, status: - -> open
+2026-12-22T12:27:29+05:30 aquib N: status: open -> approved
+2026-12-22T12:31:13+05:30 aquib N: Understanding and Plan revised after the audit and a check of the current code, as the person asked. Kept ms-* classes, dropped the who-sings lane, added the audit's P1 fixes.
