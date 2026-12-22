@@ -4,9 +4,9 @@ title: Director's pitch must match the picks the person kept or changed
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-22T15:15:51+05:30
-updated: 2026-12-22T15:15:51+05:30
+updated: 2026-12-22T15:21:31+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ With picks 'just one' and 'a chai stall', the pitch describes one person at a ch
 
 ## Thread
 2026-12-22T15:15:51+05:30 aquib N: created ticket, status: - -> open
+2026-12-22T15:21:31+05:30 aquib N: status: open -> approved
