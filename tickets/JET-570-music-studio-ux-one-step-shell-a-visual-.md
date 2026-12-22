@@ -54,3 +54,4 @@ Upload to finished video in Iris on desktop and mobile widths with only Continue
 2026-12-22T12:38:31+05:30 aquib N: status: approved -> in_progress
 2026-12-22T12:38:31+05:30 aquib N: status: in_progress -> review — Built to the revised plan. Not seen running: Lyrics to Ready, a real call sheet and a real filming run (both mocked).
 2026-12-22T17:04:34+05:30 aquib N: On prod: new song walked Song to Ready to a real call sheet (2 shots) with the 7-step rail and timeline. Not yet watched: a real filming run (live dailies, time left).
+2026-12-22T17:09:15+05:30 aquib N: Prod filming run watched end to end (10s Draft, 2 shots, 71s): Filming 0 of 2, then 2 of 2 with the quality check, Cutting, That's a wrap; film plays, video page opens, unused hold came back. 'Time left' did not show: by design it needs shots still to film after two have landed and a minute has passed, so only a longer film can show it.
