@@ -46,3 +46,4 @@ Change director: the pitch area shows loading until the new pitch arrives, never
 2026-12-22T16:07:01+05:30 aquib N: status: open -> approved
 2026-12-22T16:10:50+05:30 aquib N: status: approved -> in_progress
 2026-12-22T16:10:50+05:30 aquib N: status: in_progress -> review — Built in iris, not committed. The pitch is cleared on every director's read except after a page reload, where it is the same director's. Checked in the browser with mocked calls: loading state, choose myself (empty pitch sent), sidebar row at once. Not tested: retry after a failed brief.
+2026-12-22T16:15:00+05:30 aquib N: Committed 1de117e0. Retry after a failed pitch now tested: error banner, no old pitch, and continuing with the same director again wrote a new one. Still only mocked: the sidebar row after a real start.
