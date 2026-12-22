@@ -4,9 +4,9 @@ title: Music studio: send the person's own picks to /brief so the director's pit
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-22T15:25:20+05:30
-updated: 2026-12-22T15:25:20+05:30
+updated: 2026-12-22T16:06:58+05:30
 decisions: 
 ---
 
@@ -43,3 +43,4 @@ Start from a one-person starter look and change director: the new pitch talks ab
 
 ## Thread
 2026-12-22T15:25:20+05:30 aquib N: created ticket, status: - -> open
+2026-12-22T16:06:58+05:30 aquib N: status: open -> approved

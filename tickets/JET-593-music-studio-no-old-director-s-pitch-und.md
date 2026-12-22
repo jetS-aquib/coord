@@ -4,9 +4,9 @@ title: Music studio: no old director's pitch under a new name, and a new video s
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-22T16:06:02+05:30
-updated: 2026-12-22T16:06:02+05:30
+updated: 2026-12-22T16:07:01+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ Change director: the pitch area shows loading until the new pitch arrives, never
 
 ## Thread
 2026-12-22T16:06:02+05:30 aquib N: created ticket, status: - -> open
+2026-12-22T16:07:01+05:30 aquib N: status: open -> approved

@@ -4,9 +4,9 @@ title: Director's pitch must match the picks the person kept or changed
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-22T15:15:51+05:30
-updated: 2026-12-22T15:21:31+05:30
+updated: 2026-12-22T16:07:08+05:30
 decisions: 
 ---
 
@@ -49,3 +49,5 @@ Music backend deployed with this change. Unit tests: `npx vitest run src/pipelin
 2026-12-22T15:15:51+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T15:21:31+05:30 aquib N: status: open -> approved
 2026-12-22T16:06:03+05:30 aquib N: Browser test found two gaps, fixed in the backend (not committed yet): with any cast but a crowd, every prompt now says nobody is added around the cast; and the treatment's self-review can no longer move the video off a place the person picked. Same inputs, real models, 4 runs each: before 0/4 stayed in the picked place and all had crowds, after 4/4 stayed and none did.
+2026-12-22T16:07:08+05:30 aquib N: status: approved -> in_progress
+2026-12-22T16:07:08+05:30 aquib N: status: in_progress -> review
