@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** JET-589 music charges on Settings → Usage (in review)
+- **Current task:** JET-570 music studio UX, with JET-565 lip sync switch hidden (both in review)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-22T11:45:11+05:30
+- **Last updated:** 2026-12-22T12:38:37+05:30
 
 ## Handoff notes
+
+### 2026-12-22T12:38:37+05:30
+
+JET-565 and JET-570 built in iris, uncommitted, both handed back for review. music-studio.tsx is split into use-studio.ts plus one file per step; plain errors in lib/music-studio/errors.ts; one 7-step rail; song-strip.tsx on the call sheet and Working screen. Typecheck, lint and 63 tests pass. Call sheet and filming were checked with mocked data only. Next: walk a new song through to a real call sheet and film, then commit.
 
 ### 2026-12-22T11:45:11+05:30
 

@@ -4,9 +4,9 @@ title: Music studio UX: one step shell, a visual call-sheet timeline, live daili
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-18T02:50:47+05:30
-updated: 2026-12-22T12:27:29+05:30
+updated: 2026-12-22T12:38:31+05:30
 decisions: 
 ---
 
@@ -41,9 +41,15 @@ Upload to finished video in Iris on desktop and mobile widths with only Continue
 
 ## Test steps
 
-—
+1. Open /music-video and click a video marked Needs you that never started: it opens its own "Your film did not start" screen with a plain reason, not a banner over another video.
+2. Open a stopped video (Drafts tab): the song strip shows parts, shots and the wave; click a shot to play it; "Pick up where it stopped" is the only white button.
+3. Start a new video and press Continue to the call sheet: the same 7-step rail is on every screen; click a shot in the strip to open its details.
+4. Press Film: clips fill the strip, and after two shots and a minute a rough time left appears.
+5. Repeat at phone width: the rail shows every step as a dot plus the current name, and nothing is cut off.
 
 ## Thread
 2026-12-18T02:50:47+05:30 aquib N: created ticket, status: - -> open
 2026-12-22T12:27:29+05:30 aquib N: status: open -> approved
 2026-12-22T12:31:13+05:30 aquib N: Understanding and Plan revised after the audit and a check of the current code, as the person asked. Kept ms-* classes, dropped the who-sings lane, added the audit's P1 fixes.
+2026-12-22T12:38:31+05:30 aquib N: status: approved -> in_progress
+2026-12-22T12:38:31+05:30 aquib N: status: in_progress -> review — Built to the revised plan. Not seen running: Lyrics to Ready, a real call sheet and a real filming run (both mocked).

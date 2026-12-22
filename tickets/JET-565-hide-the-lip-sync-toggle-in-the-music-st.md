@@ -4,9 +4,9 @@ title: Hide the Lip sync toggle in the music studio (lip sync paused)
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-18T01:49:32+05:30
-updated: 2026-12-22T12:26:29+05:30
+updated: 2026-12-22T12:38:31+05:30
 decisions: D-141
 ---
 
@@ -39,9 +39,13 @@ No Lip sync switch anywhere in the studio; requests never carry lipSync; Seedanc
 
 ## Test steps
 
-—
+1. Open /music-video, take a song to Ready, and pick Seedance 2.5 under Video model.
+2. There is no Lip sync switch, and Film now is still there.
+3. Press Preview stills: the create-and-render request has no lipSync.
 
 ## Thread
 2026-12-18T01:49:32+05:30 aquib N: created ticket, status: - -> open
 2026-12-18T13:04:16+05:30 aquib N: linked decision D-141 (Lip sync parked until we have a dedicated lip-sync model; code and requests kept)
 2026-12-22T12:26:29+05:30 aquib N: status: open -> approved
+2026-12-22T12:38:31+05:30 aquib N: status: approved -> in_progress
+2026-12-22T12:38:31+05:30 aquib N: status: in_progress -> review — Switch hidden behind LIP_SYNC_ENABLED = false (now in use-studio.ts).
