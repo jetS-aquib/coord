@@ -53,3 +53,4 @@ Upload to finished video in Iris on desktop and mobile widths with only Continue
 2026-12-22T12:31:13+05:30 aquib N: Understanding and Plan revised after the audit and a check of the current code, as the person asked. Kept ms-* classes, dropped the who-sings lane, added the audit's P1 fixes.
 2026-12-22T12:38:31+05:30 aquib N: status: approved -> in_progress
 2026-12-22T12:38:31+05:30 aquib N: status: in_progress -> review — Built to the revised plan. Not seen running: Lyrics to Ready, a real call sheet and a real filming run (both mocked).
+2026-12-22T17:04:34+05:30 aquib N: On prod: new song walked Song to Ready to a real call sheet (2 shots) with the 7-step rail and timeline. Not yet watched: a real filming run (live dailies, time left).
