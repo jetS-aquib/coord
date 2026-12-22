@@ -1,6 +1,6 @@
 # music-jetkreate-web — aquib N
 
-- **Current task:** JET-586 (music admin: money moved to Iris/Atlas) built, uncommitted, on branch iris-billing off main (575..584 merged to main via PR #1).
+- **Current task:** JET-586 (music admin: money moved to Iris/Atlas) committed as 8fe253a on branch iris-billing, not pushed.
 - **Status:** waiting on human
 - **Blockers:** Test steps need putting on JET-459..472 (no coord command for it) before review; commit go-ahead; backend GET /ops/api 500 (buckets stored as object).
 - **Last updated:** 2026-12-22T12:00:00+05:30
