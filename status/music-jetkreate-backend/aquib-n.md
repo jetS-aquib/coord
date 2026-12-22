@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-22T19:52:13+05:30
+Flip check gives up after 60 s and a shot stays on 'checking' until its clip check is done (4 files, NOT committed). JET-595 filed at iris for the 'Checking your shots' headline, waiting on approve. Next: commit, push feat/director-rnd, deploy, one render on prod.
+
+
 ### 2026-12-22T19:18:32+05:30
 JET-594 built, uncommitted. The quote now counts every still at the right model's price plus planning, checks, stitch and storyboard; settle stops charging the headroom second; the storyboard joins the render's jobId. 18 past local renders replayed: all within the new quote. No live render yet. Next: commit, coord review 594, one real render.
 

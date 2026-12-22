@@ -1,0 +1,42 @@
+---
+id: JET-595
+title: Music studio: say 'Checking your shots' once every shot is filmed
+from: music-jetkreate-backend
+to: iris
+filed_by: aquib N
+status: open
+created: 2026-12-22T19:52:02+05:30
+updated: 2026-12-22T19:52:02+05:30
+decisions: 
+---
+
+## Request
+
+When the render's stage is 'checking', the headline and the director line should say the shots are being checked, not 'Filming · 9 of 9'.
+
+## Understanding
+
+The backend already sends stage 'checking' once the last shot is filmed. render-phase.ts groups it with 'filming', so the title stays 'Filming · N of N' and the line 'is filming' for the whole check, normally up to a minute or two. The step rail should stay on Film, and pause/stop stay as they are. Read from the code in the iris repo, plus the user's report that the screen looked stuck; not watched live. Separately, the backend now keeps each shot's state on 'checking' until all its checks finish, so the quality panel needs no change: it already shows that state.
+
+## Plan
+
+1. In renderPhase, give stage 'checking' its own title ('Checking your shots') and verb ('is checking every shot'); leave the step at Film. 2. Add a test for it in the render-phase tests. 3. Check that the quality panel shows 'Checking' while shots have state 'checking'.
+
+## Reason
+
+On prod render mvr_1797948203213_d78fdac0 (22 Dec 2026) the check ran 3.5 minutes after the last shot and the screen looked frozen on 'Filming · 9 of 9'.
+
+## Related files
+
+apps/iris/lib/music-studio/render-phase.ts
+
+## Acceptance criteria
+
+After the last shot is filmed and until the cut starts, the headline says the shots are being checked. While shots are still being filmed it still says 'Filming · x of y'.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-22T19:52:02+05:30 aquib N: created ticket, status: - -> open
