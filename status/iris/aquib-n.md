@@ -1,11 +1,15 @@
 # iris — aquib N
 
-- **Current task:** JET-595 'Checking your shots' headline (in review)
+- **Current task:** JET-596 remove 'Not in the estimate' from the call sheet (in review)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-23T12:13:20+05:30
+- **Last updated:** 2026-12-23T12:21:50+05:30
 
 ## Handoff notes
+
+### 2026-12-23T12:21:50+05:30
+
+JET-596 built in iris, uncommitted: the call sheet line and its schema field are gone (call-sheet.tsx, types.ts). No backend or mobile change. Type check and 66 tests pass; seen on localhost with real call sheet data. Next: commit, push, close.
 
 ### 2026-12-23T12:13:20+05:30
 

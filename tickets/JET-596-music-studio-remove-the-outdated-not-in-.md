@@ -4,9 +4,9 @@ title: Music studio: remove the outdated 'Not in the estimate' line from the cal
 from: iris
 to: iris
 filed_by: aquib N
-status: open
+status: review
 created: 2026-12-23T12:19:28+05:30
-updated: 2026-12-23T12:19:28+05:30
+updated: 2026-12-23T12:21:50+05:30
 decisions: 
 ---
 
@@ -39,7 +39,13 @@ The web call sheet no longer shows 'Not in the estimate', and its credit figure 
 
 ## Test steps
 
-—
+1. Open /music-video, start a short video with "Preview stills" and wait for the call sheet.
+2. Scroll to the end of the shot list: there is no "Not in the estimate" line.
+3. The bar at the bottom still says "filming charges up to N credits".
+4. Compatibility: the commit touches apps/iris only. No backend or mobile file is changed, and the backend still sends cost.excludes.
 
 ## Thread
 2026-12-23T12:19:28+05:30 aquib N: created ticket, status: - -> open
+2026-12-23T12:20:29+05:30 aquib N: status: open -> approved
+2026-12-23T12:21:50+05:30 aquib N: status: approved -> in_progress
+2026-12-23T12:21:50+05:30 aquib N: status: in_progress -> review — Removed on the web only. Backend still sends cost.excludes; no backend or mobile file touched.
