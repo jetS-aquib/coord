@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-23T13:25:23+05:30
+JET-597 in review; contracts updated. 0e9516c committed, not pushed. filmedOn (render status + video detail) built, NOT committed. JET-598 (iris, approved) and JET-599 (mobile, waiting) show it on screen.
+
+
 ### 2026-12-23T12:59:46+05:30
 Resolution per quality (JET-597) committed, not pushed: Best 1080p, Draft/Standard 720p, in the model catalog; quote/hold/charge at that rate; seed no longer sent to Omni. Contracts not updated yet (request waiting on approve). 671a946 and d4ed5e2 not pushed.
 

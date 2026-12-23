@@ -178,7 +178,7 @@ whole song from one call, instead of the client calling a clip endpoint per scen
 - `POST /api/v1/music-videos/render/:jobId/reel` — `202`; a 30-45s 9:16 cut of the hook
   (from the first chorus's downbeat to a downbeat 30-45s later), captions as the video
   has them. `reel` on the payload: `{ status, url, error }`. Never replaces the video. A
-  16:9 render's reel is cropped to fill the frame (soft: the shots are 720p); until
+  16:9 render's reel is cropped to fill the frame (soft: the shots are 720p, 1080p on Best); until
   video-processing ships JET-379 it is letterboxed instead. `409` when the video is
   shorter than 30s.
 - **Versions (JET-380).** Every re-cut and reel is kept; none is overwritten. The first
@@ -203,6 +203,7 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   one owner-checked read (`404` for anyone else's project). JET-380.
   ```
   { video: { id, title, createdAt, completedAt, durationSeconds, aspectRatio, tier, cutStyle,
+             filmedOn: { model, label, resolution } | null,   // null: no render. Before JET-597: 720p
              finalVideoUrl, posterUrl, renderJobId, currentVersionId },
     director: { id, name, avatarUrl, tagline },          // tagline: the card's traits, " · "-joined
     direction: { story?, cast?, place?, mood?, look?, where? },   // labels as the person saw them; place is absent when where is set (where replaced it)
@@ -317,7 +318,8 @@ whole song from one call, instead of the client calling a clip endpoint per scen
 - `POST /api/v1/music-videos/estimate` — price per tier before anything is planned.
   Body `{ audioUrl | seconds, aspectRatio? }` (`seconds` wins; `aspectRatio` is
   accepted and changes nothing today). Returns `{ seconds, tiers: [{ tier, floor,
-  ceiling, currency: 'USD' }] }` for demo, standard and hero. No LLM call, so cheap to
+  ceiling, currency: 'USD', resolution }] }` for demo, standard and hero (`resolution`, e.g. `"1080p"`, is
+  what that quality films at on this model and plan. JET-597). No LLM call, so cheap to
   call on every screen open. A plan's real range lands inside it for a typical cut; the
   call sheet's figure remains the one to quote once a plan exists. `202 reading_lyrics`
   as song-read when `audioUrl` is new; `422` when its length cannot be read. JET-271.
@@ -385,6 +387,7 @@ parser.
   "progress": 62,               // 0-100
   "captionsUpdating": false,     // true while a finished video is re-stitched with corrected lyrics (JET-308)
   "modelKey": "omni", "tier": "standard",   // demo | standard | hero
+  "filmedOn": { "model": "omni", "label": "Omni", "resolution": "720p" },  // show label and resolution as sent; absent on older servers (JET-597)
   "aspectRatio": "9:16", "concurrency": 6,
   "clipsTotal": 33, "clipsDone": 20, "clipsRefused": 0,
   "anchorsTotal": 34, "anchorsDone": 34,

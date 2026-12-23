@@ -156,3 +156,4 @@
 | D-152 | Music uses Iris plans as Studio does: shared Plans → Access model rules, queue limits and price rules; music_limits only for renders a day, song length and freeze | 2026-12-21 | active | iris music-jetkreate-backend music-jetkreate-web | JET-585 JET-586 JET-587 |
 | D-153 | Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model | 2026-12-21 | superseded by D-154 | iris music-jetkreate-backend | JET-585 JET-587 |
 | D-154 | Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model | 2026-12-21 | active | iris music-jetkreate-backend | JET-585 JET-587 |
+| D-155 | Clip resolution is set per quality in the model catalog and priced at its own rate | 2026-12-23 | active | music-jetkreate-backend | JET-597 |
