@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-23T17:21:32+05:30
+
+Session ended while on JET-597. Touched: sing.ts. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-23T13:25:23+05:30
 JET-597 in review; contracts updated. 0e9516c committed, not pushed. filmedOn (render status + video detail) committed, not pushed. JET-598 (iris, approved) and JET-599 (mobile, waiting) show it on screen.
 
