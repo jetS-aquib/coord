@@ -8,7 +8,7 @@
 ## Handoff notes
 
 ### 2026-12-23T13:25:23+05:30
-JET-597 in review; contracts updated. 0e9516c committed, not pushed. filmedOn (render status + video detail) built, NOT committed. JET-598 (iris, approved) and JET-599 (mobile, waiting) show it on screen.
+JET-597 in review; contracts updated. 0e9516c committed, not pushed. filmedOn (render status + video detail) committed, not pushed. JET-598 (iris, approved) and JET-599 (mobile, waiting) show it on screen.
 
 
 ### 2026-12-23T12:59:46+05:30
