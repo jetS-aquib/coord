@@ -4,9 +4,9 @@ title: Music studio: show the model and resolution on That's a wrap and the vide
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-23T13:22:55+05:30
-updated: 2026-12-23T13:23:50+05:30
+updated: 2026-12-23T13:27:49+05:30
 decisions: 
 ---
 
@@ -36,8 +36,13 @@ A new Best video on Omni shows 'Omni · 1080p' on both screens. An older video s
 
 ## Test steps
 
-—
+1. Open /music-video and click a new Best video made on Omni: the line under the title ends "Best · Omni · 1080p".
+2. Click an older video: the line ends "Omni · 720p".
+3. Make a short video and wait for "That's a wrap": its facts line ends with the same model and resolution.
+4. Until the backend change is live on prod, prod shows both lines as before, with no error.
 
 ## Thread
 2026-12-23T13:22:55+05:30 aquib N: created ticket, status: - -> open
 2026-12-23T13:23:50+05:30 aquib N: status: open -> approved
+2026-12-23T13:27:49+05:30 aquib N: status: approved -> in_progress
+2026-12-23T13:27:49+05:30 aquib N: status: in_progress -> review — Built, not committed yet. Seen on localhost with real videos on both screens; without the field the video page reads as before.

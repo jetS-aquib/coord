@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-596 remove 'Not in the estimate' from the call sheet (in review)
+- **Current task:** JET-598 model and resolution on "That's a wrap" and the video page (in review)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-23T12:21:50+05:30
+- **Last updated:** 2026-12-23T13:27:49+05:30
 
 ## Handoff notes
+
+### 2026-12-23T13:27:49+05:30
+JET-598 built in iris, not committed: both facts lines end with the backend's filmedOn label and resolution (types.ts, step-working.tsx, video-detail.tsx, one test). Type check and 67 tests pass; seen on localhost with real videos (1080p and 720p) and with the field removed. JET-596 (7295f1c7) is committed, not pushed. Next: commit, push both, close.
 
 ### 2026-12-23T12:21:50+05:30
 
