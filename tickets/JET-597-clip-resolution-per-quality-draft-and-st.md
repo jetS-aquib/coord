@@ -4,9 +4,9 @@ title: Clip resolution per quality: Draft and Standard 720p, Best 1080p, set in 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-23T12:59:46+05:30
-updated: 2026-12-23T12:59:46+05:30
+updated: 2026-12-23T13:23:43+05:30
 decisions: 
 ---
 
@@ -41,3 +41,4 @@ Best films at 1080p and is quoted, held and charged at the 1080p rate; Draft and
 ## Thread
 2026-12-23T12:59:46+05:30 aquib N: created ticket, status: - -> open
 2026-12-23T13:22:57+05:30 aquib N: Added since: filmedOn { model, label, resolution } | null on the render status and on video in the detail read (additive). It goes into api-music-videos.md with the other contract changes once this is approved.
+2026-12-23T13:23:43+05:30 aquib N: status: open -> approved

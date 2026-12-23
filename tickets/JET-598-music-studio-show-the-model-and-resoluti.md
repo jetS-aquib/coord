@@ -4,9 +4,9 @@ title: Music studio: show the model and resolution on That's a wrap and the vide
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-23T13:22:55+05:30
-updated: 2026-12-23T13:22:55+05:30
+updated: 2026-12-23T13:23:50+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ A new Best video on Omni shows 'Omni · 1080p' on both screens. An older video s
 
 ## Thread
 2026-12-23T13:22:55+05:30 aquib N: created ticket, status: - -> open
+2026-12-23T13:23:50+05:30 aquib N: status: open -> approved
