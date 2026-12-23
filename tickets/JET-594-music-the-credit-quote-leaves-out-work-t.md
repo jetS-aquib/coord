@@ -55,3 +55,4 @@ A 10 s Draft with no re-shoots is charged no more than the ceiling on its call s
 2026-12-22T19:12:51+05:30 aquib N: status: open -> approved
 2026-12-22T19:18:39+05:30 aquib N: status: approved -> in_progress
 2026-12-22T19:40:44+05:30 aquib N: status: in_progress -> review
+2026-12-23T12:13:20+05:30 aquib N: Checked on prod 2026-12-23, same render: quoted about 116, ceiling 168 on the call sheet, charged 113, 55 returned. Usage shows one line for the video (113) and one Planning line (1, the pitch), no 'other' line. Standard not tried. Leftover: the call sheet still says 'Not in the estimate: planning calls, continuity checks, song read, transcription, seams and the stitch' (excludes from renderCostV1.ts, shown by iris call-sheet.tsx:173).
