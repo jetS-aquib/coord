@@ -19,3 +19,4 @@
 2026-12-23T13:24:42+05:30	iris	session-start	aquib N
 2026-12-23T13:25:31+05:30	music-jetkreate-backend	session-stop	aquib N
 2026-12-23T13:28:06+05:30	iris	session-stop	aquib N
+2026-12-23T13:28:52+05:30	iris	commit	aquib N	46c2b218 JET-598: show the model and resolution on That's a wrap and the video page
