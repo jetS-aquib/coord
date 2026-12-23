@@ -8,7 +8,7 @@
 ## Handoff notes
 
 ### 2026-12-23T13:27:49+05:30
-JET-598 built in iris, not committed: both facts lines end with the backend's filmedOn label and resolution (types.ts, step-working.tsx, video-detail.tsx, one test). Type check and 67 tests pass; seen on localhost with real videos (1080p and 720p) and with the field removed. JET-596 (7295f1c7) is committed, not pushed. Next: commit, push both, close.
+JET-598 committed in iris, not pushed: both facts lines end with the backend's filmedOn label and resolution (types.ts, step-working.tsx, video-detail.tsx, one test). Type check and 67 tests pass; seen on localhost with real videos (1080p and 720p) and with the field removed. JET-596 (7295f1c7) is committed, not pushed. Next: push both, close.
 
 ### 2026-12-23T12:21:50+05:30
 
