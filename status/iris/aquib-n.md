@@ -9,7 +9,7 @@
 
 ### 2026-12-23T12:21:50+05:30
 
-JET-596 built in iris, uncommitted: the call sheet line and its schema field are gone (call-sheet.tsx, types.ts). No backend or mobile change. Type check and 66 tests pass; seen on localhost with real call sheet data. Next: commit, push, close.
+JET-596 committed in iris, not pushed: the call sheet line and its schema field are gone (call-sheet.tsx, types.ts). No backend or mobile change. Type check and 66 tests pass; seen on localhost with real call sheet data. Next: push, close.
 
 ### 2026-12-23T12:13:20+05:30
 
