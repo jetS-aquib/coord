@@ -3,9 +3,13 @@
 - **Current task:** JET-595 'Checking your shots' headline (in review)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-22T19:54:30+05:30
+- **Last updated:** 2026-12-23T12:13:20+05:30
 
 ## Handoff notes
+
+### 2026-12-23T12:13:20+05:30
+
+JET-595 is live and was watched on a real 10 s Draft on prod ('Prod test JET-595'); works. JET-594 also holds there: quoted about 116, charged 113, no 'other' line. Next: the user closes 594 and 595; decide on the outdated 'Not in the estimate' line on the call sheet.
 
 ### 2026-12-22T19:54:30+05:30
 
