@@ -47,3 +47,4 @@ After the last shot is filmed and until the cut starts, the headline says the sh
 2026-12-22T19:52:54+05:30 aquib N: status: open -> approved
 2026-12-22T19:54:30+05:30 aquib N: status: approved -> in_progress
 2026-12-22T19:54:31+05:30 aquib N: status: in_progress -> review — Headline and director line now say the shots are being checked. Not watched on a live render yet.
+2026-12-23T12:13:19+05:30 aquib N: Watched on prod 2026-12-23 (10 s Draft, 2 shots, mvr_1798007956546_1477fd43): Filming 0 of 2, 1 of 2, then 'Checking your shots' / 'Neel is checking every shot' with the rail on Film and Pause and Stop showing, about 8 s, then 'Cutting it to the music'. The panel counted 1 passed, 1 checking.
