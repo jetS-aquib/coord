@@ -8,7 +8,7 @@
 ## Handoff notes
 
 ### 2026-12-23T12:59:46+05:30
-Resolution per quality built, NOT committed: Best 1080p, Draft/Standard 720p, in the model catalog; quote/hold/charge at that rate; seed no longer sent to Omni. Contracts not updated yet (request waiting on approve). 671a946 and d4ed5e2 not pushed.
+Resolution per quality (JET-597) committed, not pushed: Best 1080p, Draft/Standard 720p, in the model catalog; quote/hold/charge at that rate; seed no longer sent to Omni. Contracts not updated yet (request waiting on approve). 671a946 and d4ed5e2 not pushed.
 
 
 ### 2026-12-22T19:52:13+05:30
