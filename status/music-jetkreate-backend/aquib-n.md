@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-23T12:59:46+05:30
+Resolution per quality built, NOT committed: Best 1080p, Draft/Standard 720p, in the model catalog; quote/hold/charge at that rate; seed no longer sent to Omni. Contracts not updated yet (request waiting on approve). 671a946 and d4ed5e2 not pushed.
+
+
 ### 2026-12-22T19:52:13+05:30
 Flip check gives up after 60 s and a shot stays on 'checking' until its clip check is done (committed, not pushed). JET-595 filed at iris for the 'Checking your shots' headline, waiting on approve. Next: push feat/director-rnd, deploy, one render on prod.
 
