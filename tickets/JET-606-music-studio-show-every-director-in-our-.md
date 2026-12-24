@@ -1,0 +1,46 @@
+---
+id: JET-606
+title: Music studio: show every director in our order, and one lip-sync switch the server controls
+from: music-jetkreate-backend
+to: iris
+filed_by: aquib N
+status: open
+created: 2026-12-25T02:52:19+05:30
+updated: 2026-12-25T02:52:19+05:30
+decisions: 
+---
+
+## Request
+
+List all directors with the ones we trust most on top, and bring back the Lip sync switch for models that support it.
+
+## Understanding
+
+Small, additive. GET /music-videos/directors already returns all 11 and will return them in our order (JET-601); Iris shows three and hides the rest behind "More directors", so show them all in the order received. Lip sync returns once JET-568 ships: GET /models will carry an optional lipSync: true per clip model. The switch keeps one name and one place. Assumption: on a model without lip sync it is visible but disabled and says "Available with Seedance". Iris stops hardcoding seedance-2-5, so Omni lip sync later needs no Iris change. The tool behind it is never named. No lipSync field in the answer means the switch stays hidden, as today.
+
+## Plan
+
+1. step-director.tsx: all directors, server order, no collapse; keep "I'll direct myself".
+2. Read lipSync from the models answer; replace LIP_SYNC_ENABLED and the seedance-2-5 check in use-studio.ts.
+3. step-ready.tsx: switch, disabled with the reason when the model cannot.
+4. Changing to a model without lip sync turns it off and says so.
+5. Tests for both answers, with and without the field.
+
+## Reason
+
+Users should see one steady control while the engine behind it changes.
+
+## Related files
+
+apps/iris/components/music-studio/step-director.tsx, apps/iris/components/music-studio/use-studio.ts, apps/iris/components/music-studio/step-ready.tsx, apps/iris/lib/music-studio/types.ts
+
+## Acceptance criteria
+
+All 11 directors visible in server order; with Omni the switch is off and explains why; with Seedance it works and opens Who sings; against today's backend nothing changes except the full director list.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-25T02:52:19+05:30 aquib N: created ticket, status: - -> open

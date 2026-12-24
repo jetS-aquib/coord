@@ -1,0 +1,49 @@
+---
+id: JET-601
+title: Cleanup 2: planning prompts with one home per rule, directors hold taste only, trusted directors listed first
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-25T02:52:09+05:30
+updated: 2026-12-25T02:52:09+05:30
+decisions: 
+---
+
+## Request
+
+Remove the contradictions and piled-up patches from the planning prompts, stop shared rules overruling directors, and list all directors with the ones we trust most first.
+
+## Understanding
+
+Clip prompts, QA asks and safety stay as they are; they are healthy. Known problems: genV2 swaps a mostly slow or locked camera list for orbits and whip pans (Mira, Kabir, Gauri; Rohan and house in part); "sings the line on camera" clashes with "nobody mouths the words" in 9 of 11 director voices; Gauri asks for diyas while treatment and review ban them; the word "terrace" adds crops and grass to rooftops; cliche lists live in about seven places; ticket ids are sent to the model. All 11 directors stay, with the same ids and card fields. Order assumption: the best match for the song stays first and pre-selected (defaultId unchanged), then our confidence order, which starts as Kabir, Dev, Mira, Gauri until the dev ranks them. Order is served by GET /directors, so apps need no update for it. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo.
+
+## Plan
+
+1. Shot list prompt: resolve singing vs closed mouths, pass the motif it refers to, drop ticket ids.
+2. Treatment and review: one shared cliche list with director exceptions; tell the reviewer who the director is.
+3. Directors: move craft rules out of the voices; a deliberately slow director keeps slow moves.
+4. Stills: one source for the lens, no repeated rules.
+5. Fix the scenery word matching.
+6. Confidence rank as an optional field in the directorSpecs bundle, used by rankDirectorsV1.
+7. Remove dead prompt functions and finished experiment switches.
+8. Plan-only comparison before and after on three songs (Google credits).
+
+## Reason
+
+These prompts feed the story writer, cinematographer and editor we add next.
+
+## Related files
+
+src/pipeline/planning/shotListV1.ts, src/pipeline/direction/treatmentV1.ts, src/pipeline/direction/directorsV1.ts, src/pipeline/direction/directorSpecsV1.ts, src/pipeline/prompts/renderPromptsV1.ts, src/pipeline/planning/cinematographyV1.ts, src/config/flags.ts, docs/directors-and-qa.md
+
+## Acceptance criteria
+
+Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no crops; no ticket id reaches a model; GET /directors returns all 11 with the same ids and fields; readers do not prefer the old plans on the three songs. Depends on JET-600.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-25T02:52:09+05:30 aquib N: created ticket, status: - -> open

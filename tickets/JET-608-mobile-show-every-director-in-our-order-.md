@@ -1,0 +1,47 @@
+---
+id: JET-608
+title: Mobile: show every director in our order, and the model and lip-sync choice, matching Iris
+from: music-jetkreate-backend
+to: music-jetkreate-mobile
+filed_by: aquib N
+status: open
+created: 2026-12-25T02:52:23+05:30
+updated: 2026-12-25T02:52:23+05:30
+decisions: 
+---
+
+## Request
+
+Bring mobile level with Iris on directors and lip sync, after the Iris change (JET-606).
+
+## Understanding
+
+The build in TestFlight must keep working without this, and will: it sends no model or lipSync, so it keeps filming on the default model, and it draws the director order the server sends. For a new build: the director screen shows a few and hides the rest behind "More directors"; the offline fallback has 7 of 11 directors (missing bhojpuri, street-pulse, coastal-getaway, neon-chase). Mobile has no video model choice, and lip sync needs one. Assumption: the choice goes on Ready, as on Iris, and lip sync turns on the call-sheet review so the person checks who sings.
+
+## Plan
+
+1. director.tsx: all directors in server order.
+2. directors.ts and directors.json: add the four missing fallbacks, copied from the backend.
+3. Ready: video model choice from GET /models, sent as models.clip.
+4. Lip sync switch from the optional lipSync field, same words as Iris; hidden when absent.
+5. Who sings on the call sheet: PATCH render/:jobId/singers.
+6. Check the new build against today's backend and the new one.
+
+## Reason
+
+Both apps should offer the same choices, in the same words.
+
+## Related files
+
+src/app/(create)/director.tsx, src/features/create/directors.ts, src/config-defaults/directors.json, src/app/(create)/ready.tsx, src/app/(create)/plan.tsx, src/lib/generation.ts
+
+## Acceptance criteria
+
+All 11 directors online and offline; a Seedance lip-sync film can be made and its singers corrected; the old build still completes a render.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-25T02:52:23+05:30 aquib N: created ticket, status: - -> open

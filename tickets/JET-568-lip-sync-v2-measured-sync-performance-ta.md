@@ -12,22 +12,22 @@ decisions: D-139, D-141
 
 ## Request
 
-Make lip sync land on Seedance: fix the timing chain, measure sync instead of asking Gemini to score it, film each sung block as one long take the edit cuts into, and leave a seam so Kling or another lip-sync model can be added later without touching the pipeline.
+Bring lip sync back on Seedance 2.5 with the method our December tests proved, and leave a place for Kling or TBDub so models like Omni can have it later.
 
 ## Understanding
 
-Opt-in stays through the existing lipSync?: boolean; off = today's plan exactly, mobile never sends it. Only additive response field: clip.sync {engine, offsetMs, confidence, passed}. Depends on JET-566 (av-offset) and JET-567 (hard-cut hint); steps that need them wait. Assumptions to confirm in a probe: Seedance 2.5 holds sync over a 10-15 s take; whether its output carries an audio track we can align on. No second engine is written now: the seam is a resolver step plus clip capabilities (src/providers, ClipCapsV1).
+Rewritten 2026-12-25; replaces the audio-file and long-take plan. The tests: voice hidden in a black-screen video sent as reference_video, clip asked for with sound off, our song laid on top (20 of 20 shots returned, 18 within 0.08 s). Only the front singer mouths words; echoes, backing and other singers are silenced. Singing shots about 7 s, a new shot when the singer changes, a feeling per line and the exact seconds lips stay closed. One model films the whole video: a refused shot is rewritten or becomes a story shot, never an Omni one. Opt-in through the existing lipSync field; Omni stays the default and mobile sends nothing, so current builds are unchanged. No ffmpeg here: slices and black-screen videos come from JET-604. Assumptions: two songs tested so far, mostly one take per shot; the mouth check comes from JET-566 on silent clips, and until it is trusted a person watches.
 
 ## Plan
 
-1. Slice from the final EDIT_V2 timeline; cache keyed on (stem, editStart, duration), never a stale URL; WAV with accurate seek, not MP3.
-2. 0.5 s pre-roll on the slice; the edit trims in-point by pre-roll + measured offset (both directions).
-3. ffprobe the returned clip: real duration and fps, never assumed.
-4. Sync gate = av-offset |offset| <= 80 ms after correction; Gemini keeps singer/likeness/closed-mouths checks only.
-5. Performance takes: one 10-15 s Seedance take per sung block (one singer); planned clips share takeId + in-point; EDIT_V2 cuts into the take, Omni cutaways between.
-6. Hard cuts into and out of singing shots (JET-567 hint).
-7. lipSync step in stepsV1/modelResolverV1 + catalog row 'seedance-native'; clip.sync stored.
-8. 30 s duet probe, then a full song; then JET-565 can be undone in Iris.
+1. Clip request gains reference video and sound off; Seedance adapter sends them. The same reference slot can carry a movement clip for dance later; it stays empty and needs proof of permission.
+2. Voice slice per singing shot from the saved cut, other voices silenced, from JET-604.
+3. Prompt: a feeling per line, closed-lip seconds, face at least three-quarters to camera, no wide grin.
+4. Shots split at a singer change; singing shots capped near 7 s.
+5. After filming: steady lateness is fixed by sliding the clip; drift means a retake or a story shot.
+6. A lip-sync step after filming with an engine setting: none for Seedance today; Kling or TBDub later, chosen on the server.
+7. GET /models: optional lipSync: true on clip models that support it (api-models.md), so apps never hardcode a model.
+8. Every paid take logged with its reason (JET-602). One full song, then JET-606 shows the switch.
 
 ## Reason
 
@@ -35,11 +35,11 @@ JET-560 render mv_1797536590266_bd6bo3: words missed even where Gemini passed th
 
 ## Related files
 
-src/pipeline/performance/lipSyncV1.ts, src/pipeline/assembly/stitchV1.ts, src/pipeline/assembly/subShotV1.ts, src/pipeline/planning/cutPlanV1.ts, src/pipeline/planning/shotListV1.ts, src/pipeline/qa/verifyV1.ts, src/services/models/stepsV1.ts, src/services/models/modelResolverV1.ts, src/models/RenderPlanV1.ts
+src/providers/byteplus/seedanceClipV1.ts, src/pipeline/generation/clipTypesV1.ts, src/pipeline/generation/clipsV1.ts, src/pipeline/performance/lipSyncV1.ts, src/pipeline/planning/cutPlanV1.ts, src/pipeline/qa/verifyV1.ts, src/services/models/stepsV1.ts, src/services/models/userModelsV1.ts
 
 ## Acceptance criteria
 
-30 s duet on Seedance with lip sync on: every singing take measures |offset| <= 80 ms after correction and the words land when watched; the same render with lip sync off gives the same plan as before.
+A full song on Seedance with lip sync: at least 9 of 10 singing shots within 0.08 s, nobody else mouths, and a person watching agrees. With lip sync off, the plan is the same as before. GET /models without the new field still parses in both apps.
 
 ## Test steps
 
@@ -51,3 +51,4 @@ src/pipeline/performance/lipSyncV1.ts, src/pipeline/assembly/stitchV1.ts, src/pi
 2026-12-18T13:00:45+05:30 aquib N: Revised plan after JET-566 measurement (0672057). Facts: Seedance re-sings our vocal and its timing wanders inside 8 s (steady offsets of 150-250 ms, jumps of 400 ms to 1 s); on Bhojpuri it re-ordered words, on a sparse English vocal it did not sing; in sync as filmed: 37% GmjHindi, 0% Heroine, 0% Rhythm, 25% Lutt Putt. So long 10-15 s takes would drift more, not less; hard cuts and the 0.2 s crossfade were not the cause (EDIT_V2 already cuts hard). New plan: 1. After each singing take, run syncCheckV1. 2. Shift the clip in-point by the take's measured steady offset (clip late = start later; 0.5 s pre-roll on the slice lets early clips shift too). 3. The edit uses only in-sync seconds of a take; the rest becomes cutaway (Omni) or one retake. 4. clip.sync {engine, offsetMs, usableSeconds} stored, additive. 5. Bake-off first (batch 15): Seedance vs a dedicated lip-sync model that redraws the mouth on our own audio (Kling lip-sync, Sync), on the same 4 songs, as one adapter behind the resolver step; needs a visual sync check for that engine. Dropped: performance takes of 10-15 s, JET-567 hint. Steps 1-4 are about 1 day; step 5 needs your OK for spend.
 2026-12-18T13:04:16+05:30 aquib N: linked decision D-141 (Lip sync parked until we have a dedicated lip-sync model; code and requests kept)
 2026-12-18T13:04:17+05:30 aquib N: Parked 2026-12-18 by the dev: lip sync waits for access to a dedicated lip-sync model (Seedance in sync 0-37% across 4 songs, see JET-566). Code stays (lipSync is opt-in, off by default); revisit then.
+2026-12-25T02:53:04+05:30 aquib N: Request, understanding, plan, files and acceptance rewritten on 2026-12-25 after the lip-sync report: black-screen reference video, sound off, one model per film, engine step for Kling or TBDub later. Not approved yet.
