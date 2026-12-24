@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-24T17:59:01+05:30
+
+Session ended while on JET-597. Touched: plan-for-review.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-23T17:21:32+05:30
 
 Session ended while on JET-597. Touched: sing.ts. Nothing committed. (written automatically — no one said what is next)
