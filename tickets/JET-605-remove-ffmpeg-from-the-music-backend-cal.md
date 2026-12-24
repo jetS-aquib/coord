@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-25T02:52:17+05:30
-updated: 2026-12-25T02:52:17+05:30
-decisions: 
+updated: 2026-12-25T02:53:04+05:30
+decisions: D-158
 ---
 
 ## Request
@@ -44,3 +44,4 @@ No ffmpeg or ffprobe call in src; the image builds without ffmpeg; one full rend
 
 ## Thread
 2026-12-25T02:52:17+05:30 aquib N: created ticket, status: - -> open
+2026-12-25T02:53:04+05:30 aquib N: linked decision D-158 (All ffmpeg work lives in video-processing-backend; the music backend runs none)

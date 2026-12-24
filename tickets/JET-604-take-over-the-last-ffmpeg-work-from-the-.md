@@ -6,8 +6,8 @@ to: video-processing-backend
 filed_by: aquib N
 status: open
 created: 2026-12-25T02:52:15+05:30
-updated: 2026-12-25T02:52:15+05:30
-decisions: 
+updated: 2026-12-25T02:53:04+05:30
+decisions: D-158
 ---
 
 ## Request
@@ -45,3 +45,4 @@ A 7 s slice is within 20 ms of the asked length; silenced ranges are silent; the
 
 ## Thread
 2026-12-25T02:52:15+05:30 aquib N: created ticket, status: - -> open
+2026-12-25T02:53:04+05:30 aquib N: linked decision D-158 (All ffmpeg work lives in video-processing-backend; the music backend runs none)

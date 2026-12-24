@@ -139,10 +139,10 @@
 | D-135 | Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state | 2026-12-15 | active | music-jetkreate-backend iris | JET-542 JET-543 JET-544 |
 | D-136 | Standard and hero stills draw on Nano Banana 2; demo stays on lite | 2026-12-15 | active | music-jetkreate-backend | JET-540 |
 | D-137 | Camera and light are chosen per shot from its action and place, within the director's own vocabulary | 2026-12-15 | active | music-jetkreate-backend | JET-540 |
-| D-138 | Lip sync on Seedance sends the vocal stem as reference_audio and films lip-sync shots from portrait-asset references, never a start frame | 2026-12-17 | active | music-jetkreate-backend video-processing-backend | JET-560 |
+| D-138 | Lip sync on Seedance sends the vocal stem as reference_audio and films lip-sync shots from portrait-asset references, never a start frame | 2026-12-17 | superseded by D-156 | music-jetkreate-backend video-processing-backend | JET-560 |
 | D-139 | Lip sync is measured, not judged: av-offset gates sync, sung blocks are filmed as long takes, and the engine is a resolver step (Seedance now, Kling later) | 2026-12-18 | active | music-jetkreate-backend video-processing-backend | JET-568 JET-566 |
 | D-140 | Providers live in src/providers; the pipeline asks clip capabilities, never provider names | 2026-12-18 | active | music-jetkreate-backend |  |
-| D-141 | Lip sync parked until we have a dedicated lip-sync model; code and requests kept | 2026-12-18 | active | music-jetkreate-backend iris | JET-568 JET-566 JET-560 JET-565 |
+| D-141 | Lip sync parked until we have a dedicated lip-sync model; code and requests kept | 2026-12-18 | superseded by D-156 | music-jetkreate-backend iris | JET-568 JET-566 JET-560 JET-565 |
 | D-142 | QA rules and directors become versioned config bundles, edited in Atlas; real places only from team-uploaded licensed photos | 2026-12-18 | superseded by D-143 | music-jetkreate-backend iris | JET-533 JET-571 JET-572 |
 | D-143 | QA rules and directors become versioned config bundles, edited in our admin console (music-jetkreate-web); real places only from team-uploaded licensed photos | 2026-12-18 | active | music-jetkreate-backend music-jetkreate-web | JET-533 JET-571 JET-572 JET-575 |
 | D-144 | Video analysis reuses the JET-511 heavy-slot gate (threads), not a new asyncio subprocess limiter | 2026-12-18 | active | video-processing-backend | JET-577 |
@@ -157,3 +157,6 @@
 | D-153 | Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model | 2026-12-21 | superseded by D-154 | iris music-jetkreate-backend | JET-585 JET-587 |
 | D-154 | Omni is music's floor: music uses gemini-omni-1.2-flash even when Access locks it, never refuses a render for a locked model | 2026-12-21 | active | iris music-jetkreate-backend | JET-585 JET-587 |
 | D-155 | Clip resolution is set per quality in the model catalog and priced at its own rate | 2026-12-23 | active | music-jetkreate-backend | JET-597 |
+| D-156 | Lip sync returns on Seedance 2.5: voice in a black-screen reference video, sound off; Kling or TBDub added after filming for other models later | 2026-12-25 | active | music-jetkreate-backend video-processing-backend iris | JET-568 JET-606 JET-608 |
+| D-157 | One video model films a whole music video; models are never mixed | 2026-12-25 | active | music-jetkreate-backend | JET-568 JET-603 |
+| D-158 | All ffmpeg work lives in video-processing-backend; the music backend runs none | 2026-12-25 | active | music-jetkreate-backend video-processing-backend | JET-604 JET-605 |

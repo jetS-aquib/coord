@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-18T02:50:43+05:30
-updated: 2026-12-18T13:04:16+05:30
-decisions: D-139, D-141
+updated: 2026-12-25T02:53:04+05:30
+decisions: D-139, D-141, D-156, D-157
 ---
 
 ## Request
@@ -52,3 +52,5 @@ A full song on Seedance with lip sync: at least 9 of 10 singing shots within 0.0
 2026-12-18T13:04:16+05:30 aquib N: linked decision D-141 (Lip sync parked until we have a dedicated lip-sync model; code and requests kept)
 2026-12-18T13:04:17+05:30 aquib N: Parked 2026-12-18 by the dev: lip sync waits for access to a dedicated lip-sync model (Seedance in sync 0-37% across 4 songs, see JET-566). Code stays (lipSync is opt-in, off by default); revisit then.
 2026-12-25T02:53:04+05:30 aquib N: Request, understanding, plan, files and acceptance rewritten on 2026-12-25 after the lip-sync report: black-screen reference video, sound off, one model per film, engine step for Kling or TBDub later. Not approved yet.
+2026-12-25T02:53:04+05:30 aquib N: linked decision D-156 (Lip sync returns on Seedance 2.5: voice in a black-screen reference video, sound off; Kling or TBDub added after filming for other models later)
+2026-12-25T02:53:04+05:30 aquib N: linked decision D-157 (One video model films a whole music video; models are never mixed)

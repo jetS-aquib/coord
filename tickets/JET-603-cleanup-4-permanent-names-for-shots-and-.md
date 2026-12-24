@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: open
 created: 2026-12-25T02:52:13+05:30
-updated: 2026-12-25T02:52:13+05:30
-decisions: 
+updated: 2026-12-25T02:53:04+05:30
+decisions: D-157
 ---
 
 ## Request
@@ -45,3 +45,4 @@ Stitching an untouched film gives the same cut list as before; refilming one sho
 
 ## Thread
 2026-12-25T02:52:13+05:30 aquib N: created ticket, status: - -> open
+2026-12-25T02:53:04+05:30 aquib N: linked decision D-157 (One video model films a whole music video; models are never mixed)
