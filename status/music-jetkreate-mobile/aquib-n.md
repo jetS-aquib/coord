@@ -1,7 +1,7 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** Batch 2: JET-610 and JET-599 built, waiting for the commit yes. Then JET-611.
-- **Status:** waiting on human
+- **Current task:** Batch 2: JET-611 (clearer making). JET-610 and JET-599 are committed (1f0f132, not pushed) and wait for your check.
+- **Status:** working
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
 - **Last updated:** 2026-12-26T18:38:23+05:30
 
@@ -9,7 +9,7 @@
 
 ### 2026-12-26T18:38:23+05:30
 
-JET-610 + JET-599 built, not committed. Home loads 24 videos at a time (src/lib/library.ts holds the merge, shelf and label rules; scripts/library-check.mts checks them), All / Finished / Drafts, stopped films say Stopped. Model and resolution show on the finished screen and the video page when the server sends filmedOn. tsc and check scripts pass; run on the Android emulator against a stub server, not against a real backend and not on iOS. eslint does not run here (eslint/config missing). Next: commit yes, then JET-611.
+JET-610 + JET-599 committed as 1f0f132, not pushed. Home loads 24 videos at a time (src/lib/library.ts holds the merge, shelf and label rules; scripts/library-check.mts checks them), All / Finished / Drafts, stopped films say Stopped. Model and resolution show on the finished screen and the video page when the server sends filmedOn. tsc and check scripts pass; run on the Android emulator against a stub server, not against a real backend and not on iOS. eslint does not run here (eslint/config missing). Next: JET-611.
 
 ### 2026-12-02T14:00:00+05:30
 

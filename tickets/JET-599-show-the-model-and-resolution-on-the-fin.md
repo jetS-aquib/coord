@@ -4,9 +4,9 @@ title: Show the model and resolution on the finished screen and the video page
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-23T13:22:57+05:30
-updated: 2026-12-26T18:22:20+05:30
+updated: 2026-12-26T19:04:30+05:30
 decisions: 
 ---
 
@@ -36,8 +36,12 @@ A new Best video on Omni shows 'Omni · 1080p' on both screens. An older video s
 
 ## Test steps
 
-—
+1. Open a finished video. The line under the title ends with the model and resolution, e.g. "Omni · 720p" on an older one.
+2. When a new Best film finishes, the "is ready" screen shows "Omni · 1080p" under the title.
+3. Against a server that does not send filmedOn, both screens look as they did before.
 
 ## Thread
 2026-12-23T13:22:57+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T18:22:20+05:30 aquib N: status: open -> approved
+2026-12-26T19:04:30+05:30 aquib N: status: approved -> in_progress — built in 1f0f132
+2026-12-26T19:04:30+05:30 aquib N: status: in_progress -> review — Committed as 1f0f132, not pushed. Tested on the Android emulator with a stub server; not yet on a real backend or iOS.

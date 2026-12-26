@@ -4,9 +4,9 @@ title: Mobile parity 1: page through 'your videos', filter them, and say what re
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-26T15:33:11+05:30
-updated: 2026-12-26T18:22:04+05:30
+updated: 2026-12-26T19:04:30+05:30
 decisions: 
 ---
 
@@ -41,8 +41,14 @@ With 48 videos the first page loads alone and scrolling brings the rest, with no
 
 ## Test steps
 
-—
+1. Run the backend from feat/batch-1-safety-net and open Home on the 48-video account. The count has a "+" and more videos load as you scroll, with none repeated.
+2. Wait 15 seconds while scrolled down. The list stays where it is.
+3. Tap Drafts. A stopped film says "Stopped" and a failed one "Failed". Open the stopped one: it says "Filming stopped" and how many shots are saved.
+4. Scroll down, long-press a video you do not need and delete it. The list stays where it is.
+5. `node scripts/library-check.mts` prints "library: ok".
 
 ## Thread
 2026-12-26T15:33:11+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T18:22:04+05:30 aquib N: status: open -> approved
+2026-12-26T19:04:30+05:30 aquib N: status: approved -> in_progress — built in 1f0f132
+2026-12-26T19:04:30+05:30 aquib N: status: in_progress -> review — Committed as 1f0f132, not pushed. Tested on the Android emulator with a stub server; not yet on a real backend or iOS.
