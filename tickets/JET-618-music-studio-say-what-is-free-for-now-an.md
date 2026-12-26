@@ -4,9 +4,9 @@ title: Music studio: say what is free for now, and show a clearer bill
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-26T20:27:10+05:30
-updated: 2026-12-26T20:27:10+05:30
+updated: 2026-12-26T20:38:08+05:30
 decisions: 
 ---
 
@@ -44,3 +44,5 @@ An edit that only films again says free, not the full filming price. A finished 
 
 ## Thread
 2026-12-26T20:27:10+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T20:38:08+05:30 aquib N: status: open -> approved
+2026-12-26T20:38:31+05:30 aquib N: aquib N approved in chat, with four additions: say checks may use a few credits; when stills are charged, say so beside the free filming; offer line only on the finished video's change bar; bill on That's a wrap and the video page (also touches wrap.tsx, video-detail.tsx).
