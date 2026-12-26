@@ -36,7 +36,11 @@ The same film shows the same line names in both apps, apart from scene/shot. The
 
 ## Test steps
 
-—
+1. Run the app against the backend branch feat/batch-3-money-and-logs and open a finished film whose credits have settled.
+2. Under "How did it turn out?", tap See details.
+3. The lines use these names where that work happened: Filming your scenes, Scenes we filmed again, Scenes you asked to film again, Quality checks, Listening to the song, Lyrics, Cutting it together.
+4. Open the same film in Iris and compare. The names match, except that Iris says shots where mobile says scenes.
+5. The amounts are the same as before and still add up to the total charged.
 
 ## Thread
 2026-12-26T21:15:52+05:30 aquib N: created ticket, status: - -> open
