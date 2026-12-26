@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-26T14:36:11+05:30
+
+Session ended while on JET-597. Touched: plan-for-review.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-25T02:53:33+05:30
 
 Audited the backend (engine sound, planning prompts polluted, six faults found by reading). Filed JET-600..605 cleanup, JET-606/607 iris, JET-608/609 mobile (607 and 609 are outlines, not ready to approve). Rewrote JET-568; D-156 (replaces D-138, D-141), D-157, D-158 recorded. Next: after approval, JET-600 first. Every change additive: the live mobile build must keep working.
