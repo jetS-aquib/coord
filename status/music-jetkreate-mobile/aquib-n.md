@@ -1,15 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-619 is built, not committed: waiting for a commit yes. JET-610, JET-599 and JET-611 wait for your check (committed, not pushed).
+- **Current task:** JET-619, JET-610, JET-599 and JET-611 wait for your check. All committed, not pushed.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-26T20:44:02+05:30
+- **Last updated:** 2026-12-26T20:45:11+05:30
 
 ## Handoff notes
 
 ### 2026-12-26T20:44:02+05:30
 
-JET-619 built, not committed. All wording is in src/lib/credit-fit.ts (billLine, billRows, editCost, offerLine), checked by scripts/credits-check.mts; the bill is src/features/video/film-bill.tsx. Says free only at 0%, and says checks are still charged, because the backend's edit price leaves them out. tsc and all 16 checks pass. Run on the Android emulator against a stub, with and without the new fields; not on iOS or a real backend. Next: commit yes, then coord review 619.
+JET-619 built and committed as 4d7d852, not pushed. All wording is in src/lib/credit-fit.ts (billLine, billRows, editCost, offerLine), checked by scripts/credits-check.mts; the bill is src/features/video/film-bill.tsx. Says free only at 0%, and says checks are still charged, because the backend's edit price leaves them out. tsc and all 16 checks pass. Run on the Android emulator against a stub, with and without the new fields; not on iOS or a real backend. Next: your check.
 
 ### 2026-12-26T19:30:40+05:30
 
