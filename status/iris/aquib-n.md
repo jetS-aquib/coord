@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-598 model and resolution on "That's a wrap" and the video page (in review)
+- **Current task:** JET-615 change shots of a finished film on web (coded, not committed)
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-23T13:27:49+05:30
+- **Last updated:** 2026-12-26T18:33:22+05:30
 
 ## Handoff notes
+
+### 2026-12-26T18:33:22+05:30
+JET-615 coded in iris, not committed: change, price, undo, keep-as-is, delete, re-cuts and reel on the video page; the permission box says what to do; Make another carries the song. Type check, lint and 68 tests pass; walked through in Chrome against a fake API only, not the real backend. Next: try one real edit (costs credits), including undoing a mobile edit on web; commit; fill Test steps and send for review. The board is not syncing from this machine.
 
 ### 2026-12-23T13:27:49+05:30
 JET-598 committed in iris, not pushed: both facts lines end with the backend's filmedOn label and resolution (types.ts, step-working.tsx, video-detail.tsx, one test). Type check and 67 tests pass; seen on localhost with real videos (1080p and 720p) and with the field removed. JET-596 (7295f1c7) is committed, not pushed. Next: push both, close.
