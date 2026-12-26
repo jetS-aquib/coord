@@ -4,9 +4,9 @@ title: Mobile: say what is free for now, and show a clearer bill
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-26T20:27:12+05:30
-updated: 2026-12-26T20:38:10+05:30
+updated: 2026-12-26T20:44:02+05:30
 decisions: 
 ---
 
@@ -41,8 +41,16 @@ An edit that only films again says free, not the full filming price. A finished 
 
 ## Test steps
 
-—
+Use the local build with the backend branch `feat/batch-3-money-and-logs`. Steps 1 to 4 spend nothing; step 5 films one scene, so ask first.
+
+1. Open a finished film made since JET-602 and settled. Under "How did it turn out?" it says "N credits charged." and, if any work was free, "About M credits of work was free."
+2. Tap "See details". Each kind of work has a plain name, and the charged numbers add up to N. No dollars or rupees anywhere.
+3. Open the ... menu, then Edit scenes. Above the scenes: "Filming a scene again is free for now."
+4. Pick a scene, tap "Make it night" and send. The sheet shows the price: "Free for now" with "Checking the new takes may use a few credits.", or "Uses about N credits" when stills are redrawn. Tap Not now.
+5. Optional, films a scene: confirm the change, let it finish, close the editor. The bill now includes the new work.
+6. Repeat 1, 3 and 4 with the live server (older). There is no bill and no offer line, and the price reads "Uses N credits" as before.
 
 ## Thread
 2026-12-26T20:27:12+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T20:38:10+05:30 aquib N: status: open -> approved
+2026-12-26T20:44:02+05:30 aquib N: status: approved -> in_progress
