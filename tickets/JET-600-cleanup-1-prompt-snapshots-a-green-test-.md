@@ -4,9 +4,9 @@ title: Cleanup 1: prompt snapshots, a green test run, and six render faults
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-25T02:52:07+05:30
-updated: 2026-12-26T16:01:47+05:30
+updated: 2026-12-26T18:18:53+05:30
 decisions: 
 ---
 
@@ -41,10 +41,19 @@ All tests pass; each fault has a test that failed before the fix; snapshots exis
 
 ## Test steps
 
-—
+In music-jetkreate-backend, branch feat/batch-1-safety-net (9799c80 to 900db3f, not pushed).
+
+1. Run `POSTHOG_API_KEY= npx vitest run`: 1094 passed, 36 skipped, none failed. This includes the installed app's request shapes (JET-616) and the prompt snapshots for every director.
+2. With local Mongo running, run `MONGO_TEST_URI=mongodb://127.0.0.1:27017 npx vitest run clipDownloadV1 refilmVersionsV1 shotLengthV1 changesAtOnceV1 editsWhilePlanningV1 dbLogger.test`: 44 passed. These cover the six faults.
+3. In src/services/models/decisionsV1.ts, remove the logTokenUsage line (line 52) and run `npx vitest run aiCallsAreLogged`: it fails and names the function. Undo the change.
+4. In the app on the local backend, open a plan in review and make one shot longer: the shots beside it get shorter and the film's total length stays the same.
+5. Open docs/pipeline-map.md and follow a song to a finished film without asking anyone.
+
+Not covered: no real film has been made with these changes yet.
 
 ## Thread
 2026-12-25T02:52:07+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:02:39+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: adds a test that no AI call skips the logger, a one-page map of the pipeline, and the code rules.
 2026-12-26T15:48:10+05:30 aquib N: status: open -> approved
 2026-12-26T16:01:47+05:30 aquib N: status: approved -> in_progress
+2026-12-26T18:18:53+05:30 aquib N: status: in_progress -> review
