@@ -4,9 +4,9 @@ title: A test that keeps the installed mobile app working: replay the App Review
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-26T15:33:24+05:30
-updated: 2026-12-26T15:48:07+05:30
+updated: 2026-12-26T15:59:28+05:30
 decisions: 
 ---
 
@@ -40,8 +40,12 @@ Runs in npm test. Renaming or removing any field the app reads, or adding a rend
 
 ## Test steps
 
-—
+1. In music-jetkreate-backend, branch feat/batch-1-safety-net (a8d095f), run `npx vitest run src/modules/musicVideo/mobileBuild19.contract.test.ts`: 60 passed.
+2. In src/pipeline/run/renderOrchestratorV1.ts, summarizePlanV1, rename `clipsDone:` and run again: it fails and names clipsDone. Undo the rename.
+3. In .coord/contracts/api-music-videos.md, "### Directors" says eleven.
 
 ## Thread
 2026-12-26T15:33:24+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:48:07+05:30 aquib N: status: open -> approved
+2026-12-26T15:59:28+05:30 aquib N: status: approved -> in_progress
+2026-12-26T15:59:28+05:30 aquib N: status: in_progress -> review
