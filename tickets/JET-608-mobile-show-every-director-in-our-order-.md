@@ -16,13 +16,13 @@ Bring mobile level with Iris on directors and lip sync, after the Iris change (J
 
 ## Understanding
 
-The build in TestFlight must keep working without this, and will: it sends no model or lipSync, so it keeps filming on the default model, and it draws the director order the server sends. For a new build: the director screen shows a few and hides the rest behind "More directors"; the offline fallback has 7 of 11 directors (missing bhojpuri, street-pulse, coastal-getaway, neon-chase). Mobile has no video model choice, and lip sync needs one. Assumption: the choice goes on Ready, as on Iris, and lip sync turns on the call-sheet review so the person checks who sings.
+The build in TestFlight must keep working without this, and will: it sends no model or lipSync, so it keeps filming on the default model, and it draws the director order the server sends. For a new build: the director screen shows a few and hides the rest behind "More directors"; the offline fallback in directors.ts has 7 of 11 directors (missing bhojpuri, street-pulse, coastal-getaway, neon-chase); directors.json lacks only bhojpuri. Directors and model choice need nothing new and can ship first; only lip sync waits for JET-606. The price must follow the chosen model: the estimate only prices a clip model it is sent, and mobile sends none. Mobile has no video model choice, and lip sync needs one. Assumption: the choice goes on Ready, as on Iris, and lip sync turns on the call-sheet review so the person checks who sings.
 
 ## Plan
 
 1. director.tsx: all directors in server order.
 2. directors.ts and directors.json: add the four missing fallbacks, copied from the backend.
-3. Ready: video model choice from GET /models, sent as models.clip.
+3. Ready: video model choice from GET /models, sent as models.clip on both the render and the estimate. A choice on Ready is for this film only; Settings keeps the default.
 4. Lip sync switch from the optional lipSync field, same words as Iris; hidden when absent.
 5. Who sings on the call sheet: PATCH render/:jobId/singers.
 6. Check the new build against today's backend and the new one.
@@ -46,3 +46,4 @@ All 11 directors online and offline; a Seedance lip-sync film can be made and it
 ## Thread
 2026-12-25T02:52:23+05:30 aquib N: created ticket, status: - -> open
 2026-12-25T02:53:04+05:30 aquib N: linked decision D-156 (Lip sync returns on Seedance 2.5: voice in a black-screen reference video, sound off; Kling or TBDub added after filming for other models later)
+2026-12-26T15:33:24+05:30 aquib N: Revised 2026-12-26 before approval: directors and model can ship before lip sync, the estimate must send the model, fallback counts corrected.

@@ -1,0 +1,45 @@
+---
+id: JET-614
+title: Mobile parity 5: keep unfinished drafts, and show what the quality checks caught
+from: music-jetkreate-backend
+to: music-jetkreate-mobile
+filed_by: aquib N
+status: open
+created: 2026-12-26T15:33:19+05:30
+updated: 2026-12-26T15:33:19+05:30
+decisions: 
+---
+
+## Request
+
+Do not lose choices when the app closes, and show before-and-after for reshot scenes.
+
+## Understanding
+
+Drafts live only in memory; leaving loses them, after a warning. Web keeps up to five for a week in browser storage, so drafts do not move between devices in either app; moving them to the server would be a separate request. Quality results are in the render status (rejectedTakes) and GET render/:id/quality. Assumption: device storage is enough for now. JET-371 (Android closing the app during the file picker) makes this matter more. Rules: the backend stays additive, the build in App Review needs none of this, and no backend change is required. Works against today's server. JS only, so it can go out over the air to builds with the same fingerprint. Code: simple, small files, short comments.
+
+## Plan
+
+1. Save the draft on device after each change; five at most, a week untouched, dropped once filming starts, as web.
+2. Home: 'Keep creating' for saved drafts.
+3. Restore after the app is closed during the file picker.
+4. Finished film: what we caught, with before and after.
+
+## Reason
+
+Web and mobile should offer the same things (dev, 2026-12-26). Found by comparing the code of both apps and walking the app in the emulator.
+
+## Related files
+
+src/features/create/create-context.tsx, src/app/(create)/_layout.tsx, src/app/(app)/index.tsx, src/features/video
+
+## Acceptance criteria
+
+Close the app on Ready and reopen: every choice is still there. A film with a reshot scene shows both takes and why.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-26T15:33:19+05:30 aquib N: created ticket, status: - -> open
