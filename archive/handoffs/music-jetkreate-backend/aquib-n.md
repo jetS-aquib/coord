@@ -1,5 +1,88 @@
 # Archived handoff notes — music-jetkreate-backend/aquib-n
 
+### 2026-12-23T13:25:23+05:30
+JET-597 in review; contracts updated. 0e9516c committed, not pushed. filmedOn (render status + video detail) committed, not pushed. JET-598 (iris, approved) and JET-599 (mobile, waiting) show it on screen.
+
+
+### 2026-12-23T12:59:46+05:30
+Resolution per quality (JET-597) committed, not pushed: Best 1080p, Draft/Standard 720p, in the model catalog; quote/hold/charge at that rate; seed no longer sent to Omni. Contracts not updated yet (request waiting on approve). 671a946 and d4ed5e2 not pushed.
+
+
+### 2026-12-22T19:52:13+05:30
+Flip check gives up after 60 s and a shot stays on 'checking' until its clip check is done (committed, not pushed). JET-595 filed at iris for the 'Checking your shots' headline, waiting on approve. Next: push feat/director-rnd, deploy, one render on prod.
+
+
+### 2026-12-22T19:18:32+05:30
+JET-594 built, uncommitted. The quote now counts every still at the right model's price plus planning, checks, stitch and storyboard; settle stops charging the headroom second; the storyboard joins the render's jobId. 18 past local renders replayed: all within the new quote. No live render yet. Next: commit, coord review 594, one real render.
+
+
+### 2026-12-22T16:06:10+05:30
+Localhost browser test passed (one 9s Draft end to end, wallet settled). Committed ee78d36. Then fixed two JET-590 gaps, uncommitted: 4/4 live-model runs keep the picked place with one person (before 0/4). 921 pass, same 13 posthog/captcha failures. Not re-rendered as a video. Next: commit, coord review 590 and 591, push, deploy, prod test list.
+
+### 2026-12-22T15:25:43+05:30
+JET-590 (/brief takes picks; picks beat the pitch in script and treatment) and JET-591 (planning/captions instead of other) built, uncommitted. 919 pass; 13 posthog/captcha tests fail with and without this change. Not tried with a live model. Next: commit, coord review both, deploy, then the prod test list.
+
+### 2026-12-22T15:16:12+05:30
+Iris, uncommitted: picks follow a changed director, finished page shows the real quality and shape, side pane status, home greeting. 64/64 tests, types clean, not yet seen in a browser. Next: commit and deploy iris once approved, recheck on prod, then the untested list.
+
+### 2026-12-22T10:00:00+05:30
+Dev tested JET-587 in the simulator against local Iris: works. Committed 06d293e (JET-588 music side: video reads start as a job and poll) and 760b556 (JET-587). JET-587 moved to review. Not pushed. Deploy order: video-processing (JET-588) and Iris (JET-585) first, then music with IRIS_BASE_URL + IRIS_PARTNER_SECRET.
+
+### 2026-12-21T19:45:00+05:30
+JET-587 code done, uncommitted, tests green (pre-existing posthog/captcha failures unchanged). Release on Iris web tomorrow per the dev, not waiting for Apple. Before deploy: IRIS_BASE_URL + IRIS_PARTNER_SECRET on the music server; award the Apple reviewer credits in Atlas.
+
+### 2026-12-21T21:15:00+05:30
+D-152 recorded; JET-585/587 rewritten (JET-586 unchanged), doc updated. Next: dev approves JET-585/586/587; build JET-585 locally first.
+
+### 2026-12-21T20:30:00+05:30
+D-151: Iris owns plans, credits, price and music limits; music keeps USD cost catalog, free reshoots, hold buffer, abuse checks, safety switches; own PostHog project. Free = Iris 5,000 starter (≈ one 3-min standard render at markup 1; local renders held 1,600-5,100). Mobile handles account_frozen, capacity, concurrent_limit, insufficient_credits, render_limit only. Next: approve JET-585/586/587, build JET-585 locally first; don't switch the shared server until the Apple build is approved.
+
+### 2026-12-21T19:30:00+05:30
+User rejected music-only credit pockets and moving plans/Team/limits into Iris for now. D-150 recorded: unified wallet first; Iris adds only music_link + internal API + sweep filter. Music plans keep limits (tiers, seconds, renders/day, concurrent); money fields ignored; signup credits = Iris default plan starter; extras = Atlas award. PostHog plan_id=trusted flags keep working (music still resolves its plan). Next: dev approves JET-585/586/587, then build JET-585 first.
+
+### 2026-12-21T16:20:00+05:30
+Committed 3f20247 (not pushed): one-off POST /api/seed/library-places, embeds 78 live sheets + 321 inspiration photos, $setOnInsert only. After deploy: curl it once, check Places shows 78 In use, then delete the route. Director reference reads on staging fail: video-analysis is synchronous and the GCP LB cuts at 30 s (2:41 video). Timeout not ours to change, so JET-588 (async 202 + job poll) filed, D-149 (D-148 superseded, was empty). Next: approve JET-588, then build both ends.
+
+### 2026-12-21T18:30:00+05:30
+Planned one wallet (approach 5, D-147, supersedes the approach-2 handshake plan): Iris ledger is the only wallet for every music render, mobile included; Atlas → Music for people, plans/limits, usage. Iris changes strictly additive (3 new tables, archived plan_team, internal /api/internal/music/*, mvideo: keys). Team doc: https://claude.ai/artifact/Q7LBU3cottdK83ute6BqWw (old handshake doc marked superseded). Next: dev approves JET-585/586/587; build Iris first (inert), regression gate, then music cut-over.
+
+### 2026-12-21T12:40
+- GMJ render through the web (Neel, mv_1797834425488_bff7nr): 3 of 4 places from library sheets (two from other directors), all 12 sheet views used as plates, final video done. Its 3 "panels" flags look like false alarms.
+- QA lab answers only built cases; nothing tuned the checker. Added suggestFixV1 + POST /qa/rules/suggest {kind}: AI rewrites that question's true/false descriptions and cut from what the live rules got wrong, saves a new version (not live) and runs it. Panels try: false alarms 3 -> 0, misses 0 -> 1. Local qaRules version 1 exists, not live.
+- Filed JET-584 (web: Suggest a fix button). Next: commit (library, proposal fixes, QA suggest); coord approve JET-584.
+
+### 2026-12-21T12:00:00+05:30
+libraryV1: no word filter; one call reads all live sheets (director's starred), up to 3 song places may share a sheet (sheetPlatesForV1 opens each on wide/reverse/spot), then confirmLibraryPicksV1 looks at each pick's wide view and drops wrong places (judges the place, not dressing). On 6 recent renders: 9/16 places matched; correctly dropped the Kerala-style orchestra stage and the tenement balcony. Embeddings only past ~120 places (MAX_CATALOGUE_V1). Next: commit; replace orchestra-stage photos.
+
+### 2026-12-21T10:00:00+05:30
+Drew the other 74 sheets locally (0 failed; 8 views kept after a failed redraw). Added POST /api/admin/library/places/bulk (approve/retire/redraw/delete, per-id results, one draw queue capped at 3) and src/modules/library/libraryBulk.test.ts; checked live against local data. Filed JET-583 for the web. Next: commit (location sheets + bulk; proposal fixes separately), approve JET-583.
+
+### 2026-12-20T22:55:00+05:30
+Location sheets (D-146), uncommitted: src/pipeline/casting/locationSheetV1.ts (new) and its test, Element fields (views/status/inspiration), libraryV1 matches status live only, stillsV1 uses sheet views per shot size, library routes (sheets/redraw/approve/retire, audit names), importer --sheets. Folder ~/Downloads/location-library-2 2: 320 photos, 77 places. Drew 3 locally (orchestra stage, beach shack, rain street), all gates passed; the spot prompt was tightened after it copied the wide view. Next: commit, run the other 74 places, approve JET-582 and build the screen in the web session, then one render per director.
+
+### 2026-12-20T15:25:19+05:30
+
+Session ended while on JET-573. Touched: location-library-prompt.md. Nothing committed. (written automatically — no one said what is next)
+
+### 2026-12-18T17:43
+Local Mongo only: copied 284 stored checks from the last 12 finished renders into qaverdicts (context.backfilled), answered 36 (createdBy admin:claude-code, note asks a person to check), ran the built-in rules on them. Finding: a run scores what the checker reports, never `acts`, so changing the chips can't change a score. Filed JET-581. Next: user approves JET-581, checks the 36 answers, commits the 4 proposal files.
+
+### 2026-12-18T17:25
+Committed 9645f5f + a72e928. Live check of JET-579 passed (fetch, upload, analysis). Found: the GCP service account has no storage.objects.delete on gs://jetkreate, so reference copies, uploads and deleted accounts' files are NOT removed; one test copy left at project_live/references/9f1547d225ab48bcb00e29055cbe9041.mp4. Proposals were unreliable (model ran away on number fields): fixed, uncommitted, 4 files. Next: grant delete, commit, approve JET-580.
+
+### 2026-12-18T19:10
+Production console: Free plan v4 live (one-time 300 credits, demo only, 30s, 1 render/day); PostHog model-seedance-2-5 targeted to plan_id=trusted (Team gets it back once the plan_id code deploys). Backend, uncommitted: abuse controls + director studio v2 (see Current task). Next: user says commit; approve JET-579/580; JET-580 built in the web session.
+
+
+### 2026-12-18T18:05:00+05:30
+JET-572 committed 871131d. JET-577 is built on the video-processing side (808ec52, contract video-analysis.md: body accepts videoUrl or video_url, 503 + Retry-After which our post() already retries). Ran analyzeVideoUrlV1 on a finished local render against the local video service: measured + grammar + suggested in ~19s. api-admin.md Director studio now names the source. Moved 571/572/573 to review with Test steps. Next: JET-575 screens (web, own session); staging library import (`MONGO_URI=<staging> npx ts-node scripts/import-location-library.ts <folder>`); more Bhojpuri photos (orchestra stage at night, courtyard, market, wedding procession). Other ffmpeg still in Node (seam/clip QA, sub-shot, lip-sync checks, panel crop, thumbnails, audio, synthesis): not moved, no request filed yet.
+
+### 2026-12-18T17:20:00+05:30
+JET-573 committed 94555f0. JET-572 built, uncommitted: directorsV1.ts gets withDirectorSpecsV1 + setLiveDirectorSpecsV1 (catalogue = TS with the live or pinned overrides); directorSpecsV1.ts (schema, distinctness check, 10s refresh called at render start and on GET /directors); videoAnalysisV1.ts (analyze moved from scripts/rnd + one grammar call with place kinds, story beats, place changes); directorStudioV1.ts (references, proposals, pinned test renders, scoring); models ReferenceVideo, DirectorTest; /api/admin/directors. Contract api-admin updated. Not run end to end: needs a reference upload and a paid test render. Next: commit; then a live pass of the studio; JET-575 directors screen can start.
+
+### 2026-12-18T16:40:00+05:30
+JET-571 committed a70aef1. JET-573 built, uncommitted: keepRejectedTakeV1 / qualityCatchesV1 / PLAIN_REASON_V1 in qaRegistryV1.ts; recorded in verifyV1 (seam + drift retakes) and stillsV1 recheckV1; flag render.qaShowcase; route in musicVideoV1.routes.ts. Contracts api-music-videos and api-admin updated. JET-575 can start in its own session for QA + locations screens (backend not pushed yet). Next: JET-572 director studio.
+
 ### 2026-12-18T16:05:00+05:30
 JET-533 committed (24b7e55). JET-571 steps 1-5 built, uncommitted: library places are Elements (source 'library', userId 'library', tags director:/place:/region:/time:, licence, credit); matcher in src/pipeline/casting/libraryV1.ts runs once per render inside renderLocationPlatesV1 and stores plan.libraryPlaces; admin API /api/admin/library/places; scripts/import-location-library.ts <folder>. 6 photos imported into LOCAL Mongo (bucket shared); staging needs the script run with the staging MONGO_URI. Next: commit, more Bhojpuri photos (orchestra stage, courtyard, market, wedding), then the Heroine re-render (paid, ask first). Then JET-573, JET-572.
 
