@@ -16,7 +16,7 @@ Offer the media steps the music backend still does with its own ffmpeg, so it ca
 
 ## Understanding
 
-New endpoints or optional fields only; nothing existing changes. The film pipeline needs: (a) a slice of a vocal stem, with chosen time ranges silenced (other singers, echoes, backing), as audio or as a black-screen video with that sound, which Seedance lip sync needs; (b) average brightness of clips; (c) cropping a still to its largest panel; (d) laying an audio slice over a clip for checking. Single frames and lists of frames already exist in /frame-extraction. Older shared code also joins sound to video, reads durations and converts WAV to MP3; list these, and add only what a live caller still needs. The mouth-timing score stays in JET-566, not here. Long jobs answer 202 like the other endpoints.
+New endpoints or optional fields only; nothing existing changes. The film pipeline needs: (a) a slice of a vocal stem, with chosen time ranges silenced. The caller decides which: usually other singers and backing, but some echoes are worth lip-syncing and must be left in (dev, 2026-12-26), so this service never decides that itself;, as audio or as a black-screen video with that sound, which Seedance lip sync needs; (b) average brightness of clips; (c) cropping a still to its largest panel; (d) laying an audio slice over a clip for checking. Single frames and lists of frames already exist in /frame-extraction. Older shared code also joins sound to video, reads durations and converts WAV to MP3; list these, and add only what a live caller still needs. The mouth-timing score stays in JET-566, not here. Long jobs answer 202 like the other endpoints. Splitting lead from backing, fitting supplied lyrics to the song and reporting what lyric reading costs are separate requests, not here. Code rules (dev's, 2026-12-26): simple code; a file opens with two or three lines saying what it does and why; a short JSDoc on each shared function; long history moves out of headers into requests; aim for under 400 lines a file; code sits in the folder of its layer; a split is its own commit that only moves code. In Python the same rule applies with docstrings, one service file per media step.
 
 ## Plan
 
@@ -26,6 +26,7 @@ New endpoints or optional fields only; nothing existing changes. The film pipeli
 4. Panel crop for images.
 5. Sound over clip, stream copy where possible.
 6. Tests on length accuracy and on silence in the silenced ranges.
+7. Short fades at each silenced edge, so a cut echo leaves no click.
 
 ## Reason
 
@@ -37,7 +38,7 @@ app/api/v1/routes, app/services, .coord/contracts/video-media-tools.md
 
 ## Acceptance criteria
 
-A 7 s slice is within 20 ms of the asked length; silenced ranges are silent; the black-screen video plays with the right sound; existing endpoints answer exactly as before.
+A 7 s slice is within 20 ms of the asked length; silenced ranges are silent; the black-screen video plays with the right sound; existing endpoints answer exactly as before. A range the caller did not list is untouched.
 
 ## Test steps
 

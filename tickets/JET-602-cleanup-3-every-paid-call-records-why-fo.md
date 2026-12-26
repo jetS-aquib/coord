@@ -1,6 +1,6 @@
 ---
 id: JET-602
-title: Cleanup 3: every paid call records why, for which shot, and whether it was a test
+title: Cleanup 3: every AI call logged with its reason and priced from one table, redos at 0% for now
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
@@ -12,31 +12,34 @@ decisions:
 
 ## Request
 
-Log what we spend on models and why, Seedance above all, because we pay cash for it.
+Log every AI call (planning, story, critics, checks, pictures, filming) with why it ran, and price each kind of work from one table an admin can change. Re-shoots stay free today by being set to 0%, and can be charged later without a release.
 
 ## Understanding
 
-GenerationLog already has model, USD, job and step. Missing: the reason (first take, second take, retake after a check, user refilm), the shot, the provider's operation id, failed attempts, and test vs customer. Google calls are logged too, marked as credits. Assumes nothing here changes what a user is charged. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo.
+Widened 2026-12-26 at the dev's request; before, it only recorded reasons and changed no charge. GenerationLog already has model, USD, job, step and category, and every call in this backend passes one sink. Missing: the reason, the shot, the provider's operation id, failed attempts, test vs customer. settings.freeReshoots is one on/off switch, frozen per render. By reading renderChargeV1 (not reproduced): only the kept take of each shot is charged, so a person's own refilm is free as well as our mistakes. Those must be told apart: our redo (a check rejected it, or it failed) and your redo (the person asked for a change). Assumptions: both start at 0% and everything else at 100%, so nobody is charged differently on day one; the table lives in the versioned billing settings that exist now, and Iris still turns USD cost into credits; an existing freeReshoots field keeps its meaning for the mobile app. Song read is billed on a flat estimate because video-processing does not report its cost; it is marked as an estimate until a separate request there. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged. Code rules (dev's, 2026-12-26): simple code; a file opens with two or three lines saying what it does and why; a short JSDoc on each shared function; long history moves out of headers into requests; aim for under 400 lines a file; code sits in the folder of its layer; a split is its own commit that only moves code.
 
 ## Plan
 
-1. Optional fields on GenerationLog: reason, clipIndex, operationId, purpose (customer or test), paidWith (cash or credits).
-2. Pass the reason from where it is known (verifyV1, clipsV1).
-3. Log failed paid attempts.
-4. Test scripts write through the same logger as purpose=test.
-5. A cost report split by reason and purpose.
+1. A failing-or-passing test first: what a user's own refilm is charged today.
+2. Optional fields on GenerationLog: reason (first take, our redo, your redo, second take, song version), clipIndex, operationId, purpose (customer or test), paidWith (cash or credits), estimated.
+3. Pass the reason from where it is known (verifyV1, clipsV1, the refilm and edit routes). Log failed paid attempts.
+4. Price table in billing settings: a percentage per kind of work, 0 to 100, plus an optional offer end date. Seed: both redos 0, the rest 100. Frozen on the render at start, as freeReshoots is.
+5. renderChargeV1 and the up-front hold both read the table. freeReshoots is answered from it.
+6. Optional response fields: per kind, real credits, charged credits, and free because of the launch offer.
+7. Our test scripts write through the same logger with purpose=test, never charged to a user.
+8. A cost report by reason, kind and purpose.
 
 ## Reason
 
-The dev wants a record of how much was spent on Seedance and why.
+The dev wants every AI call logged and charged through credits, free redos that can be priced later and are shown openly as an offer, and a record of what Seedance cost and why.
 
 ## Related files
 
-src/models/GenerationLog.ts, src/utils/dbLogger.ts, src/utils/tokenLogger.ts, src/pipeline/qa/verifyV1.ts, src/pipeline/generation/clipsV1.ts, scripts/rnd
+src/models/GenerationLog.ts, src/utils/dbLogger.ts, src/utils/tokenLogger.ts, src/pipeline/qa/verifyV1.ts, src/pipeline/generation/clipsV1.ts, scripts/rnd, src/modules/billing/billingConfigV1.ts, src/modules/billing/seedBillingV1.ts, src/modules/billing/chargingV1.ts, src/modules/billing/meterV1.ts, src/modules/billing/usageV1.ts
 
 ## Acceptance criteria
 
-One render's rows add up to its provider cost, and each row says why; test spending can be separated from customer spending; user charges are unchanged.
+One render's rows add up to its provider cost and each row says why. With the seeded table, a finished render is charged exactly what it is today. With your redo at 50% and our redo at 0%, a render with one of each charges half of the first and none of the second, and one already running keeps its old terms. A 0% item still shows its real cost. Test spending is separate from customers'. Depends on JET-600.
 
 ## Test steps
 

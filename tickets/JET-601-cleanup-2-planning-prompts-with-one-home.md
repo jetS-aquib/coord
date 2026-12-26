@@ -16,7 +16,7 @@ Remove the contradictions and piled-up patches from the planning prompts, stop s
 
 ## Understanding
 
-Clip prompts, QA asks and safety stay as they are; they are healthy. Known problems: genV2 swaps a mostly slow or locked camera list for orbits and whip pans (Mira, Kabir, Gauri; Rohan and house in part); "sings the line on camera" clashes with "nobody mouths the words" in 9 of 11 director voices; Gauri asks for diyas while treatment and review ban them; the word "terrace" adds crops and grass to rooftops; cliche lists live in about seven places; ticket ids are sent to the model. All 11 directors stay, with the same ids and card fields. Order assumption: the best match for the song stays first and pre-selected (defaultId unchanged), then our confidence order, which starts as Kabir, Dev, Mira, Gauri until the dev ranks them. Order is served by GET /directors, so apps need no update for it. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo.
+Clip prompts, QA asks and safety stay as they are; they are healthy. Known problems: genV2 swaps a mostly slow or locked camera list for orbits and whip pans (Mira, Kabir, Gauri; Rohan and house in part); "sings the line on camera" clashes with "nobody mouths the words" in 9 of 11 director voices; Gauri asks for diyas while treatment and review ban them; the word "terrace" adds crops and grass to rooftops; cliche lists live in about seven places; ticket ids are sent to the model. All 11 directors stay, with the same ids and card fields. Order assumption: the best match for the song stays first and pre-selected (defaultId unchanged), then our confidence order, which starts as Kabir, Dev, Mira, Gauri until the dev ranks them. Order is served by GET /directors, so apps need no update for it. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo. Code rules (dev's, 2026-12-26): simple code; a file opens with two or three lines saying what it does and why; a short JSDoc on each shared function; long history moves out of headers into requests; aim for under 400 lines a file; code sits in the folder of its layer; a split is its own commit that only moves code. Added after studying a creator's asset method: every reference picture sent to a model is labelled with one job (this face only, this place only). Sending more pictures per shot is separate, a later request. The new story writer is also separate; this only clears its way.
 
 ## Plan
 
@@ -28,6 +28,8 @@ Clip prompts, QA asks and safety stay as they are; they are healthy. Known probl
 6. Confidence rank as an optional field in the directorSpecs bundle, used by rankDirectorsV1.
 7. Remove dead prompt functions and finished experiment switches.
 8. Plan-only comparison before and after on three songs (Google credits).
+9. One job per reference picture, in the stills and clip prompts, same wording everywhere.
+10. Split shotListV1 (844 lines), directorsV1 (715), treatmentV1 (690), stillsV1 (714) and renderPromptsV1 (605) by job: what is asked, how the answer is read, the data. Moves first, wording changes after, in separate commits.
 
 ## Reason
 
@@ -39,7 +41,7 @@ src/pipeline/planning/shotListV1.ts, src/pipeline/direction/treatmentV1.ts, src/
 
 ## Acceptance criteria
 
-Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no crops; no ticket id reaches a model; GET /directors returns all 11 with the same ids and fields; readers do not prefer the old plans on the three songs. Depends on JET-600.
+Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no crops; no ticket id reaches a model; GET /directors returns all 11 with the same ids and fields; readers do not prefer the old plans on the three songs. Depends on JET-600. The move-only commits change no prompt snapshot; every reference picture in a snapshot has exactly one job.
 
 ## Test steps
 

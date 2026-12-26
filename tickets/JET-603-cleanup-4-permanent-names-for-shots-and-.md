@@ -16,7 +16,7 @@ Lay the foundation for changing one moment of a finished video without rebuildin
 
 ## Understanding
 
-A shot is known today only by its position, and the cut is worked out again at every stitch. Each shot and take gets a permanent id, and the edit (in and out points, order, join, which take) is saved and read by the stitch. clip.index and the /clips/:idx routes stay for current apps. Old plans get ids and a timeline when next opened. The saved cut must match today's cut exactly for an untouched film. One model per film stays enforced. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo.
+A shot is known today only by its position, and the cut is worked out again at every stitch. Each shot and take gets a permanent id, and the edit (in and out points, order, join, which take) is saved and read by the stitch. clip.index and the /clips/:idx routes stay for current apps. Old plans get ids and a timeline when next opened. The saved cut must match today's cut exactly for an untouched film. One model per film stays enforced. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo. Code rules (dev's, 2026-12-26): simple code; a file opens with two or three lines saying what it does and why; a short JSDoc on each shared function; long history moves out of headers into requests; aim for under 400 lines a file; code sits in the folder of its layer; a split is its own commit that only moves code. Room for song versions: one song will have versions (remix, unplugged) and each version its films. Only the ids are prepared here; existing projects read as one song, one version, one film.
 
 ## Plan
 
@@ -26,6 +26,8 @@ A shot is known today only by its position, and the cut is worked out again at e
 4. Keep the finished segments so an unchanged one is not rebuilt.
 5. One place for takes instead of three.
 6. Optional response fields only.
+7. Before the above, split renderOrchestratorV1 (2,174 lines) into start, film, check, finish and change steps, RenderPlanV1 (931) by part, and the music video routes (1,444) by topic. Same exports and same addresses.
+8. Optional songId and versionId on the plan, filled in on read for old ones.
 
 ## Reason
 
@@ -33,11 +35,11 @@ Timestamp edits, the editor and undo all depend on it.
 
 ## Related files
 
-src/models/RenderPlanV1.ts, src/pipeline/planning/takesV1.ts, src/pipeline/planning/editsV1.ts, src/pipeline/assembly/stitchV1.ts, src/pipeline/assembly/subShotV1.ts, src/pipeline/run/renderOrchestratorV1.ts
+src/models/RenderPlanV1.ts, src/pipeline/planning/takesV1.ts, src/pipeline/planning/editsV1.ts, src/pipeline/assembly/stitchV1.ts, src/pipeline/assembly/subShotV1.ts, src/pipeline/run/renderOrchestratorV1.ts, src/pipeline/run/renderStateV1.ts, src/modules/musicVideo/musicVideoV1.routes.ts
 
 ## Acceptance criteria
 
-Stitching an untouched film gives the same cut list as before; refilming one shot moves no other cut and rebuilds only its segment; an old plan still edits and undoes; mobile calls by index work. Depends on JET-600.
+Stitching an untouched film gives the same cut list as before; refilming one shot moves no other cut and rebuilds only its segment; an old plan still edits and undoes; mobile calls by index work. Depends on JET-600. The split commits change no test and no route; no file they leave behind is over about 400 lines, or the request says why.
 
 ## Test steps
 

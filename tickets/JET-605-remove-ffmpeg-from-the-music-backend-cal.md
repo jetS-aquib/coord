@@ -16,7 +16,7 @@ The music backend should run no ffmpeg.
 
 ## Understanding
 
-In the film pipeline ffmpeg runs in clip QA frames, clip brightness, panel crop and lip-sync slicing; syncCheckV1 is unused and can go. Older shared code uses it too: synthesis.service, thumbnails last frame, audioService MP3. Assumes JET-604 is deployed first. If video-processing cannot answer, checks behave as they do today when ffmpeg fails: brightness keeps the clip, and a QA miss is logged. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo.
+In the film pipeline ffmpeg runs in clip QA frames, clip brightness, panel crop and lip-sync slicing; syncCheckV1 is unused and can go. Older shared code uses it too: synthesis.service, thumbnails last frame, audioService MP3. Assumes JET-604 is deployed first. If video-processing cannot answer, checks behave as they do today when ffmpeg fails: brightness keeps the clip, and a QA miss is logged. Compatibility rule (dev's): additive only. The live TestFlight build and current Iris keep working unchanged: no route, field, director id or clip index changes meaning; new fields are optional and absent means today's behaviour; old plans still open, edit and undo. Code rules (dev's, 2026-12-26): simple code; a file opens with two or three lines saying what it does and why; a short JSDoc on each shared function; long history moves out of headers into requests; aim for under 400 lines a file; code sits in the folder of its layer; a split is its own commit that only moves code.
 
 ## Plan
 
@@ -25,6 +25,8 @@ In the film pipeline ffmpeg runs in clip QA frames, clip brightness, panel crop 
 3. Find which older shared routes still have callers; move those, list the rest for removal.
 4. Delete syncCheckV1 with its scripts.
 5. Last: remove ffmpeg from the Dockerfile and fluent-ffmpeg from package.json.
+6. What is left of synthesis.service (1,595 lines) and video-api.service (1,085) is split by job, or removed where step 3 finds no caller.
+7. A test that fails if ffmpeg or ffprobe is called in src again.
 
 ## Reason
 
@@ -36,7 +38,7 @@ src/pipeline/qa/clipQaV1.ts, src/pipeline/assembly/subShotV1.ts, src/pipeline/ca
 
 ## Acceptance criteria
 
-No ffmpeg or ffprobe call in src; the image builds without ffmpeg; one full render completes; QA verdicts on stored clips match the old ones.
+No ffmpeg or ffprobe call in src; the image builds without ffmpeg; one full render completes; QA verdicts on stored clips match the old ones. The no-ffmpeg test fails on a deliberate call.
 
 ## Test steps
 
