@@ -4,9 +4,9 @@ title: Mobile parity 2: clearer making: the pitch follows your picks, failed sti
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-26T15:33:13+05:30
-updated: 2026-12-26T18:22:16+05:30
+updated: 2026-12-26T19:30:50+05:30
 decisions: 
 ---
 
@@ -42,8 +42,19 @@ Changing a pick changes the pitch. A failed still is stated in words. Film now c
 
 ## Test steps
 
-—
+Steps 1 to 4 use a few AI text credits. Nothing below films anything unless you choose Start filming, Film or Resume.
+
+1. New > Choose a track. "Is this song yours to use?" comes before the file picker.
+2. Direction, with a director: change the mood. The note says it is being rewritten, then a new note fits the pick.
+3. Ready: switch quality. The line under the list says what is checked.
+4. Ready > Film now. It asks first, with the price. "Not yet" starts nothing.
+5. Open a call sheet where a still failed. It says how many could not be drawn, those cards say "Could not draw", and the button reads "Film anyway". The motif shows under the logline (needs a server that sends it).
+6. Open a film that is filming. It shows "N% done", and after two shots land and a minute passes, about how long is left.
+7. Open the project that did not start because of the face photo. It says "Seedance 2.5", not an id. With AI models on for your account it offers "Choose another video model"; otherwise it says to change it in the web studio.
+8. Clash: open one film on two devices, finish or stop it on one, then tap Pause on the other. A yellow line says it changed, and the screen shows where it is now.
 
 ## Thread
 2026-12-26T15:33:13+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T18:22:16+05:30 aquib N: status: open -> approved
+2026-12-26T19:30:50+05:30 aquib N: status: approved -> in_progress
+2026-12-26T19:30:50+05:30 aquib N: status: in_progress -> review
