@@ -24,8 +24,8 @@ Five steps, the same on web and mobile, made from today's screens: 1 Song (with 
 2. People, asked during the song read; face and rights problems shown here.
 3. Story: three ideas signed by directors; pick, mix or write your own. Until the story writer is ready, the top three directors with their one-line take.
 4. Plan: the call sheet reduced to people, places, pictures and price; the rest behind More control.
-4. Edit: play, pause, say what to change; see the change and its price; apply; undo.
-5. Professional panels behind each step.
+5. Edit: play, pause, say what to change; see the change and its price; apply; undo.
+6. Professional panels behind each step.
 
 ## Reason
 
