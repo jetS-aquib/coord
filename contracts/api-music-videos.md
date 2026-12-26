@@ -116,6 +116,9 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   shot, recast, plain-words edit) marks only the stills it touched stale; on a previewed
   plan those are redrawn at once and it waits at `review` again. `film` afterwards reuses
   every drawn still. `400` on a model with no stills. Edits during `previewing` are `409`.
+  So are edits and shot locks while the plan is still being written (`queued`, `planning`;
+  JET-600): they used to be lost or fail the render. `accept` still works then, and is kept.
+  Two changes at the same moment: one wins, the other gets `409`; read the plan and try again.
 - `POST /api/v1/music-videos/render/:jobId/clips/rerender` — `202`; re-films several
   shots of a finished (or stopped) render in one run, one re-stitch (JET-327). Body
   `{ indices: number[], smoothIn?: boolean }`. `smoothIn` also re-films the shot before
