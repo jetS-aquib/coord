@@ -4,9 +4,9 @@ title: Report what lyric reading really used, so its true cost can be logged
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-26T19:15:17+05:30
-updated: 2026-12-26T19:15:17+05:30
+updated: 2026-12-26T19:19:38+05:30
 decisions: 
 ---
 
@@ -51,3 +51,4 @@ The reported tokens for one read equal the sum of its [GEMINI-CALL] log lines, p
 
 ## Thread
 2026-12-26T19:15:17+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T19:19:38+05:30 aquib N: status: open -> approved
