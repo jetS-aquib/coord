@@ -4,9 +4,9 @@ title: Cleanup 3: every AI call logged with its reason and priced from one table
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-25T02:52:11+05:30
-updated: 2026-12-26T19:24:52+05:30
+updated: 2026-12-26T23:08:34+05:30
 decisions: 
 ---
 
@@ -47,10 +47,20 @@ One render's rows add up to its provider cost and each row says why. With the se
 
 ## Test steps
 
-—
+In music-jetkreate-backend, branch feat/batch-3-money-and-logs (ce49dd4 to 5cc6169, not pushed). Steps 1 to 4 spend nothing.
+
+1. Run `MONGO_TEST_URI=mongodb://127.0.0.1:27017 npx vitest run src/modules/billing src/services/ai/aiCallsAreLogged.test.ts src/modules/musicVideo/mobileBuild19.contract.test.ts`. All pass. They use a fake Iris and cover: a finished render charged as before, your redo at 50% with our redo at 0%, a running render keeping its old prices, a charge arriving once after Iris was down, tests never reaching Iris, and only irisWalletV1 calling the wallet.
+2. Open a finished film whose credits have settled, in Iris or the mobile app. The bill's lines add up to what was charged, and free work shows as free.
+3. Signed in as an admin, request `GET /api/admin/billing/work-costs`. Each row shows a kind of work, a reason, customer or test, and its USD cost. Rows from before this work say "(none)".
+4. In Atlas, find the same film's charge. It matches the amount on the bill.
+5. Costs credits, so only when you want it: make one short Draft film. In the generationlogs collection every row with its jobId has a reason and a purpose, and its costs add up to what the film cost us. Ask for one scene again: its rows say your_redo, and filming it is not charged.
+
+Known and left as is: planning an edit on a finished film and then cancelling is logged, not charged at that moment (about 0.14 of a cent). A server restart within about 5 seconds of a render failing before it has a plan can lose its storyboard charge. scripts/rnd/concurrentRenders.ts films through a running server, so the account whose token it uses pays.
 
 ## Thread
 2026-12-25T02:52:11+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: widened: every AI call logged with its reason, a price table per kind of work, our redo and your redo both at 0% for now. It can change charges once someone edits the table, so please read this one again.
 2026-12-26T15:06:06+05:30 aquib N: Revised before approval at the dev's request: Iris makes every deduction, music only sends the amount (USD, Iris converts to credits, D-152). Added steps 9 to 12: full cost and reason in meta, lost per-call charges resent by the hourly sweep with the same key, shown credits come from Iris, and a test that nothing bypasses the wallet. No Iris change needed.
 2026-12-26T19:24:52+05:30 aquib N: status: open -> approved
+2026-12-26T23:08:34+05:30 aquib N: status: approved -> in_progress
+2026-12-26T23:08:34+05:30 aquib N: status: in_progress -> review
