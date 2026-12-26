@@ -47,3 +47,4 @@ One render's rows add up to its provider cost and each row says why. With the se
 
 ## Thread
 2026-12-25T02:52:11+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: widened: every AI call logged with its reason, a price table per kind of work, our redo and your redo both at 0% for now. It can change charges once someone edits the table, so please read this one again.
