@@ -4,9 +4,9 @@ title: Cleanup 3: every AI call logged with its reason and priced from one table
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-25T02:52:11+05:30
-updated: 2026-12-25T02:52:11+05:30
+updated: 2026-12-26T19:24:52+05:30
 decisions: 
 ---
 
@@ -53,3 +53,4 @@ One render's rows add up to its provider cost and each row says why. With the se
 2026-12-25T02:52:11+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: widened: every AI call logged with its reason, a price table per kind of work, our redo and your redo both at 0% for now. It can change charges once someone edits the table, so please read this one again.
 2026-12-26T15:06:06+05:30 aquib N: Revised before approval at the dev's request: Iris makes every deduction, music only sends the amount (USD, Iris converts to credits, D-152). Added steps 9 to 12: full cost and reason in meta, lost per-call charges resent by the hourly sweep with the same key, shown credits come from Iris, and a test that nothing bypasses the wallet. No Iris change needed.
+2026-12-26T19:24:52+05:30 aquib N: status: open -> approved

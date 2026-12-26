@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-588 done, uncommitted, handed back (video-analysis / video-fetch "async": true -> 202 + job; music backend polls; 801 tests pass). JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
+- **Current task:** JET-617 done, uncommitted, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-22T12:00:00+05:30
+- **Last updated:** 2026-12-26T19:27:35+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-26T19:27:35+05:30
+
+JET-617: new app/core/gemini_usage.py collects each run's Gemini calls per model, counted from `_post`, under an id made once per real run. The usage is kept in the cached transcript and song read, and returned as optional `usage` on song-read and lyric-transcription, on the callback of a failed or cancelled read, and on the inline 409. READ_VERSION and TRANSCRIPT_VERSION unchanged. A stitch's own transcription keeps its usage with the cached transcript but does not report it on the job (job state, callbacks and their contracts would change). Contracts video-song-read.md and video-transcription.md updated. No real Gemini read was made. Next: the dev's yes for a branch and commit; release before the music backend's JET-602.
+
 ### 2026-12-22T12:00:00+05:30
 
 JET-588 (D-149): `job_service.run_or_start` + `InFlight` cap. With "async": true, video-analysis and video-fetch create a job (no attempt, no callback), run today's body as a task, and store the 200 body as `result` or the HTTP detail as `error`; JobResponse gained `result`. The cap is held until the job settles. Music backend: `readAsJob` in video-api.service.ts (polls every 3 s, 10 min), so analyzeVideo/fetchVideo callers are unchanged. Contracts video-analysis.md, video-fetch.md, video-jobs.md updated. Deploy video-processing BEFORE the music backend (old service 422s on "async"). Next: staging check with n86cMw_SyWU, then commit both repos.

@@ -39,7 +39,8 @@ listed here is a 422, never ignored.
   "words": 318,
   "duration_seconds": 211.4,
   "text": "pehla line\ndoosra line\n…",   // the lyrics, a line per segment
-  "cached": false            // true when another call had already done it
+  "cached": false,           // true when another call had already done it
+  "usage": { "id": "…", "models": [ … ] }   // optional, JET-617
 }
 ```
 
@@ -68,6 +69,18 @@ sections carry `lines` with `start`, `end` and `text`, snapped to the bar grid
 A cached call returns `text` exactly as a fresh one does. The summary is
 computed from the transcript and the cache holds the transcript, so there is
 nothing for a hit to be missing.
+
+## `usage` — the Gemini tokens the transcription used (JET-617)
+
+Same field, same rules as on `/api/v1/song-read`; the shape is in
+video-song-read.md. In short: tokens per model, never money; absent when no
+Gemini call was made; and **record each `id` once**, because a cached answer
+and the `song-read` made from this transcript return the same usage again.
+A failed or cancelled transcription carries it in its callback.
+
+A stitch that finds no cached transcript and makes its own does not report
+usage on its job. It keeps it with the transcript, so the next
+`lyric-transcription` or `song-read` of that audio returns it.
 
 ## You pass nothing extra to the stitch
 

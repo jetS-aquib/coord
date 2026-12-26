@@ -50,7 +50,8 @@ Requires `X-Service-Assertion`, minted exactly as for stitching
   ],
   "cached": false,
   "read_version": "6",
-  "vocals_url": "https://storage.googleapis.com/…/vocals/<sha256>.mp3?X-Goog-…"  // optional, JET-561
+  "vocals_url": "https://storage.googleapis.com/…/vocals/<sha256>.mp3?X-Goog-…",  // optional, JET-561
+  "usage": { "id": "…", "models": [ … ] }   // optional, JET-617
 }
 ```
 
@@ -182,6 +183,45 @@ mix's bytes, so any run that separated the song — this read, a
   it when you get the read; a cached read is re-signed, so asking again gives
   a fresh URL to the same object. Do not store the URL for later.
 
+## `usage` — the Gemini tokens this read really used (JET-617)
+
+```jsonc
+"usage": {
+  "id": "3f0c…",                       // made once per real run
+  "models": [
+    { "model": "gemini-3.6-flash",
+      "calls": 2,                      // every call sent, retries included
+      "failedCalls": 0,                // of those: an HTTP error, or no answer
+      "unknownCalls": 0,               // of those: Google gave no token count
+      "inputTokens": 2000,             // all input, audio included
+      "audioInputTokens": 1400,        // the audio part of inputTokens; optional
+      "outputTokens": 100,             // without thinking
+      "thinkingTokens": 800 }          // Google bills these as output
+  ]
+}
+```
+
+- **Tokens only, never money.** Prices live in music-jetkreate-backend.
+- **Record each `id` once.** The same usage comes back on every answer made
+  from the same run: cached reads, joined reads, and a `song-read` made from a
+  transcript that `lyric-transcription` (or a stitch) already paid for.
+  `cached: true` does not mean "already recorded": a read answered 202 is
+  first fetched from the cache.
+- **Absent, not null**, when there is nothing to report: a Whisper read, or a
+  transcript cached before this field existed. A read that tried Gemini and
+  fell back to Whisper, or found no transcript, still reports its calls.
+- **`unknownCalls` above 0 means the token counts are too low**, not that
+  those calls were free. A failed call normally has no count, so it is in both
+  `failedCalls` and `unknownCalls`. A call still running when a read was
+  cancelled or timed out is in `unknownCalls` only.
+- **`audioInputTokens` is absent** when Google never split the input.
+- **A failed or cancelled read** has nothing to fetch, so its callback
+  carries the same optional `usage`: `{jobId, status, outputFile, error,
+  usage?}`. A `completed` callback never does: fetch the read. The inline
+  `409 {"status": "cancelled"}` carries it too. An inline 4xx/5xx does not.
+
+`read_version` did not change: the words, sections and timings are the same.
+
 ## An instrumental still answers
 
 A track with no words, or one whose transcription failed, comes back with
@@ -225,7 +265,8 @@ CPU the next song needs. Same `X-Service-Assertion`, `extra="forbid"`.
   (a few seconds), before each Gemini call. Nothing of it is cached.
 - Every request that was answered 202 for that work gets its callback with
   `status: "cancelled"`. A request still waiting inline gets
-  `409 {"status": "cancelled"}`.
+  `409 {"status": "cancelled"}`. Both also carry `usage` when Gemini was
+  already called (JET-617).
 - **This service does not know who else wants the song.** Song reads are
   shared by bytes (D-096) and joined while running (D-105), so the caller
   must only cancel once no person and no render still needs it. In

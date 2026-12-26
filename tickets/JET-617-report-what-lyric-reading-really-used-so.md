@@ -47,8 +47,16 @@ The reported tokens for one read equal the sum of its [GEMINI-CALL] log lines, p
 
 ## Test steps
 
-—
+Without cost: run `.venv/bin/python -m pytest -q tests/test_gemini_usage.py` (fake Gemini answers). 15 pass.
+
+With a real read (paid, needs a yes first), once it is deployed or running locally with a Gemini key:
+1. POST /api/v1/song-read with a new song, "lyricEngine": "gemini" and "callbackRequested": true. A long song answers 202.
+2. After the callback, send the same request again. The answer has "usage" with an id and one entry per model.
+3. Add up prompt_tokens, output_tokens and thinking_tokens on that read's [GEMINI-CALL] log lines. They equal the sums in "usage".
+4. Send it once more. Same id, and no new [GEMINI-CALL] lines.
+5. Send a song with "lyricEngine": "whisper" that no one read before. The answer has no "usage" field.
 
 ## Thread
 2026-12-26T19:15:17+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T19:19:38+05:30 aquib N: status: open -> approved
+2026-12-26T19:27:35+05:30 aquib N: Built, not committed. Shape is step 4 of the plan, unchanged. For JET-602: record each id once, whatever 'cached' says (a 202 read is always fetched as cached). audioInputTokens is part of inputTokens and is absent when Google never split them. A failed call has no token count, so it is in both failedCalls and unknownCalls. Plan step 7: a stitch that transcribes for itself does not report on its job, because that needs new fields on the job state, two callbacks and other contracts; its usage is kept with the cached transcript, so the next read of that song returns it.
