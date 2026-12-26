@@ -152,6 +152,9 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   `action` (JET-301) replaces what the shot shows with the creator's words, as above,
   but nothing is drawn yet. If the safety pass had to rewrite it, the change is in
   `warnings` for that shot. `409` once filming has started: use `…/rerender` then.
+  `musicalSeconds` (JET-600) also moves the cuts beside it: the other shots of the same
+  section get shorter or longer to match, so the film stays as long as the song. Read the
+  whole answer, not only this row. The shot may get less than was asked for.
   `GET …/call-sheet` rows carry `action` (the current line, in names) to pre-fill the box.
 - `POST /api/v1/music-videos/render/:jobId/clips/fix` — `202`; fixes several missing
   shots of a `blocked` render in one go. Body `{ clips: [{ index, prompt }] }` (1–100).
