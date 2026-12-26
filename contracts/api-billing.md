@@ -65,6 +65,19 @@ still (portraits, places and redraws too), planning, checks, captions, the stitc
 later edits is not charged more than `ceiling`. Clips are priced at the resolution that quality films at (JET-597). The extra second filmed per shot is never charged. The storyboard
 `create-and-render` writes is part of the render's one charge; if the render never starts it is its own `planning` charge.
 The USD fields (`costUsd`, `floor`, `ceiling` beside `credits`) are unchanged and still leave the metered lines out. JET-594.
+### The bill and the launch offer (JET-602)
+All optional: an older server does not send them, so fall back to the fields below. Credits only.
+- `GET /me` has `launchOffer: { endsAt: ISO | null, kinds: [{ kind, percent }] } | null`: the work charged below
+  full price now (`percent` 0 = free). `null` = no offer. `endsAt` is for showing; prices change only when an admin publishes them.
+- A render's state `credits.bill: { real, charged, free, estimated, lines: [{ kind, real, charged, free }] } | null`.
+  `null` until the render settles, and for one settled before JET-602. `real = charged + free`, in the total and on each line;
+  the lines add up to the total. `charged` is Iris's own number, the same as `credits.charged`. `free` is what the offer let off,
+  an estimate at Iris's rate: say "about" when `estimated` is true.
+- An edit proposal has `price: { real, charged, free }`: an estimate for filming and new stills. Its checks cost a little more.
+- `kind`: `film_first_take`, `film_our_redo` (we filmed it again), `film_your_redo` (the person asked), `film_second_take`
+  (Hero's second take), `planning`, `stills`, `checks`, `song`, `lyrics`, `captions`, `stitch`, `other`. More can be added:
+  show an unknown one as "Other".
+
 A render's state includes `credits { reserved, holding, charged, returned, reshootCredits } | null`.
 `reserved` is everything ever held for the render and stays after it settles; `holding` is what is held right now
 (0 once settled); `returned` is what came back unused. JET-425.

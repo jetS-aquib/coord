@@ -141,7 +141,9 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   drop out of every scope but a single chosen shot (that one is `400`). Answers `edit`:
   `{ id, summary, diffs: [{ index, timeOfDay?, place?, dropCast?, addCast?, action?,
   shotSize?, redraw?, summary }], notDone, phase: 'prespend'|'refilm', refilm: [...], stills, clips,
-  costUsd, credits, status: 'proposed' }` (`credits`: show this, not `costUsd`; JET-425). Spends nothing (one text call). `409` while busy.
+  costUsd, credits, status: 'proposed' }` (`credits`: show this, not `costUsd`; JET-425). Also
+  `price: { real, charged, free }` in credits (JET-602): show `charged` as what the edit costs and `free` as
+  the part the launch offer covers. `credits` stays the full price (= `real`). See api-billing.md. Spends nothing (one text call). `409` while busy.
   `shotSize` (wide|medium wide|medium|medium close|close) is a framing ask ("make it a
   wide shot"); `redraw: true` means only the still is drawn again, for a broken frame
   ("no split screen") — nothing else on the shot changes. JET-339.
