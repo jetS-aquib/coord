@@ -473,9 +473,10 @@ other clip). It is the one object a fix screen needs, for both kinds. JET-286:
 ### Directors
 
 `GET /api/v1/music-videos/directors?language=&audioUrl=&title=` → `{ defaultId, directors: [{ id, name, intro, knownFor, avatarUrl, traits }] }`.
-Seven directors since JET-289: the three general ones (`stays-close`, `fills-floor`,
-`holds-frame`) and four regional ones (`punjabi-pop` Jassi, `bollywood` Rohan,
-`devotional` Gauri, `indie-hindi` Neel). Ids are stable. All seven have a portrait since JET-304
+Eleven directors: the three general ones (`stays-close`, `fills-floor`,
+`holds-frame`), four regional ones (`punjabi-pop` Jassi, `bollywood` Rohan,
+`devotional` Gauri, `indie-hindi` Neel),
+and `bhojpuri`, `street-pulse`, `coastal-getaway` and `neon-chase`. Ids are stable. All eleven have a portrait
 (512x512 webp); keep the monogram for `avatarUrl: ''`, which a future director may
 still send before its art ships.
 
