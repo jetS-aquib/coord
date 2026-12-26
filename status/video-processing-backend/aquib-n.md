@@ -1,6 +1,6 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-617 done, uncommitted, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
+- **Current task:** JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
 - **Last updated:** 2026-12-26T19:27:35+05:30
@@ -10,7 +10,7 @@
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
 ### 2026-12-26T19:27:35+05:30
 
-JET-617: new app/core/gemini_usage.py collects each run's Gemini calls per model, counted from `_post`, under an id made once per real run. The usage is kept in the cached transcript and song read, and returned as optional `usage` on song-read and lyric-transcription, on the callback of a failed or cancelled read, and on the inline 409. READ_VERSION and TRANSCRIPT_VERSION unchanged. A stitch's own transcription keeps its usage with the cached transcript but does not report it on the job (job state, callbacks and their contracts would change). Contracts video-song-read.md and video-transcription.md updated. No real Gemini read was made. Next: the dev's yes for a branch and commit; release before the music backend's JET-602.
+JET-617: new app/core/gemini_usage.py collects each run's Gemini calls per model, counted from `_post`, under an id made once per real run. The usage is kept in the cached transcript and song read, and returned as optional `usage` on song-read and lyric-transcription, on the callback of a failed or cancelled read, and on the inline 409. READ_VERSION and TRANSCRIPT_VERSION unchanged. A stitch's own transcription keeps its usage with the cached transcript but does not report it on the job (job state, callbacks and their contracts would change). Contracts video-song-read.md and video-transcription.md updated. No real Gemini read was made. Committed baa45b8 on feat/jet-617-gemini-usage, not pushed. Next: the dev's check, then push; release before the music backend's JET-602.
 
 ### 2026-12-22T12:00:00+05:30
 

@@ -62,3 +62,4 @@ With a real read (paid, needs a yes first), once it is deployed or running local
 2026-12-26T19:27:35+05:30 aquib N: Built, not committed. Shape is step 4 of the plan, unchanged. For JET-602: record each id once, whatever 'cached' says (a 202 read is always fetched as cached). audioInputTokens is part of inputTokens and is absent when Google never split them. A failed call has no token count, so it is in both failedCalls and unknownCalls. Plan step 7: a stitch that transcribes for itself does not report on its job, because that needs new fields on the job state, two callbacks and other contracts; its usage is kept with the cached transcript, so the next read of that song returns it.
 2026-12-26T19:27:41+05:30 aquib N: status: approved -> in_progress
 2026-12-26T19:27:41+05:30 aquib N: status: in_progress -> review
+2026-12-26T19:29:28+05:30 aquib N: Committed baa45b8 on feat/jet-617-gemini-usage, not pushed.
