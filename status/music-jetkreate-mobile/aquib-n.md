@@ -1,6 +1,6 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** Batch 2 is built here: JET-610, JET-599 and JET-611 wait for your check. The second part of JET-611 is not committed yet.
+- **Current task:** Batch 2 is built here: JET-610, JET-599 and JET-611 wait for your check. All committed, not pushed.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
 - **Last updated:** 2026-12-26T19:30:40+05:30
@@ -9,7 +9,7 @@
 
 ### 2026-12-26T19:30:40+05:30
 
-JET-611 built. First part committed as 8326a03 (not pushed); second part uncommitted: failed stills and Film anyway, motif, percent and time left, start errors with an action that can work, 409s said in words then reloaded, web's button words. src/lib/plain-error.ts holds the wording rules (node scripts/errors-check.mts; no npm script, because package.json has other uncommitted changes). tsc and all 16 check scripts pass. Run on the Android emulator against a stub; not on iOS or a real backend. Next: commit yes, then your check. Do not open batch 3.
+JET-611 built. First part committed as 8326a03 (not pushed); second part as 45f3a49 (not pushed): failed stills and Film anyway, motif, percent and time left, start errors with an action that can work, 409s said in words then reloaded, web's button words. src/lib/plain-error.ts holds the wording rules (node scripts/errors-check.mts; no npm script, because package.json has other uncommitted changes). tsc and all 16 check scripts pass. Run on the Android emulator against a stub; not on iOS or a real backend. Next: your check. Do not open batch 3.
 
 ### 2026-12-26T18:38:23+05:30
 
