@@ -16,13 +16,14 @@ Make the journey simpler, and let people change one moment of a finished video i
 
 ## Understanding
 
-Song, Director and idea, Look, Film, Edit, for everyone; professionals open any automatic choice (script, shots, takes, timeline) and can lock it. This is direction, not a buildable spec yet: the backend routes for ideas, timeline and timestamp edits do not exist, and depend on JET-603 and on the story and editing tests passing. It builds on JET-570's step shell. Released as one update, not in pieces, so users are not confused.
+Five steps, the same on web and mobile, made from today's screens: 1 Song (with shape and song part; lyrics shown only when unsure, with a link to check them), 2 People (photos and cast, asked while the song is read), 3 Story (three ideas, each signed by a director, first one chosen; quality and price beside the button), 4 Plan (today's call sheet, one approval), 5 Film (watch, then 'Change this shot'). One 'More control' per screen holds everything else. Only on /music-video. Scene editing of finished films is its own request (JET-615) and does not wait for this. This is direction, not a buildable spec yet: the backend routes for ideas, timeline and timestamp edits do not exist, and depend on JET-603 and on the story and editing tests passing. It builds on JET-570's step shell. The step change is released as one update; the small fixes before it are not held back. A clickable sketch for web and phone is agreed first.
 
 ## Plan
 
 1. Wait for the backend contract in api-music-videos.md, then revise this plan before approval.
-2. Director and idea: the chosen director pitches three ideas; pick, mix or write your own.
-3. Look: cast, clothes, places, price, with face and rights problems shown here.
+2. People, asked during the song read; face and rights problems shown here.
+3. Story: three ideas signed by directors; pick, mix or write your own. Until the story writer is ready, the top three directors with their one-line take.
+4. Plan: the call sheet reduced to people, places, pictures and price; the rest behind More control.
 4. Edit: play, pause, say what to change; see the change and its price; apply; undo.
 5. Professional panels behind each step.
 
@@ -44,3 +45,4 @@ A new user makes a film without opening an advanced panel; "at 1:05, make her du
 
 ## Thread
 2026-12-25T02:52:21+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T15:33:24+05:30 aquib N: Revised 2026-12-26 after auditing the live studio: five steps shared with mobile, one approval, one More control per screen, finished-film scene editing split out.
