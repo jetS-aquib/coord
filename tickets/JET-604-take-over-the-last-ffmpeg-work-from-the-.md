@@ -47,3 +47,4 @@ A 7 s slice is within 20 ms of the asked length; silenced ranges are silent; the
 ## Thread
 2026-12-25T02:52:15+05:30 aquib N: created ticket, status: - -> open
 2026-12-25T02:53:04+05:30 aquib N: linked decision D-158 (All ffmpeg work lives in video-processing-backend; the music backend runs none)
+2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: the caller chooses what is silenced, so echoes worth lip-syncing stay in.
