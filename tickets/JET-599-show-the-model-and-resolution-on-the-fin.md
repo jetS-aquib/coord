@@ -4,9 +4,9 @@ title: Show the model and resolution on the finished screen and the video page
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-23T13:22:57+05:30
-updated: 2026-12-23T13:22:57+05:30
+updated: 2026-12-26T18:22:20+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ A new Best video on Omni shows 'Omni · 1080p' on both screens. An older video s
 
 ## Thread
 2026-12-23T13:22:57+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T18:22:20+05:30 aquib N: status: open -> approved

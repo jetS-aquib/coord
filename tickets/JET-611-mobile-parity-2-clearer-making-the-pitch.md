@@ -4,9 +4,9 @@ title: Mobile parity 2: clearer making: the pitch follows your picks, failed sti
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-26T15:33:13+05:30
-updated: 2026-12-26T15:33:13+05:30
+updated: 2026-12-26T18:22:16+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ Changing a pick changes the pitch. A failed still is stated in words. Film now c
 
 ## Thread
 2026-12-26T15:33:13+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T18:22:16+05:30 aquib N: status: open -> approved

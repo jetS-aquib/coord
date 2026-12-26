@@ -4,9 +4,9 @@ title: Mobile parity 1: page through 'your videos', filter them, and say what re
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-26T15:33:11+05:30
-updated: 2026-12-26T15:33:11+05:30
+updated: 2026-12-26T18:22:04+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ With 48 videos the first page loads alone and scrolling brings the rest, with no
 
 ## Thread
 2026-12-26T15:33:11+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T18:22:04+05:30 aquib N: status: open -> approved
