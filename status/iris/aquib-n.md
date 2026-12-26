@@ -1,6 +1,6 @@
 # iris — aquib N
 
-- **Current task:** JET-618 free-for-now wording and a clearer bill (built, not committed); JET-615 committed, not pushed
+- **Current task:** JET-618 free-for-now wording and a clearer bill (committed c997907b); JET-615 too, neither pushed
 - **Status:** waiting on human
 - **Blockers:** —
 - **Last updated:** 2026-12-26T20:42:36+05:30
@@ -8,7 +8,7 @@
 ## Handoff notes
 
 ### 2026-12-26T20:42:36+05:30
-JET-618 built in iris, not committed: the edit price shows what is charged and says filming again is free for now, an offer line on the finished video's change bar, and a bill on That's a wrap and the video page (new bill.ts, film-bill.tsx). Type check, lint and 72 tests pass; seen in Chrome against a fake API with the new fields and without them, not the real backend (JET-602 is not deployed). Next: commit, try it with the backend branch running, fill Test steps. The board is not syncing from this machine.
+JET-618 committed in iris (c997907b), not pushed: the edit price shows what is charged and says filming again is free for now, an offer line on the finished video's change bar, and a bill on That's a wrap and the video page (new bill.ts, film-bill.tsx). Type check, lint and 72 tests pass; seen in Chrome against a fake API with the new fields and without them, not the real backend (JET-602 is not deployed). Next: push, try it with the backend branch running, fill Test steps. The board is not syncing from this machine.
 
 ### 2026-12-26T18:33:22+05:30
 JET-615 committed in iris (60541588), not pushed: change, price, undo, keep-as-is, delete, re-cuts and reel on the video page; the permission box says what to do; Make another carries the song. Type check, lint and 68 tests pass; walked through in Chrome against a fake API only, not the real backend. Next: try one real edit (costs credits), including undoing a mobile edit on web; push; fill Test steps and send for review. The board is not syncing from this machine.
