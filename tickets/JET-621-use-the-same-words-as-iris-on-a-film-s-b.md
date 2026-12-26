@@ -4,9 +4,9 @@ title: Use the same words as Iris on a film's bill
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-26T21:15:52+05:30
-updated: 2026-12-26T21:15:52+05:30
+updated: 2026-12-26T21:22:25+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ The same film shows the same line names in both apps, apart from scene/shot. The
 
 ## Thread
 2026-12-26T21:15:52+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T21:22:25+05:30 aquib N: status: open -> approved

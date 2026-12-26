@@ -4,9 +4,9 @@ title: Local sign-in breaks after a few minutes on Node 26, and any database err
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-26T21:15:50+05:30
-updated: 2026-12-26T21:15:50+05:30
+updated: 2026-12-26T21:22:19+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ With the database unreachable, sign-in says so, does not mention migrations, and
 
 ## Thread
 2026-12-26T21:15:50+05:30 aquib N: created ticket, status: - -> open
+2026-12-26T21:22:19+05:30 aquib N: status: open -> approved
