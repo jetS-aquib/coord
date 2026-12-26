@@ -1,15 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-621 built, waits for your yes to commit. JET-619, JET-610, JET-599 and JET-611 wait for your check (committed, not pushed).
+- **Current task:** JET-621, JET-619, JET-610, JET-599 and JET-611 wait for your check. All committed, not pushed.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-26T21:24:56+05:30
+- **Last updated:** 2026-12-26T23:09:59+05:30
 
 ## Handoff notes
 
 ### 2026-12-26T21:24:56+05:30
 
-JET-621 built, not committed: the bill's line names in src/lib/credit-fit.ts now match Iris, with scenes for shots; song and lyrics are two lines. tsc and all 16 checks pass; not looked at on a screen. The Credits screen (src/lib/credits-breakdown.ts) keeps its own names, outside this request. Next: commit on your yes, then coord review 621.
+JET-621 committed as 49e8276, not pushed: the bill's line names in src/lib/credit-fit.ts now match Iris, with scenes for shots; song and lyrics are two lines. tsc and all 16 checks pass; not looked at on a screen. The Credits screen (src/lib/credits-breakdown.ts) keeps its own names, outside this request. Next: your check.
 
 ### 2026-12-26T20:44:02+05:30
 
