@@ -41,3 +41,4 @@ With the database unreachable, sign-in says so, does not mention migrations, and
 ## Thread
 2026-12-26T21:15:50+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T21:22:19+05:30 aquib N: status: open -> approved
+2026-12-26T21:27:44+05:30 aquib N: Found while building: the button's 'No sign-in URL' came from the auth POST being redirected to the error page's HTML, so it now answers JSON. Also covers the chat screens and music-video replies that asked for migrations. Node pinned to 24.24.0, not just 24: tests need 24.15 or newer.

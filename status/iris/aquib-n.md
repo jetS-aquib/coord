@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-618 free-for-now wording and a clearer bill (committed c997907b); JET-615 too, neither pushed
+- **Current task:** JET-620 database-unreachable message and Node 24 pin (built, not committed); JET-618 and JET-615 committed, not pushed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-26T20:42:36+05:30
+- **Last updated:** 2026-12-26T21:27:44+05:30
 
 ## Handoff notes
+
+### 2026-12-26T21:27:44+05:30
+JET-620 built in iris, not committed: the schema check tells a missing table from a database that did not answer and logs the real error (DATABASE_URL redacted); sign-in, the chat screens and music-video say it can't be reached; the auth POST answers JSON so the button shows the right page. .nvmrc 24.24.0, engines >=24.15 <25 (older Node 24 lacks mock.module exports, so tests fail there). Type check, lint and the new test pass; 11 older test failures are the same without this change. Deployed Node version not seen directly: handover.md says 24 and eve needs >=24. Next: commit, fill Test steps.
 
 ### 2026-12-26T20:42:36+05:30
 JET-618 committed in iris (c997907b), not pushed: the edit price shows what is charged and says filming again is free for now, an offer line on the finished video's change bar, and a bill on That's a wrap and the video page (new bill.ts, film-bill.tsx). Type check, lint and 72 tests pass; seen in Chrome against a fake API with the new fields and without them, not the real backend (JET-602 is not deployed). Next: push, try it with the backend branch running, fill Test steps. The board is not syncing from this machine.

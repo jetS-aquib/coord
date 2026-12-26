@@ -336,6 +336,11 @@ Audit actions: `models.save`, `models.test` and `models.activate`.
   - Successful calls only, the same as `/reports`, so the day totals reconcile.
   - `groupBy=user` adds `userEmail`.
   - `callSeconds` is time spent in calls, not video length.
+- `GET /billing/work-costs?from=&to=` (JET-602) returns `{ from, to, rows, totals }`: AI cost by kind of work, why it ran, and who it was for.
+  - `rows: [{ purpose, kind, reason, calls, failedCalls, costUsd, failedUsd, estimatedUsd }]`, biggest cost first.
+  - `purpose` is `customer` or `test`; `reason` is `first_take`, `our_redo`, `your_redo`, `second_take` or `song_version`. `(none)` = logged before it was recorded.
+  - `totals` is USD per purpose. Failed calls are included, unlike `/billing/costs`; `costUsd - failedUsd` matches it.
+  - Same window rules as `/billing/costs`.
 - `GET /billing/unit-costs?from=&to=` returns:
   - `completedRenders`, `costPerCompletedRenderUsd`, `costPerRenderSecondUsd`
   - `activeUsers`, `totalCostUsd`, `costPerActiveUserUsd`
