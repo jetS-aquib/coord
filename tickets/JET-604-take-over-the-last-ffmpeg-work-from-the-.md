@@ -4,9 +4,9 @@ title: Take over the last ffmpeg work from the music backend: voice slices, blac
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-25T02:52:15+05:30
-updated: 2026-12-25T02:53:04+05:30
+updated: 2026-12-27T19:38:16+05:30
 decisions: D-158
 ---
 
@@ -48,3 +48,4 @@ A 7 s slice is within 20 ms of the asked length; silenced ranges are silent; the
 2026-12-25T02:52:15+05:30 aquib N: created ticket, status: - -> open
 2026-12-25T02:53:04+05:30 aquib N: linked decision D-158 (All ffmpeg work lives in video-processing-backend; the music backend runs none)
 2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: the caller chooses what is silenced, so echoes worth lip-syncing stay in.
+2026-12-27T19:38:16+05:30 aquib N: status: open -> approved

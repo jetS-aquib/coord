@@ -4,9 +4,9 @@ title: Cleanup 4: permanent names for shots and takes, and a saved timeline
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-25T02:52:13+05:30
-updated: 2026-12-25T02:53:04+05:30
+updated: 2026-12-27T19:38:13+05:30
 decisions: D-157
 ---
 
@@ -49,3 +49,4 @@ Stitching an untouched film gives the same cut list as before; refilming one sho
 2026-12-25T02:52:13+05:30 aquib N: created ticket, status: - -> open
 2026-12-25T02:53:04+05:30 aquib N: linked decision D-157 (One video model films a whole music video; models are never mixed)
 2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: adds splitting the render engine, plan model and routes, and ids that leave room for song versions.
+2026-12-27T19:38:13+05:30 aquib N: status: open -> approved

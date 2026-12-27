@@ -4,9 +4,9 @@ title: Cleanup 2: planning prompts with one home per rule, directors hold taste 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-25T02:52:09+05:30
-updated: 2026-12-25T02:52:09+05:30
+updated: 2026-12-27T19:38:11+05:30
 decisions: 
 ---
 
@@ -50,3 +50,4 @@ Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no
 ## Thread
 2026-12-25T02:52:09+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: adds one job per reference picture and splitting the large prompt files.
+2026-12-27T19:38:11+05:30 aquib N: status: open -> approved

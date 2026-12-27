@@ -4,9 +4,9 @@ title: Remove ffmpeg from the music backend: call video-processing instead
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-25T02:52:17+05:30
-updated: 2026-12-25T02:53:04+05:30
+updated: 2026-12-27T19:38:18+05:30
 decisions: D-158
 ---
 
@@ -48,3 +48,4 @@ No ffmpeg or ffprobe call in src; the image builds without ffmpeg; one full rend
 2026-12-25T02:52:17+05:30 aquib N: created ticket, status: - -> open
 2026-12-25T02:53:04+05:30 aquib N: linked decision D-158 (All ffmpeg work lives in video-processing-backend; the music backend runs none)
 2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: adds splitting or retiring the old video files, and a test that keeps ffmpeg out.
+2026-12-27T19:38:18+05:30 aquib N: status: open -> approved
