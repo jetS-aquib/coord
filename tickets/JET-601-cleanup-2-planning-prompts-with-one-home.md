@@ -4,9 +4,9 @@ title: Cleanup 2: planning prompts with one home per rule, directors hold taste 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-25T02:52:09+05:30
-updated: 2026-12-27T19:38:11+05:30
+updated: 2026-12-27T20:22:08+05:30
 decisions: 
 ---
 
@@ -58,3 +58,5 @@ Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no
 2026-12-27T19:44:05+05:30 aquib N: Split done first, as planned: five large files are now 23, code unchanged. The long history that sat in their headers is in git at 97478e1 (git show 97478e1:src/pipeline/planning/shotListV1.ts, and the same for directorsV1, treatmentV1, stillsV1, renderPromptsV1).
 2026-12-27T19:46:44+05:30 aquib N: Order after the first four, used unless the dev says otherwise: Neel, Rohan, Zoya, Jassi, Ira, Kian, Suraj.
 2026-12-27T20:10:47+05:30 aquib N: Plan comparison, 3 songs x every director (36 plans a side): score 6.73 now against 6.79 and 6.82 for two runs of the old code, so no difference beyond normal spread. Kabir: orbits, handheld and whip pans before, only locked-off shots and slow pushes now. The first run scored lower (6.35) and showed that the merged cliche list had lost 'a jump, leap or fall'; restored, with a test. The score is a word count, not a reader's opinion: the dev still has to read the plans.
+2026-12-27T20:22:08+05:30 aquib N: status: approved -> in_progress
+2026-12-27T20:22:08+05:30 aquib N: status: in_progress -> review
