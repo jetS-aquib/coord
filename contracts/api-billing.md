@@ -73,7 +73,7 @@ All optional: an older server does not send them, so fall back to the fields bel
   `null` until the render settles, and for one settled before JET-602. `real = charged + free`, in the total and on each line;
   the lines add up to the total. `charged` is Iris's own number, the same as `credits.charged`. `free` is what the offer let off,
   an estimate at Iris's rate: say "about" when `estimated` is true.
-- An edit proposal has `price: { real, charged, free }`: an estimate for filming and new stills. Its checks cost a little more.
+- An edit proposal has `price: { real, charged, free }`: an estimate for filming, new stills, planning and, on a finished film, cutting it together again (by the length of the whole film).
 - `kind`: `film_first_take`, `film_our_redo` (we filmed it again), `film_your_redo` (the person asked), `film_second_take`
   (Hero's second take), `planning`, `stills`, `checks`, `song`, `lyrics`, `captions`, `stitch`, `other`. More can be added:
   show an unknown one as "Other".
