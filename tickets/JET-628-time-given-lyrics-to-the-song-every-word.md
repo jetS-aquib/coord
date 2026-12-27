@@ -6,8 +6,8 @@ to: video-processing-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-28T00:47:19+05:30
-updated: 2026-12-28T00:51:38+05:30
-decisions: 
+updated: 2026-12-28T01:21:04+05:30
+decisions: D-160
 ---
 
 ## Request
@@ -47,3 +47,4 @@ On the JET-270 songs with checked lyrics, 95% of words start within 0.1 s, or th
 ## Thread
 2026-12-28T00:47:19+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:38+05:30 aquib N: status: open -> approved
+2026-12-28T01:21:04+05:30 aquib N: linked decision D-160 (Given lyrics are timed by their own endpoint and burnt through timedLyrics, not by changing song-read)

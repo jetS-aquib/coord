@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27T19:51:15+05:30",
+  "updated": "2026-12-28T01:21:14+05:30",
   "repos": [
     {
       "name": "creater-ai-backend",
@@ -137,6 +137,7 @@
         "/api/v1/frame-comparison",
         "/api/v1/frame-extraction",
         "/api/v1/jobs",
+        "/api/v1/lyric-alignment",
         "/api/v1/lyric-transcription",
         "/api/v1/media-measure",
         "/api/v1/panel-crop",

@@ -19,3 +19,4 @@
 2026-12-28T01:00:42+05:30	video-processing-backend	session-start	aquib N
 2026-12-28T01:18:01+05:30	video-processing-backend	session-stop	aquib N
 2026-12-28T01:18:38+05:30	video-processing-backend	session-stop	aquib N
+2026-12-28T01:21:14+05:30	video-processing-backend	registry	aquib N	owns: /api/v1/audio-slice /api/v1/caption-fonts /api/v1/caption-preview /api/v1/caption-styles /api/v1/clip-stitching /api/v1/clip-stitching-with-audio /api/v1/clip-stitching-with-lyrics /api/v1/frame-comparison /api/v1/frame-extraction /api/v1/jobs /api/v1/lyric-alignment /api/v1/lyric-transcription /api/v1/media-measure /api/v1/panel-crop /api/v1/segment-concat /api/v1/segment-stitch /api/v1/song-read /api/v1/sound-over-clip /api/v1/video-analysis /api/v1/video-fetch
