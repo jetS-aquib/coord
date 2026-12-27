@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-18T17:02:55+05:30",
+  "updated": "2026-12-27T19:51:15+05:30",
   "repos": [
     {
       "name": "creater-ai-backend",
@@ -127,6 +127,7 @@
       "remote": "git@codebasehq.com:js/mcn/video-processing-backend.git",
       "stack": "pip + Python 3.11 + FastAPI + Uvicorn + ffmpeg + faster-whisper + GCS (Demucs optional)",
       "contracts": [
+        "/api/v1/audio-slice",
         "/api/v1/caption-fonts",
         "/api/v1/caption-preview",
         "/api/v1/caption-styles",
@@ -137,9 +138,12 @@
         "/api/v1/frame-extraction",
         "/api/v1/jobs",
         "/api/v1/lyric-transcription",
+        "/api/v1/media-measure",
+        "/api/v1/panel-crop",
         "/api/v1/segment-concat",
         "/api/v1/segment-stitch",
         "/api/v1/song-read",
+        "/api/v1/sound-over-clip",
         "/api/v1/video-analysis",
         "/api/v1/video-fetch"
       ],
