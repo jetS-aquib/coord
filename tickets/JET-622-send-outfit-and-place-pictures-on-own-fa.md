@@ -46,8 +46,13 @@ A Seedance shot with an own face, an uploaded outfit and a known place is sent a
 
 ## Test steps
 
-—
+1. Start a short Seedance film with one face photo and one outfit photo (paid; can wait for the combined test).
+2. After filming, open the prompt of a shot with that face on the plan screen. It should name the face, the outfit and the place pictures, then say "... wears ...".
+3. If Seedance refused the outfit photo, the shot should still be filmed. In the database, clips.pictures.leftOut lists it as "refused", and the place is still under sent.
+4. Open a singing duo shot: the right person sings.
+5. Without paying: npx vitest run src/pipeline/generation/tests/clipPicturesV1.test.ts passes.
 
 ## Thread
 2026-12-27T21:33:08+05:30 aquib N: created ticket, status: - -> open
 2026-12-27T21:43:10+05:30 aquib N: status: open -> approved
+2026-12-27T21:57:43+05:30 aquib N: Changed from plan step 5 with the dev's yes: a refusal now drops the outfits first and keeps the place, then goes to faces only if refused again. Added: pictures outside Seedance's size limits go as a resized copy.
