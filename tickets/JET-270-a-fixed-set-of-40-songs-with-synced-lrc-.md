@@ -54,3 +54,4 @@ Score tests pass; 20 songs have checked words and a checked 30-second part; one 
 2026-11-25T12:58:04+05:30 aquib N: JET-443 (Demucs off the song-read path) is gated on this eval set: needs ~12 refs, baseline.json, and --no-stem-cache in scripts/lyric_eval.py so timings include separation.
 2026-12-28T00:48:00+05:30 aquib N: Revised for batch 6 before approval: 20 songs instead of 40+, word times to 0.1 s, singers and echoes marked. The scoring script stays as built.
 2026-12-28T00:51:31+05:30 aquib N: status: open -> approved
+2026-12-28T01:21:32+05:30 aquib N: Built, not committed: word-time score (0.1 s), --given even|aligner, --draft, the checking page (scripts/lyric_eval_check.py), 16 songs with draft words. Open: the dev checks the songs by ear; 4 Epidemic songs to pick (the track list needs a signed-in user); baseline.json after that, and the script refuses it before. Ashke's LRCLIB times are 19.7 s off in verse one.
