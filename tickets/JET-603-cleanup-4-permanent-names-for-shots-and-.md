@@ -4,9 +4,9 @@ title: Cleanup 4: permanent names for shots and takes, and a saved timeline
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-25T02:52:13+05:30
-updated: 2026-12-27T20:54:02+05:30
+updated: 2026-12-27T21:31:47+05:30
 decisions: D-157
 ---
 
@@ -63,3 +63,4 @@ Steps 1 to 3 film nothing.
 2026-12-27T21:12:44+05:30 aquib N: Step 3 built, waiting for the commit yes. An old film's cut is saved when one of its shots is changed or it is next joined, not when it is merely opened: working it out calls the video service.
 2026-12-27T21:20:26+05:30 aquib N: Step 4 built, waiting for the commit yes. Parts are reused by the video service's own job id, which it keeps for 7 days (JOB_RETENTION_DAYS); after that a film's parts are all built once more. No change needed in video-processing.
 2026-12-27T21:27:23+05:30 aquib N: Step 5 built, waiting for the commit yes. All of a shot's other takes sit in clip.takes. Undo, the takes count, billing reasons and the editor lookup go only by the ones an edit replaced, so nothing the apps read changes.
+2026-12-27T21:31:47+05:30 aquib N: status: in_progress -> review
