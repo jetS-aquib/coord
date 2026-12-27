@@ -10,3 +10,4 @@
 2026-12-28T00:50:05+05:30	iris	context	aquib N	together-iris-music-jetkreate-backend-2026-12-28
 2026-12-28T00:52:06+05:30	jetkreate-content-engine	jetkreate-content-engine: discovered, not onboarded	aquib N
 2026-12-28T00:52:48+05:30	iris	session-start	aquib N
+2026-12-28T00:53:03+05:30	iris	commit	aquib N	fb20af17 JET-626: people and places cards, with a side panel to make or clean up each picture
