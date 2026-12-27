@@ -45,7 +45,11 @@ Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no
 
 ## Test steps
 
-—
+1. In local Iris, open the director list with no song chosen: Kabir, Dev, Mira, Gauri come first, and all 11 are there. With a song, its best match is first.
+2. Plan the same song with Kabir: the camera is locked off or barely pushes in, with no orbits or whip pans.
+3. Plan it with Gauri: lamps and marigolds may appear. On a city rooftop, no crops or grass appear.
+4. Make a short Draft film with one person and stop at the stills (uses credits): the face matches, no split screens or lettering, and an evening shot looks like evening.
+5. Open a film made before this change and undo or edit a shot: it works as before.
 
 ## Thread
 2026-12-25T02:52:09+05:30 aquib N: created ticket, status: - -> open
@@ -53,3 +57,4 @@ Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no
 2026-12-27T19:38:11+05:30 aquib N: status: open -> approved
 2026-12-27T19:44:05+05:30 aquib N: Split done first, as planned: five large files are now 23, code unchanged. The long history that sat in their headers is in git at 97478e1 (git show 97478e1:src/pipeline/planning/shotListV1.ts, and the same for directorsV1, treatmentV1, stillsV1, renderPromptsV1).
 2026-12-27T19:46:44+05:30 aquib N: Order after the first four, used unless the dev says otherwise: Neel, Rohan, Zoya, Jassi, Ira, Kian, Suraj.
+2026-12-27T20:10:47+05:30 aquib N: Plan comparison, 3 songs x every director (36 plans a side): score 6.73 now against 6.79 and 6.82 for two runs of the old code, so no difference beyond normal spread. Kabir: orbits, handheld and whip pans before, only locked-off shots and slow pushes now. The first run scored lower (6.35) and showed that the merged cliche list had lost 'a jump, leap or fall'; restored, with a test. The score is a word count, not a reader's opinion: the dev still has to read the plans.
