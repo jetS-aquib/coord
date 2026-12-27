@@ -4,9 +4,9 @@ title: Mobile parity 3: your own photos: one per person, outfit and place
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-26T15:33:15+05:30
-updated: 2026-12-27T21:55:18+05:30
+updated: 2026-12-28T00:57:23+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ A film made on the phone with one face, one outfit and one place shows all three
 ## Thread
 2026-12-26T15:33:15+05:30 aquib N: created ticket, status: - -> open
 2026-12-27T21:55:18+05:30 aquib N: status: open -> approved
+2026-12-28T00:57:23+05:30 aquib N: status: approved -> in_progress
