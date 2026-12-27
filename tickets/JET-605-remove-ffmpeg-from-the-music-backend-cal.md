@@ -4,9 +4,9 @@ title: Remove ffmpeg from the music backend: call video-processing instead
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-25T02:52:17+05:30
-updated: 2026-12-27T20:22:08+05:30
+updated: 2026-12-27T20:51:27+05:30
 decisions: D-158
 ---
 
@@ -42,7 +42,13 @@ No ffmpeg or ffprobe call in src; the image builds without ffmpeg; one full rend
 
 ## Test steps
 
-—
+The video service must be running the JET-604 build.
+
+1. In local Iris, make a short Draft film with lyrics (uses credits, about 200 for 19 seconds). It finishes with every shot there, sound, and lyrics.
+2. Turn on the "I'll direct myself" path or open the lyrics step on a song with no words and type some: the lines spread over the song's real length.
+3. Make a short lip-sync film on Seedance (paid, so with the combined test in batch 8): the singer hears the right part of the song and the clip carries it.
+4. Stop the video service and start a film: it fails or waits with a clear message, it does not finish with checks silently wrong.
+5. Run `npx vitest run src/services/media`: the no-ffmpeg test passes.
 
 ## Thread
 2026-12-25T02:52:17+05:30 aquib N: created ticket, status: - -> open
@@ -51,3 +57,4 @@ No ffmpeg or ffprobe call in src; the image builds without ffmpeg; one full rend
 2026-12-27T19:38:18+05:30 aquib N: status: open -> approved
 2026-12-27T19:51:16+05:30 aquib N: JET-604 is built (not committed or deployed yet); contract video-media-tools.md. Mapping: darkClipsV1 -> media-measure with brightness; cropPanelsV1 -> panel-crop; lipSyncAudioUrlV1 -> audio-slice; lipSyncFailureV1 and mergeAudioByPath -> sound-over-clip; getClipDuration (musicVideoV1.routes, video.controller) -> media-measure; transcodeWavToMp3 -> audio-slice with only audioUrl; last frame -> frame-extraction. Answered URLs expire, so copy what must last. Left out because only admin routes reach them: stripAudioFromVideo and synthesize (slideshow). detectBeats has no caller.
 2026-12-27T20:22:08+05:30 aquib N: status: approved -> in_progress
+2026-12-27T20:51:27+05:30 aquib N: status: in_progress -> review
