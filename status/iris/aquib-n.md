@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-28T00:32:58+05:30
+
+Session ended while on JET-598. Touched: one-app-called-jetkreate.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-26T21:27:44+05:30
 JET-620 committed in iris (4166c9d7), not pushed: the schema check tells a missing table from a database that did not answer and logs the real error (DATABASE_URL redacted); sign-in, the chat screens and music-video say it can't be reached; the auth POST answers JSON so the button shows the right page. .nvmrc 24.24.0, engines >=24.15 <25 (older Node 24 lacks mock.module exports, so tests fail there). Type check, lint and the new test pass; 11 older test failures are the same without this change. Deployed Node version not seen directly: handover.md says 24 and eve needs >=24. Next: push, fill Test steps.
 
