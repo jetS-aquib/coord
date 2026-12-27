@@ -4,9 +4,9 @@ title: Music studio: people and places cards, with a side panel to make or clean
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-27T21:39:21+05:30
-updated: 2026-12-27T21:39:21+05:30
+updated: 2026-12-27T21:55:26+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ Someone with no photos, and someone with one rough photo, each get approved card
 
 ## Thread
 2026-12-27T21:39:21+05:30 aquib N: created ticket, status: - -> open
+2026-12-27T21:55:26+05:30 aquib N: status: open -> approved

@@ -4,9 +4,9 @@ title: Music studio: add pictures and songs from Iris without downloading
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-27T21:39:19+05:30
-updated: 2026-12-27T21:39:19+05:30
+updated: 2026-12-27T21:55:22+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ An image and a song made in Kreate are used in a music video with no download an
 
 ## Thread
 2026-12-27T21:39:19+05:30 aquib N: created ticket, status: - -> open
+2026-12-27T21:55:22+05:30 aquib N: status: open -> approved

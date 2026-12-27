@@ -4,9 +4,9 @@ title: Mobile: people and places cards, and making clean pictures from a photo o
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-27T21:39:23+05:30
-updated: 2026-12-27T21:39:23+05:30
+updated: 2026-12-27T21:55:28+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ On a phone, one rough photo and one description each become approved cards that 
 
 ## Thread
 2026-12-27T21:39:23+05:30 aquib N: created ticket, status: - -> open
+2026-12-27T21:55:28+05:30 aquib N: status: open -> approved
