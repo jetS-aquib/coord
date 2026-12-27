@@ -162,3 +162,4 @@
 | D-158 | All ffmpeg work lives in video-processing-backend; the music backend runs none | 2026-12-25 | active | music-jetkreate-backend video-processing-backend | JET-604 JET-605 |
 | D-159 | The reference picture maker lives in the music backend | 2026-12-27 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-624 |
 | D-160 | Given lyrics are timed by their own endpoint and burnt through timedLyrics, not by changing song-read | 2026-12-28 | active | video-processing-backend music-jetkreate-backend | JET-628 |
+| D-161 | Voice split into lead and backing is parked after a first trial, with no service code | 2026-12-28 | active | video-processing-backend music-jetkreate-backend | JET-630 |

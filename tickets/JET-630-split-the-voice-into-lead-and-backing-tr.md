@@ -6,8 +6,8 @@ to: video-processing-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-28T00:47:23+05:30
-updated: 2026-12-28T00:51:47+05:30
-decisions: 
+updated: 2026-12-28T01:45:57+05:30
+decisions: D-161
 ---
 
 ## Request
@@ -46,3 +46,12 @@ A written go or no-go from real songs. If go, lead and backing links for a song,
 2026-12-28T00:47:23+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:47+05:30 aquib N: status: open -> approved
 2026-12-28T01:21:32+05:30 aquib N: Trial run on 5 songs, 30 s each: UVR_MDXNET_KARA_2 (51 MB, 3.6-7.8 s per 30 s, 4.2 GB peak) and 5_HP-Karaoke-UVR (129 MB, 3.2-5.3 s, 1.3 GB), on a Mac, not the 4-CPU server. Dropped on licence: aufr33/viperx RoFormer (none stated), becruily (non-commercial). Licence of the two tried is unclear: UVR's README asks app developers to honour MIT with credit, and also says MIT covers the code, not the models. Waiting for the dev to listen: eval/lyrics/.cache/voice-split/index.html. No service code written.
+2026-12-28T01:45:57+05:30 aquib N: linked decision D-161 (Voice split into lead and backing is parked after a first trial, with no service code)
+2026-12-28T01:45:57+05:30 aquib N: PARKED by the dev, neither go nor no-go. State when it stopped.
+Input: 30 s of the Demucs vocal stem (.cache/<song>/vocals.wav) from Sent Gamkauwa, Heroine, Sajan Sajan remix, Lutt Putt Gaya, Timeless.
+K = UVR_MDXNET_KARA_2.onnx: 51 MB, 3.6-7.8 s per 30 s, 4.2 GB peak. H = 5_HP-Karaoke-UVR.pth: 129 MB, 3.2-5.3 s, 1.3 GB peak. On a Mac, not the 4-CPU server; whole songs not tried.
+In both, the tool's 'Vocals' file is the lead and 'Instrumental' is the backing.
+Dropped on licence: aufr33/viperx Mel-RoFormer (none stated), becruily (non-commercial, per a third-party audit). K and H are unclear: UVR's README asks app developers to honour MIT with credit but says MIT covers the code, not the models.
+Kept on aquib N's Mac, git-ignored: video-processing-backend/eval/lyrics/.cache/voice-split/ has index.html (listening page), 25 MP3s, split.py and requirements.txt (audio-separator 0.49.2, which downloads the models by itself).
+To resume: 1. listen on the page and pick K, H or neither; 2. ask UVR about commercial use of that model; 3. time a whole song on the server; 4. on a go, plan steps 4-5 of this ticket, tests first.
+Decision: D-161.

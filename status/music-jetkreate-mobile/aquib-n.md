@@ -1,11 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-621, JET-619, JET-610, JET-599 and JET-611 wait for your check. All committed, not pushed.
-- **Status:** waiting on human
+- **Current task:** JET-627 (people and places cards, picture maker). JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611 wait for your check. All committed, not pushed.
+- **Status:** working
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-26T23:09:59+05:30
+- **Last updated:** 2026-12-28T01:39:07+05:30
 
 ## Handoff notes
+
+### 2026-12-28T01:39:07+05:30
+
+JET-612 committed as d103f3b, not pushed. Own photos on Direction (photo-tray, photo-sheet, references.ts, lib/photos.ts), marked on the call sheet. The section shows only if the server accepts photos, asked with a start request that cannot start anything. The shared sheet now rises above the keyboard on every screen. Camera and the iPhone photo library need expo-image-picker and a new build; only pickPhotos() would change. tsc and all 17 checks pass; Android emulator against a stub, not iPhone or a real backend. Next: JET-627.
 
 ### 2026-12-26T21:24:56+05:30
 

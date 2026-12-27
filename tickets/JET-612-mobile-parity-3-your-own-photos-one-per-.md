@@ -4,9 +4,9 @@ title: Mobile parity 3: your own photos: one per person, outfit and place
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-26T15:33:15+05:30
-updated: 2026-12-28T00:57:23+05:30
+updated: 2026-12-28T01:39:07+05:30
 decisions: 
 ---
 
@@ -41,9 +41,19 @@ A film made on the phone with one face, one outfit and one place shows all three
 
 ## Test steps
 
-—
+Steps 1 to 3 use a little AI for reading photos; step 4 spends credits on stills.
+
+1. Pick a track, open Direction and tap Add photos. Add a face, an outfit and a place. Each should say what it is.
+2. Tap the face and change the name. The sheet should stay above the keyboard.
+3. Tap Continue without agreeing to use the face. A red line should ask you to confirm. Turn the switch on.
+4. Tap Continue, then Preview stills. The call sheet should show "Your photo", "Your outfit" and "Your place".
+5. Start another film without photos. It should work as it did before.
+
+Photos come from the system file picker, or Paste a photo on iPhone. Camera and the iPhone photo library need a new build.
+Checked on the Android emulator against a stub. Not checked: iPhone, light theme, the real server.
 
 ## Thread
 2026-12-26T15:33:15+05:30 aquib N: created ticket, status: - -> open
 2026-12-27T21:55:18+05:30 aquib N: status: open -> approved
 2026-12-28T00:57:23+05:30 aquib N: status: approved -> in_progress
+2026-12-28T01:39:07+05:30 aquib N: status: in_progress -> review
