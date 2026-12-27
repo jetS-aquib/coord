@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
+- **Current task:** Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), NOT committed: JET-270 tools, JET-628 endpoint and timedLyrics, JET-630 samples; waiting for the dev to check songs, choose on the aligner licence and listen to the split. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-27T19:51:16+05:30
+- **Last updated:** 2026-12-28T01:21:32+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-28T01:21:32+05:30
+
+Batch 6. JET-270: score_words, --given, lyric_eval_check.py (drafts and page), 16 of 20 songs, all drafts. JET-628: app/services/lyric_alignment.py, its route and schema, timedLyrics through both pipelines, D-160. JET-630: two models run on five 30 s samples, no service code. Next: the dev checks songs on the page, picks 4 Epidemic songs, decides on the MMS_FA licence (CC-BY-NC) and gives a go or no-go on the split; then baseline.json, the JET-628 score, and the JET-630 decision record.
+
 ### 2026-12-27T19:51:16+05:30
 
 JET-604: four new endpoints, contract video-media-tools.md. One service file per step (audio_slice, media_measure, panel_crop, sound_over_clip) plus media_tools.py for what they share; one route file; sync or "async": true through run_or_start; one shared cap, MEDIA_TOOLS_MAX_PENDING (16). The black video is the format in the music backend's directedTest.ts. The panel finder gave the same answer as panelCropV1.ts on 60 made-up pictures. Nothing existing changed. No real bucket upload tried. Committed a16476b, not pushed. Next: JET-605 in the music backend. Deploy this before it.
