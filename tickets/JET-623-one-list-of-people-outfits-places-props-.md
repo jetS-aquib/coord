@@ -43,10 +43,14 @@ A film with two people, an outfit, two places, a car and a crowd lists each once
 
 ## Test steps
 
-—
+1. Start a new film and stop at the plan screen.
+2. In the browser's network tab open the `call-sheet` response: `items` lists each person, outfit and place once, plus any props and a crowd the story named.
+3. Edit a shot so its words mention one of the props, reload: that shot's `itemIds` now has the prop. Take the word out again: it is gone.
+4. Open an old film: it has a list too, with no props or crowd.
 
 ## Thread
 2026-12-27T21:39:15+05:30 aquib N: created ticket, status: - -> open
 2026-12-27T21:43:13+05:30 aquib N: status: open -> approved
 2026-12-27T22:05:48+05:30 aquib N: status: approved -> in_progress
 2026-12-27T22:05:48+05:30 aquib N: Built, waiting for the commit yes. Two choices: a shot's props and crowd are read off its words (so an edit updates them), not stored; and POST /api/elements/read never answers prop or crowd by itself, so older apps see no new value.
+2026-12-27T22:08:33+05:30 aquib N: Committed as 1ce57ac, not pushed.
