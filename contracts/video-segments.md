@@ -188,7 +188,7 @@ joins and muxes the audio without captions. There is no `quality` — quality
 selects the analysis sample step and vocal separation, and a finalise
 analyses nothing.
 
-`lyricLines`, `audioStartSeconds` and `audioEndSeconds` work exactly as on the lyrics stitch; see contracts/video-stitching.md.
+`lyricLines`, `timedLyrics` (JET-628), `audioStartSeconds` and `audioEndSeconds` work exactly as on the lyrics stitch; see contracts/video-stitching.md.
 
 Refused with `409` if a listed job is not a segment, is not completed, or
 has no stored output; with `422` if a segment is listed twice.

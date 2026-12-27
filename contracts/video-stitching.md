@@ -51,6 +51,21 @@ contracts/video-transcription.md for what Gemini changes and what it does not.
 - `end` before `start` is a 422. The transcript cache is not touched: a
   correction applies to this render only.
 
+## The whole song's words, already timed
+
+The same endpoints take an optional `timedLyrics` (or `timed_lyrics`, JET-628):
+`[{ "text": "teri walk", "words": [{ "text": "teri", "start": 1.0, "end": 1.4 }, …] }]`,
+the shape `/api/v1/lyric-alignment` answers with (its other fields are accepted
+and ignored).
+
+- These words are burnt **instead of** a transcript. Nothing is transcribed, so
+  `lyricEngine` and `language` do nothing.
+- Song time, like `lyricLines`: send them unchanged with a window.
+- Roman words are burnt as typed. Indic words follow `lyricsDisplay`.
+- 1 to 1000 lines of 1 to 250 words, in time order inside a line, else a 422.
+  `timedLyrics` together with `lyricLines` is a 422.
+- Absent, the render is what you get today.
+
 ## A window of the song
 
 `clip-stitching-with-audio`, `clip-stitching-with-lyrics` and `segment-concat`
