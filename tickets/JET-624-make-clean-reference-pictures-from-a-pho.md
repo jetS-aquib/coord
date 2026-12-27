@@ -4,9 +4,9 @@ title: Make clean reference pictures from a photo or from words, for web and mob
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-27T21:39:17+05:30
-updated: 2026-12-27T22:08:34+05:30
+updated: 2026-12-27T22:46:59+05:30
 decisions: D-159
 ---
 
@@ -43,7 +43,14 @@ From one phone photo of an outfit, and from words alone, a user gets clean separ
 
 ## Test steps
 
-—
+No screen uses this yet: send these signed in, to a local backend. Steps 2 and 3 charge the signed-in account.
+
+1. `GET /api/elements/pictures/price?role=wardrobe`: two views and a price.
+2. `POST /api/elements/pictures` with `{"role":"wardrobe","words":"a cream sherwani"}`, then `GET /api/elements/<id>` until `status` is `review`: a front and a back of the same outfit, with nobody inside.
+3. `POST /api/elements/<id>/pictures/front` with `{"instruction":"make it navy"}`: only the front changes. `/undo` on the same address brings it back.
+4. `POST /api/elements/<id>/approve`: `status` is `live`.
+5. With a film at its plan screen, copy an outfit's `itemId` from `GET /api/v1/music-videos/render/<jobId>/call-sheet`, then `PUT /api/v1/music-videos/render/<jobId>/items/<itemId>/picture` with `{"elementId":"<id>"}`. Read the call sheet again: that outfit shows your pictures.
+6. Preview the stills: that person wears it in every shot they are in.
 
 ## Thread
 2026-12-27T21:39:17+05:30 aquib N: created ticket, status: - -> open
@@ -52,3 +59,4 @@ From one phone photo of an outfit, and from words alone, a user gets clean separ
 2026-12-27T22:08:34+05:30 aquib N: status: approved -> in_progress
 2026-12-27T22:19:51+05:30 aquib N: Maker built, waiting for the commit yes. Mannequins came out with blank heads on the first real run, so clothes are now drawn with nobody inside. Price is per picture delivered; checks, our redraws and failures are free. Not covered yet: putting a made picture on a film already at its plan screen, which 626 and 627 need.
 2026-12-27T22:29:10+05:30 aquib N: Maker committed (d8ea635). Last part built, waiting for the commit yes: PUT render/:jobId/items/:itemId/picture puts a made set or an uploaded photo on one person, outfit, place, prop or crowd while the film waits at its plan screen. Both contracts are updated.
+2026-12-27T22:46:59+05:30 aquib N: status: in_progress -> review
