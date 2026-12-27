@@ -771,6 +771,16 @@ All new fields are optional; nothing existing changed shape.
   `[]` when nothing was reshot. Clips and anchors in `GET render/:jobId` may now carry
   `rejectedTakes: [{ url, kind, reason, at }]` (additive; `reason` there is the checker's own words).
 
+- **One list per film (JET-623), all optional.** `GET …/call-sheet` adds `items: [{ itemId, kind:
+  person|outfit|place|prop|crowd, name, words, pictures: [{ view, url }], from: user|us|library,
+  approved, consent?, personId? }]`, and each row adds `itemIds`: what that shot uses. The first
+  picture is the main one; `[]` = known in words only. `personId` is whose outfit it is; `consent`
+  is there only on a person played from their own photo. Films made before this have a list too
+  (no props or crowd). An `itemId` is the same on every read; a place's changes if its words do.
+  Props and crowd are read off a shot's words, so rewriting the shot updates its `itemIds`.
+  `references` on `POST /:id/render` and `/create-and-render` also take `role: prop` (at most 3)
+  and `crowd` (at most 1).
+
 ## Notes
 
 Request and response shapes are not documented yet. All paths mount under `/api`

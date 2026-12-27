@@ -4,9 +4,9 @@ title: Send outfit and place pictures on own-face and singing shots
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-27T21:33:08+05:30
-updated: 2026-12-27T21:43:10+05:30
+updated: 2026-12-27T21:58:02+05:30
 decisions: 
 ---
 
@@ -56,3 +56,5 @@ A Seedance shot with an own face, an uploaded outfit and a known place is sent a
 2026-12-27T21:33:08+05:30 aquib N: created ticket, status: - -> open
 2026-12-27T21:43:10+05:30 aquib N: status: open -> approved
 2026-12-27T21:57:43+05:30 aquib N: Changed from plan step 5 with the dev's yes: a refusal now drops the outfits first and keeps the place, then goes to faces only if refused again. Added: pictures outside Seedance's size limits go as a resized copy.
+2026-12-27T21:58:02+05:30 aquib N: status: approved -> in_progress
+2026-12-27T21:58:02+05:30 aquib N: status: in_progress -> review

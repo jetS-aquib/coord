@@ -39,6 +39,10 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
   are the first item's, so a client that ignores `items` behaves as before. A camera photo of one
   person has no `items`. A sheet read is a few seconds longer.
 
+- JET-623: `role` may also be `prop` (an object seen in several shots) or `crowd` (its extras), on
+  `POST`/`PUT /api/elements` and as the `role` sent to `POST /api/elements/read`. The read never
+  answers `prop` or `crowd` by itself: a client asks for them, so older apps see no new value.
+
 ## Notes
 
 Request and response shapes are not documented yet. All paths mount under `/api`
