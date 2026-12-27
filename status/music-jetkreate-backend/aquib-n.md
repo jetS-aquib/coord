@@ -1,11 +1,15 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** Batch 3 (Money and logs): all 12 steps of JET-602 committed on feat/batch-3-money-and-logs (ce49dd4 to 30c46e3), not pushed. Waiting for the dev to check it.
+- **Current task:** Batch 3 (Money and logs): all 12 steps of JET-602 committed on feat/batch-3-money-and-logs (ce49dd4 to 97478e1), not pushed. Next: batch 4, waiting for approval.
 - **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
-- **Last updated:** 2026-12-27T19:30:51+05:30
+- **Last updated:** 2026-12-27T19:35:28+05:30
 
 ## Handoff notes
+
+### 2026-12-27T19:35:28+05:30
+**Done:** 97478e1, the edit price includes planning and the new cut. Batch 3 code complete, not pushed. The dev decided: build all ten batches, then test together and release all at once.
+**Next:** batch 4. JET-601, 603, 604, 605 need the dev's approval; 604 is for a video-processing session, 605 waits for it.
 
 ### 2026-12-27T19:30:51+05:30
 **Done:** uncommitted: the price shown for an edit now includes planning and the new cut (billV1.ts, billingConfigV1.ts, stitchV1.ts, renderOrchestratorV1.ts, bill.test.ts). The real redo showed 4 and was charged 5; it would now show 5. Charges don't change. api-billing.md says so.
