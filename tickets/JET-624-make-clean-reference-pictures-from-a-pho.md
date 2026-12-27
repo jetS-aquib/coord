@@ -51,3 +51,4 @@ From one phone photo of an outfit, and from words alone, a user gets clean separ
 2026-12-27T21:52:13+05:30 aquib N: linked decision D-159 (The reference picture maker lives in the music backend)
 2026-12-27T22:08:34+05:30 aquib N: status: approved -> in_progress
 2026-12-27T22:19:51+05:30 aquib N: Maker built, waiting for the commit yes. Mannequins came out with blank heads on the first real run, so clothes are now drawn with nobody inside. Price is per picture delivered; checks, our redraws and failures are free. Not covered yet: putting a made picture on a film already at its plan screen, which 626 and 627 need.
+2026-12-27T22:29:10+05:30 aquib N: Maker committed (d8ea635). Last part built, waiting for the commit yes: PUT render/:jobId/items/:itemId/picture puts a made set or an uploaded photo on one person, outfit, place, prop or crowd while the film waits at its plan screen. Both contracts are updated.

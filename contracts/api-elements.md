@@ -60,7 +60,8 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
     main view leaves the others as they were: offer to draw those again, they then follow the new one.
   - `POST /:id/pictures/:view/undo` -> the element with the picture before; again = forward. Free.
   - `POST /:id/approve` -> `live`. Any change or undo goes back to `review`. A render refuses a set that is not `live` (400).
-  - Use it like any element: `references: [{ elementId, role }]`. A `face` set also dresses that person unless an outfit is sent.
+  - Use it like any element: `references: [{ elementId, role }]` when a film starts, or on one item of a film at its plan
+    screen (api-music-videos, `items/:itemId/picture`). Deleting a set a film was made with leaves the film's pictures. A `face` set also dresses that person unless an outfit is sent.
   - `GET /api/elements` lists made sets once `live`, so older apps see nothing new; `?made=all` lists the rest too.
     `PUT` cannot change `source`, `status`, `views`, `made` or `consent`.
 

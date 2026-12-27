@@ -780,6 +780,19 @@ All new fields are optional; nothing existing changed shape.
   Props and crowd are read off a shot's words, so rewriting the shot updates its `itemIds`.
   `references` on `POST /:id/render` and `/create-and-render` also take `role: prop` (at most 3)
   and `crowd` (at most 1).
+- **A picture on one item (JET-624).** `PUT …/render/:jobId/items/:itemId/picture` `{ elementId }` -> 200, the render as
+  `GET render/:jobId` plus `itemId`. Any element of theirs works: a photo they uploaded, or a made set once approved
+  (see api-elements). Only while the film waits at its plan screen (`review`); 409 otherwise. Nothing is charged for
+  the change itself; reading a photo and drawing those stills again go on the film's bill, as with any change here.
+  Only the shots that use the item are drawn again. Read the call sheet again after it.
+  - person: the new face plays the same part, locked, in the clothes of their picture unless they were given an outfit.
+    A real face needs consent on its element, else 400.
+  - outfit: worn all film, so that person's later changes of clothes go.
+  - place: the place's words become the element's name and description, so its `itemId` changes: use the one returned.
+  - prop, crowd: the name stays, because shots find it by name. Offer a picture of the same kind of thing.
+  - The shots' own action lines are not rewritten. If a new face or place no longer fits a line, offer to rewrite that shot.
+  - 400 not approved / no consent / not found, 403 `references_off`, 404 no such film or item, 409 changed a moment ago.
+  - There is no way to take a picture off again yet; put another one on.
 
 ## Notes
 
