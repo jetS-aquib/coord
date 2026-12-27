@@ -42,7 +42,12 @@ A 7 s slice is within 20 ms of the asked length; silenced ranges are silent; the
 
 ## Test steps
 
-—
+1. In video-processing-backend, on `feat/jet-604-media-tools`, run `.venv/bin/python -m pytest tests/test_media_tools.py -q`. Expect 27 passed. They use real ffmpeg on made-up files; only downloads and the bucket are faked.
+2. After a deploy, call `POST /api/v1/audio-slice` through the music backend's signed client with a song's `vocals_url`, `startSeconds` 60, `seconds` 7 and one `silence` range. Open the answered `url`: 7 seconds, silent only in that range, no click at its edges.
+3. The same with `"output": "blackVideo"`: a black 1280x720 video playing the same sound.
+4. `POST /api/v1/media-measure` with a dark clip and a normal one, `"brightness": true`: the dark one is near 16, the normal one well above.
+5. `POST /api/v1/panel-crop` with a still that came back as a grid: its panels, largest first. With a normal still: `[]`.
+6. `POST /api/v1/sound-over-clip` with a clip and the slice from step 2: the clip plays the slice instead of its own sound.
 
 ## Thread
 2026-12-25T02:52:15+05:30 aquib N: created ticket, status: - -> open
