@@ -51,3 +51,4 @@ Kabir's plan keeps locked-off shots; Gauri may use diyas; a city rooftop gets no
 2026-12-25T02:52:09+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:02:40+05:30 aquib N: Revised 2026-12-26 after the dev's feedback on the plan, before approval: adds one job per reference picture and splitting the large prompt files.
 2026-12-27T19:38:11+05:30 aquib N: status: open -> approved
+2026-12-27T19:44:05+05:30 aquib N: Split done first, as planned: five large files are now 23, code unchanged. The long history that sat in their headers is in git at 97478e1 (git show 97478e1:src/pipeline/planning/shotListV1.ts, and the same for directorsV1, treatmentV1, stillsV1, renderPromptsV1).
