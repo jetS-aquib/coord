@@ -1,0 +1,48 @@
+---
+id: JET-628
+title: Time given lyrics to the song: every word's start and end, and burn those words
+from: music-jetkreate-backend
+to: video-processing-backend
+filed_by: aquib N
+status: open
+created: 2026-12-28T00:47:19+05:30
+updated: 2026-12-28T00:47:19+05:30
+decisions: 
+---
+
+## Request
+
+When a person gives us the right lyrics, say when each word is sung, and use those words and times in the captions.
+
+## Understanding
+
+The forced aligner (JET-323, aligner.py) already times words on the vocal stem, but it is off by default and only runs inside the Gemini read. It was paused because Gemini's text was wrong, not the timing; lyrics from a person remove that problem. New endpoint only: audio + lines (optional rough line or word times) in, words with start, end and a sureness out. Existing reads, stitches and defaults do not change. The stitch today can only replace the text of lines it heard, so given lyrics also need an optional way to replace the transcript completely, with their word times. Assumptions: Indic text is romanized for the aligner only and comes back as typed; the aligner may miss 0.1 s on rap, chants or Bhojpuri (4 of 51 lines were sure on Sent Gamkauwa with Gemini's text), and the test in JET-270 decides that. Its 1.2 GB model must be on the server before release.
+
+## Plan
+
+1. Tests first: words in = words out, order kept, unsure words marked, repeated lines, a line that is never sung.
+2. POST /api/v1/lyric-alignment (audioUrl, lines), using vocal_stem and aligner.align; long songs answer 202 and call back, as song-read does.
+3. Rough times from .lrc/.srt are hints for where to look, never trusted as exact.
+4. Stitch: optional lyric words with times that replace the transcript; absent = today.
+5. Put the aligner model in the image or its cache volume, and report memory and seconds per song.
+6. Measure on the JET-270 songs; tune only if the score goes up on all of them.
+7. Contract: video-lyric-alignment.md, and the stitch field.
+
+## Reason
+
+Batch 6 goal: with lyrics given, 95% of words within 0.1 s. Typed lyrics are spread evenly today (D-097), so they are not in time.
+
+## Related files
+
+app/processors/lyrics/aligner.py,app/processors/lyrics/creator_lines.py,app/services/lyric_alignment.py,app/api/v1/routes/,app/schemas/
+
+## Acceptance criteria
+
+On the JET-270 songs with checked lyrics, 95% of words start within 0.1 s, or the songs that miss it are named with the reason. Reads and stitches without the new fields are unchanged.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-28T00:47:19+05:30 aquib N: created ticket, status: - -> open

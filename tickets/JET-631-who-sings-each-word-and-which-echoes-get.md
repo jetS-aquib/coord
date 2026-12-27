@@ -1,0 +1,48 @@
+---
+id: JET-631
+title: Who sings each word, and which echoes get lips
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-28T00:47:26+05:30
+updated: 2026-12-28T00:47:26+05:30
+decisions: 
+---
+
+## Request
+
+Know which singer sings each word, mark every echo, and decide lips for each echo on its own.
+
+## Understanding
+
+voicesV1 asks Gemini once, on the full mix, for one voice per line. Lines have no word times, an echo inside a lead line is lost, and every backing line is always silent. Change: listen to the vocal track, label by word where a line is shared, mark echoes as their own entries (whose voice, which words, when), and store for each one lips yes or no with the reason. Rule that stays: a voice moves only its own person's lips. The dev will settle which echoes get lips later, so every echo starts as no lips and the rule sits in one small function. Old saved plans keep working. Nothing changes when lip sync is off, and no film is made here. Assumptions: works with the plain vocal track, and better with the lead/backing split if that trial passes; costs one or two Google calls per song, logged with a reason.
+
+## Plan
+
+1. Tests first: duet, shared line, echo under a lead line, echo in a gap, crowd, unsure voice.
+2. Use word times from the alignment; without them, label by line as today.
+3. voicesV1: listen to the vocal track, return words and echoes; unsure stays unsure and is never lip-synced.
+4. echoLipsV1.ts: one pure function that decides; starts as always no.
+5. Hand lip sync (JET-568) the stretches to silence for each shot.
+6. Script that scores singer and echo choices against the checked songs of JET-270, before and after.
+7. After the dev's echo rules: change that one function, record the decision, then revise JET-568, which still says echoes are silenced.
+
+## Reason
+
+Batch 6 goal: singer and echo choices match a person's 9 times in 10. On the Bhojpuri test the man mouthed the woman's line.
+
+## Related files
+
+src/pipeline/song/voicesV1.ts,src/pipeline/song/echoLipsV1.ts,src/models/SongReadV1.ts,src/pipeline/direction/directV1.ts,scripts/rnd/
+
+## Acceptance criteria
+
+On the checked songs, singer choices match the person's 9 times in 10. The echo score is reported too, and counts once the echo rules are agreed. Plans without lip sync are identical.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-28T00:47:26+05:30 aquib N: created ticket, status: - -> open
