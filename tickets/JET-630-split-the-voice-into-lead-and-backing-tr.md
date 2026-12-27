@@ -45,3 +45,4 @@ A written go or no-go from real songs. If go, lead and backing links for a song,
 ## Thread
 2026-12-28T00:47:23+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:47+05:30 aquib N: status: open -> approved
+2026-12-28T01:21:32+05:30 aquib N: Trial run on 5 songs, 30 s each: UVR_MDXNET_KARA_2 (51 MB, 3.6-7.8 s per 30 s, 4.2 GB peak) and 5_HP-Karaoke-UVR (129 MB, 3.2-5.3 s, 1.3 GB), on a Mac, not the 4-CPU server. Dropped on licence: aufr33/viperx RoFormer (none stated), becruily (non-commercial). Licence of the two tried is unclear: UVR's README asks app developers to honour MIT with credit, and also says MIT covers the code, not the models. Waiting for the dev to listen: eval/lyrics/.cache/voice-split/index.html. No service code written.
