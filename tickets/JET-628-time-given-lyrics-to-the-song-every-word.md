@@ -4,9 +4,9 @@ title: Time given lyrics to the song: every word's start and end, and burn those
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-28T00:47:19+05:30
-updated: 2026-12-28T00:47:19+05:30
+updated: 2026-12-28T00:51:38+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ On the JET-270 songs with checked lyrics, 95% of words start within 0.1 s, or th
 
 ## Thread
 2026-12-28T00:47:19+05:30 aquib N: created ticket, status: - -> open
+2026-12-28T00:51:38+05:30 aquib N: status: open -> approved

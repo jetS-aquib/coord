@@ -4,9 +4,9 @@ title: A fixed set of 40+ songs with synced .lrc references, and one script that
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-11-09T01:38:53+05:30
-updated: 2026-11-09T01:38:53+05:30
+updated: 2026-12-28T00:51:31+05:30
 decisions: 
 ---
 
@@ -53,3 +53,4 @@ Score tests pass; 20 songs have checked words and a checked 30-second part; one 
 2026-11-09T01:59:42+05:30 aquib N: Sources: lyrics from LRCLIB (lrclib.net, free open API, synced) via new scripts/lyric_eval_fetch.py (closest-duration hit, Gemini text-only romanization to Hinglish, rules as fallback); audio from the app's own GCS uploads (gs://jetkreate/project_live/audio/, ~34 named files, most full songs are repeats; ik-vaari-aa, gehra-hua, lahore, love-me-like-you-do, saagar-kinare are 13-40s clips, no usable ref). 4 draft refs pulled: lutt-putt-gaya, oye-hoye-kya-scene-hai, stay-with-me-akcent, timeless-the-weeknd. First (dirty, JET-265) numbers: word acc Lutt ~0.72 after ref fix, Oye 0.67, Stay 0.65-0.93, Timeless 0.60 (line recall 0.31, to investigate). Drafts still need hand-checking (Lutt's LRCLIB file has no 'dhum chik pak dhum').
 2026-11-25T12:58:04+05:30 aquib N: JET-443 (Demucs off the song-read path) is gated on this eval set: needs ~12 refs, baseline.json, and --no-stem-cache in scripts/lyric_eval.py so timings include separation.
 2026-12-28T00:48:00+05:30 aquib N: Revised for batch 6 before approval: 20 songs instead of 40+, word times to 0.1 s, singers and echoes marked. The scoring script stays as built.
+2026-12-28T00:51:31+05:30 aquib N: status: open -> approved

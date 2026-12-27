@@ -4,9 +4,9 @@ title: Who sings each word, and which echoes get lips
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-28T00:47:26+05:30
-updated: 2026-12-28T00:47:26+05:30
+updated: 2026-12-28T00:51:50+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ On the checked songs, singer choices match the person's 9 times in 10. The echo 
 
 ## Thread
 2026-12-28T00:47:26+05:30 aquib N: created ticket, status: - -> open
+2026-12-28T00:51:50+05:30 aquib N: status: open -> approved

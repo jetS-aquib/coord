@@ -4,9 +4,9 @@ title: Mobile: upload lyrics, and correct the words and who sings
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-28T00:48:00+05:30
-updated: 2026-12-28T00:48:00+05:30
+updated: 2026-12-28T00:51:59+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ The same song and .lrc file give the same lines, times and singers as on Iris. T
 
 ## Thread
 2026-12-28T00:48:00+05:30 aquib N: created ticket, status: - -> open
+2026-12-28T00:51:59+05:30 aquib N: status: open -> approved

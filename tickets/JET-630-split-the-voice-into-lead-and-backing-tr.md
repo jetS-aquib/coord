@@ -4,9 +4,9 @@ title: Split the voice into lead and backing, tried and measured first
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-28T00:47:23+05:30
-updated: 2026-12-28T00:47:23+05:30
+updated: 2026-12-28T00:51:47+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ A written go or no-go from real songs. If go, lead and backing links for a song,
 
 ## Thread
 2026-12-28T00:47:23+05:30 aquib N: created ticket, status: - -> open
+2026-12-28T00:51:47+05:30 aquib N: status: open -> approved

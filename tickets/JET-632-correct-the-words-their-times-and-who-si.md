@@ -4,9 +4,9 @@ title: Correct the words, their times and who sings, before filming
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-28T00:47:28+05:30
-updated: 2026-12-28T00:47:28+05:30
+updated: 2026-12-28T00:51:53+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ Each kind of fix shows in the song read, the plan and the captions; undoing it b
 
 ## Thread
 2026-12-28T00:47:28+05:30 aquib N: created ticket, status: - -> open
+2026-12-28T00:51:53+05:30 aquib N: status: open -> approved
