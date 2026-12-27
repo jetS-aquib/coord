@@ -43,6 +43,27 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
   `POST`/`PUT /api/elements` and as the `role` sent to `POST /api/elements/read`. The read never
   answers `prop` or `crowd` by itself: a client asks for them, so older apps see no new value.
 
+- JET-624: clean reference pictures, made from up to 3 photos, from words, or both. A made set is an element with
+  `source: 'made'`, `role`, `views: [{ view, url }]` (main one first, also `imageUrl`), `status: drawing|review|live|failed`
+  and `made: { words, photos, ownFace, error, past }`. Views by role: `face` face, front, back; `wardrobe` front, back;
+  `place` wide, reverse, spot, detail; `prop` front, side; `crowd` group. Each view is its own picture.
+  - `GET /pictures/price?role=&ownFace=true&view=` -> `{ role, views, creditsEach, credits }`. `ownFace=true` when a
+    person's photo is sent; `view` for the price of one change.
+  - `POST /pictures` `{ role, photos?, words?, name?, consent?, credits? }` -> 202 the element, `drawing`. Photos must be
+    our uploads. A `face` with photos needs `consent: true` (400 `consent_required`); their photo stays the face and only
+    the clothes are drawn. A `face` from words alone is someone made up and needs no consent. Send `credits` = the price
+    shown: 409 `price_changed` (`details.credits`) if it went up. 402 `insufficient_credits`.
+  - `GET /:id` -> the element. Poll every 2-3 s while `drawing`; views appear as they land (about 15-45 s a set).
+    `made.error` says in words what could not be made; those pictures are not charged.
+  - `POST /:id/pictures/:view` `{ instruction?, credits? }` -> 202. Changes that one picture; no instruction draws it
+    again (also how to make a missing one). 400 `real_face` for a person's own photo, 409 `still_drawing`. Changing the
+    main view leaves the others as they were: offer to draw those again, they then follow the new one.
+  - `POST /:id/pictures/:view/undo` -> the element with the picture before; again = forward. Free.
+  - `POST /:id/approve` -> `live`. Any change or undo goes back to `review`. A render refuses a set that is not `live` (400).
+  - Use it like any element: `references: [{ elementId, role }]`. A `face` set also dresses that person unless an outfit is sent.
+  - `GET /api/elements` lists made sets once `live`, so older apps see nothing new; `?made=all` lists the rest too.
+    `PUT` cannot change `source`, `status`, `views`, `made` or `consent`.
+
 ## Notes
 
 Request and response shapes are not documented yet. All paths mount under `/api`

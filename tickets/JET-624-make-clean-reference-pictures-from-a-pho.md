@@ -4,9 +4,9 @@ title: Make clean reference pictures from a photo or from words, for web and mob
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-27T21:39:17+05:30
-updated: 2026-12-27T21:52:13+05:30
+updated: 2026-12-27T22:08:34+05:30
 decisions: D-159
 ---
 
@@ -49,3 +49,5 @@ From one phone photo of an outfit, and from words alone, a user gets clean separ
 2026-12-27T21:39:17+05:30 aquib N: created ticket, status: - -> open
 2026-12-27T21:43:14+05:30 aquib N: status: open -> approved
 2026-12-27T21:52:13+05:30 aquib N: linked decision D-159 (The reference picture maker lives in the music backend)
+2026-12-27T22:08:34+05:30 aquib N: status: approved -> in_progress
+2026-12-27T22:19:51+05:30 aquib N: Maker built, waiting for the commit yes. Mannequins came out with blank heads on the first real run, so clothes are now drawn with nobody inside. Price is per picture delivered; checks, our redraws and failures are free. Not covered yet: putting a made picture on a film already at its plan screen, which 626 and 627 need.

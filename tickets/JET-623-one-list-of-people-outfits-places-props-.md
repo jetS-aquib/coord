@@ -4,9 +4,9 @@ title: One list of people, outfits, places, props and crowds for each film
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-27T21:39:15+05:30
-updated: 2026-12-27T22:05:48+05:30
+updated: 2026-12-27T22:08:34+05:30
 decisions: 
 ---
 
@@ -54,3 +54,4 @@ A film with two people, an outfit, two places, a car and a crowd lists each once
 2026-12-27T22:05:48+05:30 aquib N: status: approved -> in_progress
 2026-12-27T22:05:48+05:30 aquib N: Built, waiting for the commit yes. Two choices: a shot's props and crowd are read off its words (so an edit updates them), not stored; and POST /api/elements/read never answers prop or crowd by itself, so older apps see no new value.
 2026-12-27T22:08:33+05:30 aquib N: Committed as 1ce57ac, not pushed.
+2026-12-27T22:08:34+05:30 aquib N: status: in_progress -> review
