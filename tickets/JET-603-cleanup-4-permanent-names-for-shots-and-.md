@@ -43,7 +43,14 @@ Stitching an untouched film gives the same cut list as before; refilming one sho
 
 ## Test steps
 
-—
+Steps 1 to 3 film nothing.
+
+1. In local Iris, open a finished film with lyrics, correct one line and save. When "Updating captions" finishes, the words changed and every cut is where it was.
+2. Correct a second line. It finishes quicker, and the backend log says how many segments were "kept from before".
+3. Open a film made before this change that has a shot filmed again, and press Undo: the old shot comes back.
+4. Film one shot again (uses credits). Only that shot changes, no other cut moves, and the log says some segments were kept. Undo brings the first film back.
+5. On the installed mobile app, open the same films: shots, takes count and undo look as before.
+6. Run `npx vitest run src/modules/musicVideo/mobileBuild19.contract.test.ts`: the installed app's requests all pass.
 
 ## Thread
 2026-12-25T02:52:13+05:30 aquib N: created ticket, status: - -> open

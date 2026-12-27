@@ -135,6 +135,13 @@ whole song from one call, instead of the client calling a clip endpoint per scen
 - Poll additions (JET-327): `clipMap: [{ index, startSeconds, endSeconds }]` — where each
   stitched shot sits in the final video, ±a crossfade per boundary; per clip `locked` and
   `takes` (count of earlier takes kept).
+- **Permanent names (JET-603), all optional.** The poll has `songId` and `songVersionId`
+  (one version, `original`, per song today), and per clip `shotId` and `takeId`. Each
+  call-sheet row has the same `shotId`. A `shotId` stays with its shot for good, on films
+  made before this too; `takeId` names the take on screen now, changes when the shot is
+  filmed again, comes back on undo, and is absent while there is no film. Use them to
+  tell shots and takes apart (list keys, "did this shot change?"). `index` is still the
+  shot's place and still what every request sends.
 - `POST /api/v1/music-videos/render/:jobId/edits` — `200`; the **dry run** of a
   plain-words edit (JET-326). Body `{ instruction, scope, smoothIn? }`, scope one of
   `{ indices: [...] }`, `{ from: N }`, `{ section: i }`, `{ all: true }`; locked shots
