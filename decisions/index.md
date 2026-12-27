@@ -160,3 +160,4 @@
 | D-156 | Lip sync returns on Seedance 2.5: voice in a black-screen reference video, sound off; Kling or TBDub added after filming for other models later | 2026-12-25 | active | music-jetkreate-backend video-processing-backend iris | JET-568 JET-606 JET-608 |
 | D-157 | One video model films a whole music video; models are never mixed | 2026-12-25 | active | music-jetkreate-backend | JET-568 JET-603 |
 | D-158 | All ffmpeg work lives in video-processing-backend; the music backend runs none | 2026-12-25 | active | music-jetkreate-backend video-processing-backend | JET-604 JET-605 |
+| D-159 | The reference picture maker lives in the music backend | 2026-12-27 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-624 |
