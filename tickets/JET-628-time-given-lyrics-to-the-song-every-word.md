@@ -48,3 +48,4 @@ On the JET-270 songs with checked lyrics, 95% of words start within 0.1 s, or th
 2026-12-28T00:47:19+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:38+05:30 aquib N: status: open -> approved
 2026-12-28T01:21:04+05:30 aquib N: linked decision D-160 (Given lyrics are timed by their own endpoint and burnt through timedLyrics, not by changing song-read)
+2026-12-28T01:21:32+05:30 aquib N: Built, not committed: POST /api/v1/lyric-alignment, timedLyrics on the lyrics stitches and segment-concat (v1, v2), contracts video-lyric-alignment.md, video-stitching.md, video-segments.md, D-160. Mac timing: 20-44 s a song after separation, about 3.4 GB peak, on a loaded machine; not measured on the server. The model downloads once into the torch-cache volume. BLOCKER for release: MMS_FA weights are CC-BY-NC 4.0 (non-commercial). The 95% target is unproven until JET-270 has checked songs.
