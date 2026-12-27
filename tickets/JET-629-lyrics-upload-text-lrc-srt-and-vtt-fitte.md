@@ -47,3 +47,4 @@ All four formats give timed lines and words on a heard song; another user of the
 ## Thread
 2026-12-28T00:47:21+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:41+05:30 aquib N: status: open -> approved
+2026-12-28T00:57:21+05:30 aquib N: Started on feat/batch-6-understand-song, not committed. Built: lyricsFileV1.ts reads text, .lrc, .srt and .vtt; SongReadV1.given keeps lyrics per person; the song read lays them over the heard words; account deletion removes them. Nothing writes to 'given' yet: the route, the timing call and the captions wait for JET-628's contract, because the answer's shape and the 202 case depend on it. Until then no behaviour changes. Watch in JET-631: voices are cached per audio for everyone, so one person's given lyrics must not be stored there.
