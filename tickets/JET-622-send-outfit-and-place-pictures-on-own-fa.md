@@ -4,9 +4,9 @@ title: Send outfit and place pictures on own-face and singing shots
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-27T21:33:08+05:30
-updated: 2026-12-27T21:33:08+05:30
+updated: 2026-12-27T21:43:10+05:30
 decisions: 
 ---
 
@@ -50,3 +50,4 @@ A Seedance shot with an own face, an uploaded outfit and a known place is sent a
 
 ## Thread
 2026-12-27T21:33:08+05:30 aquib N: created ticket, status: - -> open
+2026-12-27T21:43:10+05:30 aquib N: status: open -> approved

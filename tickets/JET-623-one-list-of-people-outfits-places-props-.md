@@ -4,9 +4,9 @@ title: One list of people, outfits, places, props and crowds for each film
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-27T21:39:15+05:30
-updated: 2026-12-27T21:39:15+05:30
+updated: 2026-12-27T21:43:13+05:30
 decisions: 
 ---
 
@@ -47,3 +47,4 @@ A film with two people, an outfit, two places, a car and a crowd lists each once
 
 ## Thread
 2026-12-27T21:39:15+05:30 aquib N: created ticket, status: - -> open
+2026-12-27T21:43:13+05:30 aquib N: status: open -> approved
