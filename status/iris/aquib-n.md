@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-620 database-unreachable message and Node 24 pin (committed 4166c9d7); JET-618 and JET-615 too, none pushed
+- **Current task:** JET-626 people and places cards with a side panel (built, not committed); JET-625 committed 947bbe2b, not pushed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-26T21:27:44+05:30
+- **Last updated:** 2026-12-28T00:49:55+05:30
 
 ## Handoff notes
+
+### 2026-12-28T00:49:55+05:30
+JET-625 committed in iris (947bbe2b), not pushed. JET-626 built, not committed: a card for each person, outfit, place, prop and crowd on the call sheet (film-items.tsx), a side panel to add a photo, describe, change and approve pictures (picture-panel.tsx, use-pictures.ts), and "Describe one" / "Clean up" on the Direction step. Type check, lint and 79 tests pass. Walked through in Chrome with real prices but fake drawing and a fake film. The backend gives no price for redrawing stills, so the panel says it in words. Next: person's check and commit, one real set (costs credits), fill Test steps. The board is not syncing from this machine.
 
 ### 2026-12-28T00:32:58+05:30
 
