@@ -42,7 +42,10 @@ On the JET-270 songs with checked lyrics, 95% of words start within 0.1 s, or th
 
 ## Test steps
 
-—
+1. In video-processing-backend, on `feat/batch-6-lyrics`, run `.venv/bin/python -m pytest tests/test_lyric_alignment.py tests/test_aligner.py -q`. Expect all to pass.
+2. Run `.venv/bin/python scripts/lyric_eval.py --given aligner`. Expect about 95% on "CHECKED SONGS" (18 songs on 2026-12-28), with the songs that miss named under it. It takes about 5 minutes.
+3. After a deploy, call `POST /api/v1/lyric-alignment` through the music backend's signed client with a song's `audioUrl` and its `lines`. Expect every word back as typed, in order, with `start`, `end` and `sure`. The same call again answers at once with `"cached": true`.
+4. Make a lyrics stitch with those lines as `timedLyrics`: the captions show exactly those words as they are sung. The same stitch without the field looks as it did before.
 
 ## Thread
 2026-12-28T00:47:19+05:30 aquib N: created ticket, status: - -> open
@@ -58,3 +61,4 @@ Scripts: eval/lyrics/.cache/aligner-trial (git-ignored, aquib N's Mac).
 2026-12-28T12:11:49+05:30 aquib N: linked decision D-162 (omniASR CTC 300M v2 replaces MMS_FA as the forced aligner)
 2026-12-28T12:11:49+05:30 aquib N: omniASR replaces MMS_FA (D-162), on the dev's yes. Not committed. 881 tests pass. Real runs on 13 songs: script step 2-10 s, listening and aligning 9-27 s, peak up to 4.1 GB with many songs in one process. Loads and gives the same numbers on torch 2.7.1 (the server's). Not tried: the 4-CPU server, a real HTTP call, the real stem bucket. Next: the dev checks the songs by ear, then score and tune the sure cut-offs, Punjabi first.
 2026-12-28T12:38:06+05:30 aquib N: Scored on 9 ear-checked parts (JET-270). Three faults found and fixed, not committed: Gemini wrote a Hindi song in Gurmukhi 2 times in 3 (now both scripts are tried and the better match kept); an unsure line jumped to the .lrc time (now only when more than 3 s away: Ashke 9% to 99%); a dropped word failed the song (words are numbered now). The parts still hold runs of evenly spaced guesses from the old aligner, so the baseline waits for those to be placed by ear.
+2026-12-28T14:58:06+05:30 aquib N: Committed f2632b6 on feat/batch-6-lyrics, not pushed. Given lyrics: 95% of words within 0.1 s, averaged over 18 parts ticked by ear (even spread: 26%). Under 95%: 4 Kilo 62%, Timeless 88%, Heroine 89%, Lahe Lahe 90%, Yaar Rus Jave 92%. Many ticked times were first filled in by this aligner, so 95% may flatter it. Heard lyrics, LYRIC_FORCED_ALIGNMENT on: 864 of 1092 words on time (607 off), after a fix that keeps the aligner's times when Gemini puts the line within 1 s; Ashke went from 6 to 60 of 85. 173 of the 228 misses are wrong or missing words. A real request through the app in-process (sign-in stubbed) with La Bamba: 200 in 15 s, repeat from cache, 48 of 48 words on time. Not tried: the 4-CPU server, a real stitch with timedLyrics on real audio. 887 tests pass.
