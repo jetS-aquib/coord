@@ -4,9 +4,9 @@ title: Mobile: show the four pictures of a made-up person (face, front, side, ba
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-28T16:05:23+05:30
-updated: 2026-12-28T16:05:23+05:30
+updated: 2026-12-28T18:16:30+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ A person made from words shows four named pictures. After the front changes, sid
 
 ## Thread
 2026-12-28T16:05:23+05:30 aquib N: created ticket, status: - -> open
+2026-12-28T18:16:30+05:30 aquib N: status: open -> approved
