@@ -4,9 +4,9 @@ title: Song read: never keep a failed or fallback read, line the vocal up with t
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-29T01:03:21+05:30
-updated: 2026-12-29T01:05:00+05:30
+updated: 2026-12-29T02:09:47+05:30
 decisions: 
 ---
 
@@ -52,3 +52,5 @@ After a failed read, the next read of the same song tries again and gets its wor
 2026-12-29T01:05:00+05:30 aquib N: status: open -> approved
 2026-12-29T02:09:39+05:30 aquib N: Results. Vocal vs song: 0 ms on all 20 songs (was 23-25 on 17... on 18 rows; .aac and two MP3s were already 0). Words, 3 readings of 20 songs on freshly separated vocals: 76.1% (baseline 78.5%), so the 'not worse' line is NOT met as written. On the 7 songs that fell most, read again: old vocals 70.4%, the same vocals with only the delay removed 69.0%, new vocals 68.2%, i.e. within the swing between readings. Demucs itself uses a random offset: two runs with the same settings differ as much as old and new do. Heroine and Lahe Lahe stayed lower on the new vocals. Given lyrics within 0.1 s: 93% (baseline 94.5%); nearly all of the drop is Sent Gamkauwa. Doubtful lines, from one normal read, 57 reads: 22% marked, marked right 55%, the rest 92%, 61% of wrong lines caught; weak on Ashke (10 of 42). The checked word times in eval/lyrics/refs carry the old delay and need shifting.
 2026-12-29T02:09:43+05:30 aquib N: Correction to the note above: the vocal was late on 17 of the 20 songs, not 18.
+2026-12-29T02:09:47+05:30 aquib N: status: approved -> in_progress
+2026-12-29T02:09:47+05:30 aquib N: status: in_progress -> review — Built, not committed. 911 tests pass.
