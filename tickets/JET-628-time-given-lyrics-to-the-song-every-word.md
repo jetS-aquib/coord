@@ -6,8 +6,8 @@ to: video-processing-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-28T00:47:19+05:30
-updated: 2026-12-28T01:21:04+05:30
-decisions: D-160
+updated: 2026-12-28T12:11:49+05:30
+decisions: D-160, D-162
 ---
 
 ## Request
@@ -55,3 +55,5 @@ Needs: Hindi and Punjabi words in their own script. In Roman letters Ashke faile
 Its confidence numbers run lower than MMS_FA's (Ashke median 0.04 against 0.63), so the sure flag must be set again before it is used.
 Gemini as the timer, tried too. Given the words and asked for times: 0-35% of lines within 0.3 s. gemini-3.5-transcribe with heard words matched to the given ones: 53-72% of MMS_FA's confident words within 0.1 s, 15-27% never matched.
 Scripts: eval/lyrics/.cache/aligner-trial (git-ignored, aquib N's Mac).
+2026-12-28T12:11:49+05:30 aquib N: linked decision D-162 (omniASR CTC 300M v2 replaces MMS_FA as the forced aligner)
+2026-12-28T12:11:49+05:30 aquib N: omniASR replaces MMS_FA (D-162), on the dev's yes. Not committed. 881 tests pass. Real runs on 13 songs: script step 2-10 s, listening and aligning 9-27 s, peak up to 4.1 GB with many songs in one process. Loads and gives the same numbers on torch 2.7.1 (the server's). Not tried: the 4-CPU server, a real HTTP call, the real stem bucket. Next: the dev checks the songs by ear, then score and tune the sure cut-offs, Punjabi first.

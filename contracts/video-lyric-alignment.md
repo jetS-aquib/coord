@@ -6,7 +6,9 @@ status: active
 # /api/v1/lyric-alignment
 
 Written for JET-628. A person gives the right lyrics; this says when each word
-is sung. Nothing is transcribed and no Gemini call is made.
+is sung. Nothing is transcribed. One short Gemini text call (3 to 12 s) writes
+Roman-typed Hindi, Punjabi and other languages in their own script, for the
+listening only. Lines with no Roman letters are not sent.
 
 Needs `X-Service-Assertion`, minted as for stitching. The body is `extra="forbid"`.
 
@@ -26,18 +28,19 @@ Needs `X-Service-Assertion`, minted as for stitching. The body is `extra="forbid
 {
   "lines": [
     { "text": "teri walk mein taan hai", "start": 21.76, "end": 23.4,
-      "words": [ { "text": "teri", "start": 21.76, "end": 22.1, "confidence": 0.71, "sure": true } ] }
+      "words": [ { "text": "teri", "start": 21.76, "end": 22.1, "confidence": 0.31, "sure": true } ] }
   ],
   "cached": false
 }
 ```
 
 - **Words in are words out**: same words, spelling, script and order. A line is
-  split on spaces. Indic text is romanized only for the listening.
+  split on spaces.
 - Times are seconds in the song, never overlapping and never going backwards.
 - **`sure: false` means the time only keeps the word in order.** The word was not
   found: never sung, sung very differently, or with no letters (`♪`, `66`). Fine
-  for a caption; do not lip sync to it. `confidence` (0 to 1) is for logs.
+  for a caption; do not lip sync to it. `confidence` (0 to 1) is for logs: its
+  numbers are small, and 0.03 can be a sure word. Never compare it to a cut-off.
 - Rough times (`.lrc`, `.srt`) are used only for a line the song did not
   give a sure answer for, and only when they fit between its sure neighbours.
   They never move a word that was found.
@@ -54,8 +57,8 @@ it is answered from a cache kept for a day. Without the flag the call waits.
 | 401 | no assertion, or an invalid, expired or replayed one |
 | 409 | cancelled through `/api/v1/song-read/cancel` for the same audio |
 | 422 | a bad field, or words that cannot be placed on this song at all |
-| 502 | the audio could not be fetched |
-| 503 | the server is full (honour `Retry-After`), or has no aligner installed |
+| 502 | the audio could not be fetched, or Gemini could not write the script; try again |
+| 503 | the server is full (honour `Retry-After`), or has no aligner or no `GEMINI_API_KEY` |
 
 ## Burning the words
 
