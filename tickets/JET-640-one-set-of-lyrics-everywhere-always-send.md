@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-29T01:03:23+05:30
-updated: 2026-12-29T01:05:03+05:30
-decisions: 
+updated: 2026-12-29T02:24:37+05:30
+decisions: D-164, D-165
 ---
 
 ## Request
@@ -41,8 +41,16 @@ A render stitched days after its song read burns exactly the stored words. A cor
 
 ## Test steps
 
-—
+Run the video service with JET-628 and JET-639, and this backend against it.
+
+1. `POST /api/v1/music-videos/song-read` with a song's `audioUrl`. Lines carry `words` with times, and some carry `doubtful: true`.
+2. `PUT /api/v1/music-videos/lyrics` with one line's `start` and `end` and a new `text`. Make a short captioned film. The new line shows once, the old one never, and the video service logs "timed lines given; nothing transcribed".
+3. In the database set that song's `cacheVersion` to 11 and ask for the read again. The correction is still there.
+4. Start the video service with an empty GEMINI_API_KEY and `WHISPER_MODEL=nope`, and read a new song: tempo, no lines. Start it normally, wait 5 minutes and read again: the lines are there.
 
 ## Thread
 2026-12-29T01:03:23+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T01:05:03+05:30 aquib N: status: open -> approved
+2026-12-29T02:23:54+05:30 aquib N: linked decision D-164 (One set of lyrics: the stored song read feeds story, cast and captions)
+2026-12-29T02:24:37+05:30 aquib N: linked decision D-165 (The stored song read is the one set of lyrics for story, cast and captions)
+2026-12-29T02:24:37+05:30 aquib N: Built, not committed. Beyond the plan: corrections are moved to the new lines when a song is read again, because raising the version would have dropped them all; a read Whisper wrote when Gemini was asked is also asked for again; failed reads are not charged. Casting: lyrics the person typed on the project still win. Accented Latin words need JET-641 in the video service. Not tried: a real stitch end to end.

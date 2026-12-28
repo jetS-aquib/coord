@@ -265,6 +265,11 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   (from video-processing-backend, JET-268). Absent for Latin-script songs, for reads
   made before it, and on any line the caller corrected — a correction replaces both
   `text` and `roman`. Sending a line back as its own `roman` is not a correction. JET-269.
+  A line may also carry `words: [{ text, start, end, roman? }]`, each word's own time, and
+  `doubtful: true` on a line worth checking. Doubtful is a hint: about half of the marked
+  lines are wrong. Both are absent on older reads and typed lyrics; a corrected line keeps
+  `words` and loses `doubtful`. A song whose words failed is read again on its next use, and
+  a person's corrections move with their lines when a song is read again. JET-640.
 - `GET /api/v1/music-videos/direction-options` — the guided choices the app draws:
   `{ story, cast, place, mood }`, each `[{ id, label }]`. The prompt text behind an id
   is ours and never sent. `look` is not here: it is the app's own visual-style id. JET-272.
@@ -344,7 +349,7 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   is matched back on those. `text: ''` removes the line; a read line not sent stays as
   heard. Stored on the song read as one entry per user (a library track is shared between people), so it
   never changes anyone else's read. From then on that user's song-read, brief and
-  render (planner lines, `MusicVideo.lyrics`) use the corrected words. `lines: []`
+  render (planner lines, casting, captions) use the corrected words. `lines: []`
   clears them. `404` if the song has not been read yet. Returns `{ success, edited, restitching }`.
   JET-266. Since JET-308 the captions burn them too: every render reads this user's
   corrections when it stitches, so a correction saved while it films is in the video.
@@ -384,10 +389,12 @@ It warms unconditionally, since `showLyrics` is not known at upload time — one
 Whisper run against a 24h cache is the better side of that trade.
 
 The words themselves are kept when the transcription answers, in `TranscriptV1` keyed
-on the audio URL, and copied onto `MusicVideo.lyrics` when a render is planned for a
-project that has none of its own (D-030). video-processing-backend's copy is a cache —
-24 hours, 64 entries — so this is the durable one. Anything the user typed wins; this
-only fills a gap.
+on the audio URL. video-processing-backend's copy is a cache of 24 hours and 64 entries,
+so this is the durable one. The cast and the story are written from what the user typed on
+the project, else from the song read as it is now with their corrections, else from this
+transcript. Nothing is copied onto `MusicVideo.lyrics` any more (JET-640, replacing that part of D-030).
+Captions burn the song read's own words and times: every captioned stitch sends them whole,
+and the video service transcribes only a song we hold no words for.
 
 ### The state payload
 
