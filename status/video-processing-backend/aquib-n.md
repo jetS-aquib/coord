@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), committed, not pushed: JET-511 follow-up ef874fd, JET-628 f2632b6 and 0416d9d (handed back), JET-270 3cfb6a8 (tools done; 2 parts and 15 whole-song drafts left to check, then the baseline). JET-630 parked by the dev (D-161). 887 tests pass. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
+- **Current task:** Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), committed, not pushed: JET-511 follow-up ef874fd, JET-628 f2632b6 and 0416d9d (handed back), JET-270 3cfb6a8 and 86ee3a4 (20 songs reviewed, baselines saved). JET-630 parked by the dev (D-161). 887 tests pass. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
 - **Blockers:** none for batch 6. JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-28T18:02:55+05:30
+- **Last updated:** 2026-12-28T18:33:19+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-28T18:33:19+05:30
+
+JET-270 committed 86ee3a4, not pushed: ear review closed by the dev, three baselines saved in eval/lyrics (scores in the ticket thread). Next: wrong words in heard lyrics, starting with Timeless; compare against eval/lyrics/baseline.json. 4 Kilo needs a Bhojpuri speaker and Ashke a Punjabi speaker; re-run --save-baseline if a song file changes.
+
 ### 2026-12-28T18:02:55+05:30
 JET-628 follow-up committed 0416d9d, not pushed: four ways lyric lines were lost are fixed (see the ticket thread); 897 tests pass. Eval drafts: line times corrected against the audio in Heroine, Sajan Sajan, 4 Kilo, Crazy Love, Do This Everyday, Rhythm, Tu Mil Jaaye, Lahe Lahe, Yaar Rus Jave and Sent Gamkauwa; those files in eval/lyrics/refs are not committed yet. Next: the dev listens, then commit the refs, then --save-baseline.
 

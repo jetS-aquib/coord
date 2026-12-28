@@ -4,9 +4,9 @@ title: A fixed set of 40+ songs with synced .lrc references, and one script that
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-11-09T01:38:53+05:30
-updated: 2026-12-28T00:51:31+05:30
+updated: 2026-12-28T18:33:36+05:30
 decisions: 
 ---
 
@@ -45,7 +45,10 @@ Score tests pass; 20 songs have checked words and a checked 30-second part; one 
 
 ## Test steps
 
-—
+1. Run `.venv/bin/python -m pytest -q tests/test_lyric_eval_score.py`: 27 pass.
+2. Run `.venv/bin/python scripts/lyric_eval_check.py` and open http://localhost:8765: all 20 songs show as checked.
+3. Play Tu Mil Jaaye 2:49-2:58 and 4:29-4:40: each line lights up as it is sung.
+4. Run `.venv/bin/python scripts/lyric_eval.py --given aligner --compare eval/lyrics/baseline-given-aligner.json` (about 4 minutes, no Gemini calls): about 94-95% of words within 0.1 s, no regressions.
 
 ## Thread
 2026-11-09T01:38:53+05:30 aquib N: created ticket, status: - -> open
@@ -57,3 +60,5 @@ Score tests pass; 20 songs have checked words and a checked 30-second part; one 
 2026-12-28T01:21:32+05:30 aquib N: Built, not committed: word-time score (0.1 s), --given even|aligner, --draft, the checking page (scripts/lyric_eval_check.py), 16 songs with draft words. Open: the dev checks the songs by ear; 4 Epidemic songs to pick (the track list needs a signed-in user); baseline.json after that, and the script refuses it before. Ashke's LRCLIB times are 19.7 s off in verse one.
 2026-12-28T14:58:07+05:30 aquib N: Tools and 20 songs committed 3cfb6a8 on feat/batch-6-lyrics, not pushed. 18 of 20 thirty-second parts are ticked by ear; Stay With Me and Sent Gamkauwa are not. The whole-song words of 15 songs are still drafts, so no baseline.json: the script refuses it. Ashke's line times were corrected (words untouched). Many other drafts have line times over 0.5 s out. The page now highlights the line being sung and can skip ahead.
 2026-12-28T18:31:38+05:30 aquib N: Dev called the ear review done on 2026-12-28: draft marks cleared on 4 Kilo, Sent Gamkauwa, Tu Mil Jaaye; Tu Mil Jaaye part ticked. Baselines saved on 0416d9d, not committed yet. App's own reads (3 runs, 20 songs): word accuracy 0.785, line recall 0.712, words within 0.1 s 0.777. Right words given: 0.945 within 0.1 s with the aligner (target 0.95; 14 of 20 songs reach it), 0.319 spread evenly. Draft part times came from the aligner before ear checks, so 0.945 may flatter it. Known gaps: 4 Kilo needs a Bhojpuri speaker, Ashke a Punjabi speaker; last line-time corrections were not confirmed by ear.
+2026-12-28T18:33:36+05:30 aquib N: status: approved -> in_progress
+2026-12-28T18:33:36+05:30 aquib N: status: in_progress -> review — Committed 3cfb6a8 and 86ee3a4 on feat/batch-6-lyrics, not pushed. 20 songs reviewed, baselines saved.
