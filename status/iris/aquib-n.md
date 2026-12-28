@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-626 people and places cards with a side panel (committed fb20af17, not pushed); JET-625 committed 947bbe2b, not pushed
+- **Current task:** JET-636 four pictures of a made-up person (built, not committed); JET-626 committed fb20af17, not pushed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-28T00:55:31+05:30
+- **Last updated:** 2026-12-28T18:19:36+05:30
 
 ## Handoff notes
+
+### 2026-12-28T18:19:36+05:30
+JET-636 built in iris, not committed: a set with made.wholeBody shows Face, Front, Side, Back; changing the face offers the other three, changing the front offers side and back, with the price; a picture with no known name is still shown. Type check, lint and 81 tests pass; seen in Chrome with a stand-in set and the real price (16), not a real new set. Release after JET-635, which is built but not committed. Next: commit, make one real set, fill Test steps.
 
 ### 2026-12-28T00:55:31+05:30
 JET-626 committed in iris (fb20af17), not pushed; the plan tracker artifact shows JET-625 and JET-626 as built. Next: push, try one real picture set (costs credits), fill Test steps for both. The board is not syncing from this machine.
