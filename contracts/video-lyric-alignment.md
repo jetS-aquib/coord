@@ -6,7 +6,7 @@ status: active
 # /api/v1/lyric-alignment
 
 Written for JET-628. A person gives the right lyrics; this says when each word
-is sung. Nothing is transcribed. One short Gemini text call (3 to 12 s) writes
+is sung. Nothing is transcribed. One short Gemini text call (3 to 27 s) writes
 Roman-typed Hindi, Punjabi and other languages in their own script, for the
 listening only. Lines with no Roman letters are not sent.
 
@@ -42,8 +42,9 @@ Needs `X-Service-Assertion`, minted as for stitching. The body is `extra="forbid
   for a caption; do not lip sync to it. `confidence` (0 to 1) is for logs: its
   numbers are small, and 0.03 can be a sure word. Never compare it to a cut-off.
 - Rough times (`.lrc`, `.srt`) are used only for a line the song did not
-  give a sure answer for, and only when they fit between its sure neighbours.
-  They never move a word that was found.
+  give a sure answer for, only when it was heard more than 3 s away from them,
+  and only when they fit between its sure neighbours. They never move a word
+  that was found.
 - Write every repeat in full. One missing chorus is absorbed; many make the
   lines after them unsure.
 
