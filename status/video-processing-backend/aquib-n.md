@@ -2,7 +2,7 @@
 
 - **Current task:** Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), committed, not pushed: JET-511 follow-up ef874fd, JET-628 f2632b6 (handed back), JET-270 3cfb6a8 (tools done; 2 parts and 15 whole-song drafts left to check, then the baseline). JET-630 parked by the dev (D-161). 887 tests pass. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
-- **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
+- **Blockers:** none for batch 6. JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
 - **Last updated:** 2026-12-28T14:58:07+05:30
 
 ## Handoff notes
