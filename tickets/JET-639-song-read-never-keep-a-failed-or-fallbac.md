@@ -42,8 +42,12 @@ After a failed read, the next read of the same song tries again and gets its wor
 
 ## Test steps
 
-—
+1. Run the service locally with an empty GEMINI_API_KEY and `WHISPER_MODEL=nope`, and POST /api/v1/song-read with a new song and `"lyricEngine": "gemini"`. The answer has `lyrics_failed: true`, no sections, and the bars filled in.
+2. Put both settings back, restart, wait 5 minutes and ask for the same song. It now has its lyrics, `lyrics_engine: "gemini"`, and no `lyrics_failed`.
+3. Look at any line: `words` holds each word with its own start and end. Lines worth checking have `doubtful: true`.
+4. Open `vocals_url` for an MP3 song beside the song itself in an audio editor. The voice starts at the same moment in both.
 
 ## Thread
 2026-12-29T01:03:21+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T01:05:00+05:30 aquib N: status: open -> approved
+2026-12-29T02:09:39+05:30 aquib N: Results. Vocal vs song: 0 ms on all 20 songs (was 23-25 on 17... on 18 rows; .aac and two MP3s were already 0). Words, 3 readings of 20 songs on freshly separated vocals: 76.1% (baseline 78.5%), so the 'not worse' line is NOT met as written. On the 7 songs that fell most, read again: old vocals 70.4%, the same vocals with only the delay removed 69.0%, new vocals 68.2%, i.e. within the swing between readings. Demucs itself uses a random offset: two runs with the same settings differ as much as old and new do. Heroine and Lahe Lahe stayed lower on the new vocals. Given lyrics within 0.1 s: 93% (baseline 94.5%); nearly all of the drop is Sent Gamkauwa. Doubtful lines, from one normal read, 57 reads: 22% marked, marked right 55%, the rest 92%, 61% of wrong lines caught; weak on Ashke (10 of 42). The checked word times in eval/lyrics/refs carry the old delay and need shifting.
