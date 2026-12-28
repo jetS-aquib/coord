@@ -51,7 +51,9 @@ Requires `X-Service-Assertion`, minted exactly as for stitching
   "cached": false,
   "read_version": "6",
   "vocals_url": "https://storage.googleapis.com/…/vocals/<sha256>.mp3?X-Goog-…",  // optional, JET-561
-  "usage": { "id": "…", "models": [ … ] }   // optional, JET-617
+  "usage": { "id": "…", "models": [ … ] },  // optional, JET-617
+  "lyrics_engine": "gemini",                  // optional, JET-639: who really wrote the words
+  "lyrics_failed": true                       // optional, JET-639: only when transcription failed
 }
 ```
 
@@ -100,6 +102,10 @@ when it is there: it is what the creator will see on the video. Send edits back
 as `lyric_lines` on the stitch (JET-267), already in Roman — they are burnt as
 given, not transliterated again. Reads stored before `read_version` "6" do not
 have it.
+
+**`lines[].words`** (JET-639): every word with its own `start` and `end` in
+seconds, `text`, and `roman` when that differs. Absent, not null, when the
+engine gave no word times, and on reads before `read_version` "17".
 
 `label` is one of `intro`, `verse`, `pre-chorus`, `chorus`, `bridge`, `outro`,
 and **is a guess**. Read the boundaries as much more reliable than the names:
@@ -171,6 +177,8 @@ either way; it never read the transcript.
 
 A signed GET URL for the **whole song's** vocal stem, 128k MP3, on the
 song's own timeline (cut a shot's slice at the same seconds as the mix).
+Before `read_version` "17" it was 23-25 ms late for most MP3s (JET-639); a
+stem you stored from an older read still is.
 Seedance sings to the stem and not to the mix (D-138). It is the stem Demucs
 already separated for the transcript, kept in GCS under the sha256 of the
 mix's bytes, so any run that separated the song — this read, a
@@ -222,9 +230,21 @@ mix's bytes, so any run that separated the song — this read, a
 
 `read_version` did not change: the words, sections and timings are the same.
 
+## `lyrics_failed` and `lyrics_engine` — which words these are (JET-639)
+
+- **`lyrics_failed: true`**: transcription failed, so `sections` is empty
+  because of us, not because nobody sings. The bars, tempo and energy are
+  good. **Do not keep this read as the song's answer.** Absent otherwise.
+- **`lyrics_engine`**: the engine that really wrote the words. `"whisper"` on a
+  request that sent `"lyricEngine": "gemini"` means Gemini failed and the
+  words are the weaker ones. Absent when there is no transcript.
+- Either kind is held for **5 minutes**, so the ask after a 202's callback finds
+  it, and then forgotten: ask again after that and the song is read afresh.
+  Every other read is still kept 24 hours.
+
 ## An instrumental still answers
 
-A track with no words, or one whose transcription failed, comes back with
+A track with no words, or one whose transcription failed (`lyrics_failed`), comes back with
 `sections: []` and `language: "unknown"`, and with `bpm`, `downbeats` and
 `energy` filled in as normal. Fall back to duration-based packing for the
 structure and keep the grid. The call does not fail.

@@ -4,9 +4,9 @@ title: Song read: never keep a failed or fallback read, line the vocal up with t
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T01:03:21+05:30
-updated: 2026-12-29T01:03:21+05:30
+updated: 2026-12-29T01:05:00+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ After a failed read, the next read of the same song tries again and gets its wor
 
 ## Thread
 2026-12-29T01:03:21+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T01:05:00+05:30 aquib N: status: open -> approved

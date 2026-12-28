@@ -40,6 +40,8 @@ listed here is a 422, never ignored.
   "duration_seconds": 211.4,
   "text": "pehla line\ndoosra line\n…",   // the lyrics, a line per segment
   "cached": false,           // true when another call had already done it
+  "engine": "gemini",      // optional, JET-639: who really wrote the words; "whisper" when Gemini
+                           // was asked and failed, held 5 minutes instead of 24 hours
   "usage": { "id": "…", "models": [ … ] }   // optional, JET-617
 }
 ```

@@ -4,9 +4,9 @@ title: One set of lyrics everywhere: always send the stored words to the stitch,
 from: video-processing-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T01:03:23+05:30
-updated: 2026-12-29T01:03:23+05:30
+updated: 2026-12-29T01:05:03+05:30
 decisions: 
 ---
 
@@ -45,3 +45,4 @@ A render stitched days after its song read burns exactly the stored words. A cor
 
 ## Thread
 2026-12-29T01:03:23+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T01:05:03+05:30 aquib N: status: open -> approved
