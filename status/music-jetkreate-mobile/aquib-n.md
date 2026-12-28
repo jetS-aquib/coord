@@ -3,9 +3,13 @@
 - **Current task:** JET-627 (people and places cards, picture maker). JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611 wait for your check. All committed, not pushed.
 - **Status:** working
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-28T01:39:07+05:30
+- **Last updated:** 2026-12-28T13:25:11+05:30
 
 ## Handoff notes
+
+### 2026-12-28T13:25:11+05:30
+
+JET-627 part 1 committed as 4144222, not pushed: call sheet cards (film-items.tsx) and the picture sheet (picture-sheet.tsx, picture-result.tsx), rules in features/create/pictures.ts. Cards show only when the film sends items and the prop price call works. tsc and all 18 checks pass; Android emulator against a stub, not iPhone or a real backend. Next: part 2, the same maker plus prop and crowd photos on Direction, then Test steps and review.
 
 ### 2026-12-28T01:39:07+05:30
 
