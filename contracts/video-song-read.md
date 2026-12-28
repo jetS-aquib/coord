@@ -107,6 +107,13 @@ have it.
 seconds, `text`, and `roman` when that differs. Absent, not null, when the
 engine gave no word times, and on reads before `read_version` "17".
 
+**`lines[].doubtful`** (JET-639): `true` on a line a person should check: the
+two lyric sheets wrote it differently, or no transcript heard it. Absent
+otherwise. On our 19 scored songs about 1 line in 5 is marked; marked lines
+were right 55% of the time and the others 92%, and about 6 in 10 wrong lines
+are marked. So it is a place to look first, not a promise about the rest.
+Whisper's words are never marked: see `lyrics_engine`.
+
 `label` is one of `intro`, `verse`, `pre-chorus`, `chorus`, `bridge`, `outro`,
 and **is a guess**. Read the boundaries as much more reliable than the names:
 they come from instrumental gaps and the bar grid, the labels come from lyric
