@@ -4,9 +4,9 @@ title: Picture maker: draw an invented person as one matching character set, who
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-28T15:54:46+05:30
-updated: 2026-12-28T15:54:46+05:30
+updated: 2026-12-28T15:57:51+05:30
 decisions: 
 ---
 
@@ -47,3 +47,4 @@ From words with no clothes in them, all four pictures show one person in one out
 
 ## Thread
 2026-12-28T15:54:46+05:30 aquib N: created ticket, status: - -> open
+2026-12-28T15:57:51+05:30 aquib N: status: open -> approved
