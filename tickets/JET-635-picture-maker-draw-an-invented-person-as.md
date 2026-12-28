@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-28T15:54:46+05:30
-updated: 2026-12-28T15:57:51+05:30
-decisions: 
+updated: 2026-12-28T16:05:17+05:30
+decisions: D-163
 ---
 
 ## Request
@@ -43,8 +43,16 @@ From words with no clothes in them, all four pictures show one person in one out
 
 ## Test steps
 
-—
+Send these signed in, to a local backend. Steps 2 and 3 charge the signed-in account.
+
+1. `GET /api/elements/pictures/price?role=face`: face, front, side, back, and the price of four. With `&ownFace=true`: front and back only.
+2. `POST /api/elements/pictures` with `{"role":"face","words":"a middle-aged Indian man"}`, then `GET /api/elements/<id>` until `status` is `review`: four pictures of one man in one outfit.
+3. `POST /api/elements/<id>/pictures/front` with `{"instruction":"change the clothes to a navy suit"}`, then `/pictures/side` with `{}`: the side now shows the suit.
+4. Approve it, put it on a person of a film at its plan screen (JET-624, step 5) and preview the stills: he appears once in each of his shots, in those clothes.
+5. Make a set from your own photo: your photo stays the face, and the other two are clothes with nobody inside.
 
 ## Thread
 2026-12-28T15:54:46+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T15:57:51+05:30 aquib N: status: open -> approved
+2026-12-28T16:05:17+05:30 aquib N: linked decision D-163 (Someone made up is drawn whole, as one matching set)
+2026-12-28T16:06:21+05:30 aquib N: Built, not committed. Three real sets: one person in one outfit in all four pictures. Omni film test: once in each of four stills and two clips, in those clothes. Changing the front does not redraw side and back by itself, because that would charge for pictures nobody was shown a price for; the apps offer it (JET-636, JET-637). Not tried on Seedance yet: waits for the dev's yes, about $0.82.

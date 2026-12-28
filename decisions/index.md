@@ -164,3 +164,4 @@
 | D-160 | Given lyrics are timed by their own endpoint and burnt through timedLyrics, not by changing song-read | 2026-12-28 | active | video-processing-backend music-jetkreate-backend | JET-628 |
 | D-161 | Voice split into lead and backing is parked after a first trial, with no service code | 2026-12-28 | active | video-processing-backend music-jetkreate-backend | JET-630 |
 | D-162 | omniASR CTC 300M v2 replaces MMS_FA as the forced aligner | 2026-12-28 | active | video-processing-backend | JET-628 |
+| D-163 | Someone made up is drawn whole, as one matching set | 2026-12-28 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-635 |

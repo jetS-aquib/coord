@@ -45,7 +45,8 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
 
 - JET-624: clean reference pictures, made from up to 3 photos, from words, or both. A made set is an element with
   `source: 'made'`, `role`, `views: [{ view, url }]` (main one first, also `imageUrl`), `status: drawing|review|live|failed`
-  and `made: { words, photos, ownFace, error, past }`. Views by role: `face` face, front, back; `wardrobe` front, back;
+  and `made: { words, photos, ownFace, error, past }`. Views by role: `face` face, front, back (JET-635:
+  someone made up from words has face, front, side, back, and `made.wholeBody: true`); `wardrobe` front, back;
   `place` wide, reverse, spot, detail; `prop` front, side; `crowd` group. Each view is its own picture.
   - `GET /pictures/price?role=&ownFace=true&view=` -> `{ role, views, creditsEach, credits }`. `ownFace=true` when a
     person's photo is sent; `view` for the price of one change.
@@ -58,6 +59,10 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
   - `POST /:id/pictures/:view` `{ instruction?, credits? }` -> 202. Changes that one picture; no instruction draws it
     again (also how to make a missing one). 400 `real_face` for a person's own photo, 409 `still_drawing`. Changing the
     main view leaves the others as they were: offer to draw those again, they then follow the new one.
+  - JET-635: with `made.wholeBody`, front, side and back show the same person whole, in the clothes of the face picture.
+    The front is drawn from the face, side and back from the front: after a change to the front offer side and back
+    again, after a change to the face offer the front first. A set without it (a real person, or one made before) has
+    clothes with nobody inside, as above. Show a view you do not know under its own name.
   - `POST /:id/pictures/:view/undo` -> the element with the picture before; again = forward. Free.
   - `POST /:id/approve` -> `live`. Any change or undo goes back to `review`. A render refuses a set that is not `live` (400).
   - Use it like any element: `references: [{ elementId, role }]` when a film starts, or on one item of a film at its plan
