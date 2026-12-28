@@ -1,13 +1,17 @@
 # video-processing-backend — aquib N
 
-- **Current task:** Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), NOT committed: JET-270 tools, JET-628 endpoint and timedLyrics, JET-630 samples; JET-630 parked by the dev (D-161). omniASR has replaced MMS_FA (D-162). Waiting for the dev to check the 20 songs and to say yes to committing. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
+- **Current task:** Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), committed, not pushed: JET-511 follow-up ef874fd, JET-628 f2632b6 (handed back), JET-270 3cfb6a8 (tools done; 2 parts and 15 whole-song drafts left to check, then the baseline). JET-630 parked by the dev (D-161). 887 tests pass. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
 - **Blockers:** the board does not sync from this machine — `coord sync` push fails with `remote: error: inflate: data stream error`. Everything else: JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-28T12:11:49+05:30
+- **Last updated:** 2026-12-28T14:58:07+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-28T14:58:07+05:30
+
+Batch 6 committed in three commits. Aligner: an unsure line takes the aligner's times when Gemini put it within 1 s (AGREE_SECONDS), and lines with numbers are no longer skipped; TRANSCRIPT_VERSION 13, READ_VERSION 15. LYRIC_FORCED_ALIGNMENT=true is only in the dev's local .env; the code default is still off. Scores are in the JET-628 thread. Next: the dev checks the 2 parts and 15 word drafts; then --save-baseline; then wrong words in heard lyrics (Timeless, 4 Kilo, Ashke, Heroine). Staging needs the flag, room for the 1.3 GB model and a timing. JET-629 can now build on the endpoint.
+
 ### 2026-12-28T12:11:49+05:30
 
 JET-628: omniASR in place of MMS_FA in aligner.py (D-162), a Gemini script step in lyric_alignment.py, new sure cut-offs, contract updated. 881 tests pass; nothing committed. Next: the dev checks songs by ear; then save baselines, score, and tune the sure cut-offs (too strict for Punjabi).
