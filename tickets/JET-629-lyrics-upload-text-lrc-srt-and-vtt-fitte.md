@@ -57,3 +57,4 @@ The apps have no upload button yet (JET-633, JET-634), so this is by request, wi
 2026-12-29T17:07:58+05:30 aquib N: linked decision D-167 (Lyrics a person gives are kept for them alone and timed to the voice)
 2026-12-29T17:08:20+05:30 aquib N: status: approved -> in_progress
 2026-12-29T17:08:20+05:30 aquib N: status: in_progress -> review — Second half built, not committed. POST /lyrics/given takes text, .lrc, .srt and .vtt on any own song; words are kept for that person only and timed to the voice. Typed lyrics (/lyrics/manual) use the same. Seven real runs on three songs: right words 76 to 100% found, another song's 1 to 2%, so wrong lyrics keep approximate times and say so. Captions already burn stored words (JET-640). Tests: only the 2 known adminConsole failures.
+2026-12-29T17:11:39+05:30 aquib N: Committed on feat/batch-6-understand-song as 105ec07, not pushed.
