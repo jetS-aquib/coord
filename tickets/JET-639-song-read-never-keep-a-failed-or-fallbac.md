@@ -54,3 +54,4 @@ After a failed read, the next read of the same song tries again and gets its wor
 2026-12-29T02:09:43+05:30 aquib N: Correction to the note above: the vocal was late on 17 of the 20 songs, not 18.
 2026-12-29T02:09:47+05:30 aquib N: status: approved -> in_progress
 2026-12-29T02:09:47+05:30 aquib N: status: in_progress -> review — Built, not committed. 911 tests pass.
+2026-12-29T17:25:05+05:30 aquib N: Committed as 8640f29. New baselines saved, not committed: words right 76.6% against 78.5% before; an earlier run on fresh vocals gave 76.1%. So 'not worse than the baseline' is not met. Cause not settled: reading the 20 songs again on the old vocals would tell.
