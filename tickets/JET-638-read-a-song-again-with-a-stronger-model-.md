@@ -44,3 +44,4 @@ Without the field nothing changes. With it, Timeless scores about 0.83 words rig
 
 ## Thread
 2026-12-29T00:58:18+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T17:13:49+05:30 aquib N: Checked 2026-12-29. Less useful now: people can give the right lyrics (JET-629), which beats a second guess, and the stronger model helped clearly on one song of 20. Suggest dropping it, or coming back after release if people ask.
