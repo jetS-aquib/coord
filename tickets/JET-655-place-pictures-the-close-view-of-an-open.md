@@ -4,9 +4,9 @@ title: Place pictures: the close view of an open place invents a wall and a wind
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T18:48:59+05:30
-updated: 2026-12-29T18:48:59+05:30
+updated: 2026-12-29T18:49:49+05:30
 decisions: 
 ---
 
@@ -41,3 +41,4 @@ The valley photo gives a close view with only things found in the photo or the w
 ## Thread
 2026-12-29T18:48:59+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T18:49:25+05:30 aquib N: Checked after filing: the same words draw the places we make for every film (filmSetsV1, JET-648) and the library places (drawSheetV1), not only a person's photo. So the fix covers all three, and the before and after comparison should include one place made for a film. Until this is built, the workaround on a photo set is 'Change something' on the close view, or 'Use just my photo'.
+2026-12-29T18:49:49+05:30 aquib N: status: open -> approved
