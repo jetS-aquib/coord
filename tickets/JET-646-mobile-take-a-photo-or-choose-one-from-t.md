@@ -6,8 +6,8 @@ to: music-jetkreate-mobile
 filed_by: aquib N
 status: approved
 created: 2026-12-29T12:52:41+05:30
-updated: 2026-12-29T17:23:07+05:30
-decisions: 
+updated: 2026-12-29T18:29:12+05:30
+decisions: D-170, D-171
 ---
 
 ## Request
@@ -45,3 +45,5 @@ On an iPhone and an Android phone, a new photo and one from the library each upl
 ## Thread
 2026-12-29T12:52:41+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T17:23:07+05:30 aquib N: status: open -> approved
+2026-12-29T18:28:43+05:30 aquib N: linked decision D-170 (Mobile adds expo-image-picker for the camera and the phone's photos)
+2026-12-29T18:29:12+05:30 aquib N: linked decision D-171 (Mobile adds expo-image-picker for the camera and the phone's photo library)

@@ -4,9 +4,9 @@ title: Made pictures are free on the newest image model
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-29T18:22:00+05:30
-updated: 2026-12-29T18:24:09+05:30
+updated: 2026-12-29T18:32:08+05:30
 decisions: 
 ---
 
@@ -45,3 +45,5 @@ GET /pictures/price for a face with ownFace=true gives credits above 0 on the ne
 2026-12-29T18:22:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T18:24:09+05:30 aquib N: status: open -> approved
 2026-12-29T18:27:35+05:30 aquib N: Built, not committed. Changed from the plan: the fallback price sits on the made-picture row itself (metadata.listUsd), not on every image row, so an image call logged at zero cost is still not charged. Real local price: 4 credits a picture, 12 for a real person's set.
+2026-12-29T18:32:08+05:30 aquib N: status: approved -> in_progress
+2026-12-29T18:32:08+05:30 aquib N: status: in_progress -> review

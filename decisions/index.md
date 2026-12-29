@@ -171,3 +171,5 @@
 | D-167 | Lyrics a person gives are kept for them alone and timed to the voice | 2026-12-29 | active | music-jetkreate-backend video-processing-backend | JET-629 |
 | D-168 | Lyric fixes are sent by line id and change only that line; text-only saves keep replacing | 2026-12-29 | superseded by D-169 | music-jetkreate-backend iris music-jetkreate-mobile | JET-632 |
 | D-169 | Lyric fixes go line by line, by id; a text-only save still replaces only text | 2026-12-29 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-632 |
+| D-170 | Mobile adds expo-image-picker for the camera and the phone's photos | 2026-12-29 | superseded by D-171 | music-jetkreate-mobile | JET-646 |
+| D-171 | Mobile adds expo-image-picker for the camera and the phone's photo library | 2026-12-29 | active | music-jetkreate-mobile | JET-646 |
