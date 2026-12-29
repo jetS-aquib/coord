@@ -30,7 +30,8 @@ Needs `X-Service-Assertion`, minted as for stitching. The body is `extra="forbid
     { "text": "teri walk mein taan hai", "start": 21.76, "end": 23.4,
       "words": [ { "text": "teri", "start": 21.76, "end": 22.1, "confidence": 0.31, "sure": true } ] }
   ],
-  "cached": false
+  "cached": false,
+  "usage": { "id": "…", "models": [ … ] }  // optional, JET-651
 }
 ```
 
@@ -47,6 +48,12 @@ Needs `X-Service-Assertion`, minted as for stitching. The body is `extra="forbid
   that was found.
 - Write every repeat in full. One missing chorus is absorbed; many make the
   lines after them unsure.
+
+**`usage`** (JET-651): the Gemini tokens the script call used, in the shape and
+with the rules of song-read's (video-song-read.md). A cached answer repeats the
+same `id`: record each `id` once. Absent, not null, when no call was made (no
+Roman letters in the lines) or the cached answer is older than the field. A
+timing that fails after the call carries it in its callback.
 
 **Slow songs.** As on song-read: with `callbackRequested`, an answer not ready in
 about 20 s is `202 {"status": "processing", "request_id"}`, then the usual
