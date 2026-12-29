@@ -39,3 +39,4 @@
 2026-12-29T12:29:26+05:30	iris	commit	aquib N	a7932b32 JET-618: say filming again is free for now, show the charged price on an edit, and a bill on finished films
 2026-12-29T12:29:33+05:30	iris	commit	aquib N	2c4a992a JET-620: say when the database can't be reached instead of blaming migrations, and pin Node 24
 2026-12-29T12:29:41+05:30	iris	commit	aquib N	ba56647a JET-625: use your own pictures and songs in a music video, with the app's own picker
+2026-12-29T12:29:48+05:30	iris	commit	aquib N	dad9c718 JET-626: people and places cards, with a side panel to make or clean up each picture
