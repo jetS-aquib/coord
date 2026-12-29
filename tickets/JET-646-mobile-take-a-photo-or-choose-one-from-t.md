@@ -40,7 +40,11 @@ On an iPhone and an Android phone, a new photo and one from the library each upl
 
 ## Test steps
 
-—
+Needs a new build: npm run native:reset, then npm run ios or npm run android.
+1. On People and places tap Choose from photos. No permission is asked. Pick a photo (on iPhone, a HEIC one too): it uploads and is read.
+2. Tap Take a photo. The camera permission is asked now, not before. Take one and use it: it uploads and is read.
+3. Refuse the camera permission. A message says how to turn it on, and Choose a file still works.
+4. Open an older build with this code: it shows Add a photo (and Paste a photo on iPhone) as before.
 
 ## Thread
 2026-12-29T12:52:41+05:30 aquib N: created ticket, status: - -> open

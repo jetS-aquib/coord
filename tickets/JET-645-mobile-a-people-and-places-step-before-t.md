@@ -46,7 +46,12 @@ Someone new, with one photo of a person and one of a place, gets two approved se
 
 ## Test steps
 
-—
+1. Pick a song and tap Continue while it is still being read. People and places opens.
+2. Add a photo of a person. Switch on "This is me, or someone who agreed". Tap Make the full set: the price on the button is what is charged.
+3. Your photo, Front, Side and Back appear. Tap Use these: "The full set is ready".
+4. Add a photo of a place the same way, then Continue to the director. The pitch is about that person and place.
+5. Leave one set without tapping Use these and go on to Ready. It asks you to look at it, and the button brings you back.
+6. Start another film and tap Skip this step. The film still starts.
 
 ## Thread
 2026-12-29T12:52:39+05:30 aquib N: created ticket, status: - -> open
