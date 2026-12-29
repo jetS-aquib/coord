@@ -4,9 +4,9 @@ title: Place pictures: the close view of an open place invents a wall and a wind
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-29T18:48:59+05:30
-updated: 2026-12-29T18:49:49+05:30
+updated: 2026-12-29T18:56:59+05:30
 decisions: 
 ---
 
@@ -36,9 +36,12 @@ The valley photo gives a close view with only things found in the photo or the w
 
 ## Test steps
 
-—
+1. In Iris, open /music-video, go to the People step and add a photo of an open place (a field, a beach).
+2. Make its full set and look at the close view: it shows something from the photo, such as its tree or rock, never a house, wall or window that is not there.
+3. Do the same with a photo of a room: its close view still shows the room's own window, desk or wall.
 
 ## Thread
 2026-12-29T18:48:59+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T18:49:25+05:30 aquib N: Checked after filing: the same words draw the places we make for every film (filmSetsV1, JET-648) and the library places (drawSheetV1), not only a person's photo. So the fix covers all three, and the before and after comparison should include one place made for a film. Until this is built, the workaround on a photo set is 'Change something' on the close view, or 'Use just my photo'.
 2026-12-29T18:49:49+05:30 aquib N: status: open -> approved
+2026-12-29T18:56:59+05:30 aquib N: status: approved -> in_progress — Built, not committed. Wide, reverse and detail reworded; one wording for every place, no extra check needed. Drawn before and after with the real model: the valley close view was a stone house 3 of 3 times before, its own tree 3 of 3 now. Also road, forest, hilltop, beach, courtyard, room, street: nothing invented seen in the new ones, indoor ones no worse. tsc clean; 36 prompt snapshots updated, only the reworded lines changed.
