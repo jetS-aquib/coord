@@ -14,16 +14,29 @@ decisions:
 
 Catch a clip that opens on, or cuts to, the person's reference photo, and film it again.
 
+Added 29 December, waiting for the dev's yes: also catch a clip that jumps to a different picture partway, and one where something fades in from nothing.
+
 ## Understanding
 
-Google gives no way to say what a picture is for, and the prompt already says never to show the photos. A tight face crop did not stop it. This is the one new check in the plan; no checks for odd objects. Not known yet: whether today's clip check already catches it.
+Google gives no way to say what a picture is for, and the prompt already says never to show the photos and to film one continuous shot. A tight face crop did not stop it.
+
+Measured on 29 December, before any code:
+- Today's clip check catches none of it. It passed all 8 known bad clips it was given: 1 photo, 6 jumps, 1 fade-in. It also passed the 4 good ones.
+- Comparing each frame with the one before (8 a second, no AI) does. On 145 saved Omni clips, 13 have one sudden change at least 2.2 times bigger than anything near it. Every other clip is at 1.4 or less. All 13 were looked at and are real jumps. The photo clip is one of them.
+- So about 1 clip in 11 jumps. The dev had marked 7 of the 13: 5 as a mistake, 2 as clean.
+- A tree fading in (g2-4) is too gradual for this. Only a question to the AI could catch it, and that is not tried yet.
+
+Assumption for the dev to confirm: every jump is refilmed, including the kind they marked clean, because a number cannot tell those apart.
+
+Not found yet: the second known photo clip. Its film was refilmed since, so it has to be found among older saved clips, or we go with one.
 
 ## Plan
 
-1. Run today's clip check on the two saved clips that show it.
-2. If missed: compare the clip's first frames with the still it was given, and any sudden cut inside it with the photo. Frames come from the video service, no ffmpeg here.
-3. Refilm once, logged as our redo and free. If it happens again, film without the face photo.
-4. Tests, then all 60 saved test clips: it must flag the known ones and none of the good ones.
+1. A frame comparison for jumps, in the clip check. It also covers the photo, which arrives or leaves with a jump. Frames come from the video service, no ffmpeg here.
+2. A clip that is the photo from its first frame, with no jump: compare the first frame with the still it was given.
+3. Refilm once through the refilm step we already have, within its budget, logged as our redo and free. If the photo shows again, film without the face photo.
+4. Things fading in: add one question to the AI call that already watches the whole clip, so no extra call. Keep it only if it catches the known clip 3 times out of 3 and flags none of the clips marked clean. Otherwise leave it out and say so.
+5. Tests, then all 145 saved clips again.
 
 ## Reason
 
@@ -31,11 +44,11 @@ Omni showed the photo in 1 of 24 clips with real people and 1 of 18 in the six-s
 
 ## Related files
 
-src/pipeline/qa/clipQaV1.ts, src/pipeline/generation/clipsV1.ts
+src/pipeline/qa/clipQaV1.ts, src/pipeline/qa/clipCheckV1.ts, src/pipeline/qa/qaRegistryV1.ts, src/pipeline/qa/frameGateV1.ts, src/pipeline/generation/clipsV1.ts
 
 ## Acceptance criteria
 
-Both known clips are caught, and no good clip is refilmed.
+The known photo clip and all 13 clips that jump are caught. None of the other saved clips is refilmed for a jump. The fade-in question is kept only if it passes step 4.
 
 ## Test steps
 
