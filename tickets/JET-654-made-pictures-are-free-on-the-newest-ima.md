@@ -4,9 +4,9 @@ title: Made pictures are free on the newest image model
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T18:22:00+05:30
-updated: 2026-12-29T18:22:00+05:30
+updated: 2026-12-29T18:24:09+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ GET /pictures/price for a face with ownFace=true gives credits above 0 on the ne
 
 ## Thread
 2026-12-29T18:22:00+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T18:24:09+05:30 aquib N: status: open -> approved
