@@ -4,9 +4,9 @@ title: Scene plan: write each shot after its place is drawn, with where things a
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-29T14:35:12+05:30
-updated: 2026-12-29T15:48:48+05:30
+updated: 2026-12-29T16:14:42+05:30
 decisions: 
 ---
 
@@ -52,3 +52,4 @@ On the six scenes the dev marks clearly fewer mistakes than today, and the book 
 2026-12-29T15:10:02+05:30 aquib N: The dev's own blind marks, 29 December: the new way had no mistake in 8 of 18 clips against 3 today, and bad mistakes in 5 against 9. Better: train, car, book, market. Forest by night: no difference. Forest by day: worse (0 good of 3, against 2 of 3 today). This replaces the agent's marks in Reason, which had the forest by day as a gain and the book as a loss. So the forest scenes must be looked at first when this is built, and must be no worse than today.
 2026-12-29T15:48:48+05:30 aquib N: status: approved -> in_progress
 2026-12-29T16:14:42+05:30 aquib N: Built. Forest first: she walked on the spot because the plan told her to stop while the clip prompt said keep moving. Fixed, and refilmed 18 clips of the six scenes on the real path. In the agent's own look at five frames a clip: no walking on the spot, a driver in all three car takes, the book red throughout. The dev's blind marks decide. Planning adds about 20 to 30 seconds and about 0.02 to 0.06 dollars a place. No clip prompt grew.
+2026-12-29T16:14:42+05:30 aquib N: status: in_progress -> review
