@@ -36,7 +36,10 @@ A first timing logs one row in the music backend; asking again adds none.
 
 ## Test steps
 
-—
+1. Restart the video service and the music backend locally.
+2. Give lyrics typed in Roman letters on a song that has not been timed today, and wait for the word times.
+3. The music backend's AI call log should have one new row for gemini-3.6-flash, with tokens.
+4. Send the same lyrics for the same song again: no new row.
 
 ## Thread
 2026-12-29T17:08:02+05:30 aquib N: created ticket, status: - -> open

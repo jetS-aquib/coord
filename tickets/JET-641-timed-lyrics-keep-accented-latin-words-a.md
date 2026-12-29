@@ -38,9 +38,13 @@ A stitch sent timedLyrics with café and mañana burns those exact words. Hindi 
 
 ## Test steps
 
-—
+1. Restart the video service locally from feat/batch-6-lyrics.
+2. In the app, use a song whose stored lyrics include "café" and "mañana" (or give those words as its lyrics), and make a film with captions in Roman letters.
+3. The captions should read "café" and "mañana", not "chafé" and "manyana".
+4. Do the same with a line in Hindi script: it should still be burnt in Roman letters ("नमस्ते" as "namaste").
 
 ## Thread
 2026-12-29T02:15:12+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T17:21:06+05:30 aquib N: status: open -> approved
 2026-12-29T17:23:00+05:30 aquib N: status: approved -> in_progress
+2026-12-29T17:25:05+05:30 aquib N: Built, not committed. Hindi and Punjabi words still get their Roman spelling; every other word is burnt as sent. 915 tests pass. The assumption that the transcript path is fine is wrong: when the lyric sheet has an accented word, _spelling in gemini_transcriber.py strips the accented letter, so café becomes caf and mañana becomes maana in what we heard ourselves. Not fixed here: it changes what song reads answer, so it needs its own yes.
