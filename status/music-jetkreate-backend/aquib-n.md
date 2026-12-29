@@ -9,7 +9,7 @@
 
 ### 2026-12-29T16:00:00+05:30
 JET-648 built, not committed. New: src/pipeline/casting filmSetPlanV1 (what is missing), filmSetsV1 (draws it), ourOutfitsV1, nearCopyV1. Three songs planned fresh: 17 to 20 pictures each, 67 to 95 seconds more; eight shots each drawn old and new. Stills only, no clips. Limits: animated films keep the old pictures; a real person gets clothes only (D-159); a cast changed at the plan screen gets its set when stills are drawn; Seedance films now also register our made-up people's body pictures, at most eight a film, freed after filming.
-Test rows kept: films mvr_test_648_1 to 3 and each with o and n, projects mv_mvr_test_648_1 to 3 (user test_648).
+Old bug fixed too: a change of clothes never reached the still prompts (applyShotListV1 spread Mongoose rows and lost sectionIndex). Test rows kept: films mvr_test_648_1 to 3 and each with o and n, projects mv_mvr_test_648_1 to 3 (user test_648).
 
 ### 2026-12-29T15:20:00+05:30
 JET-647 built, not committed: optional thinking price on a catalog model, used in the logged cost and the price shown first, and the admin Test button draws one picture on a ticked image model. The dev still has to save catalog v4 locally with thinkingPer1M 7.5. The dev marked the six-shot test: new way 8 of 18 clean against 3, 5 bad against 9; the forest did not improve. JET-647 to 650 approved. Next: commit on their yes, then JET-648.
