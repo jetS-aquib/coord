@@ -36,8 +36,12 @@ GET /pictures/price for a face with ownFace=true gives credits above 0 on the ne
 
 ## Test steps
 
-—
+1. In Iris, open /music-video, go to the People step and add a photo of a person.
+2. The "Make the full set" button shows about 12 credits (4 a picture), not free.
+3. Press it. The wallet goes down by the number shown.
+4. Pictures on an older model, which has a price row, cost the same as before.
 
 ## Thread
 2026-12-29T18:22:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T18:24:09+05:30 aquib N: status: open -> approved
+2026-12-29T18:27:35+05:30 aquib N: Built, not committed. Changed from the plan: the fallback price sits on the made-picture row itself (metadata.listUsd), not on every image row, so an image call logged at zero cost is still not charged. Real local price: 4 credits a picture, 12 for a real person's set.
