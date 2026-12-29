@@ -49,3 +49,4 @@ A stitch sent timedLyrics with café and mañana burns those exact words. Hindi 
 2026-12-29T17:23:00+05:30 aquib N: status: approved -> in_progress
 2026-12-29T17:25:05+05:30 aquib N: Built, not committed. Hindi and Punjabi words still get their Roman spelling; every other word is burnt as sent. 915 tests pass. The assumption that the transcript path is fine is wrong: when the lyric sheet has an accented word, _spelling in gemini_transcriber.py strips the accented letter, so café becomes caf and mañana becomes maana in what we heard ourselves. Not fixed here: it changes what song reads answer, so it needs its own yes.
 2026-12-29T17:25:06+05:30 aquib N: status: in_progress -> review
+2026-12-29T17:28:24+05:30 aquib N: Committed as fc2bc0b, not pushed. The transcript-path fault is filed as JET-652.
