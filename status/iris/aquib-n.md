@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-636 four pictures of a made-up person (committed 167c0118, not pushed); JET-626 committed fb20af17, not pushed
+- **Current task:** JET-633 lyric corrections built, waiting for the commit; JET-644 and the upload half of JET-633 committed acfeaf12, not pushed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-29T12:01:51+05:30
+- **Last updated:** 2026-12-29T18:12:33+05:30
 
 ## Handoff notes
+
+### 2026-12-29T18:12:33+05:30
+JET-644 (People step before the director) and JET-633's upload half committed in iris (acfeaf12), not pushed. JET-633's corrections half is built on JET-632, not committed: words, times, split, join, add, remove, undo by line id, and "It's right" on unsure lines (new lyric-rows.ts). Singer and echo choices are built but hidden while lip sync is off (LIP_SYNC_ENABLED). Type check, lint and 89 tests pass; walked through in Chrome with a stand-in server, not a real save. After a rebase the earlier commits are: JET-615 b4c707c2, 618 a7932b32, 620 2c4a992a, 625 ba56647a, 626 dad9c718, 636 064ca6f9. Next: commit, push with or after the backend's JET-629/632/642/643, one real save and one real set, fill Test steps.
 
 ### 2026-12-29T12:01:51+05:30
 JET-636 committed in iris (167c0118), not pushed. Release it with or after JET-635. Next: push, make one real set, fill Test steps.
