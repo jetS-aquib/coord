@@ -1,11 +1,16 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** JET-635 (099a5a1, bbf23f9) and JET-640 (e762853) are committed on feat/batch-6-understand-song, not pushed. JET-629's second half is next. JET-622, 623, 624, 635, 640 wait for the dev's check.
+- **Current task:** Finishing batches 5 and 6. Filed JET-642 to 646 (richer pictures); they wait for approval. Suggested next: JET-642, then 643, then JET-629's second half, 631, 632.
 - **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
-- **Last updated:** 2026-12-29T12:20:46+05:30
+- **Last updated:** 2026-12-29T12:52:56+05:30
 
 ## Handoff notes
+
+### 2026-12-29T12:52:56+05:30
+**Done:** reviewed the rich pictures idea and filed JET-642 (a real person's whole body, likeness test first; changes part of D-159 only if it passes), 643 (pitch gets people and places), 644 (Iris step), 645 (mobile step), 646 (mobile camera and library, new build). No code changed. Tracker updated, with one full film test after batches 5 and 6.
+**The dev said:** finish batches 5 and 6 completely.
+**Next:** approval of 642 and 2 or 3 team photos. JET-629's second half is approved and can go on meanwhile.
 
 ### 2026-12-29T12:20:46+05:30
 **Done, committed (bbf23f9):** JET-635 on Seedance. Front and side body pictures are registered like faces (bodyAssetUriV1 in faceAssetsV1.ts), 8 per film, faces first. Assets are deleted once the shots are filmed, before the join, and at the end of every run; two registered at once are both remembered; the sweep takes a stopped film's leftovers within the hour.
