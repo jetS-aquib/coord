@@ -47,3 +47,4 @@ Each kind of fix shows in the song read, the plan and the captions; undoing it b
 ## Thread
 2026-12-28T00:47:28+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:53+05:30 aquib N: status: open -> approved
+2026-12-29T17:13:48+05:30 aquib N: Checked 2026-12-29. Still needed. Already built: a corrected line keeps the times of the words that stayed (JET-640), corrections survive a new read (JET-640) and a change from quick times to voice times (JET-629). Left: line ids, time, singer and echo choices, add, split, join, and timing only the changed line on the voice.
