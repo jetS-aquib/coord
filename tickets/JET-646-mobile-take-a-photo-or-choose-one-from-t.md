@@ -4,9 +4,9 @@ title: Mobile: take a photo, or choose one from the phone's photo library
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T12:52:41+05:30
-updated: 2026-12-29T12:52:41+05:30
+updated: 2026-12-29T17:23:07+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ On an iPhone and an Android phone, a new photo and one from the library each upl
 
 ## Thread
 2026-12-29T12:52:41+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T17:23:07+05:30 aquib N: status: open -> approved

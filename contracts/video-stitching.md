@@ -61,7 +61,8 @@ and ignored).
 - These words are burnt **instead of** a transcript. Nothing is transcribed, so
   `lyricEngine` and `language` do nothing.
 - Song time, like `lyricLines`: send them unchanged with a window.
-- Roman words are burnt as typed. Indic words follow `lyricsDisplay`.
+- Latin words are burnt as typed, accents included (`café`, JET-641). Hindi and
+  Punjabi words follow `lyricsDisplay`. Any other script is burnt as typed.
 - 1 to 1000 lines of 1 to 250 words, in time order inside a line, else a 422.
   `timedLyrics` together with `lyricLines` is a 422.
 - Absent, the render is what you get today.
