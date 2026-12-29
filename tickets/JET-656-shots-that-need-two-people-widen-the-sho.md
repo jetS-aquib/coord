@@ -36,7 +36,10 @@ In a new plan of Heroine no shot's action depends on 'someone in the background'
 
 ## Test steps
 
-—
+1. In Iris, open /music-video and plan a new video with two people in the story, up to the call sheet.
+2. Read the shots: a close shot whose line needs two people is now a medium shot with both. No line says "someone in the background" for one of the leads.
+3. Look at the last shot, or any shot where the two hold or offer something: both leads are in the still, in their own clothes.
+4. Check that close shots about one person still show only that person.
 
 ## Thread
 2026-12-29T19:10:33+05:30 aquib N: created ticket, status: - -> open
