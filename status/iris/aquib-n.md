@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-636 four pictures of a made-up person (built, not committed); JET-626 committed fb20af17, not pushed
+- **Current task:** JET-636 four pictures of a made-up person (committed 167c0118, not pushed); JET-626 committed fb20af17, not pushed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-28T18:19:36+05:30
+- **Last updated:** 2026-12-29T12:01:51+05:30
 
 ## Handoff notes
+
+### 2026-12-29T12:01:51+05:30
+JET-636 committed in iris (167c0118), not pushed. Release it with or after JET-635. Next: push, make one real set, fill Test steps.
 
 ### 2026-12-28T18:19:36+05:30
 JET-636 built in iris, not committed: a set with made.wholeBody shows Face, Front, Side, Back; changing the face offers the other three, changing the front offers side and back, with the price; a picture with no known name is still shown. Type check, lint and 81 tests pass; seen in Chrome with a stand-in set and the real price (16), not a real new set. Release after JET-635, which is built but not committed. Next: commit, make one real set, fill Test steps.
