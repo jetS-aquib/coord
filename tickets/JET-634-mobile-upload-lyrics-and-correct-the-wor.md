@@ -46,3 +46,4 @@ The same song and .lrc file give the same lines, times and singers as on Iris. T
 ## Thread
 2026-12-28T00:48:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:59+05:30 aquib N: status: open -> approved
+2026-12-29T17:13:49+05:30 aquib N: Checked 2026-12-29. Same as JET-633: upload can be built now on POST /lyrics/given; the fixes still need JET-632.
