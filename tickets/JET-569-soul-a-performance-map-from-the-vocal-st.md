@@ -24,7 +24,7 @@ No flags (prompt and quality changes ship directly, D-134). No API change except
 2. performance@1 prompt part (prompts/, skillsV1): acting notes replace 'sings with emotion'.
 3. cutPlanV1: cut on breaths, hold long notes, fast cuts on the chorus lift; cinematographyV1: push in on rising intensity.
 4. Story shots: a want + a small physical action, eyeline off camera unless performance, handheld breathing by default (promptBuildersV1, shotListV1).
-5. Blocking per scene on the plan; your photo lead in every section.
+5. Your photo lead in every section. (Blocking per scene moved to JET-649.)
 6. Finishing pass and hard cuts on by default (via JET-567).
 7. Veo 3.1 Lite adapter (src/providers/google) + one paid B-roll comparison; decision record either way.
 8. Golden set: Heroine + 2 GMJ songs + Hindi/Bhojpuri/English, old vs new; scoreboard with scripts/rnd/analyzeVideo.ts.
