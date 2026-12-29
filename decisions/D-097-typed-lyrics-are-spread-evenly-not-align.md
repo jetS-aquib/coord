@@ -2,8 +2,8 @@
 id: D-097
 title: Typed lyrics are spread evenly, not aligned, and not yet burnt onto the video
 date: 2026-11-23
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-167
 repos: music-jetkreate-backend, video-processing-backend
 tickets: JET-392
 ---

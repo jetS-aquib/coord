@@ -4,10 +4,10 @@ title: Lyrics upload: text, .lrc, .srt and .vtt, fitted to the song with word ti
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-28T00:47:21+05:30
-updated: 2026-12-28T00:51:41+05:30
-decisions: 
+updated: 2026-12-29T17:08:20+05:30
+decisions: D-167
 ---
 
 ## Request
@@ -42,9 +42,18 @@ All four formats give timed lines and words on a heard song; another user of the
 
 ## Test steps
 
-—
+The apps have no upload button yet (JET-633, JET-634), so this is by request, with the video service on feat/batch-6-lyrics.
+
+1. Take a song of yours that was read. `POST /api/v1/music-videos/lyrics/given` with `{ "audioUrl": "...", "content": "<the text of its .lrc file, or pasted lyrics>" }`. Expect your lines back, with `timing: "voice"`, or `stillTiming: true` when it takes longer than 20 s.
+2. `POST /api/v1/music-videos/song-read` with the same `audioUrl`. Expect your words, each with a time, and `lyricsTiming: "voice"`. Signed in as someone else, expect the heard words.
+3. Give another song's lyrics. Expect `aligned: false`.
+4. `DELETE /api/v1/music-videos/lyrics` with the `audioUrl`. Expect the heard words back.
+5. On web or the installed app, pick a song where no words are heard and type a few lines. Expect them saved as before.
 
 ## Thread
 2026-12-28T00:47:21+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:41+05:30 aquib N: status: open -> approved
 2026-12-28T00:57:21+05:30 aquib N: Started on feat/batch-6-understand-song, not committed. Built: lyricsFileV1.ts reads text, .lrc, .srt and .vtt; SongReadV1.given keeps lyrics per person; the song read lays them over the heard words; account deletion removes them. Nothing writes to 'given' yet: the route, the timing call and the captions wait for JET-628's contract, because the answer's shape and the 202 case depend on it. Until then no behaviour changes. Watch in JET-631: voices are cached per audio for everyone, so one person's given lyrics must not be stored there.
+2026-12-29T17:07:58+05:30 aquib N: linked decision D-167 (Lyrics a person gives are kept for them alone and timed to the voice)
+2026-12-29T17:08:20+05:30 aquib N: status: approved -> in_progress
+2026-12-29T17:08:20+05:30 aquib N: status: in_progress -> review — Second half built, not committed. POST /lyrics/given takes text, .lrc, .srt and .vtt on any own song; words are kept for that person only and timed to the voice. Typed lyrics (/lyrics/manual) use the same. Seven real runs on three songs: right words 76 to 100% found, another song's 1 to 2%, so wrong lyrics keep approximate times and say so. Captions already burn stored words (JET-640). Tests: only the 2 known adminConsole failures.

@@ -369,6 +369,7 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   is the one to poll from the video screen: the render route answers 404 once a render
   has finished. Absent on projects saved before it, which means false.
 - `DELETE /api/v1/music-videos/lyrics` — body `{ audioUrl }`; back to what was heard.
+  Removes the corrections and any lyrics the person gave (JET-629).
   Returns `{ success, edited: false, restitching }`, re-stitching as above. JET-266, JET-308.
 - `POST /api/v1/music-videos/song-read/cancel` — body `{ audioUrl }`, `200 { cancelled }`.
   Call it when the person leaves a song before its read is done. It drops only the
@@ -746,12 +747,25 @@ All new fields are optional; nothing existing changed shape.
   (also on the call sheet's cast). Adds `recipe: { directorId, direction, where,
   special, visualStyle, aspectRatio, tier, showLyrics, captionStyle, window }`.
   JET-389.
-- `POST /api/v1/music-videos/lyrics/manual { audioUrl, text, window? }` — typed
-  lines, spread evenly. Answers `{ success, aligned: false, lines }`. 409
-  `lyrics_heard` when words were heard (use `PUT /lyrics`); 409 on library tracks;
-  400 if more than 400 lines or any line is over 120 chars. Song-read then returns
-  them with `edited: true, aligned: false`. Both song-read routes now always carry
-  `aligned`. JET-392.
+- `POST /api/v1/music-videos/lyrics/given { audioUrl, content }` — the right lyrics, on any
+  song but a library track (409), heard or not. `content` is pasted text or the text of an
+  .lrc, .srt or .vtt file, up to 200,000 characters; the format is told from the content.
+  Answers within about 20 s: `{ success, format: "text"|"lrc"|"srt"|"vtt", aligned, timing,
+  stillTiming, lines: [{ start, end, text, words?, singer?, doubtful? }] }`. `timing`: `voice` =
+  timed to the singing, `file` = the file's own times, `even` = spread evenly. `aligned` is
+  true only for `voice`. `stillTiming: true` = better times are being found: ask song-read
+  again every few seconds until it is false. `false` with `file` or `even` = the words could not be
+  found in the song, so say the times are approximate. Section headings and singer names are
+  taken out of the words. Replaces lyrics they gave before, and their corrections. Only this
+  person sees them. 400 with a message to show when the file cannot be used. JET-629, D-167.
+- Song-read, for a person who gave lyrics, adds `lyricsTiming` (`timing` above) and
+  `stillTiming`. A correction sent on the earlier times still lands. JET-629.
+- `POST /api/v1/music-videos/lyrics/manual { audioUrl, text, window? }` — typed lines on a
+  song where nothing was heard. Answers `{ success, aligned, lines }`, now with `timing` and
+  `stillTiming` as above; `aligned` is true when the lines were timed to the voice within
+  about 20 s. 409 `lyrics_heard` when words were heard (use `PUT /lyrics` or `/lyrics/given`);
+  409 on library tracks; 400 if more than 400 lines or any line is over 120 chars. Both
+  song-read routes always carry `aligned`. JET-392, JET-629.
 - `POST /estimate` — `tiers[]` add `typical`. `allowance` is always present:
   `{ unlimited: true }` when limits are off, else `{ unlimited: false,
   allowanceSeconds, secondsLeft, windowDays, trusted }`. JET-394. `trusted: true` = the

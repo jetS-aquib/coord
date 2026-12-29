@@ -98,7 +98,7 @@
 | D-094 | Over-the-air JS updates with EAS Update (expo-updates), fingerprint runtime | 2026-11-23 | active | music-jetkreate-mobile | JET-411 |
 | D-095 | Deleting a project cancels its renders and keeps their plans | 2026-11-23 | active | music-jetkreate-backend | JET-388 |
 | D-096 | Song reads are reused across uploads, and across users, by a hash of the audio bytes | 2026-11-23 | active | music-jetkreate-backend | JET-386 |
-| D-097 | Typed lyrics are spread evenly, not aligned, and not yet burnt onto the video | 2026-11-23 | active | music-jetkreate-backend video-processing-backend | JET-392 |
+| D-097 | Typed lyrics are spread evenly, not aligned, and not yet burnt onto the video | 2026-11-23 | superseded by D-167 | music-jetkreate-backend video-processing-backend | JET-392 |
 | D-098 | Config bundle manifest fallback order, and starters stay data in the starters bundle | 2026-11-23 | active | music-jetkreate-backend music-jetkreate-mobile | JET-412 JET-396 |
 | D-099 | expo-media-library and expo-clipboard for Save to phone and Copy caption | 2026-11-24 | active | music-jetkreate-mobile | JET-406 |
 | D-100 | Billing: credits as the unit, an append-only ledger as the record of truth, every AI call metered, free reshoots behind a switch | 2026-11-24 | active | music-jetkreate-backend music-jetkreate-mobile | JET-416 JET-417 JET-418 JET-419 JET-420 JET-421 JET-422 JET-423 JET-424 |
@@ -168,3 +168,4 @@
 | D-164 | One set of lyrics: the stored song read feeds story, cast and captions | 2026-12-29 | superseded by D-165 | music-jetkreate-backend video-processing-backend | JET-640 |
 | D-165 | The stored song read is the one set of lyrics for story, cast and captions | 2026-12-29 | active | music-jetkreate-backend video-processing-backend | JET-640 |
 | D-166 | Every picture draws on Nano Banana 3, on every quality | 2026-12-29 | active | music-jetkreate-backend | JET-647 |
+| D-167 | Lyrics a person gives are kept for them alone and timed to the voice | 2026-12-29 | active | music-jetkreate-backend video-processing-backend | JET-629 |
