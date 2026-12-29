@@ -47,3 +47,4 @@ A first timing logs one row in the music backend; asking again adds none.
 2026-12-29T17:23:00+05:30 aquib N: status: approved -> in_progress
 2026-12-29T17:25:05+05:30 aquib N: Built, not committed. usage has song-read's shape, is kept with the cached answer under the same id, is absent when no call was made, and is on the callback of a timing that fails after the call. 915 tests pass, and one real call reported 136 tokens in, 117 out. Answers cached before this have no usage until they expire (a day).
 2026-12-29T17:25:06+05:30 aquib N: status: in_progress -> review
+2026-12-29T17:28:24+05:30 aquib N: Committed as 1deddf9, not pushed.
