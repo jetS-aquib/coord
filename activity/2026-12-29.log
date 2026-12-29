@@ -36,3 +36,4 @@
 2026-12-29T12:29:04+05:30	music-jetkreate-backend	session-stop	aquib N
 2026-12-29T12:29:04+05:30	music-jetkreate-backend	context	aquib N	together-iris-music-jetkreate-backend-2026-12-29
 2026-12-29T12:29:18+05:30	iris	commit	aquib N	b4c707c2 JET-615: change shots of a finished film on web, delete, re-cuts, and keep the song in Make another
+2026-12-29T12:29:26+05:30	iris	commit	aquib N	a7932b32 JET-618: say filming again is free for now, show the charged price on an edit, and a bill on finished films
