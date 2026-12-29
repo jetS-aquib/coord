@@ -4,9 +4,9 @@ title: Director's pitch and story know the person's own people and places from t
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T12:52:16+05:30
-updated: 2026-12-29T12:52:16+05:30
+updated: 2026-12-29T13:06:45+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ With one person and one place sent, the pitch and the story are about them on th
 
 ## Thread
 2026-12-29T12:52:16+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T13:06:45+05:30 aquib N: status: open -> approved

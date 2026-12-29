@@ -4,9 +4,9 @@ title: Picture maker: a real person's one photo becomes a full set, whole body f
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T12:52:14+05:30
-updated: 2026-12-29T12:52:14+05:30
+updated: 2026-12-29T13:06:42+05:30
 decisions: 
 ---
 
@@ -47,3 +47,4 @@ The dev says the drawn front, side and back look like the person in 2 or 3 real 
 
 ## Thread
 2026-12-29T12:52:14+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T13:06:42+05:30 aquib N: status: open -> approved
