@@ -48,3 +48,4 @@ The dev says the drawn front, side and back look like the person in 2 or 3 real 
 ## Thread
 2026-12-29T12:52:14+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T13:06:42+05:30 aquib N: status: open -> approved
+2026-12-29T13:30:52+05:30 aquib N: Built, not committed. Likeness test on 2 team photos: front, side, back drawn; check right 24 of 24 (12 right people, 12 wrong). 8 Omni test clips: once per shot, same clothes. Weakest: photo 1 in a full-length shot, small face. Waiting for the dev to judge likeness; the decision replacing part of D-159 is written only after that.
