@@ -4,9 +4,9 @@ title: Model hygiene: onboard Nano Banana 3 from the admin console, with its pri
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T13:57:51+05:30
-updated: 2026-12-29T13:57:51+05:30
+updated: 2026-12-29T15:05:35+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ The model is added, priced, tested and made live from the admin with no code nam
 ## Thread
 2026-12-29T13:57:51+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T14:14:37+05:30 aquib N: Revised before approval: the model is live on the local server only. Our log prices its thinking tokens at the picture rate, about 0.09 dollars logged against about 0.05 real, so step 3 must land before staging.
+2026-12-29T15:05:35+05:30 aquib N: status: open -> approved
