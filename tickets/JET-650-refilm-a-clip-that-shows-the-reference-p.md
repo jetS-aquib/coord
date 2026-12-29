@@ -59,3 +59,4 @@ The known photo clip and all 13 clips that jump are caught. None of the other sa
 2026-12-29T15:05:49+05:30 aquib N: status: open -> approved
 2026-12-29T15:10:02+05:30 aquib N: The dev marked the clip that opens on the portrait (c20) as a bad mistake.
 2026-12-29T16:42:10+05:30 aquib N: Request, Understanding, Plan and Acceptance rewritten after step 1 was run: jumps and fade-ins added, with the numbers. The earlier approval covers only the reference photo; the added part waits for the dev's yes.
+2026-12-29T16:44:23+05:30 aquib N: The dev said yes to the wider request: refilm every jump, try the fade-in question.
