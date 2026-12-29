@@ -368,6 +368,28 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   So does the project, `GET /api/music-videos/:id` → `captionsUpdating` (JET-310), which
   is the one to poll from the video screen: the render route answers 404 once a render
   has finished. Absent on projects saved before it, which means false.
+- `PUT /api/v1/music-videos/lyrics`, by line id (JET-632). Send this kind when song-read gives
+  lines an `id`. Body `{ audioUrl, lines?: Fix[], echoes?: [{ id, wantLips: true|false|null }] }`.
+  **Only what is sent changes**; everything else stays. A `Fix` is one of:
+  `{ id, start?, end?, text?, voice? }` changes a line (`text: ''` removes it; `voice` is an id from
+  `voices`, or `null` for nobody on camera; sending the words unchanged says they are right and
+  clears `doubtful`); `{ added: true, start, end, text, voice? }` adds one; `{ id, undo: true }`
+  goes back to what was heard. Split = a shorter line plus an added one. Join = a longer line plus
+  a removed one. Every line needs `id` or `added`, never a mix with the text-only kind above.
+  Returns `{ success, edited, restitching, plansUpdated, stillTiming }`. The words of a line with new
+  words or a new time are then found on the voice, that stretch only: `stillTiming: true` on
+  song-read until done (usually under two minutes). Plans waiting for a yes take the new words and
+  singer at once (`plansUpdated`); a finished film only gets new captions. `409` = the line or echo is
+  not there any more, load song-read again; `400` = bad time, or a voice this song does not have.
+  A text-only save keeps every fix made by id. `lines: []` with no ids still clears everything.
+- Song-read adds, all optional (JET-632): on each line `id` (kept when its time changes), `fixed: true`
+  when this person changed it, `voice` (who sings it, `null` = nobody could be told), or
+  `sungBy: [{ start, end, voice }]` when singers share it; and beside `sections`,
+  `voices: [{ id, gender, description }]`, `echoes: [{ id, start, end, text, voice, lips, reason,
+  wantLips? }]` and `removed: [{ id, start, end, text }]`. `voices` and `echoes` are there only after a
+  lip-sync plan has listened to the song. `wantLips` is the person's choice; `lips` is what the film
+  does, and is always `false` until the echo rules are settled. `singer` on given lyrics is still the
+  name from their file.
 - `DELETE /api/v1/music-videos/lyrics` — body `{ audioUrl }`; back to what was heard.
   Removes the corrections and any lyrics the person gave (JET-629).
   Returns `{ success, edited: false, restitching }`, re-stitching as above. JET-266, JET-308.

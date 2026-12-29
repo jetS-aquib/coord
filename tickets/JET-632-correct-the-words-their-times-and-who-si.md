@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-28T00:47:28+05:30
-updated: 2026-12-28T00:51:53+05:30
-decisions: 
+updated: 2026-12-29T18:05:24+05:30
+decisions: D-168, D-169
 ---
 
 ## Request
@@ -48,3 +48,6 @@ Each kind of fix shows in the song read, the plan and the captions; undoing it b
 2026-12-28T00:47:28+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:53+05:30 aquib N: status: open -> approved
 2026-12-29T17:13:48+05:30 aquib N: Checked 2026-12-29. Still needed. Already built: a corrected line keeps the times of the words that stayed (JET-640), corrections survive a new read (JET-640) and a change from quick times to voice times (JET-629). Left: line ids, time, singer and echo choices, add, split, join, and timing only the changed line on the voice.
+2026-12-29T18:05:15+05:30 aquib N: linked decision D-168 (Lyric fixes are sent by line id and change only that line; text-only saves keep replacing)
+2026-12-29T18:05:24+05:30 aquib N: linked decision D-169 (Lyric fixes go line by line, by id; a text-only save still replaces only text)
+2026-12-29T18:05:42+05:30 aquib N: Built and tested, not committed. PUT /lyrics takes lines by id (time, words, singer, add, remove, undo) and echo choices; song-read returns ids, voices, echoes and removed lines. Contract api-music-videos.md and D-169. Two differences from the plan: a line's id is the time it was read with, so it changes when the song is read again (the corrections move, an old screen gets a 409); and split and join are sent as a changed line plus an added or removed one. An echo choice is saved but moves no lips yet. A shot that never had a singer does not gain one from a singer fix: re-plan it.
