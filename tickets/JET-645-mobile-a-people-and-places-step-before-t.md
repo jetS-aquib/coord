@@ -4,9 +4,9 @@ title: Mobile: a People and places step before the director, where one photo bec
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T12:52:39+05:30
-updated: 2026-12-29T12:52:39+05:30
+updated: 2026-12-29T17:23:01+05:30
 decisions: 
 ---
 
@@ -50,3 +50,4 @@ Someone new, with one photo of a person and one of a place, gets two approved se
 
 ## Thread
 2026-12-29T12:52:39+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T17:23:01+05:30 aquib N: status: open -> approved

@@ -4,9 +4,9 @@ title: Report the tokens a lyric timing used
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-29T17:08:02+05:30
-updated: 2026-12-29T17:21:10+05:30
+updated: 2026-12-29T17:23:00+05:30
 decisions: 
 ---
 
@@ -41,3 +41,4 @@ A first timing logs one row in the music backend; asking again adds none.
 ## Thread
 2026-12-29T17:08:02+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T17:21:10+05:30 aquib N: status: open -> approved
+2026-12-29T17:23:00+05:30 aquib N: status: approved -> in_progress

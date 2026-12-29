@@ -4,9 +4,9 @@ title: Music studio: a People and places step before the director, where one pho
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T12:52:37+05:30
-updated: 2026-12-29T12:52:37+05:30
+updated: 2026-12-29T17:22:23+05:30
 decisions: 
 ---
 
@@ -49,3 +49,4 @@ Someone new, with one photo of a person and one of a place, gets two approved se
 
 ## Thread
 2026-12-29T12:52:37+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T17:22:23+05:30 aquib N: status: open -> approved
