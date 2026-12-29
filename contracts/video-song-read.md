@@ -101,7 +101,8 @@ Latin-script line) the field is **absent**, not null. Show and edit this one
 when it is there: it is what the creator will see on the video. Send edits back
 as `lyric_lines` on the stitch (JET-267), already in Roman — they are burnt as
 given, not transliterated again. Reads stored before `read_version` "6" do not
-have it.
+have it. Accented Latin words keep their letters since "18" (JET-652): before,
+a Spanish line could carry a `roman` with letters missing ("por ti ser").
 
 **`lines[].words`** (JET-639): every word with its own `start` and `end` in
 seconds, `text`, and `roman` when that differs. Absent, not null, when the

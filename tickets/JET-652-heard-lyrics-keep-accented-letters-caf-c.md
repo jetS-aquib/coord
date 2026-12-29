@@ -4,9 +4,9 @@ title: Heard lyrics: keep accented letters (café comes back as caf)
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-29T17:27:53+05:30
-updated: 2026-12-29T17:55:06+05:30
+updated: 2026-12-29T17:55:27+05:30
 decisions: 
 ---
 
@@ -36,8 +36,14 @@ A song read of a song with accented words returns them with their accents, and t
 
 ## Test steps
 
-—
+1. Restart the video service locally from feat/batch-6-lyrics.
+2. Add a Spanish song (La Bamba is a good one) as a new song and wait for its lyrics.
+3. The lines should read "por ti seré" and "soy capitán", not "por ti ser" and "soy capitn".
+4. Make a film with captions on: the same words should be burnt.
+5. Read a Hindi song: its Roman spelling should look as before.
 
 ## Thread
 2026-12-29T17:27:53+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T17:55:06+05:30 aquib N: status: open -> approved
+2026-12-29T17:55:27+05:30 aquib N: status: approved -> in_progress
+2026-12-29T17:57:20+05:30 aquib N: Built, not committed. Latin words, accented or not, now skip both the sheet's spelling and the Hindi rules. It was happening on a real song: La Bamba read 'por ti ser' and 'soy capitn'; a new real read gives 'por ti seré' and 'pa' mí'. It also fixes English words beside Hindi in lines without word times ('clock' became 'chlochk'). All 1563 non-Latin words from the 20 songs are spelled exactly as before. 917 tests pass. TRANSCRIPT_VERSION 16, READ_VERSION 18.
