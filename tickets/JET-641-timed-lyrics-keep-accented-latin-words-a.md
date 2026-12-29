@@ -4,9 +4,9 @@ title: Timed lyrics: keep accented Latin words as written (café is burnt as cha
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T02:15:12+05:30
-updated: 2026-12-29T02:15:12+05:30
+updated: 2026-12-29T17:21:06+05:30
 decisions: 
 ---
 
@@ -42,3 +42,4 @@ A stitch sent timedLyrics with café and mañana burns those exact words. Hindi 
 
 ## Thread
 2026-12-29T02:15:12+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T17:21:06+05:30 aquib N: status: open -> approved
