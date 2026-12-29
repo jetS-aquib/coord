@@ -4,9 +4,9 @@ title: Director's pitch and story know the person's own people and places from t
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-29T12:52:16+05:30
-updated: 2026-12-29T13:06:45+05:30
+updated: 2026-12-29T14:14:43+05:30
 decisions: 
 ---
 
@@ -51,3 +51,5 @@ With one person and one place sent, the pitch and the story are about them on th
 2026-12-29T12:52:16+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T13:06:45+05:30 aquib N: status: open -> approved
 2026-12-29T13:30:52+05:30 aquib N: Built, not committed. Pitch, story and look follow the person and place on 3 of 3 songs. Also found: the scene writer never heard about the places (fixed), and one place brought could become the whole film (now 5 of 6 samples use more than one place). Beyond the plan: small changes to scriptV1.ts and treatmentV1.ts.
+2026-12-29T14:14:42+05:30 aquib N: status: approved -> in_progress
+2026-12-29T14:14:43+05:30 aquib N: status: in_progress -> review — Committed a68df29, not pushed.
