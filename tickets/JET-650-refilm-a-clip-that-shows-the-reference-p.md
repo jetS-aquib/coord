@@ -44,3 +44,4 @@ Both known clips are caught, and no good clip is refilmed.
 ## Thread
 2026-12-29T14:35:14+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T15:05:49+05:30 aquib N: status: open -> approved
+2026-12-29T15:10:02+05:30 aquib N: The dev marked the clip that opens on the portrait (c20) as a bad mistake.
