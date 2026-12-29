@@ -4,9 +4,9 @@ title: Shots that need two people: widen the shot instead of turning the partner
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-29T19:10:33+05:30
-updated: 2026-12-29T19:13:21+05:30
+updated: 2026-12-29T19:28:52+05:30
 decisions: 
 ---
 
@@ -44,3 +44,4 @@ In a new plan of Heroine no shot's action depends on 'someone in the background'
 ## Thread
 2026-12-29T19:10:33+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T19:13:21+05:30 aquib N: status: open -> approved
+2026-12-29T19:28:52+05:30 aquib N: status: approved -> in_progress
