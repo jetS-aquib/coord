@@ -47,3 +47,4 @@ On the checked songs, singer choices match the person's 9 times in 10. The echo 
 ## Thread
 2026-12-28T00:47:26+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:50+05:30 aquib N: status: open -> approved
+2026-12-29T17:13:48+05:30 aquib N: Checked 2026-12-29. Still needed. Changed since: word times are stored on newer reads (JET-640) and on given lyrics (JET-629), so step 2 has its input. Added: keep the voices with a person's own lyrics; today that song is listened to again on every plan. Lines marked doubtful on given lyrics are never lip-synced. JET-630 is parked, so this works on the plain vocal track. All 20 songs of JET-270 are reviewed, with singers and echoes, so step 6 can run.
