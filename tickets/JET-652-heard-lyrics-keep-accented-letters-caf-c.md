@@ -50,3 +50,4 @@ A song read of a song with accented words returns them with their accents, and t
 2026-12-29T17:57:21+05:30 aquib N: status: in_progress -> review
 2026-12-29T18:00:25+05:30 aquib N: Committed as a751185, not pushed. Songs the music backend already stored keep the old spelling until SONG_READ_CACHE_V1 is raised there, after this service is deployed.
 2026-12-29T18:09:21+05:30 aquib N: Music backend: SONG_READ_CACHE_V1 raised 12 to 13, not committed yet. Songs stored there are read again once, with their accents. Release the video service first.
+2026-12-29T18:20:22+05:30 aquib N: Music backend half committed as 270f041, not pushed.
