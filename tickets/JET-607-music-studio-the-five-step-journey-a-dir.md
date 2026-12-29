@@ -20,6 +20,8 @@ Five steps, the same on web and mobile, made from today's screens: 1 Song (with 
 
 ## Plan
 
+Revised 2026-12-29: People and places are taken out: that step is JET-644, built first, so step 2 below is only fitting it into the five steps. Lyrics upload and fixes are JET-633. Permanent shot names and the saved cut that editing needs are built (JET-603); the route for three story ideas is not.
+
 1. Wait for the backend contract in api-music-videos.md, then revise this plan before approval.
 2. People, asked during the song read; face and rights problems shown here.
 3. Story: three ideas signed by directors; pick, mix or write your own. Until the story writer is ready, the top three directors with their one-line take.

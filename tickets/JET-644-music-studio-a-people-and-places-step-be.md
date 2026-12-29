@@ -22,6 +22,8 @@ Assumptions: (a) one tap, never by itself, because it spends credits; (b) 'Use j
 
 ## Plan
 
+Revised 2026-12-29: JET-642 and JET-643 are built, so "until then" below no longer applies. Every film now also draws a missing set by itself while planning (JET-648), but for a real person only their clothes. So this step is how someone sees and approves their own set before the story, and the words should say that skipping still gives a full film.
+
 1. The new step, using today's photo and picture parts. Remove the photo section from Direction; the call sheet cards stay.
 2. After a photo: what we saw in it, then 'Make the full set' with the views named and the price, or 'Use just my photo'.
 3. Show each view as it lands. Say that the back and hidden sides are our guess. Then Use these, Change something or Try again.

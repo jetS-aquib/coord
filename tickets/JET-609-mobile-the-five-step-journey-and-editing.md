@@ -20,6 +20,8 @@ Five steps, the same on web and mobile, made from today's screens: 1 Song (with 
 
 ## Plan
 
+Revised 2026-12-29: People and places are taken out: that step is JET-645, built first. Lyrics upload and fixes are JET-634. This keeps the rest.
+
 1. Agree one clickable sketch for web and phone, then revise this against the contract.
 2. Song, People, Story, Plan, Film, with a step rail and the same button words as web.
 3. Editing: pause, say or type the change, see the price, apply, undo.

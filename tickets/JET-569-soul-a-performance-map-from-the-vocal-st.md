@@ -12,22 +12,22 @@ decisions:
 
 ## Request
 
-Make videos feel human: read how the vocal is performed (intensity, breaths, held notes) and let that drive acting notes, cuts and camera; story shots get a want and a small physical action instead of posing; compare Veo 3.1 Lite for B-roll on Google credits.
+Make videos feel human: read how the vocal is performed (intensity, breaths, held notes) and let that drive acting notes and cuts; people in story shots want something instead of posing.
 
 ## Understanding
 
-No flags (prompt and quality changes ship directly, D-134). No API change except optional plan fields. The performance map is one Gemini listen to the vocal stem, cached on the song read next to voices; falls back to the mix when no stem. Hard cuts and the finishing pass need JET-567. Veo 3.1 Lite is a paid comparison render first (Vertex, Google credits), not a default. Carries over open tracker items: blocking per scene, your photo lead in every section, golden set re-render.
+Revised 2026-12-29 after batches 4 to 6. Already built elsewhere, so taken out: hard cuts on the beat (EDIT_V2), how each action starts and ends and where people stand (JET-649), and the full picture set (JET-648). Dropped: Veo for story shots, because one model films the whole video (D-157). Changed: no handheld camera by default. In 105 saved clips, a moving camera jumped to another picture in 11 of 56 and a still one in 1 of 49 (JET-650), so intensity should come from acting and cuts first, and from camera moves only where they matter.
+
+The performance map is one Gemini listen to the vocal track, kept beside the voices (JET-631), and with the person's lyrics when they gave their own (JET-629). Singing shots are not in the scene plan yet, so their acting notes come from here. No flags, no API change except optional plan fields.
 
 ## Plan
 
-1. performanceMapV1 (song/): per line intensity 0-1, emotion, breath points, held notes, acting notes; cached on SongReadV1.
-2. performance@1 prompt part (prompts/, skillsV1): acting notes replace 'sings with emotion'.
-3. cutPlanV1: cut on breaths, hold long notes, fast cuts on the chorus lift; cinematographyV1: push in on rising intensity.
-4. Story shots: a want + a small physical action, eyeline off camera unless performance, handheld breathing by default (promptBuildersV1, shotListV1).
-5. Your photo lead in every section. (Blocking per scene moved to JET-649.)
-6. Finishing pass and hard cuts on by default (via JET-567).
-7. Veo 3.1 Lite adapter (src/providers/google) + one paid B-roll comparison; decision record either way.
-8. Golden set: Heroine + 2 GMJ songs + Hindi/Bhojpuri/English, old vs new; scoreboard with scripts/rnd/analyzeVideo.ts.
+1. performanceMapV1 (song/): per line intensity 0-1, emotion, breath points, held notes, acting notes. Uses the word times we now store.
+2. Acting notes replace 'sings with emotion' in the performance prompt.
+3. cutPlanV1: cut on breaths, hold long notes, faster cuts on the chorus lift.
+4. Story shots: what the person wants, and eyes off camera unless they perform. Added to the scene plan, not a new call.
+5. The person's own photo leads in every section.
+6. Compare on three songs, old and new, marked blind, and count jumps too.
 
 ## Reason
 
@@ -47,3 +47,4 @@ On two songs, new vs old commit: median shot length down, motion score up on ana
 
 ## Thread
 2026-12-18T02:50:45+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T17:13:48+05:30 aquib N: Revised before approval, 2026-12-29: Veo dropped (D-157), no handheld by default (JET-650 numbers), hard cuts and action planning taken out because they are built.
