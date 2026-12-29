@@ -301,6 +301,13 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   earlier director filled in. Unknown ids are ignored, never a 400. Without it the brief is
   exactly as before. At render, when `pitch` and `direction` still disagree on who, where
   or mood, `direction` wins. JET-590.
+- `POST /api/v1/music-videos/brief` accepts optional `references: [{ elementId, role, castTag?, forElementId? }]`,
+  the same list a render takes. With it the pitch, suggestions and picks are written around those people, places and
+  things; their places come first in `places` under their own names (after `picks.where`, if sent), and the first
+  `ranked.cast` has room for everyone sent unless `picks.cast` is. A made set may still be `drawing` or in `review`
+  here; the render still needs it `live`. 400 for an element that is not theirs or a face with no consent, 403
+  `references_off` as at render. An element with no description gets one (and a name, if it had only "Place 2") from
+  its picture, saved on it. Send the same list again at render. Without it the brief is exactly as before. JET-643.
 - `POST /api/v1/music-videos/brief` also returns `places: [{ place, why }]` — 0 to 4
   concrete places read from the lyrics, the director's pick first; never a place this
   person's last 3 renders used. `[]` when the call failed. The place a person taps (or

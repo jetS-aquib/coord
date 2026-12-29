@@ -51,8 +51,8 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
   - `GET /pictures/price?role=&ownFace=true&view=` -> `{ role, views, creditsEach, credits }`. `ownFace=true` when a
     person's photo is sent; `view` for the price of one change.
   - `POST /pictures` `{ role, photos?, words?, name?, consent?, credits? }` -> 202 the element, `drawing`. Photos must be
-    our uploads. A `face` with photos needs `consent: true` (400 `consent_required`); their photo stays the face and only
-    the clothes are drawn. A `face` from words alone is someone made up and needs no consent. Send `credits` = the price
+    our uploads. A `face` with photos needs `consent: true` (400 `consent_required`); their photo stays the face and is
+    never redrawn (the rest: JET-642 below). A `face` from words alone is someone made up and needs no consent. Send `credits` = the price
     shown: 409 `price_changed` (`details.credits`) if it went up. 402 `insufficient_credits`.
   - `GET /:id` -> the element. Poll every 2-3 s while `drawing`; views appear as they land (about 15-45 s a set).
     `made.error` says in words what could not be made; those pictures are not charged.
@@ -61,8 +61,12 @@ artifact. Prefer generating one (see contracts/README.md) over growing this file
     main view leaves the others as they were: offer to draw those again, they then follow the new one.
   - JET-635: with `made.wholeBody`, front, side and back show the same person whole, in the clothes of the face picture.
     The front is drawn from the face, side and back from the front: after a change to the front offer side and back
-    again, after a change to the face offer the front first. A set without it (a real person, or one made before) has
+    again, after a change to the face offer the front first. A set without it (made before) has
     clothes with nobody inside, as above. Show a view you do not know under its own name.
+  - JET-642: a real person's set is now whole too: `made.wholeBody: true`, views face (their own photo), front, side,
+    back, so `ownFace=true` prices three pictures, not two. Front and side are checked against their photo; one that
+    is not them is left out, named in `made.error` and not charged. The back, and clothes outside the photo, are our
+    guess: say so on the screen. Sets made before are unchanged.
   - `POST /:id/pictures/:view/undo` -> the element with the picture before; again = forward. Free.
   - `POST /:id/approve` -> `live`. Any change or undo goes back to `review`. A render refuses a set that is not `live` (400).
   - Use it like any element: `references: [{ elementId, role }]` when a film starts, or on one item of a film at its plan
