@@ -47,3 +47,4 @@ With one person and one place sent, the pitch and the story are about them on th
 ## Thread
 2026-12-29T12:52:16+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T13:06:45+05:30 aquib N: status: open -> approved
+2026-12-29T13:30:52+05:30 aquib N: Built, not committed. Pitch, story and look follow the person and place on 3 of 3 songs. Also found: the scene writer never heard about the places (fixed), and one place brought could become the whole film (now 5 of 6 samples use more than one place). Beyond the plan: small changes to scriptV1.ts and treatmentV1.ts.
