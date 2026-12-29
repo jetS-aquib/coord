@@ -1,13 +1,16 @@
 # video-processing-backend — aquib N
 
-- **Current task:** JET-641 (accented words in captions) and JET-651 (usage on lyric-alignment) built on feat/batch-6-lyrics, NOT committed, handed back; 915 tests pass. JET-639 committed 8640f29, not pushed, handed back; its new baselines are NOT committed. JET-638 waiting for the dev. Before that: Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), committed, not pushed: JET-511 follow-up ef874fd, JET-628 f2632b6 and 0416d9d (handed back), JET-270 3cfb6a8 and 86ee3a4 (20 songs reviewed, baselines saved). JET-630 parked by the dev (D-161). 887 tests pass. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
+- **Current task:** JET-641 fc2bc0b (accented words in captions) and JET-651 1deddf9 (usage on lyric-alignment) committed on feat/batch-6-lyrics, not pushed, handed back; 915 tests pass. JET-652 (heard lyrics lose accented letters) waiting for the dev. JET-639 committed 8640f29, not pushed, handed back; its new baselines are NOT committed. JET-638 waiting for the dev. Before that: Batch 6 on feat/batch-6-lyrics (stacked on feat/jet-604-media-tools), committed, not pushed: JET-511 follow-up ef874fd, JET-628 f2632b6 and 0416d9d (handed back), JET-270 3cfb6a8 and 86ee3a4 (20 songs reviewed, baselines saved). JET-630 parked by the dev (D-161). 887 tests pass. JET-604 built on feat/jet-604-media-tools (stacked on feat/jet-617-gemini-usage), committed a16476b, not pushed, handed back: audio-slice, media-measure, panel-crop, sound-over-clip; 843 tests pass. JET-617 committed baa45b8 on feat/jet-617-gemini-usage, not pushed, handed back (lyric reads report Gemini tokens per model as optional `usage`; 816 tests pass). JET-588 ad7910e, JET-579 d367cc2, JET-577 808ec52, JET-561 21cc5d2 committed, waiting on staging checks.
 - **Status:** waiting on human
 - **Blockers:** none for batch 6. JET-232, JET-233, JET-222, JET-219, JET-215 and JET-212 are with the requester; JET-199/200/201/203 are ours to close with `coord ok`
-- **Last updated:** 2026-12-29T17:25:05+05:30
+- **Last updated:** 2026-12-29T17:28:25+05:30
 
 ## Handoff notes
 
 <!-- newest first: add a new "### <timestamp>" block on top; what was done, what's next -->
+### 2026-12-29T17:28:25+05:30
+Committed JET-641 (fc2bc0b) and JET-651 (1deddf9), not pushed. Filed JET-652 for the "caf" fault. The 20 songs are being read again on the old late vocals to tell whether the vocal fix costs words. Next: its result, then the baselines commit.
+
 ### 2026-12-29T17:25:05+05:30
 JET-641 and JET-651 built, not committed: `as_lyrics` spells only Devanagari and Gurmukhi words in Roman; `/lyric-alignment` answers with optional `usage`, kept with the cached answer. Found, not fixed: on the transcript path `_spelling` turns café into "caf" when the lyric sheet has it. JET-639 is committed as 8640f29. Shifted word times and three new baselines sit uncommitted in eval/lyrics: words right 76.6% against 78.5% before, so the dev was asked whether to read the 20 songs again on the old late vocals first (about 20 minutes, $5). Next: dev says commit; answers on the 20-song check and the "caf" fault.
 
