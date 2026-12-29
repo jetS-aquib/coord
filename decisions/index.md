@@ -137,7 +137,7 @@
 | D-133 | Reported render phase never trails the shots; fixed server-side only | 2026-12-15 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-539 |
 | D-134 | Feature flags only gate user-facing availability; quality and prompt fixes ship directly | 2026-12-15 | active | music-jetkreate-backend iris | JET-540 JET-541 JET-542 JET-543 JET-533 JET-544 |
 | D-135 | Director v2 stays on /api/v1: references are Elements, co-directing lives inside the review state | 2026-12-15 | active | music-jetkreate-backend iris | JET-542 JET-543 JET-544 |
-| D-136 | Standard and hero stills draw on Nano Banana 2; demo stays on lite | 2026-12-15 | active | music-jetkreate-backend | JET-540 |
+| D-136 | Standard and hero stills draw on Nano Banana 2; demo stays on lite | 2026-12-15 | superseded by D-166 | music-jetkreate-backend | JET-540 |
 | D-137 | Camera and light are chosen per shot from its action and place, within the director's own vocabulary | 2026-12-15 | active | music-jetkreate-backend | JET-540 |
 | D-138 | Lip sync on Seedance sends the vocal stem as reference_audio and films lip-sync shots from portrait-asset references, never a start frame | 2026-12-17 | superseded by D-156 | music-jetkreate-backend video-processing-backend | JET-560 |
 | D-139 | Lip sync is measured, not judged: av-offset gates sync, sung blocks are filmed as long takes, and the engine is a resolver step (Seedance now, Kling later) | 2026-12-18 | active | music-jetkreate-backend video-processing-backend | JET-568 JET-566 |
@@ -167,3 +167,4 @@
 | D-163 | Someone made up is drawn whole, as one matching set | 2026-12-28 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-635 |
 | D-164 | One set of lyrics: the stored song read feeds story, cast and captions | 2026-12-29 | superseded by D-165 | music-jetkreate-backend video-processing-backend | JET-640 |
 | D-165 | The stored song read is the one set of lyrics for story, cast and captions | 2026-12-29 | active | music-jetkreate-backend video-processing-backend | JET-640 |
+| D-166 | Every picture draws on Nano Banana 3, on every quality | 2026-12-29 | active | music-jetkreate-backend | JET-647 |

@@ -2,8 +2,8 @@
 id: D-136
 title: Standard and hero stills draw on Nano Banana 2; demo stays on lite
 date: 2026-12-15
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-166
 repos: music-jetkreate-backend
 tickets: JET-540
 ---

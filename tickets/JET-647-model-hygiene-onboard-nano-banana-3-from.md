@@ -4,10 +4,10 @@ title: Model hygiene: onboard Nano Banana 3 from the admin console, with its pri
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-29T13:57:51+05:30
-updated: 2026-12-29T15:05:35+05:30
-decisions: 
+updated: 2026-12-29T15:10:26+05:30
+decisions: D-166
 ---
 
 ## Request
@@ -52,3 +52,6 @@ Staging, after this code is deployed: add the model with its three prices, test 
 2026-12-29T14:14:37+05:30 aquib N: Revised before approval: the model is live on the local server only. Our log prices its thinking tokens at the picture rate, about 0.09 dollars logged against about 0.05 real, so step 3 must land before staging.
 2026-12-29T15:05:35+05:30 aquib N: status: open -> approved
 2026-12-29T15:10:02+05:30 aquib N: Built, not committed: optional thinking price, used in the logged cost and in the price shown first; the Test button draws one picture when the model is ticked. A real one cost 0.0368 dollars. Step 5 (three songs' stills, old and new) moves to JET-648, which films three songs old against new anyway.
+2026-12-29T15:10:25+05:30 aquib N: linked decision D-166 (Every picture draws on Nano Banana 3, on every quality)
+2026-12-29T15:10:26+05:30 aquib N: status: approved -> in_progress
+2026-12-29T15:10:26+05:30 aquib N: status: in_progress -> review — Built and tested, not committed. v4 with the thinking price is for the dev to save and make live.
