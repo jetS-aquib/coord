@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-29T12:04:35+05:30
+
+Session ended while on JET-624. Touched: seed635.ts. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-29T02:24:37+05:30
 **Done:** JET-640 built, uncommitted (D-165; D-164 was recorded empty by mistake and is superseded). Every captioned stitch sends the stored lines whole as timedLyrics (lyricTimesV1.ts); corrections move to the new lines when a song is read again (lyricsCarryV1.ts); failed or Whisper-instead-of-Gemini reads are asked again, not charged, and never replace good words; casting uses currentLyricsV1, nothing is copied onto MusicVideo.lyrics. SONG_READ_CACHE_V1 is 12. This covers the captions part of JET-629 step 5.
 **Release order:** video service first (JET-628, 639, 641), then this backend. An older video service refuses timedLyrics.
