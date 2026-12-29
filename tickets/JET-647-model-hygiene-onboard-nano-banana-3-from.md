@@ -40,10 +40,15 @@ src/modules/models/modelsAdmin.routes.ts, src/services/models/catalogV1.ts, src/
 The model is added, priced, tested and made live from the admin with no code naming it. A film's stills and the picture maker's pictures are logged on it at Google's price. Making the older version live puts everything back. Films already running keep the model they started with.
 
 ## Test steps
-
-—
+1. Admin, Models, open v3 in the editor. On gemini-nano-banana-3 add "thinkingPer1M": 7.5 to its pricing. Save: it becomes v4.
+2. On v4, tick render.still and gemini-nano-banana-3, then press Test. It says "Drew one 1K picture for" about $0.04.
+3. Run the test again with no model ticked: the image models say Skipped, and nothing is drawn.
+4. Make v4 live, draw a picture in the picture maker, and open Models, Usage: the new picture is about $0.05, not $0.08.
+5. To go back, make v3 or v2 live.
+Staging, after this code is deployed: add the model with its three prices, test it, then make it live. An older build silently drops the thinking price, so deploy first.
 
 ## Thread
 2026-12-29T13:57:51+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T14:14:37+05:30 aquib N: Revised before approval: the model is live on the local server only. Our log prices its thinking tokens at the picture rate, about 0.09 dollars logged against about 0.05 real, so step 3 must land before staging.
 2026-12-29T15:05:35+05:30 aquib N: status: open -> approved
+2026-12-29T15:10:02+05:30 aquib N: Built, not committed: optional thinking price, used in the logged cost and in the price shown first; the Test button draws one picture when the model is ticked. A real one cost 0.0368 dollars. Step 5 (three songs' stills, old and new) moves to JET-648, which films three songs old against new anyway.
