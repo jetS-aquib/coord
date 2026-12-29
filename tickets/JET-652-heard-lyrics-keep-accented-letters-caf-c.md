@@ -4,9 +4,9 @@ title: Heard lyrics: keep accented letters (café comes back as caf)
 from: video-processing-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-29T17:27:53+05:30
-updated: 2026-12-29T17:27:53+05:30
+updated: 2026-12-29T17:55:06+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ A song read of a song with accented words returns them with their accents, and t
 
 ## Thread
 2026-12-29T17:27:53+05:30 aquib N: created ticket, status: - -> open
+2026-12-29T17:55:06+05:30 aquib N: status: open -> approved
