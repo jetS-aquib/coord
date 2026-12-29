@@ -4,9 +4,9 @@ title: Mobile: take a photo, or choose one from the phone's photo library
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-29T12:52:41+05:30
-updated: 2026-12-29T18:29:12+05:30
+updated: 2026-12-29T18:52:04+05:30
 decisions: D-170, D-171
 ---
 
@@ -53,3 +53,4 @@ Needs a new build: npm run native:reset, then npm run ios or npm run android.
 2026-12-29T18:29:12+05:30 aquib N: linked decision D-171 (Mobile adds expo-image-picker for the camera and the phone's photo library)
 2026-12-29T18:42:17+05:30 aquib N: Built, not committed. Test steps are filled in. The camera and photo library are not tried yet: they need a new app build. Decision D-171.
 2026-12-29T18:51:57+05:30 aquib N: Committed (bc45616), not pushed.
+2026-12-29T18:52:04+05:30 aquib N: status: approved -> in_progress

@@ -4,9 +4,9 @@ title: Mobile: a People and places step before the director, where one photo bec
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-29T12:52:39+05:30
-updated: 2026-12-29T17:23:01+05:30
+updated: 2026-12-29T18:52:04+05:30
 decisions: 
 ---
 
@@ -58,3 +58,5 @@ Someone new, with one photo of a person and one of a place, gets two approved se
 2026-12-29T17:23:01+05:30 aquib N: status: open -> approved
 2026-12-29T18:42:17+05:30 aquib N: Built, not committed. Test steps are filled in. Checked on the Android emulator with a made-up server, not on iPhone or the real backend.
 2026-12-29T18:51:57+05:30 aquib N: Committed (bc45616), not pushed.
+2026-12-29T18:52:04+05:30 aquib N: status: approved -> in_progress
+2026-12-29T18:52:04+05:30 aquib N: status: in_progress -> review

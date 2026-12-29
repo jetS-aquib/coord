@@ -4,9 +4,9 @@ title: Mobile: upload lyrics, and correct the words and who sings
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-28T00:48:00+05:30
-updated: 2026-12-28T00:51:59+05:30
+updated: 2026-12-29T18:52:04+05:30
 decisions: 
 ---
 
@@ -56,3 +56,5 @@ The same song and .lrc file give the same lines, times and singers as on Iris. T
 2026-12-29T18:09:21+05:30 aquib N: JET-632 is committed (fc26cf6) in the music backend, not pushed, so the correction half can be built against the local backend too.
 2026-12-29T18:42:17+05:30 aquib N: Built, not committed. Test steps are filled in. Checked on the Android emulator with a made-up server, not on iPhone or the real backend.
 2026-12-29T18:51:57+05:30 aquib N: Committed (bc45616), not pushed.
+2026-12-29T18:52:04+05:30 aquib N: status: approved -> in_progress
+2026-12-29T18:52:04+05:30 aquib N: status: in_progress -> review

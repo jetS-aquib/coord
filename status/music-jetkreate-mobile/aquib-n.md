@@ -1,6 +1,6 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-634, JET-645 and JET-646 are built, not committed: waiting for a commit yes. JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611 wait for your check.
+- **Current task:** JET-634, JET-645 and JET-646 are committed (bc45616), not pushed. JET-646 needs a new app build to try the camera and photos. JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
 - **Last updated:** 2026-12-29T18:42:17+05:30
@@ -8,9 +8,9 @@
 ## Handoff notes
 
 ### 2026-12-29T18:42:17+05:30
-**Done, not committed:** JET-634 (lyric-rows.ts, line-editor.tsx, lyrics.tsx, manual-lyrics-sheet.tsx, lib/lyrics-file.ts), JET-645 (people.tsx, person-card.tsx, photo-tray.tsx; pictures and photo support now live in create-context; the pitch gets `references`), JET-646 (expo-image-picker, D-171; photo-sources.tsx, lib/photos.ts). Same rules and words as Iris. Test steps are filled in.
+**Done, committed (bc45616), not pushed:** JET-634 (lyric-rows.ts, line-editor.tsx, lyrics.tsx, manual-lyrics-sheet.tsx, lib/lyrics-file.ts), JET-645 (people.tsx, person-card.tsx, photo-tray.tsx; pictures and photo support now live in create-context; the pitch gets `references`), JET-646 (expo-image-picker, D-171; photo-sources.tsx, lib/photos.ts). Same rules and words as Iris. Test steps are filled in.
 **Checked:** tsc, all 18 checks. 634 and 645 on the Android emulator with a made-up server, on a build without the camera module, which showed the file picker as it should. Not on iPhone or the real backend. The camera and photo library have never been run: they need a new build.
-**Next:** commit yes, then `coord review` for 634 and 645; a new build to try 646. README.md, app.config.ts, buildNumber in app.json and the android/start scripts in package.json were changed before this and are not part of it.
+**Next:** your check of 634 and 645; a new build to try 646. README.md, app.config.ts, buildNumber in app.json and the android/start scripts in package.json were changed before this and are not part of it.
 
 ### 2026-12-29T12:02:59+05:30
 **Done:** JET-627 part 2 committed as 2811e73 and JET-637 as 26f3967, not pushed. Test steps filled in, both sent for the dev's check, artifact updated.
