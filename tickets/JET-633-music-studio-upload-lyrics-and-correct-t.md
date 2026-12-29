@@ -48,3 +48,4 @@ Upload an .lrc, fix one word and one time, and the captions of the film show bot
 2026-12-28T00:51:56+05:30 aquib N: status: open -> approved
 2026-12-29T17:13:48+05:30 aquib N: Checked 2026-12-29. The server side of upload is ready: POST /lyrics/given with the file's text, and lyricsTiming and stillTiming on song-read (api-music-videos.md, JET-629). Upload can be built now; fixing times, singers and echoes still needs JET-632.
 2026-12-29T18:05:42+05:30 aquib N: JET-632 is built on the backend (not committed yet), so the corrections half can be built against it. How to send and read them: 'PUT /lyrics, by line id' and 'Song-read adds' in contracts/api-music-videos.md. Show singers and echoes only when song-read sends voices; that is after a lip-sync plan has listened to the song.
+2026-12-29T18:09:20+05:30 aquib N: JET-632 is committed (fc26cf6) in the music backend, not pushed, so the correction half can be built against the local backend too.
