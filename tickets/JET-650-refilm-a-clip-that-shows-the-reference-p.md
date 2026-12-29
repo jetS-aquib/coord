@@ -66,3 +66,4 @@ The known photo clip and all 13 clips that jump are caught. None of the other sa
 2026-12-29T16:53:55+05:30 aquib N: Built, not committed. On 145 saved clips the rule finds all 13 jumps and nothing else; the real check caught the photo clip 3 times of 3. Refilming 10 jumping clips: 4 jumped again when the words asked for one take, 2 with a still camera, so the retake uses a still camera. Fade-in question left out: it missed the known clip 3 of 3 and flagged 13 of 29 others. The second known photo clip no longer exists. Different from the plan: a clip showing the photo is refilmed even when the refilm budget is spent, and is left out of the film if it never goes away.
 2026-12-29T16:54:02+05:30 aquib N: status: approved -> in_progress
 2026-12-29T16:54:02+05:30 aquib N: status: in_progress -> review
+2026-12-29T16:58:15+05:30 aquib N: Committed as aebd77b on feat/batch-6-understand-song, not pushed.
