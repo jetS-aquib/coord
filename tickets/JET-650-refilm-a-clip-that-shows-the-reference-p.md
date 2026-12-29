@@ -52,7 +52,10 @@ The known photo clip and all 13 clips that jump are caught. None of the other sa
 
 ## Test steps
 
-—
+1. Make an Omni film with shots where someone walks and the camera moves with them.
+2. When it is done, watch each shot: the picture should not cut to another view partway, and the plain reference photo should never appear.
+3. In the server log, a caught clip says "drifted: jump" (or "photo") and then "re-rendering for drift". Its retake has a still camera and is not charged.
+4. Expect a few jumps to remain: the retake can jump too, and a film refilms about a fifth of its clips at most.
 
 ## Thread
 2026-12-29T14:35:14+05:30 aquib N: created ticket, status: - -> open
@@ -60,3 +63,4 @@ The known photo clip and all 13 clips that jump are caught. None of the other sa
 2026-12-29T15:10:02+05:30 aquib N: The dev marked the clip that opens on the portrait (c20) as a bad mistake.
 2026-12-29T16:42:10+05:30 aquib N: Request, Understanding, Plan and Acceptance rewritten after step 1 was run: jumps and fade-ins added, with the numbers. The earlier approval covers only the reference photo; the added part waits for the dev's yes.
 2026-12-29T16:44:23+05:30 aquib N: The dev said yes to the wider request: refilm every jump, try the fade-in question.
+2026-12-29T16:53:55+05:30 aquib N: Built, not committed. On 145 saved clips the rule finds all 13 jumps and nothing else; the real check caught the photo clip 3 times of 3. Refilming 10 jumping clips: 4 jumped again when the words asked for one take, 2 with a still camera, so the retake uses a still camera. Fade-in question left out: it missed the known clip 3 of 3 and flagged 13 of 29 others. The second known photo clip no longer exists. Different from the plan: a clip showing the photo is refilmed even when the refilm budget is spent, and is left out of the film if it never goes away.
