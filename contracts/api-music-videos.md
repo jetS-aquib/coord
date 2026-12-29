@@ -794,6 +794,9 @@ All new fields are optional; nothing existing changed shape.
   Props and crowd are read off a shot's words, so rewriting the shot updates its `itemIds`.
   `references` on `POST /:id/render` and `/create-and-render` also take `role: prop` (at most 3)
   and `crowd` (at most 1).
+- **More pictures per item (JET-648), no new fields.** Before the plan screen we draw the main people front, side and back
+  (on their outfit item), later outfits from the front, props `front` and `side`, the crowd `group`, and places `wide`,
+  `reverse`, `spot`, `detail`. `from: us`. Any can be missing; the first is still the main one. Planning takes 1 to 2 minutes longer.
 - **A picture on one item (JET-624).** `PUT …/render/:jobId/items/:itemId/picture` `{ elementId }` -> 200, the render as
   `GET render/:jobId` plus `itemId`. Any element of theirs works: a photo they uploaded, or a made set once approved
   (see api-elements). Only while the film waits at its plan screen (`review`); 409 otherwise. Nothing is charged for

@@ -4,9 +4,9 @@ title: Draw the full picture set for every film: cast, key props, crowd and plac
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-29T14:35:10+05:30
-updated: 2026-12-29T15:05:38+05:30
+updated: 2026-12-29T15:36:02+05:30
 decisions: 
 ---
 
@@ -41,9 +41,15 @@ A film started from only a song has every picture above. The same clothes and sh
 
 ## Test steps
 
-—
+1. Start a film from only a song, with the plan screen on. Planning takes 1 to 2 minutes longer than before.
+2. On the plan screen, open a person's outfit, a prop, the crowd and a place: front, side and back; front and side; one group; up to four views.
+3. Put your own picture on one of them. It must stay yours, and only its shots are drawn again.
+4. Draw the stills. Clothes and shoes are the same in every shot, and the crowd is there in shots with extras.
+5. Compare the price shown first with what Usage logs.
 
 ## Thread
 2026-12-29T14:35:10+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T15:05:38+05:30 aquib N: status: open -> approved
 2026-12-29T15:10:02+05:30 aquib N: The dev's own blind marks, 29 December: the new way had no mistake in 8 of 18 clips against 3 today, and bad mistakes in 5 against 9. Better: train, car, book, market. Forest by night: no difference. Forest by day: worse (0 good of 3, against 2 of 3 today).
+2026-12-29T15:36:02+05:30 aquib N: status: approved -> in_progress
+2026-12-29T15:36:02+05:30 aquib N: Built. Three songs: 17 to 20 pictures a film, 67 to 95 seconds more. The agent's look at eight stills each way: crowd in the shots that show it, one design of the compass, same clothes. No clips filmed; the dev has not looked yet.
