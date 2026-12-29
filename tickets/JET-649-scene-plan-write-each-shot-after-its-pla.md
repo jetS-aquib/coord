@@ -46,3 +46,4 @@ On the six scenes the dev marks clearly fewer mistakes than today, and the book 
 ## Thread
 2026-12-29T14:35:12+05:30 aquib N: created ticket, status: - -> open
 2026-12-29T15:05:44+05:30 aquib N: status: open -> approved
+2026-12-29T15:10:02+05:30 aquib N: The dev's own blind marks, 29 December: the new way had no mistake in 8 of 18 clips against 3 today, and bad mistakes in 5 against 9. Better: train, car, book, market. Forest by night: no difference. Forest by day: worse (0 good of 3, against 2 of 3 today). This replaces the agent's marks in Reason, which had the forest by day as a gain and the book as a loss. So the forest scenes must be looked at first when this is built, and must be no worse than today.
