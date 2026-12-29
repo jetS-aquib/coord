@@ -46,3 +46,4 @@ Upload an .lrc, fix one word and one time, and the captions of the film show bot
 ## Thread
 2026-12-28T00:47:58+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:56+05:30 aquib N: status: open -> approved
+2026-12-29T17:13:48+05:30 aquib N: Checked 2026-12-29. The server side of upload is ready: POST /lyrics/given with the file's text, and lyricsTiming and stillTiming on song-read (api-music-videos.md, JET-629). Upload can be built now; fixing times, singers and echoes still needs JET-632.
