@@ -42,7 +42,10 @@ With one person and one place sent, the pitch and the story are about them on th
 
 ## Test steps
 
-—
+1. Make a set for one person and one place in the picture maker.
+2. Send POST /api/music-videos/brief for a song with those two in `references`. The pitch names that person and that place.
+3. Start the film. The story uses them, and also has at least one other place.
+4. Send /brief without `references`. It answers as before.
 
 ## Thread
 2026-12-29T12:52:16+05:30 aquib N: created ticket, status: - -> open

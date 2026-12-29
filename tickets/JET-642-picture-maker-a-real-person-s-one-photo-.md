@@ -43,7 +43,10 @@ The dev says the drawn front, side and back look like the person in 2 or 3 real 
 
 ## Test steps
 
-—
+1. Start this backend, then use the picture maker with one photo of a real person (Iris people and places cards, or POST /api/elements/made with the photo and consent).
+2. You get their own photo as the face, plus Front, Side and Back, whole body.
+3. Front and Side look like them. A drawing that does not is left out, says so, and is not charged.
+4. A made-up person from words still gets four drawn pictures.
 
 ## Thread
 2026-12-29T12:52:14+05:30 aquib N: created ticket, status: - -> open
