@@ -1,11 +1,15 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-637 (four pictures of a made-up person) and JET-627 part 2 (picture maker on Direction) are built and wait for your commit yes, one commit each. JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611 wait for your check.
+- **Current task:** None. JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611 wait for your check. All committed, not pushed.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-28T18:32:06+05:30
+- **Last updated:** 2026-12-29T12:02:59+05:30
 
 ## Handoff notes
+
+### 2026-12-29T12:02:59+05:30
+**Done:** JET-627 part 2 committed as 2811e73 and JET-637 as 26f3967, not pushed. Test steps filled in, both sent for the dev's check, artifact updated.
+**Next:** the dev's check, best with JET-635 on the backend. JET-634 (lyrics on mobile) waits for JET-629 and JET-632.
 
 ### 2026-12-28T18:32:06+05:30
 **Done, not committed:** JET-637: `viewsOf(set)` in features/create/pictures.ts names the pictures from `made.wholeBody`; lib/pictures.ts used to drop that field. JET-627 part 2 is uncommitted in the same tree and shares picture-result.tsx and pictures.ts, so commit it first, then JET-637.

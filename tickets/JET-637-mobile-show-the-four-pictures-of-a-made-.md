@@ -4,9 +4,9 @@ title: Mobile: show the four pictures of a made-up person (face, front, side, ba
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-28T16:05:23+05:30
-updated: 2026-12-28T18:16:30+05:30
+updated: 2026-12-29T12:03:07+05:30
 decisions: 
 ---
 
@@ -36,8 +36,17 @@ A person made from words shows four named pictures. After the front changes, sid
 
 ## Test steps
 
-—
+Needs a backend with JET-635. Steps 1 to 3 spend credits; the price is on the button.
+
+1. On Direction, tap Describe one, choose Person, describe someone and tap Make the pictures. You should get Face, Front, Side and Back.
+2. Tap Front, then Try again. You should see "The side and back still show the old one" and a button with the price of two pictures.
+3. Tap that button. Side is redrawn first, then Back. After a change to Face, the button offers front, side and back together, in that order.
+4. Open a set made from a real photo. It should still say "Clothes, front" and "Clothes, back".
+
+Commit 26f3967, not pushed. Checked on the Android emulator against a stub. Not checked: iPhone, light theme, the real server, real pictures.
 
 ## Thread
 2026-12-28T16:05:23+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T18:16:30+05:30 aquib N: status: open -> approved
+2026-12-29T12:03:07+05:30 aquib N: status: approved -> in_progress
+2026-12-29T12:03:07+05:30 aquib N: status: in_progress -> review
