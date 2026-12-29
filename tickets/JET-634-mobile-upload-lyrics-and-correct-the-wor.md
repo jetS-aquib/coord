@@ -55,3 +55,4 @@ The same song and .lrc file give the same lines, times and singers as on Iris. T
 2026-12-29T18:05:43+05:30 aquib N: JET-632 is built on the backend (not committed yet), so the corrections half can be built against it. How to send and read them: 'PUT /lyrics, by line id' and 'Song-read adds' in contracts/api-music-videos.md. Show singers and echoes only when song-read sends voices; that is after a lip-sync plan has listened to the song.
 2026-12-29T18:09:21+05:30 aquib N: JET-632 is committed (fc26cf6) in the music backend, not pushed, so the correction half can be built against the local backend too.
 2026-12-29T18:42:17+05:30 aquib N: Built, not committed. Test steps are filled in. Checked on the Android emulator with a made-up server, not on iPhone or the real backend.
+2026-12-29T18:51:57+05:30 aquib N: Committed (bc45616), not pushed.
