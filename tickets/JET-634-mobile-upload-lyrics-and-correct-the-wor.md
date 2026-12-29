@@ -47,3 +47,4 @@ The same song and .lrc file give the same lines, times and singers as on Iris. T
 2026-12-28T00:48:00+05:30 aquib N: created ticket, status: - -> open
 2026-12-28T00:51:59+05:30 aquib N: status: open -> approved
 2026-12-29T17:13:49+05:30 aquib N: Checked 2026-12-29. Same as JET-633: upload can be built now on POST /lyrics/given; the fixes still need JET-632.
+2026-12-29T18:05:43+05:30 aquib N: JET-632 is built on the backend (not committed yet), so the corrections half can be built against it. How to send and read them: 'PUT /lyrics, by line id' and 'Song-read adds' in contracts/api-music-videos.md. Show singers and echoes only when song-read sends voices; that is after a lip-sync plan has listened to the song.
