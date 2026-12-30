@@ -4,9 +4,9 @@ title: The pitch and the story read every word of the song, not only the first l
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-30T12:33:01+05:30
-updated: 2026-12-30T12:37:47+05:30
+updated: 2026-12-30T13:22:34+05:30
 decisions: 
 ---
 
@@ -36,9 +36,14 @@ A line from the last verse is in both prompts (test). With a trimmed song, only 
 
 ## Test steps
 
-—
+1. Restart the backend on 5006 if it has not reloaded.
+2. In Iris open /music-video, pick a song with many verses, choose a director and read the pitch: it should fit the whole song, not only the opening.
+3. Trim the song to its last part and pick a director again: the pitch should be about that part only.
+4. Commit: 84a98e1 on feat/batch-6-understand-song.
 
 ## Thread
 2026-12-30T12:33:01+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T12:37:47+05:30 aquib N: status: open -> approved
 2026-12-30T13:17:16+05:30 aquib N: Built, not committed. Pitch and treatment now get every line inside the filmed stretch; a word-for-word repeat is named, not sent again. Three songs, two runs each: 35.2 s before, 36.9 s now, about 250 more tokens. Read side by side: no worse, not clearly better. Full tests: only the 2 known adminConsole failures.
+2026-12-30T13:22:34+05:30 aquib N: status: approved -> in_progress
+2026-12-30T13:22:34+05:30 aquib N: status: in_progress -> review

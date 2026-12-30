@@ -4,9 +4,9 @@ title: Move off the Google models that are being switched off
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-30T13:08:32+05:30
-updated: 2026-12-30T13:12:18+05:30
+updated: 2026-12-30T13:22:34+05:30
 decisions: 
 ---
 
@@ -41,3 +41,5 @@ A voiceover, a thumbnail and a call with each text key work on the new models. N
 ## Thread
 2026-12-30T13:08:32+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T13:12:18+05:30 aquib N: status: open -> approved
+2026-12-30T13:22:34+05:30 aquib N: status: approved -> in_progress
+2026-12-30T13:34:54+05:30 aquib N: Built, not committed. All old keys kept. The new voices read our instructions aloud and refuse the old two-speaker request, so speech now goes through a new small file, speechV1.ts. The new picture model refuses 2K, so we ask 1K (2K really gave 1344x768 before). Local catalog version 5 is live. Waiting: the dev picks a voice model by ear, then commit, then staging before 30 January 2027.
