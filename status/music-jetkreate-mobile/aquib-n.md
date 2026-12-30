@@ -1,16 +1,16 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-614 (saved drafts, and what the checks caught) is written, not committed: waiting for your commit yes. JET-613 is committed (017792c), not pushed, and waits for your check. JET-608 is committed (9391e00), not pushed. JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
+- **Current task:** JET-614 (saved drafts, and what the checks caught) is committed (266c307), not pushed, and waits for your check. JET-613 is committed (017792c), not pushed, and waits for your check. JET-608 is committed (9391e00), not pushed. JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-30T14:36:03+05:30
+- **Last updated:** 2026-12-30T14:37:49+05:30
 
 ## Handoff notes
 
 ### 2026-12-30T14:36:03+05:30
-**Done, not committed:** JET-614. Drafts: drafts.ts (rules, scripts/drafts-check.mts), lib/draft-store.ts (phone storage, wiped when someone else signs in), wiring in create-context.tsx, "Keep creating" on Home; LeaveGuard is gone. Fixed tab on a finished film: lib/quality.ts, CatchRow in video-assets.tsx. Also fixed: Direction forgot the person's place, and Director re-picked its own suggestion, each time they were opened again.
+**Done, committed as 266c307, not pushed:** JET-614. Drafts: drafts.ts (rules, scripts/drafts-check.mts), lib/draft-store.ts (phone storage, wiped when someone else signs in), wiring in create-context.tsx, "Keep creating" on Home; LeaveGuard is gone. Fixed tab on a finished film: lib/quality.ts, CatchRow in video-assets.tsx. Also fixed: Direction forgot the person's place, and Director re-picked its own suggestion, each time they were opened again.
 **Checked:** tsc, all 21 checks; an iPhone simulator with a made-up server, with real app restarts. Not Android, the real backend, a real film, light theme, or changing accounts.
-**Next:** commit yes, then coord start and review 614 and the tracker row. To test in a simulator, hard-code API_URL and the session for the test: Metro keeps the address from .env.local.
+**Next:** the person checks JET-613 and JET-614; push only on a yes. To test in a simulator, hard-code API_URL and the session for the test: Metro keeps the address from .env.local.
 
 ### 2026-12-30T14:16:34+05:30
 **Done:** JET-613 is committed (017792c), not pushed. Still not checked on Android, the real backend, beside Iris, or the locked state.

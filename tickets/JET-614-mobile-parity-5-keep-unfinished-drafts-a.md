@@ -4,9 +4,9 @@ title: Mobile parity 5: keep unfinished drafts, and show what the quality checks
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-26T15:33:19+05:30
-updated: 2026-12-30T14:01:53+05:30
+updated: 2026-12-30T14:37:49+05:30
 decisions: 
 ---
 
@@ -52,3 +52,5 @@ Close the app on Ready and reopen: every choice is still there. A film with a re
 2026-12-30T12:33:42+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
 2026-12-30T14:01:53+05:30 aquib N: status: open -> approved
 2026-12-30T14:04:47+05:30 aquib N: Found while preparing this: web has no before-and-after view, only counts and 'Fixed', so that half is new design. The poll no longer carries rejectedTakes for shots (planViewV1.ts), although the contract still says so; GET render/:id/quality has everything. Picture sets are stored under one key for all drafts, so keeping several drafts needs a key per draft.
+2026-12-30T14:37:40+05:30 aquib N: status: approved -> in_progress
+2026-12-30T14:37:49+05:30 aquib N: status: in_progress -> review
