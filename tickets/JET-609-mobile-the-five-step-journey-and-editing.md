@@ -4,9 +4,9 @@ title: Mobile: the five-step journey, alongside Iris, and editing a finished vid
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-25T02:52:25+05:30
-updated: 2026-12-30T17:38:35+05:30
+updated: 2026-12-31T01:26:40+05:30
 decisions: 
 ---
 
@@ -61,3 +61,4 @@ Editing a finished video by timestamp is not in this; it stays in batch 9.
 2026-12-30T17:38:35+05:30 aquib N: status: approved -> in_progress
 2026-12-31T00:53:10+05:30 aquib N: Built on mobile, not committed yet, following JET-607. Song, People, Story, Plan, Film, with three ideas on Story and one approval on Plan. Test steps are filled in. Not in it: editing a finished video by timestamp, which stays in batch 9, and the try-out with five people.
 2026-12-31T01:26:40+05:30 aquib N: Committed on mobile as 5d0b340, not pushed.
+2026-12-31T01:26:40+05:30 aquib N: status: in_progress -> review
