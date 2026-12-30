@@ -4,9 +4,9 @@ title: Shot player: stop at goodSeconds, so a clip never ends on the reference p
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-30T12:18:44+05:30
-updated: 2026-12-30T12:30:07+05:30
+updated: 2026-12-30T13:02:14+05:30
 decisions: 
 ---
 
@@ -45,3 +45,5 @@ A clip with goodSeconds 5.75 never shows anything past 5.75 s. A clip without it
 2026-12-30T12:18:44+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T12:30:07+05:30 aquib N: status: open -> approved
 2026-12-30T12:51:14+05:30 aquib N: Built in music-jetkreate-mobile, not committed. The tapped shot loops and the reel moves on 0.25 s before goodSeconds; video-assets.tsx needed nothing, it plays the finished film. expo-video cannot be given an end time, so this is watched from JS: a very slow device could still show a glimpse, and trimming the file on the server would be the full cure.
+2026-12-30T13:02:14+05:30 aquib N: status: approved -> in_progress
+2026-12-30T13:02:14+05:30 aquib N: status: in_progress -> review
