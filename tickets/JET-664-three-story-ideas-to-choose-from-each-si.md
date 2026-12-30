@@ -40,3 +40,4 @@ For the three test songs the three ideas differ in kind, not only in place, and 
 
 ## Thread
 2026-12-30T12:33:08+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T13:09:03+05:30 aquib N: Comes with JET-663, which no longer waits for hand marking: its rules are written. The contract can still be written first.
