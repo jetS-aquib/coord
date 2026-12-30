@@ -16,11 +16,11 @@ Catch a clip that cuts to the person's reference photo in its last moments, and 
 
 ## Understanding
 
-JET-650 compares frames only up to the length the song needs (6.9 seconds for shot 33, 4.5 for shot 29). The rest of the clip is never looked at, though the cut can use it: it starts 0.5 seconds in, so it runs 0.5 past the checked part, and gaps are filled from a neighbour's ending. Shot 33 also fades into the photo instead of cutting, which the jump rule may miss. The rest of both clips is good, so filming them again would be a waste.
+JET-650 compares frames only up to the length the song needs (6.9 seconds for shot 33, 4.5 for shot 29). The rest of the clip is never looked at, though the cut can use it: it starts 0.5 seconds in, so it runs 0.5 past the checked part, and gaps are filled from a neighbour's ending. Shot 33 also fades into the photo instead of cutting, which the jump rule may miss. The rest of both clips is good, so filming them again would be a waste. Checked against the later batches on 30 December: none of them covers this. Batch 7's fewer camera moves should mean fewer jumps, but does not look at endings.
 
 ## Plan
 
-1. Compare frames to the end of the clip. 2. A jump or photo inside the part the song needs: film again, as today. 3. Only after it: keep the clip, remember where the good part ends, and never use or show anything past it. 4. For the fade, compare the last frame with the reference photo when it differs a lot from the middle of the clip. 5. Clips shown while filming stop at the same point if the apps can do it with what they already get; otherwise file it for Iris and mobile. 6. Tests, then run all 40 Heroine clips and the saved clips from JET-650 again.
+1. Compare frames to the end of the clip. 2. A jump or photo inside the part the song needs: film again, as today. 3. Only after it: keep the clip, remember where the good part ends, and never use or show anything past it. 4. For the fade, compare the last frame with the reference photo when it differs a lot from the middle of the clip. The end point is saved on the clip, so longer holds (JET-569), re-cuts and edits (JET-607, 609) all respect it. 5. Clips shown while filming, and before-and-after takes (JET-614), stop at the same point if the apps can do it with what they already get; otherwise file it for Iris and mobile. 6. Tests, then run all 40 Heroine clips and the saved clips from JET-650 again.
 
 ## Reason
 
