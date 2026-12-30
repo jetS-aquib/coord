@@ -48,3 +48,4 @@ No field: nothing changes. An instrumental: the switch is off and says why. Swit
 2026-12-30T16:58:53+05:30 aquib N: linked decision D-176 (Echoes never move lips in the first lip-sync release)
 2026-12-30T16:58:54+05:30 aquib N: Echo choice decided: hide the tick box for now (step 5). It returns after lip sync is live, when the server sends echoChoice: true.
 2026-12-30T17:39:53+05:30 aquib N: status: open -> approved
+2026-12-30T17:44:37+05:30 aquib N: Built in iris, not committed. Steps 1-3, 5 and 6 done; step 4 was already there (the shot card names the singer). A song that cannot keeps the person's choice, so the switch comes back by itself once the song is ready; a refusal turns it off. Also fixed: refusals that carry 'message' lost their words and code in Iris, and a new start after a failed one replayed the failed film. 99 tests, type check and lint pass. Not yet seen in a browser, because Chrome was not connected.

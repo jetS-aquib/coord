@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-607 committed (936511ec), not pushed
+- **Current task:** JET-668 built, not committed; browser check still to do
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-30T16:44:40+05:30
+- **Last updated:** 2026-12-30T17:45:00+05:30
 
 ## Handoff notes
+
+### 2026-12-30T17:45:00+05:30
+JET-668 built in iris, not committed: the Lip sync switch follows song-read's lipSync, the price is asked with lipSync, a lip_sync_unavailable refusal turns it off and keeps the rest, and the echo tick box waits for echoChoice (D-176). Two faults fixed on the way: musicRequest dropped refusals that carry `message` instead of `error`, and after a failed start "Make the plan" replayed the same failed film (old request key). Type check, lint and 99 tests pass. NOT seen in a browser: Chrome was not connected. Next: browser check, then commit. JET-606 and JET-607 are committed, not pushed.
 
 ### 2026-12-30T16:44:40+05:30
 JET-607 committed in iris (936511ec), not pushed: the five steps Song, People, Story, Plan, Film. New Story step (step-story.tsx) on JET-664's story-ideas; the old Director, Direction and Ready steps are now "More control" (story-control.tsx); one button, "Make the plan", and nothing films before the plan is approved. Type check, lint and 97 tests pass. Walked through in Chrome to the start request with story ideas, pitch and start faked; the Plan and Film screens were not opened, and no real ideas or film were made. The user chose real screens over a sketch, so five people still have to try it. Next: push, one real run, fill Test steps. JET-606 is still not pushed.
