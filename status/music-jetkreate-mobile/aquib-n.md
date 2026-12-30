@@ -1,11 +1,16 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** Next: JET-613, then JET-614, both approved and not started (see the top handoff note). JET-608 is committed (9391e00), not pushed. JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
+- **Current task:** JET-613 is written, not committed: waiting for your commit yes. Then JET-614, approved and not started. JET-608 is committed (9391e00), not pushed. JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-30T14:04:47+05:30
+- **Last updated:** 2026-12-30T14:14:24+05:30
 
 ## Handoff notes
+
+### 2026-12-30T14:14:24+05:30
+**Done, not committed:** JET-613: writers-room.tsx (the More control section on the call sheet), story.ts (rules, with scripts/story-check.mts), calls in lib/generation.ts, story proposals in edit-bar.tsx. Differs from web on purpose: names go back to tags only as whole words, typed text survives a reload, and the proposal says "Part 3" where the server says "chorus 2".
+**Checked:** tsc, all 20 checks; an iPhone simulator with a made-up server: chat proposal, card edit, motif only, apply, undo, a refused message. Not Android, not the real backend, not beside Iris, not the locked state.
+**Next:** commit yes, then coord review 613 and the tracker row, then JET-614 (details in the 14:04 note below).
 
 ### 2026-12-30T14:04:47+05:30 (start here for JET-613 and JET-614)
 **Done:** JET-608 is committed (9391e00), not pushed. It stays on go: lip sync cannot be tried in a film until JET-568. Not yet checked on Android, the real backend, the singer choices on Lyrics, or a real film.

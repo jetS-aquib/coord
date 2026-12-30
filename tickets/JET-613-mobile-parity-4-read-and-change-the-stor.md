@@ -41,7 +41,11 @@ A story change made on the phone shows on web and the other way round. Nothing i
 
 ## Test steps
 
-—
+1. Start a video with "review the plan first" on. On the call sheet, open More control: the story shows one card for each part of the song, with names and no @image tags.
+2. Change "Where" on one part and tap See what this changes: it lists the shots that change. Not now changes nothing. Do it again and tap Make the change: the card and that part's place show the new words.
+3. Open the same film's call sheet in Iris: the change is there. Change the story in Iris, then close and open More control on the phone: it shows there too.
+4. Ask the director "make the chorus happen at night": a reply and a proposal come. Accept it, then undo it under "changes made": the card goes back.
+5. Change only The image that returns: the sheet says no shot changes with it, and it can still be accepted.
 
 ## Thread
 2026-12-26T15:33:17+05:30 aquib N: created ticket, status: - -> open
