@@ -4,9 +4,9 @@ title: Tell the apps when lip sync can be used: per model, per song, and the pri
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-30T16:42:16+05:30
-updated: 2026-12-30T16:42:16+05:30
+updated: 2026-12-30T16:49:49+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ With today's catalog every answer is the same as before. With the capability on 
 
 ## Thread
 2026-12-30T16:42:16+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T16:49:49+05:30 aquib N: status: open -> approved

@@ -4,9 +4,9 @@ title: Lip sync v2: measured sync, performance takes, hard cuts, lipSync engine 
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-18T02:50:43+05:30
-updated: 2026-12-25T02:53:04+05:30
+updated: 2026-12-30T16:49:46+05:30
 decisions: D-139, D-141, D-156, D-157
 ---
 
@@ -62,3 +62,4 @@ On about 10 paid singing shots from two songs: at least 9 in 10 within 0.08 s, n
 2026-12-30T12:33:41+05:30 aquib N: Checked 2026-12-30: the feeling per line in step 3 should come from JET-569's map, not a second listen. JET-657 now keeps a singing shot from filling another shot's place. Step 7 (the lipSync field) is what JET-606 and 608 wait for.
 2026-12-30T13:46:59+05:30 aquib N: From iris (JET-606), the dev asked on 2026-12-30 that lip sync per model be changeable from the server, so web and mobile need no release. Step 7 in detail: keep it in the live model catalogue, not PostHog. The catalogue is already published from admin and picked up in about 10 s, and model-<id> flags already control who gets a model. Suggest a capability 'video.lip_sync' on the clip model row; GET /models sends lipSync: true on that option; lipSyncVoicesV1 checks the same capability instead of clipCapsV1(adapter).referenceAudio, so the switch and the render can never disagree. Also: 1) the live catalogue is a saved version (5 today), so changing only the code seed will not show it; a new version must be published. 2) validateCatalogV1 should refuse the capability on a model with no lip-sync engine in this build, or someone could switch on Omni before Kling or TBDub exists. 3) the 400 text names Seedance 2.5; build it from the catalogue. 4) add lipSync?: boolean to api-models.md. Iris already reads the field and shows the switch as soon as it arrives. Step 7 could ship before the rest if the dev wants the switch on today's lip sync.
 2026-12-30T16:42:21+05:30 aquib N: Understanding, plan, files and acceptance rewritten on 2026-12-30 against batches 4 to 7. The apps' part is now JET-667; web is JET-668, mobile is JET-669. The full-song test moved to batch 9.
+2026-12-30T16:49:46+05:30 aquib N: status: open -> approved
