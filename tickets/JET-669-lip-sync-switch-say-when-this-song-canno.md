@@ -1,0 +1,47 @@
+---
+id: JET-669
+title: Lip sync switch: say when this song cannot, show the right price, and mark singing shots
+from: music-jetkreate-backend
+to: music-jetkreate-mobile
+filed_by: aquib N
+status: open
+created: 2026-12-30T16:42:21+05:30
+updated: 2026-12-30T16:42:21+05:30
+decisions: 
+---
+
+## Request
+
+Finish the Lip sync switch so nobody turns it on and is refused later, or sees a price that is too low.
+
+## Understanding
+
+Already built and not to be built again: the switch, its words, Who sings on the call sheet, and sending lipSync: true. JET-667 adds three optional answers. (1) lipSync: true on a clip option of GET /models, which the app already reads. (2) lipSync: { ready, reason?, message? } on song-read: when ready is false the switch stays visible but off, with message under it. Absent means behave as today. (3) lipSync: true may be sent to POST /estimate, and the prices then include it. The shapes here are the draft; JET-667's contract is final. Lip sync now sits in More control on the five-step journey, so this goes on top of that work. The build in the stores sends no lipSync and is unchanged. Best built with or after JET-609.
+
+## Plan
+
+1. Read lipSync from song-read. Not ready: switch off and disabled, with the server's message.
+2. Send lipSync: true with the estimate while the switch is on, and ask again when it changes. A 400 must not leave the page without a price.
+3. If the start is refused with code lip_sync_unavailable, show the message and turn the switch off, keeping everything else.
+4. On the plan, a singing shot says who sings it. The server already sends lipSync and singer on each shot.
+5. Show the "Move the lips on the echo" choice only when the server says the choice counts: the reply carries echoChoice: true. Until then hide it, because today it changes nothing.
+6. Check with the field absent: the app looks exactly as it does now.
+
+## Reason
+
+JET-568 turns lip sync on. Same words and behaviour as web.
+
+## Related files
+
+src/lib/models.ts, src/lib/generation.ts, src/features/create/clip-model.ts, src/app/(create)/ready.tsx, lyrics.tsx, plan.tsx
+
+## Acceptance criteria
+
+No field: nothing changes. An instrumental: the switch is off and says why. Switch on: the price changes before filming. A refusal at the start keeps the person's choices. Singing shots name their singer.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-30T16:42:21+05:30 aquib N: created ticket, status: - -> open
