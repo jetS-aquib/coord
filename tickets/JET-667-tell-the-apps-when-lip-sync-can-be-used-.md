@@ -4,9 +4,9 @@ title: Tell the apps when lip sync can be used: per model, per song, and the pri
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-30T16:42:16+05:30
-updated: 2026-12-30T16:58:53+05:30
+updated: 2026-12-30T17:12:03+05:30
 decisions: D-176
 ---
 
@@ -42,7 +42,9 @@ With today's catalog every answer is the same as before. With the capability on 
 
 ## Test steps
 
-—
+1. Open a song with words in Iris. In the browser's network tab, `song-read` has `lipSync: { ready: true }`.
+2. Open an instrumental: `ready: false`, a reason and a message.
+3. Go to the Story step: no Lip sync switch, and prices as before.
 
 ## Thread
 2026-12-30T16:42:16+05:30 aquib N: created ticket, status: - -> open
@@ -50,3 +52,5 @@ With today's catalog every answer is the same as before. With the capability on 
 2026-12-30T16:58:53+05:30 aquib N: linked decision D-176 (Echoes never move lips in the first lip-sync release)
 2026-12-30T16:58:53+05:30 aquib N: Echo choice decided: off for the first release. So do not send echoChoice now; the field is only described in the contract for later. Price: BytePlus bills the seconds of the voice video as well as the clip, at 6.40 USD per million tokens and 21,600 tokens a second at 720p (checked 2026-12-24). A 7 s shot is about 1.94 USD against 1.62 today. Third-party pages also report a minimum charge for short shots.
 2026-12-30T17:10:07+05:30 aquib N: Built, not committed. The clip price: a singing second counts as 1.196 plain ones at every size, because BytePlus bills the voice video too but at the lower with-video rate (checked again 2026-12-30 on outside pages; its own page would not load). On 12 saved songs the quoted ceiling is within 8% of what a film would hold.
+2026-12-30T17:12:03+05:30 aquib N: status: approved -> in_progress
+2026-12-30T17:12:03+05:30 aquib N: status: in_progress -> review — Committed 52c9607, not pushed. The switch stays hidden until the catalog change at the end of JET-568.
