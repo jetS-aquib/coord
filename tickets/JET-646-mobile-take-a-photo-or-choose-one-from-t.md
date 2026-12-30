@@ -54,3 +54,4 @@ Needs a new build: npm run native:reset, then npm run ios or npm run android.
 2026-12-29T18:42:17+05:30 aquib N: Built, not committed. Test steps are filled in. The camera and photo library are not tried yet: they need a new app build. Decision D-171.
 2026-12-29T18:51:57+05:30 aquib N: Committed (bc45616), not pushed.
 2026-12-29T18:52:04+05:30 aquib N: status: approved -> in_progress
+2026-12-30T12:14:15+05:30 aquib N: Tried in the new Android build (emulator, real local backend): camera photo uploads and is read, library opens with no permission asked, refusing the camera shows the message and Choose a file still opens. Found and fixed, not committed: Android refused HEIC and over-10 MB photos because the picker reports the original's type and size, not the smaller copy's. Left: iPhone (ios/ was last generated 21 Dec, without the camera, so it needs npm run native:ios and a build) and a real Android phone.
