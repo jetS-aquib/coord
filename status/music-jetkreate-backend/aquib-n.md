@@ -1,6 +1,6 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** Batch 7: JET-666 is built and waits for the dev's yes to commit. JET-665 is next.
+- **Current task:** Batch 7: JET-666 is committed, not on staging yet (needed before 30 January 2027). JET-665 is next.
 - **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
 - **Last updated:** 2026-12-30T13:40:00+05:30
@@ -8,11 +8,10 @@
 ## Handoff notes
 ### 2026-12-30T13:40:00+05:30
 **JET-661 committed** (84a98e1, not pushed), sent to the dev's check. The dev chose to stay on feat/batch-6-understand-song.
-**JET-666 built, not committed.** Every old key stays; only the model behind it changed: both voice keys -> gemini-3.8-flash-tts, pro-3 -> gemini-3.1-pro-preview (the old one already answered 404), flash-3.1 -> gemini-3.5-flash-lite, nano-banana -> gemini-3.1-flash-lite-image.
+**JET-666 committed, not pushed** (voice: Flash, the dev's pick). Every old key stays; only the model behind it changed: both voice keys -> gemini-3.8-flash-tts, pro-3 -> gemini-3.1-pro-preview (the old one already answered 404), flash-3.1 -> gemini-3.5-flash-lite, nano-banana -> gemini-3.1-flash-lite-image.
 **Not a plain swap:** the 3.8 voices read our instructions aloud and refuse the old two-speaker request. New src/providers/google/speechV1.ts sends the script as words and the style beside it, one turn per speaker. The lite picture model refuses 2K, so image.service always asks 1K; 2K never gave more than 1344x768 anyway.
 **Test for next time:** modelHygiene.test.ts holds Google's shutdown dates and fails 90 days ahead. Add new dates there.
 **Local catalog v5 is live** (v4 is the way back). **Staging:** needs the deploy, then the same catalog change, each with its own yes, BEFORE 30 JANUARY 2027. Remind the dev.
-**Waiting for the dev:** pick flash or lite by ear, ~/Desktop/voice-samples-JET-666. Lite is a one-word change in aiModels.ts.
 **Next:** JET-665.
 
 
