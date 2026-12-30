@@ -46,6 +46,7 @@ Every route needs auth and the request signature. The user is always the token's
       available: boolean,
       reason?: 'disabled' | 'rollout',   // why not available
       priceHint?: 'same' | 'more' | 'less', // against `default`; absent when either has no price
+      lipSync?: true,              // `clip` only: this model can film singing. Absent = it cannot. JET-667
     }>,
   }>,
 }
@@ -53,6 +54,10 @@ Every route needs auth and the request signature. The user is always the token's
 
 The response carries an ETag, so send `If-None-Match` and an unchanged list comes back as
 `304`.
+
+`lipSync` (JET-667) comes from the live catalog (capability `video.lip_sync`), so it can change
+without an app release. It is left out on every option when this server cannot film singing. Show
+the Lip sync switch only when an `available` option has it. Starting a film checks the same thing.
 
 ## GET /api/v1/me/model-preferences
 
@@ -97,6 +102,10 @@ These routes take an optional `models: { stillLook?: string, clip?: string }`:
   `details` has the same shape as above.
 - **estimate:** the price uses `models.clip`, so a pricier clip model raises `typical` and
   `ceiling`.
+- **estimate with lip sync (JET-667):** optional `lipSync: true` counts singing shots, which are
+  shorter and also pay for the voice video sent with them. The model is `models.clip`, else the
+  person's saved pick, else the tier's. When that model cannot film singing, or the person's plan
+  does not include it: 400 `lip_sync_unavailable`, `details.reason: 'model'`. Left out = the price as before.
 - **Fixed for the render:** the models a render resolves at start are pinned to it. A
   change to the catalog, a switch or a preference never changes a render that is already
   running.

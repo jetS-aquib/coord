@@ -364,7 +364,7 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   longer accept `?userId=` for another user. Missing token is `401` (was `400 userId is
   required`). The share routes were already owner-only.
 - `POST /api/v1/music-videos/estimate` — price per tier before anything is planned.
-  Body `{ audioUrl | seconds, aspectRatio? }` (`seconds` wins; `aspectRatio` is
+  Body `{ audioUrl | seconds, aspectRatio?, lipSync? }` (`lipSync`: see `api-models.md`; `seconds` wins; `aspectRatio` is
   accepted and changes nothing today). Returns `{ seconds, tiers: [{ tier, floor,
   ceiling, currency: 'USD', resolution }] }` for demo, standard and hero (`resolution`, e.g. `"1080p"`, is
   what that quality films at on this model and plan. JET-597). No LLM call, so cheap to
@@ -411,6 +411,18 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   lip-sync plan has listened to the song. `wantLips` is the person's choice; `lips` is what the film
   does, and is always `false` until the echo rules are settled. `singer` on given lyrics is still the
   name from their file.
+- Song-read adds `lipSync?: { ready: true } | { ready: false, reason, message }` (JET-667): whether
+  this song can have singing shots. `reason` is `no_words` (none heard), `typed_lyrics` (the lines are
+  not timed to the voice) or `no_vocals` (its voice has not been separated); `message` is ready to
+  show. Absent = not known yet, for example while given lyrics are still being timed (`stillTiming`).
+  It says nothing about the video model: that is `lipSync` on `GET /api/v1/models`.
+- Starting a film with `lipSync: true` that cannot have it is a `400`
+  `{ code: 'lip_sync_unavailable', message, details: { reason } }` with the same reasons and messages,
+  or `model` (this video model cannot, or this server is not set up) or `voices` (we could not tell who
+  sings; trying again can help). `create-and-render` puts the same `code`, `message` and `details` on
+  `startError`. Before JET-667 the code was `VALIDATION_ERROR`, and `invalid_request` on `startError`.
+- Later, not sent yet: `echoChoice: true` on song-read, once a person's `wantLips` moves lips. Hide the
+  echo choice while it is absent (D-176).
 - `DELETE /api/v1/music-videos/lyrics` — body `{ audioUrl }`; back to what was heard.
   Removes the corrections and any lyrics the person gave (JET-629).
   Returns `{ success, edited: false, restitching }`, re-stitching as above. JET-266, JET-308.
