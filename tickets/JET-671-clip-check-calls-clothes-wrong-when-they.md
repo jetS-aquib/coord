@@ -44,3 +44,4 @@ On saved frames, close shots no longer fail for clothes out of frame, and every 
 2026-12-31T00:16:35+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T00:26:18+05:30 aquib N: status: open -> approved
 2026-12-31T00:40:16+05:30 aquib N: Built, not committed. Root cause: the clothes question was one of the few yes/no questions with no description of yes and no. Added both, plus one sentence: judge only the clothes you can see. Scored old and new wording on the same frames: correct clothes failed by mistake 34 of 48 -> 2 of 48; truly wrong outfits caught 11 of 11 both ways; outfits changed on purpose 26 of 26 both ways. A missing dupatta and a stained hem no longer fail. Full tests pass except the 2 known adminConsole ones.
+2026-12-31T01:42:46+05:30 aquib N: Third film: 8 of 8 stills and 7 of 7 clips passed with the new wording, no retake spent on clothes. By eye the clothes are right in every shot.
