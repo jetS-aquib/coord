@@ -142,6 +142,9 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   filmed again, comes back on undo, and is absent while there is no film. Use them to
   tell shots and takes apart (list keys, "did this shot change?"). `index` is still the
   shot's place and still what every request sends.
+- **Where a clip's good part ends (JET-658), optional.** Per clip `goodSeconds`: past this
+  second the clip goes wrong (most often it ends on the person's reference photo). The film
+  never uses that part. A player showing one shot's `videoUrl` stops there; absent = play it all.
 - `POST /api/v1/music-videos/render/:jobId/edits` — `200`; the **dry run** of a
   plain-words edit (JET-326). Body `{ instruction, scope, smoothIn? }`, scope one of
   `{ indices: [...] }`, `{ from: N }`, `{ section: i }`, `{ all: true }`; locked shots
