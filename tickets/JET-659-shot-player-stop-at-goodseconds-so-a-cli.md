@@ -4,9 +4,9 @@ title: Shot player: stop at goodSeconds, so a clip never ends on the reference p
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-30T12:18:41+05:30
-updated: 2026-12-30T12:18:41+05:30
+updated: 2026-12-30T12:30:03+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ A clip with goodSeconds 5.75 never shows anything past 5.75 s. A clip without it
 
 ## Thread
 2026-12-30T12:18:41+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T12:30:03+05:30 aquib N: status: open -> approved
