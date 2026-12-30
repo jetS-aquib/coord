@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: in_progress
 created: 2026-12-18T02:50:45+05:30
-updated: 2026-12-30T14:23:50+05:30
-decisions: 
+updated: 2026-12-30T14:44:39+05:30
+decisions: D-174
 ---
 
 ## Request
@@ -50,7 +50,11 @@ On two songs, against the version before: no cut falls inside a held note the ma
 
 ## Test steps
 
-—
+On the local server.
+1. In Iris, start a new film on Omni with two people and a story, and film it.
+2. Watch the story shots: people look at each other, at what they do or at where they are going, not at you.
+3. Shots where someone performs the song may still look into the camera.
+4. A film that is already finished looks the same as before.
 
 ## Thread
 2026-12-18T02:50:45+05:30 aquib N: created ticket, status: - -> open
@@ -58,3 +62,5 @@ On two songs, against the version before: no cut falls inside a held note the ma
 2026-12-30T12:33:40+05:30 aquib N: Revised before approval, 2026-12-30, against the code: feelings per shot, faster cuts and leads in most shots already exist; story wants moved to JET-663, camera moves to JET-662; breaths only choose between allowed beats.
 2026-12-30T12:37:55+05:30 aquib N: status: open -> approved
 2026-12-30T14:23:50+05:30 aquib N: status: approved -> in_progress
+2026-12-30T14:44:39+05:30 aquib N: linked decision D-174 (Cuts and shot lists do not follow a listen to the voice; story clips keep eyes off the camera)
+2026-12-30T14:45:26+05:30 aquib N: Built smaller than planned, see D-174. The voice listen was tried and left out: it could not place held notes or breaths, and did not improve the shot list. What people see as posed was people looking into the camera; story clips now avoid it (11 of 16 to 2 of 16). 'Done when' about cuts, two songs and blind marks by a person is not met as written.
