@@ -36,7 +36,9 @@ Heroine cut again from the same clips repeats no footage and shows all 33 shots.
 
 ## Test steps
 
-—
+1. Watch ~/Downloads/heroine-film/heroine-recut-no-repeats.mp4 (the same clips, cut again).
+2. Look at 0:08, 0:26, 0:40, 1:14, 1:52 and 2:30: each now shows a new shot, not the one next to it again.
+3. Nothing in the film should play twice.
 
 ## Thread
 2026-12-30T12:01:03+05:30 aquib N: created ticket, status: - -> open

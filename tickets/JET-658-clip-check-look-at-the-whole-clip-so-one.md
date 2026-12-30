@@ -36,7 +36,9 @@ Shots 29 and 33 of Heroine are caught, with an end point before the photo shows.
 
 ## Test steps
 
-—
+1. Film a short video, or open one filmed after this change, in Iris on the local server.
+2. In the poll, a clip that ends on the raw photo has goodSeconds; the others do not.
+3. The finished film never shows the photo. Opening that one clip still does, until JET-659 (Iris) and JET-660 (mobile) are built.
 
 ## Thread
 2026-12-30T12:01:05+05:30 aquib N: created ticket, status: - -> open
