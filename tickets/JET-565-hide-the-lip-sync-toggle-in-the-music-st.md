@@ -49,3 +49,4 @@ No Lip sync switch anywhere in the studio; requests never carry lipSync; Seedanc
 2026-12-22T12:26:29+05:30 aquib N: status: open -> approved
 2026-12-22T12:38:31+05:30 aquib N: status: approved -> in_progress
 2026-12-22T12:38:31+05:30 aquib N: status: in_progress -> review — Switch hidden behind LIP_SYNC_ENABLED = false (now in use-studio.ts).
+2026-12-30T16:42:21+05:30 aquib N: Out of date: JET-606 replaced this switch, and JET-668 finishes it. Suggest closing.
