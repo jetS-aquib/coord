@@ -36,7 +36,12 @@ On the same shots, clearly fewer clips jump than before, with the numbers writte
 
 ## Test steps
 
-—
+On the local server.
+
+1. In Iris, start a new film of a song set in a crowded place (a market, a fair, a wedding) and go on to the stills.
+2. The wide stills of that place are full: people near the camera, beside the singer and far behind.
+3. Film it. Shots of someone walking stay with them from the front and do not cut to a side view.
+4. A film with no crowd in its story looks as before.
 
 ## Thread
 2026-12-30T12:33:03+05:30 aquib N: created ticket, status: - -> open
