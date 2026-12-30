@@ -51,3 +51,4 @@ All 11 directors online and offline; a Seedance lip-sync film can be made and it
 2026-12-26T15:33:24+05:30 aquib N: Revised 2026-12-26 before approval: directors and model can ship before lip sync, the estimate must send the model, fallback counts corrected.
 2026-12-30T12:33:41+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
 2026-12-30T13:40:33+05:30 aquib N: status: open -> approved
+2026-12-30T13:47:00+05:30 aquib N: From JET-606: read lipSync on each clip option of GET /models and never name a model in the app. The words used on Iris: 'Available with <labels>.' and 'Turned off, because this video model can't do it. Available with <labels>.' Hidden when no usable model has the field.
