@@ -1,11 +1,16 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
+- **Current task:** JET-608 is built, not committed. JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-30T13:02:08+05:30
+- **Last updated:** 2026-12-30T14:00:41+05:30
 
 ## Handoff notes
+
+### 2026-12-30T14:00:41+05:30
+**Done, not committed:** JET-608, following Iris JET-606: all directors, 11 offline in the server's order; Video model on Ready for this film only (clip-model.ts, use-clip-model.ts); a Lip sync switch that follows `lipSync` on GET /models; Who sings on the call sheet (who-sings.tsx). LIP_SYNC is gone: singer and echo choices on Lyrics follow the model too.
+**Checked:** tsc, 19 checks (new models-check.mts); Ready, Director and the Who sings card on an iPhone simulator with made-up answers. Not Android (Pixel_9 is frozen), not the real backend, no film started.
+**Next:** commit yes. Lip sync itself waits for JET-568, so 608 stays on go until a real lip-sync film.
 
 ### 2026-12-30T12:53:00+05:30
 **Done, committed (e9ef901), not pushed:** JET-660: useGoodPart in src/features/create/good-part.ts, used by clip-player.tsx (loops) and shot-reel.tsx (moves on). It stops 0.25 s early because expo-video has no end time and JS hears the clock late. JET-646's photo fix is committed (6e1ec9f), not pushed.

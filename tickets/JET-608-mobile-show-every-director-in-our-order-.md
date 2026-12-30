@@ -43,7 +43,11 @@ All 11 directors online and offline; a Seedance lip-sync film can be made and it
 
 ## Test steps
 
-—
+1. New video, director step: every director shows, no "More directors". With no connection, the same 11 show from the app.
+2. With AI models (Advanced) on: Ready shows Video model. Pick another model: the prices change. Start with Preview stills: the film uses that model, and Settings > AI models is unchanged. With Advanced off, no Video model choice shows.
+3. Today's backend: no Lip sync switch anywhere.
+4. When GET /models sends `lipSync` on a model (JET-568): on another model the switch is off and says "Available with ...". Pick that model, turn it on: Film now goes away. Go back to Automatic: it turns off and says why.
+5. Start that film with lip sync on: the call sheet shows Who sings. Change a singer; it stays after leaving and coming back.
 
 ## Thread
 2026-12-25T02:52:23+05:30 aquib N: created ticket, status: - -> open
@@ -52,3 +56,4 @@ All 11 directors online and offline; a Seedance lip-sync film can be made and it
 2026-12-30T12:33:41+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
 2026-12-30T13:40:33+05:30 aquib N: status: open -> approved
 2026-12-30T13:47:00+05:30 aquib N: From JET-606: read lipSync on each clip option of GET /models and never name a model in the app. The words used on Iris: 'Available with <labels>.' and 'Turned off, because this video model can't do it. Available with <labels>.' Hidden when no usable model has the field.
+2026-12-30T14:00:41+05:30 aquib N: Built in music-jetkreate-mobile, not committed. Same rules and words as JET-606. One difference: mobile also has a saved model in Settings, so Ready starts on that one, and picking Automatic over it sends the automatic model by its id, because sending nothing means the saved one. Not tried on the real backend or Android yet; lip sync waits for JET-568.
