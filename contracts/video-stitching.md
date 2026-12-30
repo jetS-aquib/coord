@@ -124,6 +124,10 @@ whatever length the model supports and name the musical length here.
   xfade overlaps the frames that survive, captions sit against the trimmed
   timeline, and a trimmed clip satisfies a seam check at its surviving frames
   rather than the ones that were cut.
+- **The result is exactly `round(length x 30)` frames at 30 fps** (JET-670), never
+  one more. The rounding is per clip, up to 1/60 s either way, and the service
+  cannot see where a clip sits in the film. To keep a long film from drifting,
+  send lengths whose cuts already sit on 1/30 s of the whole film.
 
 Refused rather than clamped:
 

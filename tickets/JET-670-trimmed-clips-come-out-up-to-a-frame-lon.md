@@ -38,8 +38,12 @@ Re-stitching mvr_1798634850614_0631f654 puts every cut within one 30 fps frame (
 
 ## Test steps
 
-—
+1. Restart the video service on this branch.
+2. Stitch mvr_1798634850614_0631f654 again. The music backend keeps finished segments and reuses one when the request is the same (JET-603, stitchInSegmentsV1), so make sure it builds new ones, or the old late cuts come back.
+3. Count the frames of the first six shots: 128, 197, 197, 99, 197, 197 (they were 129, 198, 198, 99, 198, 198).
+4. Measure the cuts: each within 34 ms of its planned time. Score the two singing shots: each within 80 ms.
 
 ## Thread
 2026-12-30T18:42:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T19:37:02+05:30 aquib N: status: open -> approved
+2026-12-30T19:40:48+05:30 aquib N: Built in video-processing-backend, not committed. trim_clip now gives exactly round(length x 30) frames; ten joined clips were 8 frames too long before, 0 now (hard cuts). video_filter_builder.py needed no change. For the music backend: step 3 is still to do there, and kept segments (JET-603) are keyed on the request only, so an unchanged request returns the old late segment.
