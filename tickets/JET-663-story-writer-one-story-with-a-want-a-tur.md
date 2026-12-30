@@ -60,3 +60,4 @@ It wins on all three songs with 4 of 5 readers, unlabelled, against today's writ
 2026-12-30T13:12:10+05:30 aquib N: status: open -> approved
 2026-12-30T16:24:02+05:30 aquib N: status: approved -> in_progress
 2026-12-30T16:32:28+05:30 aquib N: linked decision D-175 (One story writer, always on, with no critic)
+2026-12-30T16:32:51+05:30 aquib N: Built, not committed. 9 of 12 against the old way (blind AI judge, 3 songs). No critic: it changed nothing. Not met yet: 4 of 5 human readers.
