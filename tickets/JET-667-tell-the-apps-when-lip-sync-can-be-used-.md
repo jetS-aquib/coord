@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2026-12-30T16:42:16+05:30
-updated: 2026-12-30T16:49:49+05:30
-decisions: 
+updated: 2026-12-30T16:58:53+05:30
+decisions: D-176
 ---
 
 ## Request
@@ -47,3 +47,5 @@ With today's catalog every answer is the same as before. With the capability on 
 ## Thread
 2026-12-30T16:42:16+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T16:49:49+05:30 aquib N: status: open -> approved
+2026-12-30T16:58:53+05:30 aquib N: linked decision D-176 (Echoes never move lips in the first lip-sync release)
+2026-12-30T16:58:53+05:30 aquib N: Echo choice decided: off for the first release. So do not send echoChoice now; the field is only described in the contract for later. Price: BytePlus bills the seconds of the voice video as well as the clip, at 6.40 USD per million tokens and 21,600 tokens a second at 720p (checked 2026-12-24). A 7 s shot is about 1.94 USD against 1.62 today. Third-party pages also report a minimum charge for short shots.

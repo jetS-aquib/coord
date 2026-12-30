@@ -6,8 +6,8 @@ to: music-jetkreate-mobile
 filed_by: aquib N
 status: open
 created: 2026-12-30T16:42:21+05:30
-updated: 2026-12-30T16:42:21+05:30
-decisions: 
+updated: 2026-12-30T16:58:53+05:30
+decisions: D-176
 ---
 
 ## Request
@@ -45,3 +45,4 @@ No field: nothing changes. An instrumental: the switch is off and says why. Swit
 
 ## Thread
 2026-12-30T16:42:21+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T16:58:53+05:30 aquib N: linked decision D-176 (Echoes never move lips in the first lip-sync release)
