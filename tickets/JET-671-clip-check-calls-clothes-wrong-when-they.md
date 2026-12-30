@@ -1,0 +1,44 @@
+---
+id: JET-671
+title: Clip check calls clothes wrong when they are only out of frame, and spends a retake on it
+from: music-jetkreate-backend
+to: music-jetkreate-backend
+filed_by: aquib N
+status: open
+created: 2026-12-31T00:16:35+05:30
+updated: 2026-12-31T00:16:35+05:30
+decisions: 
+---
+
+## Request
+
+Stop the wardrobe question from failing a shot because of clothes the camera cannot see.
+
+## Understanding
+
+frameGateV1.ts asks 'is each visible person dressed as described?' and gives the whole outfit. In a close shot the trousers, bare feet or anklet are out of frame, and the model answers no. Assumption: it is the wording, not the model. In the first two Seedance films, duet shot 6 (a chest-up singing shot) failed on this, and shot 11 was filmed again for it. Shots 7 and 9 also failed, but they were filmed from words alone (fixed under JET-568), so their failures may be real. The same question is asked of stills and of Omni films, so it was not changed in passing.
+
+## Plan
+
+1. Collect saved wardrobe failures and mark by eye which are real.
+2. Add one sentence: judge only the clothes that can be seen, ignore anything outside the frame.
+3. Run old and new wording on the same frames, wrong-outfit cases included. Keep it only if false failures fall and real ones are still caught.
+
+## Reason
+
+A false failure uses one of the film's few retakes (about 1.40 to 1.60 USD each on Seedance), and can leave a good shot out of the cut.
+
+## Related files
+
+src/pipeline/qa/frameGateV1.ts, src/pipeline/qa/qaRegistryV1.ts
+
+## Acceptance criteria
+
+On saved frames, close shots no longer fail for clothes out of frame, and every real wrong outfit still fails.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-31T00:16:35+05:30 aquib N: created ticket, status: - -> open
