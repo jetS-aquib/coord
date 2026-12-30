@@ -4,9 +4,9 @@ title: Final cut: show a shot's own clip instead of playing its neighbour again
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-30T12:01:03+05:30
-updated: 2026-12-30T12:01:03+05:30
+updated: 2026-12-30T12:04:26+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ Heroine cut again from the same clips repeats no footage and shows all 33 shots.
 
 ## Thread
 2026-12-30T12:01:03+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T12:04:26+05:30 aquib N: status: open -> approved
