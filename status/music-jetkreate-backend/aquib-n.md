@@ -1,11 +1,17 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** JET-655 and JET-656 built, waiting for the dev's yes to commit. Heroine test film is finished and waits to be watched.
+- **Current task:** JET-655 and JET-656 committed. JET-657 (repeated shots in the cut) and JET-658 (clip ending on the raw photo) filed, waiting for the dev to approve.
 - **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
-- **Last updated:** 2026-12-29T19:28:52+05:30
+- **Last updated:** 2026-12-30T12:01:22+05:30
 
 ## Handoff notes
+
+### 2026-12-30T12:01:22+05:30
+**Committed, not pushed:** JET-655 (3b4054b), JET-656 (5a1beea). Both sent for the dev's check.
+**The dev watched Heroine and saw two faults; both filed, nothing built.** JET-657: shots 2, 5, 7, 12, 18, 24 (index 1, 4, 6, 11, 17, 23) scored over dropSeamAbove 30, so they are unshowable and the neighbour is replayed: 37.2 of 212 s. All six are the right place and person, framed differently. JET-658: shots 29 and 33 (index 28, 32) turn into the reference photo at 5.83 of 6.0 s and 7.58 of 8.0 s; clipJumpV1 only looks up to musicalSeconds. The cut of shot 33 stops at 7.396.
+**Correction to the note below:** the stranger in shot 5 is in its clip, not in the finished film, because shot 5 is one of the six left out.
+**Next:** on approval, 657 then 658, then cut Heroine again from its existing clips. Then batch 7.
 
 ### 2026-12-29T19:28:52+05:30
 **Heroine filmed.** 3:31, 33 shots, Omni Standard, 1992 credits charged (2963 held, 971 returned). Shot 22 came back empty twice; reworded and filmed through clips/fix, which is a real end-to-end run of JET-250. 10 shots filmed again by the checks.
