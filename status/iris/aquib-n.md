@@ -1,6 +1,6 @@
 # iris — aquib N
 
-- **Current task:** JET-606 built, not committed
+- **Current task:** JET-606 committed (c99fef81), not pushed
 - **Status:** waiting on human
 - **Blockers:** —
 - **Last updated:** 2026-12-30T13:47:00+05:30
@@ -8,7 +8,7 @@
 ## Handoff notes
 
 ### 2026-12-30T13:47:00+05:30
-JET-606 built in iris, not committed: all directors with no "More directors", and a Lip sync switch that follows the lipSync field on GET /models (lipSyncChoice in lib/music-studio/types.ts). Type check and lint pass, 92 tests pass; seen in Chrome with the field faked. The backend does not send the field yet, so the switch is hidden: see the note on JET-568. Next: commit, then a real Seedance lip-sync film once the backend sends it, then fill Test steps.
+JET-606 committed in iris (c99fef81), not pushed: all directors with no "More directors", and a Lip sync switch that follows the lipSync field on GET /models (lipSyncChoice in lib/music-studio/types.ts). Type check and lint pass, 92 tests pass; seen in Chrome with the field faked. The backend does not send the field yet, so the switch is hidden: see the note on JET-568. Next: push, then a real Seedance lip-sync film once the backend sends it, then fill Test steps.
 
 ### 2026-12-30T12:32:22+05:30
 

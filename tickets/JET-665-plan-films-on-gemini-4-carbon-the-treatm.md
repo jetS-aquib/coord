@@ -4,10 +4,10 @@ title: Plan films on Gemini 4 Carbon: the treatment and the shot list
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-30T13:08:30+05:30
-updated: 2026-12-30T13:12:15+05:30
-decisions: 
+updated: 2026-12-30T13:56:53+05:30
+decisions: D-172
 ---
 
 ## Request
@@ -36,8 +36,17 @@ On three songs the new plans win at least 9 of 12 blind comparisons after JET-66
 
 ## Test steps
 
-—
+On the local server (catalog with Carbon is live there; staging is not changed).
+
+1. Start a new film in Iris and pick a director. The pitch comes in about 15 seconds and names things from the song's own words.
+2. Go on to the plan. Planning takes about 40 seconds longer than before.
+3. Read the story and the shots: one story, tied to this song, with things that come back.
+4. In the music admin, open the newest usage rows: the pitch, the treatment and the shot list say gemini-4-carbon; the scene plan, the script and the safety pass say gemini-3.6-flash.
+5. In the installed app, start a film as usual: nothing looks different.
 
 ## Thread
 2026-12-30T13:08:30+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T13:12:15+05:30 aquib N: status: open -> approved
+2026-12-30T13:56:53+05:30 aquib N: linked decision D-172 (Films are planned on Gemini 4 Carbon; the scene plan and the rest stay on Gemini 3.6 Flash)
+2026-12-30T13:56:53+05:30 aquib N: status: approved -> in_progress
+2026-12-30T13:56:53+05:30 aquib N: status: in_progress -> review
