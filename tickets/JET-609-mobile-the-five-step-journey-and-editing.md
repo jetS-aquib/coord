@@ -43,7 +43,14 @@ To be written with the contract.
 
 ## Test steps
 
-—
+1. Start a new video and pick a song. Song shows "N lines of lyrics" with a link to check them, and the title and shape.
+2. Continue to "Who's in it?" and skip it. Lyrics opens by itself only if we are unsure of a line.
+3. "Which story?" shows three stories after about half a minute, the first one chosen. Pick another; try "Show three others", "Change the words" and "What really happened?".
+4. Open More control and change the director: the story stays and the name under it changes.
+5. Choose the quality, see the price change, and tap "Make the plan". It always stops at "Does this look right?" before anything is filmed.
+6. On Home, open a draft saved before this change: it opens on Story with its director's words.
+
+Editing a finished video by timestamp is not in this; it stays in batch 9.
 
 ## Thread
 2026-12-25T02:52:25+05:30 aquib N: created ticket, status: - -> open
@@ -52,3 +59,4 @@ To be written with the contract.
 2026-12-30T16:32:51+05:30 aquib N: JET-664's contract is written: POST /api/v1/music-videos/story-ideas in api-music-videos.md, with what to send, what comes back and what to show when it fails. It is built in the backend, not committed yet. The plan here can now be revised against it.
 2026-12-30T17:33:00+05:30 aquib N: status: open -> approved
 2026-12-30T17:38:35+05:30 aquib N: status: approved -> in_progress
+2026-12-31T00:53:10+05:30 aquib N: Built on mobile, not committed yet, following JET-607. Song, People, Story, Plan, Film, with three ideas on Story and one approval on Plan. Test steps are filled in. Not in it: editing a finished video by timestamp, which stays in batch 9, and the try-out with five people.
