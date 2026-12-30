@@ -4,9 +4,9 @@ title: Soul: a performance map from the vocal, story shots that act, cuts that b
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-18T02:50:45+05:30
-updated: 2026-12-30T12:37:55+05:30
+updated: 2026-12-30T14:23:50+05:30
 decisions: 
 ---
 
@@ -57,3 +57,4 @@ On two songs, against the version before: no cut falls inside a held note the ma
 2026-12-29T17:13:48+05:30 aquib N: Revised before approval, 2026-12-29: Veo dropped (D-157), no handheld by default (JET-650 numbers), hard cuts and action planning taken out because they are built.
 2026-12-30T12:33:40+05:30 aquib N: Revised before approval, 2026-12-30, against the code: feelings per shot, faster cuts and leads in most shots already exist; story wants moved to JET-663, camera moves to JET-662; breaths only choose between allowed beats.
 2026-12-30T12:37:55+05:30 aquib N: status: open -> approved
+2026-12-30T14:23:50+05:30 aquib N: status: approved -> in_progress

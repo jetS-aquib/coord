@@ -174,3 +174,4 @@
 | D-170 | Mobile adds expo-image-picker for the camera and the phone's photos | 2026-12-29 | superseded by D-171 | music-jetkreate-mobile | JET-646 |
 | D-171 | Mobile adds expo-image-picker for the camera and the phone's photo library | 2026-12-29 | active | music-jetkreate-mobile | JET-646 |
 | D-172 | Films are planned on Gemini 4 Carbon; the scene plan and the rest stay on Gemini 3.6 Flash | 2026-12-30 | active | music-jetkreate-backend | JET-665 |
+| D-173 | Swap only the camera moves that measurably cut away, and draw crowds from a full place picture | 2026-12-30 | active | music-jetkreate-backend | JET-662 |

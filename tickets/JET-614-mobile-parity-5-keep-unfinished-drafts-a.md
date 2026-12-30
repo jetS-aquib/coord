@@ -41,7 +41,11 @@ Close the app on Ready and reopen: every choice is still there. A film with a re
 
 ## Test steps
 
-—
+1. Pick a song, choose a director and another place, go on to Ready, then close the app completely and open it again. Home shows the song under "Keep creating" with "Ready" below it. Tap it: it opens on Ready, and going back shows every choice as you left it.
+2. Leave a song half way: nothing is asked, and it is on Home. Make pictures for one song on People and places; another song does not show them.
+3. With five unfinished songs, tap + New: it asks before the oldest one is replaced. "Not now" keeps all five.
+4. Hold a song under "Keep creating" to delete it. Start filming or preview another: it leaves the row and shows with your videos.
+5. Open a finished film that had a shot filmed again. A Fixed tab shows the reason, with Before and After. After stops where its good part ends; a Before marked "shows your photo" opens paused. A film with nothing caught has no Fixed tab.
 
 ## Thread
 2026-12-26T15:33:19+05:30 aquib N: created ticket, status: - -> open
