@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2026-12-31T02:57:38+05:30
+
+Session ended while on JET-598. Touched: plan-for-review.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2026-12-31T00:49:08+05:30
 JET-668 committed in iris (4b02f879), not pushed. Checked in Chrome. Real answers: the local backend already sends lipSync on Seedance 2.5, song-read says the song is ready, and the price moves from 426 to 428 credits. Faked: a song that cannot, a refused price, a refused start both ways, and starting again after a failed start. No film was started. The local dev server runs Node 26 and keeps losing the database (ERR_HTTP2_INVALID_SESSION); the repo needs Node 24.15+. Next: push, then one real lip-sync film (costs credits), then Test steps. JET-606 and JET-607 are also not pushed.
 
