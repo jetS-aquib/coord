@@ -49,3 +49,4 @@ All 11 directors online and offline; a Seedance lip-sync film can be made and it
 2026-12-25T02:52:23+05:30 aquib N: created ticket, status: - -> open
 2026-12-25T02:53:04+05:30 aquib N: linked decision D-156 (Lip sync returns on Seedance 2.5: voice in a black-screen reference video, sound off; Kling or TBDub added after filming for other models later)
 2026-12-26T15:33:24+05:30 aquib N: Revised 2026-12-26 before approval: directors and model can ship before lip sync, the estimate must send the model, fallback counts corrected.
+2026-12-30T12:33:41+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
