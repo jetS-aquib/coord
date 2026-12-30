@@ -1,0 +1,44 @@
+---
+id: JET-670
+title: Trimmed clips come out up to a frame long, so every cut lands later than the last and lips drift from the song
+from: music-jetkreate-backend
+to: video-processing-backend
+filed_by: aquib N
+status: open
+created: 2026-12-30T18:42:06+05:30
+updated: 2026-12-30T18:42:06+05:30
+decisions: 
+---
+
+## Request
+
+When a clip is trimmed for a stitch, return exactly round(length x 30) frames at 30 fps, never a frame more.
+
+## Understanding
+
+clip_trim.py cuts with -t at the clip's own 24 fps, which rounds the length UP to a whole 24 fps frame. The xfade chain's fps=30 then rounds UP again. Those two steps predict 129, 198, 198, 99, 198 and 198 frames for the first six shots, and the film has exactly those. Nothing takes the extra back, so it adds up. Assumption: every stitch output is 30 fps (target_fps=30). Not checked: whether the v1 stitch and clips that are never trimmed drift as well. A stitch is also built in separate segments, so the service cannot know where a clip sits in the film; the backend has to send lengths that already sit on the 30 fps grid.
+
+## Plan
+
+1. Video service: in trim_clip, resample to 30 fps in the same encode and cap the output at round(length x 30) frames.
+2. Video service: test with 24 fps clips and odd lengths (4.269, 6.574, 3.287): the frame count is exact, and ten clips joined end within one frame of the planned total.
+3. Music backend (ours, separate commit): place each cut on the nearest 1/30 s of the whole film, so the remaining rounding never adds up.
+
+## Reason
+
+Measured on the first Seedance singing film (mvr_1798634850614_0631f654, 7 shots, 37 s). The song is in place to the millisecond, but the cuts land 31, 57, 84, 97, 123 and 149 ms late: about 25 ms more per shot. The two singing shots are 0 ms late as delivered by Seedance and measured 80 and 120 ms late in the finished film; our limit is 80 ms. A 40-shot song would end about a second out. It moves the cuts off the beat in films without lip sync too.
+
+## Related files
+
+app/services/clip_trim.py, app/processors/ffmpeg/builders/video_filter_builder.py
+
+## Acceptance criteria
+
+Re-stitching mvr_1798634850614_0631f654 puts every cut within one 30 fps frame (34 ms) of its planned time, and both singing shots score within 80 ms.
+
+## Test steps
+
+—
+
+## Thread
+2026-12-30T18:42:06+05:30 aquib N: created ticket, status: - -> open
