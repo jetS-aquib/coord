@@ -53,3 +53,4 @@ A new user makes a film without opening an advanced panel; "at 1:05, make her du
 2026-12-30T12:33:41+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
 2026-12-30T16:24:16+05:30 aquib N: status: open -> approved
 2026-12-30T16:32:51+05:30 aquib N: JET-664's contract is written: POST /api/v1/music-videos/story-ideas in api-music-videos.md, with what to send, what comes back and what to show when it fails. It is built in the backend, not committed yet. The plan here can now be revised against it.
+2026-12-30T16:35:02+05:30 aquib N: Asked before starting: the dev chose to build the real screens now instead of a separate sketch. Five people try the working version at desktop and phone width; that replaces the sketch step in the plan.
