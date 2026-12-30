@@ -319,6 +319,24 @@ whole song from one call, instead of the client calling a clip endpoint per scen
   `place` works as before. Each call-sheet `sections[]` entry's `index` is the scope for
   "change this part's place": `POST …/edits` with `{ scope: { section: index } }`; the
   part's `place` then shows the new place. JET-342.
+- `POST /api/v1/music-videos/story-ideas` — "Which story?": three story ideas for this song, each with its own
+  director, before anything is picked. Body `{ audioUrl, title?, language?, trim?, references?, trueStory?, again? }`;
+  the first five mean what they mean for `/brief`. `trueStory` (string, at most 600) is the person's own "What really
+  happened?". Returns `{ ideas: [{ id, kind, title, pitch, director: { id, name, avatarUrl }, picks: { story, cast,
+  place, mood, where } }] }`: exactly 3, the first is the one to preselect. `title` (a few words) and `pitch` (2 or 3
+  short sentences) are in the reader's language. `kind` is a word for our own use, one of `moment|journey|secret|
+  goodbye|reunion|rivalry|dream|celebration|performance`; treat an unknown one as absent.
+  - **To film an idea** send what a film already takes: `director.id` as `directorId` and `direction.directorId`,
+    `pitch` as `pitch`, and `picks` inside `direction` (with your own `look`). When the person changes a pick by
+    hand, send theirs: `direction` wins over the pitch. If they told what really happened, send it as
+    `direction.trueStory` (optional, at most 600): the story, places and cast are then built on it.
+  - The answer is kept for this person, song, stretch, language, references and true story, so opening the step again
+    is instant and costs nothing. `again: true` writes three others and keeps those instead. A new call takes about
+    15 to 25 s and is paid for like `/brief`.
+  - `202 { status: 'reading_lyrics' }` while the song is still being read, as `/brief`: ask again. `ideas: []` with
+    200 means none could be written (no words heard, or the call failed): show the first three directors of
+    `GET /directors` with their one line instead, and let the person go on. 400, 403 `references_off` and the credit
+    refusals are as on `/brief`. `/brief` itself is unchanged. JET-664.
 - `POST /api/v1/music-videos/special/understand` — understands the optional special
   request before a render. Body `{ special (<=300), answer?: { key?, optionId?, text? (<=200) },
   language? }`. Returns `{ understood, kind: named_title|genre|era|aesthetic|person|brand|plain,

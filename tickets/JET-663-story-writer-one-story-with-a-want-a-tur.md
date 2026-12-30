@@ -4,9 +4,9 @@ title: Story writer: one story with a want, a turn and a last picture, written f
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-30T12:33:06+05:30
-updated: 2026-12-30T13:12:10+05:30
+updated: 2026-12-30T16:24:02+05:30
 decisions: 
 ---
 
@@ -55,3 +55,4 @@ It wins on all three songs with 4 of 5 readers, unlabelled, against today's writ
 ## Thread
 2026-12-30T12:33:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T13:12:10+05:30 aquib N: status: open -> approved
+2026-12-30T16:24:02+05:30 aquib N: status: approved -> in_progress

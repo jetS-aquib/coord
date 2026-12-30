@@ -4,9 +4,9 @@ title: Soul: a performance map from the vocal, story shots that act, cuts that b
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-18T02:50:45+05:30
-updated: 2026-12-30T14:44:39+05:30
+updated: 2026-12-30T16:11:13+05:30
 decisions: D-174
 ---
 
@@ -64,3 +64,4 @@ On the local server.
 2026-12-30T14:23:50+05:30 aquib N: status: approved -> in_progress
 2026-12-30T14:44:39+05:30 aquib N: linked decision D-174 (Cuts and shot lists do not follow a listen to the voice; story clips keep eyes off the camera)
 2026-12-30T14:45:26+05:30 aquib N: Built smaller than planned, see D-174. The voice listen was tried and left out: it could not place held notes or breaths, and did not improve the shot list. What people see as posed was people looking into the camera; story clips now avoid it (11 of 16 to 2 of 16). 'Done when' about cuts, two songs and blind marks by a person is not met as written.
+2026-12-30T16:11:13+05:30 aquib N: status: in_progress -> review
