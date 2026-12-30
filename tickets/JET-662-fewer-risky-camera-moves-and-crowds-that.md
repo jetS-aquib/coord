@@ -4,9 +4,9 @@ title: Fewer risky camera moves, and crowds that look full
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-30T12:33:03+05:30
-updated: 2026-12-30T12:37:50+05:30
+updated: 2026-12-30T14:23:18+05:30
 decisions: 
 ---
 
@@ -46,3 +46,5 @@ On the local server.
 ## Thread
 2026-12-30T12:33:03+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T12:37:50+05:30 aquib N: status: open -> approved
+2026-12-30T14:23:18+05:30 aquib N: status: approved -> in_progress
+2026-12-30T14:23:19+05:30 aquib N: Committed. The dev could not open the B clips and left the call to Claude: kept, on the jump counts (walking 8 of 24 to 1 of 24, seated handheld 4 of 8 to 0 of 8). No blind marks from the dev, so that part of 'done when' is not met.
