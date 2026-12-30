@@ -4,9 +4,9 @@ title: Trimmed clips come out up to a frame long, so every cut lands later than 
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-30T18:42:06+05:30
-updated: 2026-12-30T18:42:06+05:30
+updated: 2026-12-30T19:37:02+05:30
 decisions: 
 ---
 
@@ -42,3 +42,4 @@ Re-stitching mvr_1798634850614_0631f654 puts every cut within one 30 fps frame (
 
 ## Thread
 2026-12-30T18:42:06+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T19:37:02+05:30 aquib N: status: open -> approved
