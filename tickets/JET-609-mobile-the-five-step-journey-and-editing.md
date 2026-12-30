@@ -49,3 +49,4 @@ To be written with the contract.
 2026-12-25T02:52:25+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:33:24+05:30 aquib N: Revised 2026-12-26: same five steps as web, alongside Iris instead of after it; parity requests split out.
 2026-12-30T12:33:41+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
+2026-12-30T16:32:51+05:30 aquib N: JET-664's contract is written: POST /api/v1/music-videos/story-ideas in api-music-videos.md, with what to send, what comes back and what to show when it fails. It is built in the backend, not committed yet. The plan here can now be revised against it.
