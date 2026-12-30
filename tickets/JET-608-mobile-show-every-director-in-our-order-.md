@@ -57,3 +57,4 @@ All 11 directors online and offline; a Seedance lip-sync film can be made and it
 2026-12-30T13:40:33+05:30 aquib N: status: open -> approved
 2026-12-30T13:47:00+05:30 aquib N: From JET-606: read lipSync on each clip option of GET /models and never name a model in the app. The words used on Iris: 'Available with <labels>.' and 'Turned off, because this video model can't do it. Available with <labels>.' Hidden when no usable model has the field.
 2026-12-30T14:00:41+05:30 aquib N: Built in music-jetkreate-mobile, not committed. Same rules and words as JET-606. One difference: mobile also has a saved model in Settings, so Ready starts on that one, and picking Automatic over it sends the automatic model by its id, because sending nothing means the saved one. Not tried on the real backend or Android yet; lip sync waits for JET-568.
+2026-12-30T14:04:47+05:30 aquib N: Committed as 9391e00, not pushed.
