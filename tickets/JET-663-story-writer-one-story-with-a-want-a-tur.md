@@ -4,9 +4,9 @@ title: Story writer: one story with a want, a turn and a last picture, written f
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-30T12:33:06+05:30
-updated: 2026-12-30T16:32:28+05:30
+updated: 2026-12-30T16:33:42+05:30
 decisions: D-175
 ---
 
@@ -62,3 +62,4 @@ It wins on all three songs with 4 of 5 readers, unlabelled, against today's writ
 2026-12-30T16:32:28+05:30 aquib N: linked decision D-175 (One story writer, always on, with no critic)
 2026-12-30T16:32:51+05:30 aquib N: Built, not committed. 9 of 12 against the old way (blind AI judge, 3 songs). No critic: it changed nothing. Not met yet: 4 of 5 human readers.
 2026-12-30T16:33:42+05:30 aquib N: Committed in c314810, not pushed.
+2026-12-30T16:33:42+05:30 aquib N: status: in_progress -> review
