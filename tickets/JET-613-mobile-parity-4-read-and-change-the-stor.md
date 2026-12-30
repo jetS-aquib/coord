@@ -4,9 +4,9 @@ title: Mobile parity 4: read and change the story, and talk to the director, bef
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-26T15:33:17+05:30
-updated: 2026-12-26T15:33:17+05:30
+updated: 2026-12-30T14:01:49+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ A story change made on the phone shows on web and the other way round. Nothing i
 ## Thread
 2026-12-26T15:33:17+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T12:33:42+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
+2026-12-30T14:01:49+05:30 aquib N: status: open -> approved
