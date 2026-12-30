@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-668 built, not committed; browser check still to do
+- **Current task:** JET-668 committed, not pushed; one real lip-sync film still to do
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-30T17:45:00+05:30
+- **Last updated:** 2026-12-31T00:49:08+05:30
 
 ## Handoff notes
+
+### 2026-12-31T00:49:08+05:30
+JET-668 committed in iris (4b02f879), not pushed. Checked in Chrome. Real answers: the local backend already sends lipSync on Seedance 2.5, song-read says the song is ready, and the price moves from 426 to 428 credits. Faked: a song that cannot, a refused price, a refused start both ways, and starting again after a failed start. No film was started. The local dev server runs Node 26 and keeps losing the database (ERR_HTTP2_INVALID_SESSION); the repo needs Node 24.15+. Next: push, then one real lip-sync film (costs credits), then Test steps. JET-606 and JET-607 are also not pushed.
 
 ### 2026-12-30T17:45:00+05:30
 JET-668 built in iris, not committed: the Lip sync switch follows song-read's lipSync, the price is asked with lipSync, a lip_sync_unavailable refusal turns it off and keeps the rest, and the echo tick box waits for echoChoice (D-176). Two faults fixed on the way: musicRequest dropped refusals that carry `message` instead of `error`, and after a failed start "Make the plan" replayed the same failed film (old request key). Type check, lint and 99 tests pass. NOT seen in a browser: Chrome was not connected. Next: browser check, then commit. JET-606 and JET-607 are committed, not pushed.
