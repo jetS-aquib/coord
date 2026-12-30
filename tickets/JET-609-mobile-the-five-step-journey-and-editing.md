@@ -48,3 +48,4 @@ To be written with the contract.
 ## Thread
 2026-12-25T02:52:25+05:30 aquib N: created ticket, status: - -> open
 2026-12-26T15:33:24+05:30 aquib N: Revised 2026-12-26: same five steps as web, alongside Iris instead of after it; parity requests split out.
+2026-12-30T12:33:41+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
