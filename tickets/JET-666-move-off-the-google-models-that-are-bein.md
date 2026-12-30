@@ -4,9 +4,9 @@ title: Move off the Google models that are being switched off
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-30T13:08:32+05:30
-updated: 2026-12-30T13:08:32+05:30
+updated: 2026-12-30T13:12:18+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ A voiceover, a thumbnail and a call with each text key work on the new models. N
 
 ## Thread
 2026-12-30T13:08:32+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T13:12:18+05:30 aquib N: status: open -> approved

@@ -41,3 +41,4 @@ A line from the last verse is in both prompts (test). With a trimmed song, only 
 ## Thread
 2026-12-30T12:33:01+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T12:37:47+05:30 aquib N: status: open -> approved
+2026-12-30T13:17:16+05:30 aquib N: Built, not committed. Pitch and treatment now get every line inside the filmed stretch; a word-for-word repeat is named, not sent again. Three songs, two runs each: 35.2 s before, 36.9 s now, about 250 more tokens. Read side by side: no worse, not clearly better. Full tests: only the 2 known adminConsole failures.

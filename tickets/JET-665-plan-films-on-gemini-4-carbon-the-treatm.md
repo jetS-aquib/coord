@@ -4,9 +4,9 @@ title: Plan films on Gemini 4 Carbon: the treatment and the shot list
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-30T13:08:30+05:30
-updated: 2026-12-30T13:08:30+05:30
+updated: 2026-12-30T13:12:15+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ On three songs the new plans win at least 9 of 12 blind comparisons after JET-66
 
 ## Thread
 2026-12-30T13:08:30+05:30 aquib N: created ticket, status: - -> open
+2026-12-30T13:12:15+05:30 aquib N: status: open -> approved

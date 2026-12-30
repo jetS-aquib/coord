@@ -1,11 +1,17 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** Batch 7: JET-661 is next, in a fresh session. 662 and 569 are approved too.
-- **Status:** idle
+- **Current task:** Batch 7: JET-661 is built and waits for the dev's yes to commit. JET-666 is next.
+- **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
-- **Last updated:** 2026-12-30T13:09:03+05:30
+- **Last updated:** 2026-12-30T13:17:16+05:30
 
 ## Handoff notes
+
+### 2026-12-30T13:17:16+05:30
+**JET-661 built, not committed** (on feat/batch-6-understand-song; the dev is asked about a batch 7 branch). sectionWordsV1 (planning/songLinesV1.ts) gives the pitch and the treatment every line inside the filmed stretch, a word-for-word repeat as "(the same words as [2])", capped at 400 lines. Treatment is treatment@5; 24 prompt snapshots changed only for this.
+**Measured:** 232 saved local songs: the treatment missed lines in 216, the pitch in 222; longest song 111 lines. Old against new, three songs, two runs each, no direction given, default model: 35.2 s against 36.9 s for pitch and treatment together, about 250 more tokens in. Read by Claude only: no worse, not clearly better.
+**Tests:** tsc clean, both shards, only the 2 known adminConsole failures.
+**All of batch 7's backend requests are go,** 663, 664, 665 and 666 included. **Next:** commit on a yes, coord review 661, then 666 (must be on staging before 30 January 2027), 665, 662, 569, 663 with 664.
 
 ### 2026-12-30T13:09:03+05:30
 **Approved:** JET-661, 662, 569. **Filed, waiting:** JET-665 (plan on Gemini 4 Carbon), JET-666 (Google models being switched off; voiceovers stop 30 January 2027). **Rewritten, waiting:** JET-663.
