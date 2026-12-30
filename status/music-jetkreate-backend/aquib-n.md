@@ -11,7 +11,7 @@
 **JET-671 committed** (27f8d0d), not pushed.
 **Built, not committed (JET-568):** in a lip-sync film on Seedance, every story shot with someone in it now says eyes off the camera and lips still, from the prompt builder. Before, only performance shots had a mouth line and only Omni had the eyes line; planScenesV1 rewrites a story shot and often drops "mouth closed". Files: promptBuildersV1.ts, clipsV1.ts, skillsV1.ts, skillsV1.test.ts.
 **Checked:** prompts rebuilt for 250 saved films, 13 songs: all 5,256 story prompts have both lines, no singing shot has either, lip sync off is unchanged. tsc; both shards, only the 2 known adminConsole failures. Not yet tried in a paid film.
-**Release facts, from local refs last fetched 23 December:** music 76 commits and video service 14 ahead of origin/staging, Iris 39 ahead of origin/main. A trial merge with staging shows no conflicts.
+**Release facts, from local refs last fetched 23 December:** music 75 commits and video service 14 ahead of origin/staging, Iris 39 ahead of origin/main. A trial merge with staging shows no conflicts.
 **This Mac is near its process limit** (4000): the Pixel_9 emulator, up since 7 December, holds over 3,300 dead processes. Run vitest with --maxWorkers=4 until it is restarted.
 
 ### 2026-12-31T01:50:00+05:30
