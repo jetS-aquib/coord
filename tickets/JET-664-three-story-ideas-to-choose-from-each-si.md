@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: in_progress
 created: 2026-12-30T12:33:08+05:30
-updated: 2026-12-30T16:24:02+05:30
-decisions: 
+updated: 2026-12-30T16:32:28+05:30
+decisions: D-175
 ---
 
 ## Request
@@ -36,10 +36,15 @@ For the three test songs the three ideas differ in kind, not only in place, and 
 
 ## Test steps
 
-—
+No app shows this yet (JET-607, JET-609), so it is a request sent by hand, signed in, to the local server.
+1. POST /api/v1/music-videos/story-ideas with { "audioUrl": "<a song already read>" }. Three ideas of different kinds come back, each with its own director.
+2. Send it again. The same three come back at once.
+3. Send it with "again": true. Three others come back.
+4. Send it with "trueStory": "<something that happened to you>". All three tell that story.
 
 ## Thread
 2026-12-30T12:33:08+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T13:09:03+05:30 aquib N: Comes with JET-663, which no longer waits for hand marking: its rules are written. The contract can still be written first.
 2026-12-30T13:12:12+05:30 aquib N: status: open -> approved
 2026-12-30T16:24:02+05:30 aquib N: status: approved -> in_progress
+2026-12-30T16:32:28+05:30 aquib N: linked decision D-175 (One story writer, always on, with no critic)

@@ -83,7 +83,7 @@
 | D-079 | Two job lanes instead of cancelling leftover segments | 2026-11-10 | active | video-processing-backend music-jetkreate-backend | JET-280 |
 | D-080 | Each render makes one search-grounded call to name the song's region before casting | 2026-11-10 | active | music-jetkreate-backend | JET-288 |
 | D-081 | Renders use Omni 1.2 at $0.07/s and keep 4-8s shots; 10s and 15s clips are not worth it | 2026-11-10 | active | music-jetkreate-backend | JET-292 |
-| D-082 | Story writer off: a blind judge preferred shot lists without it in 5 of 6 pairs | 2026-11-10 | active | music-jetkreate-backend | JET-285 JET-262 |
+| D-082 | Story writer off: a blind judge preferred shot lists without it in 5 of 6 pairs | 2026-11-10 | superseded by D-175 | music-jetkreate-backend | JET-285 JET-262 |
 | D-083 | Stills-first preview and one scoped edit model for music videos | 2026-11-17 | active | music-jetkreate-backend music-jetkreate-mobile video-processing-backend | JET-325 JET-326 JET-327 JET-328 JET-329 JET-330 JET-331 JET-332 JET-333 |
 | D-084 | Standard renders drop the middle-of-shot check; hero keeps it | 2026-11-17 | active | music-jetkreate-backend | JET-337 |
 | D-085 | The still gate redraws split-panel stills | 2026-11-17 | superseded by D-086 | music-jetkreate-backend | JET-339 |
@@ -176,3 +176,4 @@
 | D-172 | Films are planned on Gemini 4 Carbon; the scene plan and the rest stay on Gemini 3.6 Flash | 2026-12-30 | active | music-jetkreate-backend | JET-665 |
 | D-173 | Swap only the camera moves that measurably cut away, and draw crowds from a full place picture | 2026-12-30 | active | music-jetkreate-backend | JET-662 |
 | D-174 | Cuts and shot lists do not follow a listen to the voice; story clips keep eyes off the camera | 2026-12-30 | active | music-jetkreate-backend | JET-569 |
+| D-175 | One story writer, always on, with no critic | 2026-12-30 | active | music-jetkreate-backend | JET-663 JET-664 |

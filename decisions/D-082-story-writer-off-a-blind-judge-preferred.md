@@ -2,8 +2,8 @@
 id: D-082
 title: Story writer off: a blind judge preferred shot lists without it in 5 of 6 pairs
 date: 2026-11-10
-status: active
-superseded_by: 
+status: superseded
+superseded_by: D-175
 repos: music-jetkreate-backend
 tickets: JET-285, JET-262
 ---

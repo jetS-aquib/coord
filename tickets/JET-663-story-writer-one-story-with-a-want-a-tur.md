@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: in_progress
 created: 2026-12-30T12:33:06+05:30
-updated: 2026-12-30T16:24:02+05:30
-decisions: 
+updated: 2026-12-30T16:32:28+05:30
+decisions: D-175
 ---
 
 ## Request
@@ -50,9 +50,13 @@ It wins on all three songs with 4 of 5 readers, unlabelled, against today's writ
 
 ## Test steps
 
-—
+1. In Iris on the local server, start a new film with lyrics and stop at the call sheet.
+2. Read the parts of the song in order. They tell one story: someone wants something, each part follows from the last, and the end changes what the start meant.
+3. Change one part's story. Only that part changes, as before.
+4. Open a film made before this. Its call sheet looks the same.
 
 ## Thread
 2026-12-30T12:33:06+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T13:12:10+05:30 aquib N: status: open -> approved
 2026-12-30T16:24:02+05:30 aquib N: status: approved -> in_progress
+2026-12-30T16:32:28+05:30 aquib N: linked decision D-175 (One story writer, always on, with no critic)
