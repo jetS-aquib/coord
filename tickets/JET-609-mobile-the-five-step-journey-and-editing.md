@@ -60,3 +60,4 @@ Editing a finished video by timestamp is not in this; it stays in batch 9.
 2026-12-30T17:33:00+05:30 aquib N: status: open -> approved
 2026-12-30T17:38:35+05:30 aquib N: status: approved -> in_progress
 2026-12-31T00:53:10+05:30 aquib N: Built on mobile, not committed yet, following JET-607. Song, People, Story, Plan, Film, with three ideas on Story and one approval on Plan. Test steps are filled in. Not in it: editing a finished video by timestamp, which stays in batch 9, and the try-out with five people.
+2026-12-31T01:26:40+05:30 aquib N: Committed on mobile as 5d0b340, not pushed.
