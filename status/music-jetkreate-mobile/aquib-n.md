@@ -1,11 +1,16 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-634, JET-645 and JET-646 are committed (bc45616), not pushed. JET-646 works in the new Android build (emulator, real local backend); a fix for HEIC and large photos is not committed, and an iPhone build is still to be made and tried. JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
+- **Current task:** JET-660 is built, not committed. JET-634, JET-645 and JET-646 are committed (bc45616, 6e1ec9f), not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
-- **Last updated:** 2026-12-30T12:14:27+05:30
+- **Last updated:** 2026-12-30T12:53:00+05:30
 
 ## Handoff notes
+
+### 2026-12-30T12:53:00+05:30
+**Done, not committed:** JET-660: useGoodPart in src/features/create/good-part.ts, used by clip-player.tsx (loops) and shot-reel.tsx (moves on). It stops 0.25 s early because expo-video has no end time and JS hears the clock late. JET-646's photo fix is committed (6e1ec9f), not pushed.
+**Checked:** tsc, all 18 checks; made-up clips recorded on an iPhone simulator and a throwaway Android emulator. With 0.25 s one slip of about 0.65 s on Android with three virtual devices running, none in later runs. Not a real film or phone. The Pixel_9 emulator (5554) froze during the test and needs a restart.
+**Next:** commit yes, then coord review 660.
 
 ### 2026-12-30T12:14:27+05:30
 **Done, not committed:** JET-646 fix in src/lib/photos.ts (on Android the picker reports the original's type and size, so HEIC and over-10 MB photos were refused), and a plain sentence for a lost connection in src/lib/plain-error.ts, with a check.

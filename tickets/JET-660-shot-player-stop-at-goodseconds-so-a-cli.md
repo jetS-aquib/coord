@@ -36,8 +36,12 @@ A clip with goodSeconds 5.75 never shows anything past 5.75 s. A clip without it
 
 ## Test steps
 
-—
+1. With JET-658 on the backend, open a film that is still being made and has a clip with `goodSeconds` in the poll (Heroine's shots 29 and 33 were such clips).
+2. Tap that shot in the strip. It starts over just before `goodSeconds`; the reference photo never shows. Drag the bar past that point: it starts over.
+3. Watch the reel at the top reach that shot. It moves on to the next shot at that point.
+4. Tap a shot without `goodSeconds`. It plays to its end and loops, as before.
 
 ## Thread
 2026-12-30T12:18:44+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T12:30:07+05:30 aquib N: status: open -> approved
+2026-12-30T12:51:14+05:30 aquib N: Built in music-jetkreate-mobile, not committed. The tapped shot loops and the reel moves on 0.25 s before goodSeconds; video-assets.tsx needed nothing, it plays the finished film. expo-video cannot be given an end time, so this is watched from JS: a very slow device could still show a glimpse, and trimming the file on the server would be the full cure.
