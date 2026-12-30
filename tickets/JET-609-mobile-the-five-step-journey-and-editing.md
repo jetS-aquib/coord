@@ -20,6 +20,8 @@ Five steps, the same on web and mobile, made from today's screens: 1 Song (with 
 
 ## Plan
 
+Revised 2026-12-30: the missing routes for three story ideas and 'What really happened?' are now their own request, JET-664, which writes the contract first. Until then the Story step can show the top three directors with their one line, which the server already sends. Order: sketch tried by five people, JET-664's contract, then this. The timestamp editing stays in batch 9 and must stop at a clip's good part (JET-658).
+
 Revised 2026-12-29: People and places are taken out: that step is JET-645, built first. Lyrics upload and fixes are JET-634. This keeps the rest.
 
 1. Agree one clickable sketch for web and phone, then revise this against the contract.

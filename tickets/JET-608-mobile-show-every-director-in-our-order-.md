@@ -16,6 +16,8 @@ Bring mobile level with Iris on directors and lip sync, after the Iris change (J
 
 ## Understanding
 
+Checked 2026-12-30: still true in the code: three directors shown, and seven of eleven in the offline list. Steps 1 to 3 need nothing new and can be built now. Step 4 waits for JET-568 (batch 8). Step 5's singer choices are already built and hidden with JET-634: use those, do not build them again.
+
 The build in TestFlight must keep working without this, and will: it sends no model or lipSync, so it keeps filming on the default model, and it draws the director order the server sends. For a new build: the director screen shows a few and hides the rest behind "More directors"; the offline fallback in directors.ts has 7 of 11 directors (missing bhojpuri, street-pulse, coastal-getaway, neon-chase); directors.json lacks only bhojpuri. Directors and model choice need nothing new and can ship first; only lip sync waits for JET-606. The price must follow the chosen model: the estimate only prices a clip model it is sent, and mobile sends none. Mobile has no video model choice, and lip sync needs one. Assumption: the choice goes on Ready, as on Iris, and lip sync turns on the call-sheet review so the person checks who sings.
 
 ## Plan

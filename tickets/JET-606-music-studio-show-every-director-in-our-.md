@@ -16,7 +16,9 @@ List all directors with the ones we trust most on top, and bring back the Lip sy
 
 ## Understanding
 
-Small, additive. GET /music-videos/directors already returns all 11 and will return them in our order (JET-601); Iris shows three and hides the rest behind "More directors", so show them all in the order received. Lip sync returns once JET-568 ships: GET /models will carry an optional lipSync: true per clip model. The switch keeps one name and one place. Assumption: on a model without lip sync it is visible but disabled and says "Available with Seedance". Iris stops hardcoding seedance-2-5, so Omni lip sync later needs no Iris change. The tool behind it is never named. No lipSync field in the answer means the switch stays hidden, as today.
+Checked 2026-12-30: the order on the server is built (JET-601), and Iris still shows three with "More directors". Steps 1 and the hiding rule can be built and tested now. The switch itself only appears after JET-568 (batch 8) sends the field, so its real try, with a Seedance film, belongs to batch 8.
+
+Small, additive. GET /music-videos/directors already returns all 11 in our order (JET-601); Iris shows three and hides the rest behind "More directors", so show them all in the order received. Lip sync returns once JET-568 ships: GET /models will carry an optional lipSync: true per clip model. The switch keeps one name and one place. Assumption: on a model without lip sync it is visible but disabled and says "Available with Seedance". Iris stops hardcoding seedance-2-5, so Omni lip sync later needs no Iris change. The tool behind it is never named. No lipSync field in the answer means the switch stays hidden, as today.
 
 ## Plan
 

@@ -20,6 +20,8 @@ Five steps, the same on web and mobile, made from today's screens: 1 Song (with 
 
 ## Plan
 
+Revised 2026-12-30: the missing routes for three story ideas and 'What really happened?' are now their own request, JET-664, which writes the contract first. Until then the Story step can show the top three directors with their one line, which the server already sends. Order: sketch tried by five people, JET-664's contract, then this. The timestamp editing stays in batch 9 and must stop at a clip's good part (JET-658).
+
 Revised 2026-12-29: People and places are taken out: that step is JET-644, built first, so step 2 below is only fitting it into the five steps. Lyrics upload and fixes are JET-633. Permanent shot names and the saved cut that editing needs are built (JET-603); the route for three story ideas is not.
 
 1. Wait for the backend contract in api-music-videos.md, then revise this plan before approval.

@@ -16,6 +16,8 @@ Show the story on the call sheet and let people change it in words.
 
 ## Understanding
 
+Checked 2026-12-30: still needed, nothing of it is on mobile yet, and it can be built now. The new story writer (JET-663) keeps one card for each part of the song, so this screen will not have to change for it.
+
 Web has this (writers-room.tsx). GET/PATCH render/:id/treatment and GET/POST render/:id/director/messages exist; 404 means not offered, so hide it. The answer is a proposal, applied and undone the same way as mobile's edit bar, so reuse that. On a phone it sits behind 'More control', closed by default. Rules: the backend stays additive, the build in App Review needs none of this, and no backend change is required. Works against today's server. JS only, so it can go out over the air to builds with the same fingerprint. Code: simple, small files, short comments.
 
 ## Plan

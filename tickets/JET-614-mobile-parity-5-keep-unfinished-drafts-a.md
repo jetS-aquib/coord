@@ -16,6 +16,8 @@ Do not lose choices when the app closes, and show before-and-after for reshot sc
 
 ## Understanding
 
+Checked 2026-12-30: can be built now. Stopping at the good part (JET-658): GET render/:id/quality sends only addresses, so for the 'after' take read goodSeconds from the same shot in the render status, as JET-660 does. The 'before' take plays whole, because it is there to show the fault; do not autoplay one whose kind is photo, since it shows the person's own photo.
+
 Drafts live only in memory; leaving loses them, after a warning. Web keeps up to five for a week in browser storage, so drafts do not move between devices in either app; moving them to the server would be a separate request. Quality results are in the render status (rejectedTakes) and GET render/:id/quality. Assumption: device storage is enough for now. JET-371 (Android closing the app during the file picker) makes this matter more. Rules: the backend stays additive, the build in App Review needs none of this, and no backend change is required. Works against today's server. JS only, so it can go out over the air to builds with the same fingerprint. Code: simple, small files, short comments.
 
 ## Plan
