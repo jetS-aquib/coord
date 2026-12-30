@@ -4,9 +4,9 @@ title: Clip check calls clothes wrong when they are only out of frame, and spend
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T00:16:35+05:30
-updated: 2026-12-31T00:16:35+05:30
+updated: 2026-12-31T00:26:18+05:30
 decisions: 
 ---
 
@@ -42,3 +42,4 @@ On saved frames, close shots no longer fail for clothes out of frame, and every 
 
 ## Thread
 2026-12-31T00:16:35+05:30 aquib N: created ticket, status: - -> open
+2026-12-31T00:26:18+05:30 aquib N: status: open -> approved
