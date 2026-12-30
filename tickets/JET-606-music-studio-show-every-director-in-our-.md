@@ -4,9 +4,9 @@ title: Music studio: show every director in our order, and one lip-sync switch t
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-25T02:52:19+05:30
-updated: 2026-12-25T02:53:04+05:30
+updated: 2026-12-30T13:40:29+05:30
 decisions: D-156
 ---
 
@@ -48,3 +48,4 @@ All 11 directors visible in server order; with Omni the switch is off and explai
 2026-12-25T02:52:19+05:30 aquib N: created ticket, status: - -> open
 2026-12-25T02:53:04+05:30 aquib N: linked decision D-156 (Lip sync returns on Seedance 2.5: voice in a black-screen reference video, sound off; Kling or TBDub added after filming for other models later)
 2026-12-30T12:33:41+05:30 aquib N: Understanding or plan updated 2026-12-30 while preparing batch 7; still waiting for approval.
+2026-12-30T13:40:29+05:30 aquib N: status: open -> approved
