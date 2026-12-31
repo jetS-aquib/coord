@@ -97,7 +97,12 @@ apps/iris/components/music-studio/ (all screens, music-studio.css, use-studio.ts
 
 ## Test steps
 
-—
+1. Open `/music-video`. Home should show your films and any that need you near the top.
+2. Press "New video" and add a song. Song should keep the file, ask for permission after, and show one waveform.
+3. Go through People and Story. Each screen should ask one question and have one main button, with the price beside it. (Opening Story on a new draft can use about 3 credits.)
+4. Open a film that is waiting at Plan. The preview, the shot's text and the row of shots should all show without scrolling. The next arrow changes the shot; "Change this shot" opens beside the preview.
+5. Open a finished video from "Recent". It should have one player and one list of shots.
+6. Costs credits: make one short film from song to finish. Filming should show one progress view that does not jump.
 
 ## Thread
 2026-12-31T12:17:13+05:30 aquib N: created ticket, status: - -> open
@@ -107,3 +112,4 @@ apps/iris/components/music-studio/ (all screens, music-studio.css, use-studio.ts
 2026-12-31T13:19:02+05:30 aquib N: Steps 3 to 7 built in iris, not committed: every screen is on the new design rules. Wrap and the finished video are one page, Filming has one progress bar and one shot list, Home updates itself every 15 seconds, drafts reopen on their step, and Make another keeps the story and people. Second check done (keyboard, contrast, phone, wording, motion), and the error cases were tried in Chrome with made-up data. Type check, lint and 101 tests pass. Not done: a real film, a real upload, and playing from a shot on a real video. Waiting for aquib N to look.
 2026-12-31T13:36:53+05:30 aquib N: Plan screen changed after aquib N's look: the shot's text now has the wide column beside the preview, with Words and Place as labelled lines, and the shots under it; the preview stays in view while scrolling. The waiting screen says this part takes a few minutes even for a short film. The slow pictures are filed as a backend request. Checked in Chrome with made-up data. Not committed.
 2026-12-31T13:47:05+05:30 aquib N: Plan screen rebuilt after a second look: preview, short shot details and one strip of all shots fit one window without scrolling. Long text is under Show more. Checked with made-up data. Not committed.
+2026-12-31T13:54:28+05:30 aquib N: Committed in iris (ae4ab4fa), not pushed. Test steps filled in. Still to do before handing back: one short real film.

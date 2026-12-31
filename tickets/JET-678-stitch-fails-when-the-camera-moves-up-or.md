@@ -4,9 +4,9 @@ title: Stitch fails when the camera moves up or down: slide and wipe up/down are
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T13:54:05+05:30
-updated: 2026-12-31T13:54:05+05:30
+updated: 2026-12-31T13:54:24+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ Every transition the selector can pick is accepted and rendered. The failed film
 
 ## Thread
 2026-12-31T13:54:05+05:30 aquib N: created ticket, status: - -> open
+2026-12-31T13:54:24+05:30 aquib N: status: open -> approved

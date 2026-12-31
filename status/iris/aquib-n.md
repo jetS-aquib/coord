@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-675: music video studio revamp; every screen built, waiting for a look and a yes to commit
+- **Current task:** JET-675: committed, not pushed; one short real film needs a yes
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-31T13:47:05+05:30
+- **Last updated:** 2026-12-31T13:54:28+05:30
 
 ## Handoff notes
+
+### 2026-12-31T13:54:28+05:30
+JET-675 committed in iris (ae4ab4fa) on feat/music-video, not pushed. Test steps filled in. JET-677 (backend c572f9f) needs no change here: iris never used the dropped last still, and the wait text "a few minutes" is still true. Next: one short real film (needs aquib N's yes, uses credits) to check both, then hand JET-675 back; then batch 9.
 
 ### 2026-12-31T13:47:05+05:30
 JET-675: Plan screen rebuilt again after aquib N's second look (call-sheet.tsx, studio.css .ms-plan-read). Preview, short shot details and a one-row strip of every shot now fit one window with no scrolling; long text is under "Show more"; "People and places" and "Change the story" are links at the top. Checked in Chrome with made-up data, not on a real plan. NOT committed. JET-677 (slow plan pictures) is go in the music backend; aquib N will say when it is done. Next: aquib N looks, then commit.
