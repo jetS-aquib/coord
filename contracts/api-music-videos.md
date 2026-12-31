@@ -653,6 +653,22 @@ frames drawn / frames, writing_shots = null / shots; otherwise null. `stage` is 
 the render is `completed`, `failed`, `cancelled`, `review`, `blocked` or `paused`. Old
 clients ignore all three.
 
+`drawing` says what is being drawn before the shots' own pictures (JET-681), which takes
+minutes while `stageCount` is still 0. `null` unless `stage` is `drawing_frames`, and on
+films planned before it existed:
+
+```json
+"drawing": { "now": "pictures", "done": 7, "total": 23,
+  "pictures": [{ "kind": "person", "name": "Jassi", "url": "https://…" }] }
+```
+
+`now` is `pictures` (people, places and props), then `planning` (each shot is written from
+those pictures, about half a minute, nothing is drawn), then `shots` (use `stageCount` /
+`stageTotal`). `kind` is `person`, `place` or `thing`. `pictures` grows as each one lands,
+oldest first; the same name can come more than once (front, side, back). `done` also counts a
+picture that could not be drawn. `total` can go down when a place is found in our library.
+Sent on the poll and on the event stream, which gets one event per picture.
+
 ### `blocked` — a song with holes is not a shorter song
 
 Measured on the first live render: 20 of 31 shots were refused by the provider and the
