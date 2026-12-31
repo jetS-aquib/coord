@@ -36,8 +36,13 @@ Every transition the selector can pick is accepted and rendered. The failed film
 
 ## Test steps
 
-—
+1. Make sure the local video service is running (it has already reloaded with the change).
+2. In Iris, open film mvr_1798703787191_f876b4bf and press "Try the cut again".
+3. The film finishes. No shot is filmed again and nothing new is charged for filming.
+4. Play it: the first shot slides up into the second.
+5. Optional: `.venv/bin/python -m pytest -q tests/test_xfade_chain.py` gives 24 passed.
 
 ## Thread
 2026-12-31T13:54:05+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T13:54:24+05:30 aquib N: status: open -> approved
+2026-12-31T13:57:05+05:30 aquib N: Built, not committed. The filter builder now reads its allowed list from TRANSITIONS, plus circleopen and circleclose. New test renders all 11 transitions through ffmpeg: up/down failed with the film's exact error before, all pass now. 940 tests pass. The failed film itself has not been cut again yet.
