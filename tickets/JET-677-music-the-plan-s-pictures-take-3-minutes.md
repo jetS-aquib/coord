@@ -41,3 +41,4 @@ A 2-shot film reaches the plan screen clearly sooner than the 3 min 52 s measure
 ## Thread
 2026-12-31T13:36:53+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T13:38:18+05:30 aquib N: status: open -> approved
+2026-12-31T13:50:24+05:30 aquib N: Built, not committed. Pictures drawn side by side: 110 and 132 s on copies of the 2-shot film, against 175 s the old way at the same time. The still after the last shot is dropped. Step 3 not done: the scene plan picks a view after seeing them all, and saved films use all four.
