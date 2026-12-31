@@ -41,3 +41,4 @@ Shot 2 filmed again keeps the blue train in each of 3 takes. The kept silver tak
 ## Thread
 2026-12-31T13:54:07+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T13:54:31+05:30 aquib N: status: open -> approved
+2026-12-31T14:04:45+05:30 aquib N: Built, not committed. Shot 2 refilmed: old words 2 of 2 silver, new 6 of 6 blue. New check: caught both bad takes, 0 false alarms on 34 clips. Dropped the extra prompt line (no effect) and the second comparison after a retake (the check covers it).
