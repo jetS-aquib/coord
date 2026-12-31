@@ -40,3 +40,4 @@ Something new shows on screen every few seconds from the first reference picture
 
 ## Thread
 2026-12-31T14:53:48+05:30 aquib N: created ticket, status: - -> open
+2026-12-31T14:54:03+05:30 aquib N: Where this says JET-680 it means JET-681. The field is in the contract, next to stageCount.
