@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-675: committed, not pushed; one short real film needs a yes
+- **Current task:** JET-676: price of story ideas shown in iris; not committed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-31T13:54:28+05:30
+- **Last updated:** 2026-12-31T14:08:57+05:30
 
 ## Handoff notes
+
+### 2026-12-31T14:08:57+05:30
+JET-676 (backend 6617265): iris now shows the price of three story ideas on People and Story, sends it with the request, and sends 0 when a draft is reopened on Story, so nothing is charged before a press. Type check, lint and tests pass; Chrome with made-up answers only. NOT committed. Next: aquib N says commit; then one short real film (needs a yes) to check JET-675, 676 and 677.
 
 ### 2026-12-31T13:54:28+05:30
 JET-675 committed in iris (ae4ab4fa) on feat/music-video, not pushed. Test steps filled in. JET-677 (backend c572f9f) needs no change here: iris never used the dropped last still, and the wait text "a few minutes" is still true. Next: one short real film (needs aquib N's yes, uses credits) to check both, then hand JET-675 back; then batch 9.
