@@ -4,9 +4,9 @@ title: Music: give a price for writing three story ideas before it is charged
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T13:19:06+05:30
-updated: 2026-12-31T13:19:06+05:30
+updated: 2026-12-31T13:54:37+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ The studio can show the price of writing stories before anything is charged, and
 
 ## Thread
 2026-12-31T13:19:06+05:30 aquib N: created ticket, status: - -> open
+2026-12-31T13:54:37+05:30 aquib N: status: open -> approved
