@@ -332,7 +332,11 @@ whole song from one call, instead of the client calling a clip endpoint per scen
     `direction.trueStory` (optional, at most 600): the story, places and cast are then built on it.
   - The answer is kept for this person, song, stretch, language, references and true story, so opening the step again
     is instant and costs nothing. `again: true` writes three others and keeps those instead. A new call takes about
-    15 to 25 s and is paid for like `/brief`.
+    15 to 25 s and costs one flat price, whatever the song: nothing is charged when `ideas` comes back empty.
+  - `POST /api/v1/music-videos/price/story-ideas` -> `{ credits }`, free: what the same body would cost on `/story-ideas`
+    now. `0` when it would give the ideas already written; with `again: true` always the full price. It never starts a
+    song read. Send `credits` = the price shown with `/story-ideas` (optional): 409 `price_changed` (`details.credits`)
+    if it went up, before anything is written or charged. 402 `insufficient_credits`. JET-676.
   - `202 { status: 'reading_lyrics' }` while the song is still being read, as `/brief`: ask again. `ideas: []` with
     200 means none could be written (no words heard, or the call failed): show the first three directors of
     `GET /directors` with their one line instead, and let the person go on. 400, 403 `references_off` and the credit
