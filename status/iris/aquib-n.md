@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-675 filed (music video studio UI and UX revamp); not started
+- **Current task:** JET-675: music video studio revamp; Song and Plan redone, look waiting for approval
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-31T12:17:38+05:30
+- **Last updated:** 2026-12-31T12:46:24+05:30
 
 ## Handoff notes
+
+### 2026-12-31T12:46:24+05:30
+JET-675 steps 1 and 2 built in iris, not committed. Before pictures of every screen are in ~/Desktop/JET-675-screens/before (38), new Song and Plan in .../after, and the made-up-data capture tool in .../tool. The design rules are at the top of components/music-studio/studio.css (new; loaded after music-studio.css). Song: file kept and permission asked after, one waveform, clear part names, "Try again" on a failed price or read. Plan: one preview, one shot list, "Change this shot", one price line. Type check, lint and 100 tests pass. Checked in Chrome with made-up data only: dark, light, phone and 320px; no credits spent, no real upload or film. The change-and-price dialog is still the old one because the finished video page shares it. Next: aquib N approves the look, then the other screens. Not touched otherwise.
 
 ### 2026-12-31T12:17:38+05:30
 JET-675 filed for the music video studio revamp (UI only, before batch 9); it waits for aquib N to approve it. No code changed. Audited every screen in Chrome and made two real 10-second films: Omni charged 194 credits, Seedance 2.5 charged 309. The full findings, rules and steps are in the request. The tracker artifact has its row, first in batch 9. The local database drops were the network, not Node: on a phone hotspot over a third of IPv4 requests failed on Node 24 as well as 26, and another network had none. Next: once approved, steps 1 and 2 (capture the screens, then redo Song and Plan and show the look). Still open from before: JET-606, JET-607 and JET-668 are committed, not pushed, and one real lip-sync film.
