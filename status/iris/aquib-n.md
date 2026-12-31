@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-668 committed, not pushed; one real lip-sync film still to do
+- **Current task:** JET-675 filed (music video studio UI and UX revamp); not started
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-31T00:49:08+05:30
+- **Last updated:** 2026-12-31T12:17:38+05:30
 
 ## Handoff notes
+
+### 2026-12-31T12:17:38+05:30
+JET-675 filed for the music video studio revamp (UI only, before batch 9); it waits for aquib N to approve it. No code changed. Audited every screen in Chrome and made two real 10-second films: Omni charged 194 credits, Seedance 2.5 charged 309. The full findings, rules and steps are in the request. The tracker artifact has its row, first in batch 9. The local database drops were the network, not Node: on a phone hotspot over a third of IPv4 requests failed on Node 24 as well as 26, and another network had none. Next: once approved, steps 1 and 2 (capture the screens, then redo Song and Plan and show the look). Still open from before: JET-606, JET-607 and JET-668 are committed, not pushed, and one real lip-sync film.
 
 ### 2026-12-31T02:57:38+05:30
 
