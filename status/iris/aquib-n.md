@@ -3,9 +3,12 @@
 - **Current task:** JET-675: music video studio revamp; every screen built, waiting for a look and a yes to commit
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-31T13:19:06+05:30
+- **Last updated:** 2026-12-31T13:36:53+05:30
 
 ## Handoff notes
+
+### 2026-12-31T13:36:53+05:30
+JET-675: Plan screen relaid after aquib N's look (call-sheet.tsx, studio.css .ms-plan-read, one line in step-working.tsx). Shot text beside the preview, shots under it, preview sticky. NOT committed. Filed a backend request about the 3-minute picture wait on a 2-shot film. Next: aquib N looks again, then commit.
 
 ### 2026-12-31T13:19:06+05:30
 JET-675 steps 3 to 7 built in iris, NOT committed (Song and Plan were approved earlier). New: shot-grid.tsx, studio.css. Removed: wrap.tsx, song-strip.tsx. Checked in Chrome with made-up data only, in both themes and at phone width; type check, lint and 101 tests pass. After pictures: ~/Desktop/JET-675-screens/after; the made-up-data tool: .../tool. Not tested: a real upload, a real film, playing from a shot on a real finished video. Next: aquib N looks at it, then commit; one real film only with a yes; then fill Test steps and hand JET-675 back; then batch 9.
