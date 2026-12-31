@@ -4,9 +4,9 @@ title: Music video studio: one UI and UX revamp of every screen, no backend chan
 from: iris
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T12:17:13+05:30
-updated: 2026-12-31T12:17:13+05:30
+updated: 2026-12-31T12:19:22+05:30
 decisions: 
 ---
 
@@ -101,3 +101,4 @@ apps/iris/components/music-studio/ (all screens, music-studio.css, use-studio.ts
 
 ## Thread
 2026-12-31T12:17:13+05:30 aquib N: created ticket, status: - -> open
+2026-12-31T12:19:22+05:30 aquib N: status: open -> approved
