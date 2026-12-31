@@ -4,9 +4,9 @@ title: Things in the background change look between shots: a blue Indian train b
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T13:54:07+05:30
-updated: 2026-12-31T13:54:07+05:30
+updated: 2026-12-31T13:54:31+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ Shot 2 filmed again keeps the blue train in each of 3 takes. The kept silver tak
 
 ## Thread
 2026-12-31T13:54:07+05:30 aquib N: created ticket, status: - -> open
+2026-12-31T13:54:31+05:30 aquib N: status: open -> approved
