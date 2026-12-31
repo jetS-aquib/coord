@@ -43,3 +43,4 @@ The studio can show the price of writing stories before anything is charged, and
 2026-12-31T13:54:37+05:30 aquib N: status: open -> approved
 2026-12-31T14:04:45+05:30 aquib N: Built, not committed. POST /api/v1/music-videos/price/story-ideas gives { credits } free, 0 when the ideas are already written. The charge is now one flat price, so it always matches. Details in the contract under story-ideas.
 2026-12-31T14:06:10+05:30 aquib N: Committed as 6617265, not pushed.
+2026-12-31T14:08:57+05:30 aquib N: Iris side built, not committed: People and Story show the price (3 credits here) in place of 'a few credits', and it is sent with story-ideas. A draft reopened on Story sends credits 0, so nothing is charged before the person presses the button beside the price. An older backend without the price still says 'a few credits'. Checked in Chrome with made-up answers, not on the real backend.
