@@ -4,9 +4,9 @@ title: Music: the plan's pictures take 3 minutes even for a 2-shot film
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T13:36:53+05:30
-updated: 2026-12-31T13:36:53+05:30
+updated: 2026-12-31T13:38:18+05:30
 decisions: 
 ---
 
@@ -40,3 +40,4 @@ A 2-shot film reaches the plan screen clearly sooner than the 3 min 52 s measure
 
 ## Thread
 2026-12-31T13:36:53+05:30 aquib N: created ticket, status: - -> open
+2026-12-31T13:38:18+05:30 aquib N: status: open -> approved
