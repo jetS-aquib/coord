@@ -103,3 +103,4 @@ apps/iris/components/music-studio/ (all screens, music-studio.css, use-studio.ts
 2026-12-31T12:17:13+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T12:19:22+05:30 aquib N: status: open -> approved
 2026-12-31T12:46:24+05:30 aquib N: Steps 1 and 2 are built in iris, not committed: before pictures of every screen, the design rules (components/music-studio/studio.css), and new Song and Plan screens. Checked in Chrome with made-up data only. Waiting for aquib N to approve the look before any other screen is touched.
+2026-12-31T12:49:21+05:30 aquib N: aquib N approved the look of Song and Plan. The other screens are next.
