@@ -4,9 +4,9 @@ title: Stitch fails when the camera moves up or down: slide and wipe up/down are
 from: music-jetkreate-backend
 to: video-processing-backend
 filed_by: aquib N
-status: approved
+status: review
 created: 2026-12-31T13:54:05+05:30
-updated: 2026-12-31T13:54:24+05:30
+updated: 2026-12-31T13:58:19+05:30
 decisions: 
 ---
 
@@ -46,3 +46,5 @@ Every transition the selector can pick is accepted and rendered. The failed film
 2026-12-31T13:54:05+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T13:54:24+05:30 aquib N: status: open -> approved
 2026-12-31T13:57:05+05:30 aquib N: Built, not committed. The filter builder now reads its allowed list from TRANSITIONS, plus circleopen and circleclose. New test renders all 11 transitions through ffmpeg: up/down failed with the film's exact error before, all pass now. 940 tests pass. The failed film itself has not been cut again yet.
+2026-12-31T13:58:19+05:30 aquib N: status: approved -> in_progress
+2026-12-31T13:58:19+05:30 aquib N: status: in_progress -> review — Committed as e4080e1 on feat/batch-6-lyrics, not pushed. The failed film has not been cut again yet; that is step 2 of the Test steps.
