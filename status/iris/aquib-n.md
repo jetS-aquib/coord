@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-675: music video studio revamp; Song and Plan redone, look waiting for approval
+- **Current task:** JET-675: music video studio revamp; every screen built, waiting for a look and a yes to commit
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-31T12:46:24+05:30
+- **Last updated:** 2026-12-31T13:19:06+05:30
 
 ## Handoff notes
+
+### 2026-12-31T13:19:06+05:30
+JET-675 steps 3 to 7 built in iris, NOT committed (Song and Plan were approved earlier). New: shot-grid.tsx, studio.css. Removed: wrap.tsx, song-strip.tsx. Checked in Chrome with made-up data only, in both themes and at phone width; type check, lint and 101 tests pass. After pictures: ~/Desktop/JET-675-screens/after; the made-up-data tool: .../tool. Not tested: a real upload, a real film, playing from a shot on a real finished video. Next: aquib N looks at it, then commit; one real film only with a yes; then fill Test steps and hand JET-675 back; then batch 9.
 
 ### 2026-12-31T12:46:24+05:30
 JET-675 steps 1 and 2 built in iris, not committed. Before pictures of every screen are in ~/Desktop/JET-675-screens/before (38), new Song and Plan in .../after, and the made-up-data capture tool in .../tool. The design rules are at the top of components/music-studio/studio.css (new; loaded after music-studio.css). Song: file kept and permission asked after, one waveform, clear part names, "Try again" on a failed price or read. Plan: one preview, one shot list, "Change this shot", one price line. Type check, lint and 100 tests pass. Checked in Chrome with made-up data only: dark, light, phone and 320px; no credits spent, no real upload or film. The change-and-price dialog is still the old one because the finished video page shares it. Next: aquib N approves the look, then the other screens. Not touched otherwise.
