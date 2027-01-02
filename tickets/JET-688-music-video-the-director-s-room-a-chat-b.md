@@ -50,3 +50,4 @@ On a 2-shot and a 23-shot film: ten mixed messages, one update, one undo, a relo
 2027-01-02T23:24:42+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T23:30:49+05:30 aquib N: The web app also sends the list of blocks it can draw with every request, as JET-687 now asks. Mobile's side is JET-689.
 2027-01-02T23:49:34+05:30 aquib N: status: open -> approved
+2027-01-03T00:00:46+05:30 aquib N: Steps 1 and 2 built, not committed. The first error was iris's 90 s limit: its log shows the timeout one second before the reply was saved. A change now gets 270 s, a saved reply is picked up, and a failure shows beside the message with Try again. A real story change on the 23-shot film came back in 67 s. All 13 blocks are on /music-video/blocks (not in production). Steps 3 and 4 wait for talk/update in JET-687: until it is live, a noted change could not reach the plan.
