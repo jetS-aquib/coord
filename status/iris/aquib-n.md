@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-682: show people, places and props as they are drawn; committed, not pushed
+- **Current task:** JET-685: cast check, director chat on the plan, livelier Film page; filed, not started
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2027-01-02T17:42:42+05:30
+- **Last updated:** 2027-01-02T18:02:22+05:30
 
 ## Handoff notes
+
+### 2027-01-02T18:02:22+05:30
+Audited Plan and Film in Chrome with one real 10-second Omni film (mv_1798892479331_u73tot). Filed JET-685 (iris) and the same for mobile; both wait for aquib N. No code changed. Next, once JET-685 is approved: prove the two stops (preview: false, then accept mode preview) on a short film, then build cast check, Film page, plan chat, with a look from aquib N after each.
 
 ### 2027-01-02T17:58:38+05:30
 
