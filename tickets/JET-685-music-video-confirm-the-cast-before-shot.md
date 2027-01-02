@@ -93,3 +93,4 @@ No shot is planned from the pictures or drawn until the person confirms them. On
 2027-01-02T18:01:59+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T18:02:22+05:30 aquib N: The phone version is filed as its own request to music-jetkreate-mobile; it waits for this one.
 2027-01-02T18:11:19+05:30 aquib N: status: open -> approved
+2027-01-02T23:24:52+05:30 aquib N: The plan chat is committed as it stands (3693571e, iris). Its design is replaced by JET-687 (music backend) and JET-688 (iris): free-flowing talk, one list of changes, one plan update. Parts 1 (cast check) and 3 (Film page) are unchanged.
