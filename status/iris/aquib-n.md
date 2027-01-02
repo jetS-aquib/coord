@@ -1,12 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-685: cast check, director chat on the plan, livelier Film page; filed, not started
+- **Current task:** JET-685: cast check built (part 1 of 3); Film page next, then the plan chat
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2027-01-02T18:02:22+05:30
+- **Last updated:** 2027-01-02T18:43:15+05:30
 
 ## Handoff notes
 
+### 2027-01-02T18:43:15+05:30
+JET-685 part 1 (cast check) written in iris on feat/music-video, NOT committed. Both stops work on a real film ("Cast check test", mv_1798895095382_btyf05): it waited on the cast check, then accept with mode preview went on to plan and draw the shots. Type check, lint and 107 tests pass. Not tried on a real film: changing a picture, rewriting its shots, casting again. Next: aquib N looks at the cast check, then the Film page, then the plan chat.
 ### 2027-01-02T18:02:22+05:30
 Audited Plan and Film in Chrome with one real 10-second Omni film (mv_1798892479331_u73tot). Filed JET-685 (iris) and the same for mobile; both wait for aquib N. No code changed. Next, once JET-685 is approved: prove the two stops (preview: false, then accept mode preview) on a short film, then build cast check, Film page, plan chat, with a look from aquib N after each.
 
