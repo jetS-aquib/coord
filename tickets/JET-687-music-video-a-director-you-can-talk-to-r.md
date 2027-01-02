@@ -4,9 +4,9 @@ title: Music video: a director you can talk to, replies sent as blocks, and one 
 from: iris
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2027-01-02T23:24:40+05:30
-updated: 2027-01-02T23:24:40+05:30
+updated: 2027-01-02T23:31:33+05:30
 decisions: 
 ---
 
@@ -69,3 +69,4 @@ On the 23-shot film, ten mixed messages are answered without rewriting a shot, a
 ## Thread
 2027-01-02T23:24:40+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T23:30:49+05:30 aquib N: Changed before approval: each app now says which blocks it can draw, and the server swaps an unsupported one for a simpler block with the same actions. Added to the understanding, step 1 and the acceptance. Mobile's side is JET-689.
+2027-01-02T23:31:33+05:30 aquib N: status: open -> approved
