@@ -4,9 +4,9 @@ title: Music video: cast check before shots, the director presents the plan in a
 from: iris
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2027-01-02T18:02:22+05:30
-updated: 2027-01-02T18:02:22+05:30
+updated: 2027-01-02T23:17:19+05:30
 decisions: 
 ---
 
@@ -54,3 +54,4 @@ A film waiting at the cast check opens correctly on the phone whichever app star
 
 ## Thread
 2027-01-02T18:02:22+05:30 aquib N: created ticket, status: - -> open
+2027-01-02T23:17:19+05:30 aquib N: status: open -> approved
