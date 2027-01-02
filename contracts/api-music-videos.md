@@ -902,10 +902,10 @@ All new fields are optional; nothing existing changed shape.
 
 ## The talk with the director (JET-687)
 
-**Agreed shape. Built, not deployed: everything except `talk/update` and the reply price.** All paths are under
+**Agreed shape. Built, not deployed: everything except the reply price (`price.reply` is 0 until then).** All paths are under
 `/api/v1/music-videos/render/:jobId`, and 404 while co-directing is not offered to this person, as `/treatment`.
-`director/messages` is the old chat: do not build on it. It answers as before until `talk/update` is live, then it gives plain
-words from this talk and no `edit`. `edits`, `treatment` and `items` do not change.
+`director/messages` is the old chat: do not build on it. It now gives plain words
+from this talk, and `edit` is always null: a wish said there waits in this talk's list. `edits`, `treatment` and `items` do not change.
 
 Talking never changes the film. Agreed changes wait in a list, and one update puts the whole list in the plan.
 
@@ -914,7 +914,8 @@ Talking never changes the film. Agreed changes wait in a list, and one update pu
 - `GET …/talk?draws=picture,shots` -> `{ messages, changes, update, price, canTalk }`. Everything a screen needs, after
   a reload too. All messages, oldest first. Lines from the older `director/messages` chat come first, as `words`.
   - `price: { reply, update }` in credits. `reply` is what the next reply costs; **0 = free, show no price**.
-    `update` is `{ real, charged, free }` as on an edit, or null when no change is waiting.
+    `update` is `{ real, charged, free }` as on an edit, or null when no change is waiting, while an update runs, or when
+    the price cannot be had just now. Send `charged` as `credits`. It is the most the update can cost; it is often less.
   - `canTalk` is false once filming has started. The talk can still be read.
 - `POST …/talk/messages` `{ key, text, tags?, draws?, credits? }` -> 200 `{ message, reply, changes, price }`.
   - `key`: a new random id per message (8 to 80 letters, digits, `-` or `_`). `text` at most 1000, `tags` at most 20.
@@ -944,8 +945,11 @@ Talking never changes the film. Agreed changes wait in a list, and one update pu
   once, the shots once, the pictures once. Never charged above the `credits` sent. Same `key`, same update.
   400 when nothing is waiting, 402, 409 `price_changed` or `update_running`.
   - Follow it on `GET …/talk`: `update: { updateId, state: running|done|failed|undone, done, of, text, at }`, the newest one or null.
-  - **The render stays at `review` while it runs; there is no new status.** Changes and filming wait for it: edits are 409, and
-    `accept` answers 200 with the render still at `review`.
+  - **No new status.** The render stays at `review` while the words are written, then goes `queued` and `previewing` while pictures are drawn
+    again, as after any edit, and back to `review`. `canTalk` stays true. Changes and filming wait for all of it: edits are 409, and
+    `accept` answers 200 and changes nothing.
+  - Usual time: about 40 s to write a short film, 1 min 40 s for 23 shots, then the pictures.
+  - A change that could not be done goes back to `waiting`, and `text` says why. When done, a `before_after` block is added to the talk.
   - `accept` does not wait for changes nobody put in: it films the plan as it stands. Ask the person first when some are `waiting`.
   - If it fails the plan is exactly as it was, nothing is charged, and the changes are `waiting` again.
   - **Undo:** `POST …/edits/:updateId/undo`, the route that exists. An update is one edit, so it is also in `undoableEdits`. It takes the whole
@@ -988,7 +992,7 @@ Every block is `{ blockId, type, text, actions?, answered? }` plus its own field
 | `picture` | `url`, `itemId?`, `shotId?` | `approve` `change` `try_another` |
 | `pick_picture` | | `answer`, each with `url` |
 | `shots` | `shots: [{ shotId, number, line, url }]` | |
-| `before_after` | `rows: [{ shotId?, itemId?, before: { text, url }, after: { text, url } }]` | `undo` |
+| `before_after` | `updateId`, `rows: [{ shotId?, itemId?, before: { text, url }, after: { text, url } }]` | `undo` |
 | `item` | `itemId`, `kind`, `name`, `words`, `url` | `approve` `change` |
 | `suggestion` | `change`: as a noted change, without `changeId` and `state` | `add` |
 | `noted` | `changeId`, `replaced?` | `remove` |
