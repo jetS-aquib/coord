@@ -4,9 +4,9 @@ title: Lip sync switch: say when this song cannot, show the right price, and mar
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2026-12-30T16:42:21+05:30
-updated: 2027-01-02T16:43:35+05:30
+updated: 2027-01-02T17:08:05+05:30
 decisions: D-176
 ---
 
@@ -58,3 +58,4 @@ Needs a server with lip sync on, and a video model that can do it (Seedance 2.5 
 2027-01-02T16:43:35+05:30 aquib N: status: approved -> in_progress
 2027-01-02T16:43:35+05:30 aquib N: Built on mobile, not committed yet, same as web's JET-668. Test steps are filled in. The singer comes from the render's shots, not the call sheet, as on web.
 2027-01-02T17:08:05+05:30 aquib N: Committed on mobile as 86a502c, not pushed.
+2027-01-02T17:08:05+05:30 aquib N: status: in_progress -> review
