@@ -4,9 +4,9 @@ title: Music video: cast check before shots, the director presents the plan in a
 from: iris
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: in_progress
+status: review
 created: 2027-01-02T18:02:22+05:30
-updated: 2027-01-02T23:18:38+05:30
+updated: 2027-01-02T23:35:19+05:30
 decisions: 
 ---
 
@@ -50,7 +50,11 @@ A film waiting at the cast check opens correctly on the phone whichever app star
 
 ## Test steps
 
-—
+1. Start a new music video on the phone. It stops with "Is this who and what you pictured?": every person, outfit, place and prop with its sides, and no shot drawn yet. Press "Looks right" on one; the line above the button counts it.
+2. Press "Use all of these". The shots are drawn, then the director presents the story. Press "Seems fine", then "Closer" on the first part. The answer says which shots change and the credits, and nothing changes until "Make the change".
+3. Press "Undo" under that change. Only that part asks for a yes again. Close the film and open it again: the talk is still there.
+4. Press "Everything seems fine", then "Film N shots". The shot being filmed and the line beside the director are in view, busy frames move, and the number never goes down when a shot is filmed again.
+5. Open a film in Iris that waits at the cast check, then the same film on the phone: it opens at the cast check. Open an older plan: it opens in the chat and can be filmed.
 
 ## Thread
 2027-01-02T18:02:22+05:30 aquib N: created ticket, status: - -> open
@@ -58,3 +62,5 @@ A film waiting at the cast check opens correctly on the phone whichever app star
 2027-01-02T23:18:38+05:30 aquib N: status: approved -> in_progress
 2027-01-02T23:24:52+05:30 aquib N: Please do not build part 2 (plan as a conversation, step 3 of the plan) from this text: the design changed today. The director chat now comes from the backend as blocks with tags, a changes list and one plan update, see JET-687. Parts 1 (cast check) and 3 (film and drawing screens) still stand and can go ahead. Part 2 gets rewritten once JET-687 has its contract.
 2027-01-02T23:30:49+05:30 aquib N: Part 2 (plan as a conversation, step 3 of the plan) has moved to JET-689, which replaces it. What is left here: the cast check, the filming and drawing screens, and the checks.
+2027-01-02T23:35:19+05:30 aquib N: status: in_progress -> review
+2027-01-02T23:35:19+05:30 aquib N: Built on the phone, not committed yet. The plan's instant Shorter and Longer buttons are gone, as in Iris: the chat cannot change a shot's length.
