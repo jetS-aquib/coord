@@ -48,3 +48,4 @@ On a 2-shot and a 23-shot film: ten mixed messages, one update, one undo, a relo
 
 ## Thread
 2027-01-02T23:24:42+05:30 aquib N: created ticket, status: - -> open
+2027-01-02T23:30:49+05:30 aquib N: The web app also sends the list of blocks it can draw with every request, as JET-687 now asks. Mobile's side is JET-689.
