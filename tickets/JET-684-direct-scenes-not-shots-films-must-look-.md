@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2027-01-02T17:28:02+05:30
-updated: 2027-01-02T17:29:45+05:30
-decisions: 
+updated: 2027-01-02T18:05:02+05:30
+decisions: D-177
 ---
 
 ## Request
@@ -50,3 +50,4 @@ Plans for this song and two others: every story moment has a shot, and a blind r
 ## Thread
 2027-01-02T17:28:02+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T17:29:45+05:30 aquib N: status: open -> approved
+2027-01-02T18:05:02+05:30 aquib N: linked decision D-177 (The action chooses the camera, not its place in the section)
