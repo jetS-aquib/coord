@@ -179,3 +179,4 @@
 | D-175 | One story writer, always on, with no critic | 2026-12-30 | active | music-jetkreate-backend | JET-663 JET-664 |
 | D-176 | Echoes never move lips in the first lip-sync release | 2026-12-30 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-568 JET-631 JET-667 JET-668 JET-669 |
 | D-177 | The action chooses the camera, not its place in the section | 2027-01-02 | active | music-jetkreate-backend | JET-684 |
+| D-178 | The talk with the director is sent as blocks, and never changes the film until one update | 2027-01-02 | active | music-jetkreate-backend iris music-jetkreate-mobile | JET-687 |

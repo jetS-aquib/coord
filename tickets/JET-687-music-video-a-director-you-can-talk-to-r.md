@@ -6,8 +6,8 @@ to: music-jetkreate-backend
 filed_by: aquib N
 status: approved
 created: 2027-01-02T23:24:40+05:30
-updated: 2027-01-02T23:31:33+05:30
-decisions: 
+updated: 2027-01-02T23:34:10+05:30
+decisions: D-178
 ---
 
 ## Request
@@ -70,3 +70,5 @@ On the 23-shot film, ten mixed messages are answered without rewriting a shot, a
 2027-01-02T23:24:40+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T23:30:49+05:30 aquib N: Changed before approval: each app now says which blocks it can draw, and the server swaps an unsupported one for a simpler block with the same actions. Added to the understanding, step 1 and the acceptance. Mobile's side is JET-689.
 2027-01-02T23:31:33+05:30 aquib N: status: open -> approved
+2027-01-02T23:34:10+05:30 aquib N: linked decision D-178 (The talk with the director is sent as blocks, and never changes the film until one update)
+2027-01-02T23:34:10+05:30 aquib N: Step 1 written: 'The talk with the director (JET-687)' in contracts/api-music-videos.md, marked not live yet. No code yet. Waiting for aquib N to look before step 2.

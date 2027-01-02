@@ -900,6 +900,128 @@ All new fields are optional; nothing existing changed shape.
   - 400 not approved / no consent / not found, 403 `references_off`, 404 no such film or item, 409 changed a moment ago.
   - There is no way to take a picture off again yet; put another one on.
 
+## The talk with the director (JET-687)
+
+**Agreed shape, not live yet.** Each route says `live` here once it is. All paths are under
+`/api/v1/music-videos/render/:jobId`, and 404 while co-directing is not offered to this person, as `/treatment`.
+Everything here is new and beside what exists: `director/messages`, `edits`, `treatment` and `items` do not change.
+
+Talking never changes the film. Agreed changes wait in a list, and one update puts the whole list in the plan.
+
+### Routes
+
+- `GET …/talk?draws=picture,shots` -> `{ messages, changes, update, price, canTalk }`. Everything a screen needs, after
+  a reload too. All messages, oldest first. Lines from the older `director/messages` chat come first, as `words`.
+  - `price: { reply, update }` in credits. `reply` is what the next reply costs; **0 = free, show no price**.
+    `update` is `{ real, charged, free }` as on an edit, or null when no change is waiting.
+  - `canTalk` is false once filming has started. The talk can still be read.
+- `POST …/talk/messages` `{ key, text, tags?, draws?, credits? }` -> 200 `{ message, reply, changes, price }`.
+  - `key`: a new random id per message (8 to 80 characters). `text` at most 1000, `tags` at most 20.
+  - The message is saved before the director is asked. **Sending the same `key` again is always safe**: it gives the
+    same reply if there is one, 202 `{ status: 'writing' }` if it is still being written, and tries again if it failed.
+    It never adds a second message and never charges twice. If your request times out, send it again or read `GET …/talk`.
+  - `credits` = the price you showed. 409 `price_changed` (`details.credits`) if it went up. 402 `insufficient_credits`.
+    Both keep the message with `state: 'failed'`; the same `key` sends it later. A failed reply is never charged.
+  - 409 `reply_in_progress` while another message is being answered, 409 `filming_started`, 400 for a tag that is not
+    in this film.
+- `POST …/talk/open` `{ part?: 'opening' | 'walk', draws? }` -> 200 `{ reply }`. Free. The director's opening, or the walk through
+  the plan. Written once per version of the plan and kept, so asking again gives the same one.
+- `POST …/talk/actions` `{ messageId, blockId, action, choiceId?, key?, credits?, draws? }` -> 200 `{ message, reply?, changes, price }`.
+  A button on a block. `message` is the one pressed, with the block now `answered`. The server checks the button is
+  really on that block and can still be used: 409 `already_answered` or `out_of_date` otherwise. Pressing the same button
+  twice gives the same answer. A button with `credits` needs a new `key` and the `credits` shown, as a message does.
+- `PATCH …/talk/changes/:changeId` `{ text }` -> 200 `{ changes, price }`. Free. Only while it is `waiting`, else 409.
+- `DELETE …/talk/changes/:changeId` -> 200 `{ changes, price }`. Free. The same rule.
+- `POST …/talk/update` `{ key, credits }` -> 202 `{ update }`. Puts every waiting change in the plan, in the background: the story
+  once, the shots once, the pictures once. Never charged above the `credits` sent. Same `key`, same update.
+  400 when nothing is waiting, 402, 409 `price_changed` or `update_running`.
+  - Follow it on `GET …/talk`: `update: { updateId, state: running|done|failed|undone, done, of, text, at }`, the newest one or null.
+  - **The render stays at `review` while it runs; there is no new status.** Changes and filming wait for it: edits are 409, and
+    `accept` answers 200 with the render still at `review`.
+  - `accept` does not wait for changes nobody put in: it films the plan as it stands. Ask the person first when some are `waiting`.
+  - If it fails the plan is exactly as it was, nothing is charged, and the changes are `waiting` again.
+  - **Undo:** `POST …/edits/:updateId/undo`, the route that exists. An update is one edit, so it is also in `undoableEdits`. It takes the whole
+    update back, and its changes return to the list as `waiting`. What was paid is not returned.
+
+### A message
+
+`{ messageId, key?, from: 'person' | 'director', at, state: 'writing' | 'done' | 'failed', text, tags?, blocks? }`.
+A person's message has `text` and `tags`; the director's has `blocks`, and its `text` is all their words joined.
+
+**Tags** `{ kind, id, label }`. `label` is what stands in `text` after the `@`.
+
+| kind | id |
+|---|---|
+| `shot` | `shotId` (never the index) |
+| `person` `outfit` `place` `prop` `crowd` | `itemId` from `items` on the call sheet |
+| `section` | the section's `index`, as text |
+| `lyric` | the line's `id` from the song read; a line without one cannot be tagged |
+
+### A noted change
+
+`{ changeId, text, kind, where: 'whole_film' | 'these_shots', shotIds, itemIds, state: 'waiting' | 'updating' | 'done', replaced?: { text }, at }`.
+`kind` is one of `story|shot|person|outfit|place|prop|crowd`; treat an unknown one as `story`. When a newer wish clashes with one
+that is waiting, the newer takes its place in the list and `replaced` says what was there.
+`these_shots` for a person, outfit or prop is not offered until it has been tested; until then the director says so.
+
+### Blocks
+
+Every block is `{ blockId, type, text, actions?, answered? }` plus its own fields. Blocks say what, never how it looks.
+
+- **`text` always makes sense alone.** Show it for a type you do not know.
+- **`actions`** are its buttons: `[{ action, label, choiceId?, credits?, url? }]`. No `credits` = free. `url` is a picture of the choice.
+- **`answered`** `{ action, choiceId?, label, at }` takes the place of `actions` once one is pressed: show the answer, not the buttons.
+- No `actions` and no `answered` = nothing to press.
+
+| type | its own fields | buttons it can have |
+|---|---|---|
+| `words` | | |
+| `question` | `ownWords`: true when a typed answer is welcome too | any |
+| `picture` | `url`, `itemId?`, `shotId?` | `approve` `change` `try_another` |
+| `pick_picture` | | `answer`, each with `url` |
+| `shots` | `shots: [{ shotId, number, line, url }]` | |
+| `before_after` | `rows: [{ shotId?, itemId?, before: { text, url }, after: { text, url } }]` | `undo` |
+| `item` | `itemId`, `kind`, `name`, `words`, `url` | `approve` `change` |
+| `suggestion` | `change`: as a noted change, without `changeId` and `state` | `add` |
+| `noted` | `changeId`, `replaced?` | `remove` |
+| `price` | `changes` (how many), `price: { real, charged, free }` | `update` |
+| `progress` | `updateId`, `state`, `done`, `of` | |
+| `idea` | `idea: { title, story, mood, look, songKind, directorId, decisions }` | `add` |
+| `problem` | `retryKey?`: send that message again with this key | `try_another` `update` |
+
+`url` is '' when there is no picture yet. `number` is the shot's place in the film now, from 1.
+
+**What each button does.** This is the whole list; anything else is 400.
+
+| action | what happens |
+|---|---|
+| `approve` | this person, place or thing is right |
+| `change` | nothing on the server: put the item's or shot's tag in the message box. Do not send it |
+| `try_another` | another picture, at the `credits` on the button |
+| `add` | the suggestion goes on the changes list |
+| `remove` | the change leaves the list |
+| `answer` | the chosen `choiceId`. Free when the director already knew what follows, else the button has `credits` |
+| `update` | show the price, then `POST …/talk/update`. Do not send it here |
+| `undo` | `POST …/edits/:updateId/undo`. Do not send it here |
+
+### Which blocks an app gets
+
+- Send `draws`, the types you can draw, with every request (commas in the query, a list in the body).
+- `words` and `question` are always sent and must be drawn. No `draws` = only those two.
+- **One rule for the rest.** A type you did not list becomes `question` when it has buttons to press, with the same `blockId`, `text` and
+  `actions`; otherwise it becomes `words`. So every step can be finished with the two basic blocks.
+- A `picture` turned into a `question` keeps its picture as `url` on `approve`, so nobody approves what they cannot see.
+- Blocks are stored in full. An app that learns a new type gets it in old messages too.
+- New types and new fields may come at any time. A new **action** never comes to an app without being agreed here first.
+
+The director picks blocks and names shots and items by id. The server fills in every picture, name and price, and drops an id
+that is not in this film.
+
+### Later, not in the first release
+
+`where: 'these_shots'` for people, outfits and props; `idea` blocks; and after filming, a summary of the decisions.
+The talk is private: it is never in a shared link.
+
 ## Notes
 
 Request and response shapes are not documented yet. All paths mount under `/api`
