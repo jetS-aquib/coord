@@ -72,3 +72,4 @@ On the 23-shot film, ten mixed messages are answered without rewriting a shot, a
 2027-01-02T23:31:33+05:30 aquib N: status: open -> approved
 2027-01-02T23:34:10+05:30 aquib N: linked decision D-178 (The talk with the director is sent as blocks, and never changes the film until one update)
 2027-01-02T23:34:10+05:30 aquib N: Step 1 written: 'The talk with the director (JET-687)' in contracts/api-music-videos.md, marked not live yet. No code yet. Waiting for aquib N to look before step 2.
+2027-01-02T23:48:36+05:30 aquib N: aquib N agreed the contract and the five choices. The old director/messages chat needs no care beyond answering gracefully: it is left alone until step 4, then becomes a plain-text door into the new talk. Step 2 (quick reply) is built, not committed: last 144 replies on copies of a 23-shot and a 2-shot film, none failed, about 2 s usual, 8.7 s slowest, about 0.006 USD each.

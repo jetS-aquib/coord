@@ -902,9 +902,10 @@ All new fields are optional; nothing existing changed shape.
 
 ## The talk with the director (JET-687)
 
-**Agreed shape, not live yet.** Each route says `live` here once it is. All paths are under
+**Agreed shape. Built, not deployed: `GET …/talk`, `talk/messages`, `talk/open`.** The rest is not built yet. All paths are under
 `/api/v1/music-videos/render/:jobId`, and 404 while co-directing is not offered to this person, as `/treatment`.
-Everything here is new and beside what exists: `director/messages`, `edits`, `treatment` and `items` do not change.
+`director/messages` is the old chat: do not build on it. It answers as before until `talk/update` is live, then it gives plain
+words from this talk and no `edit`. `edits`, `treatment` and `items` do not change.
 
 Talking never changes the film. Agreed changes wait in a list, and one update puts the whole list in the plan.
 
@@ -916,15 +917,17 @@ Talking never changes the film. Agreed changes wait in a list, and one update pu
     `update` is `{ real, charged, free }` as on an edit, or null when no change is waiting.
   - `canTalk` is false once filming has started. The talk can still be read.
 - `POST …/talk/messages` `{ key, text, tags?, draws?, credits? }` -> 200 `{ message, reply, changes, price }`.
-  - `key`: a new random id per message (8 to 80 characters). `text` at most 1000, `tags` at most 20.
+  - `key`: a new random id per message (8 to 80 letters, digits, `-` or `_`). `text` at most 1000, `tags` at most 20.
   - The message is saved before the director is asked. **Sending the same `key` again is always safe**: it gives the
     same reply if there is one, 202 `{ status: 'writing' }` if it is still being written, and tries again if it failed.
     It never adds a second message and never charges twice. If your request times out, send it again or read `GET …/talk`.
   - `credits` = the price you showed. 409 `price_changed` (`details.credits`) if it went up. 402 `insufficient_credits`.
     Both keep the message with `state: 'failed'`; the same `key` sends it later. A failed reply is never charged.
+  - A reply that could not be written is still 200: `message.state` is `failed` and `reply` holds one `problem` block.
+  - A usual reply takes about 2 s. Wait at least 35 s before giving up, then send the same `key` again.
   - 409 `reply_in_progress` while another message is being answered, 409 `filming_started`, 400 for a tag that is not
     in this film.
-- `POST …/talk/open` `{ part?: 'opening' | 'walk', draws? }` -> 200 `{ reply }`. Free. The director's opening, or the walk through
+- `POST …/talk/open` `{ part?: 'opening' | 'walk', draws? }` -> 200 `{ reply, changes, price }`, or 202 as above. Free. The director's opening, or the walk through
   the plan. Written once per version of the plan and kept, so asking again gives the same one.
 - `POST …/talk/actions` `{ messageId, blockId, action, choiceId?, key?, credits?, draws? }` -> 200 `{ message, reply?, changes, price }`.
   A button on a block. `message` is the one pressed, with the block now `answered`. The server checks the button is
