@@ -1,11 +1,16 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** JET-681 committed (9dfd56a), not pushed. Next: the release steps, each with its own yes, with lip sync hidden. Local catalog is v9.
+- **Current task:** JET-684 filed (direct scenes, not shots), waiting for approval. JET-681 committed (9dfd56a), not pushed; the release steps still each need a yes.
 - **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
-- **Last updated:** 2027-01-02T16:38:30+05:30
+- **Last updated:** 2027-01-02T17:28:16+05:30
 
 ## Handoff notes
+
+### 2027-01-02T17:28:16+05:30
+**JET-684 filed, no code changed.** Reviewed mvr_1798885182463_855a8e39 as a creative director. The story is lost between the script and filming: our shot rules ban handing objects over and two people in a close shot, and the camera is picked before the action. Plan, test clips and the film's data: ~/Documents/jetkreate-rnd/directed-scenes-2027-01 (plan.md first).
+**Tested on Omni:** 12 clips and 5 stills, about 7 USD of Google credits. All six moments came through in both takes, judged from one frame per second. Faults: a scarf flew by itself, one unplanned cut, the passport changed colour.
+**Next:** after approval, steps 1 to 6 of the request, plans only first, then the same story filmed on Omni at 720p.
 
 ### 2027-01-02T17:22:46+05:30
 
