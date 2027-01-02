@@ -4,9 +4,9 @@ title: Lip sync switch: say when this song cannot, show the right price, and mar
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-30T16:42:21+05:30
-updated: 2026-12-30T16:58:53+05:30
+updated: 2027-01-02T16:35:12+05:30
 decisions: D-176
 ---
 
@@ -47,3 +47,4 @@ No field: nothing changes. An instrumental: the switch is off and says why. Swit
 2026-12-30T16:42:21+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T16:58:53+05:30 aquib N: linked decision D-176 (Echoes never move lips in the first lip-sync release)
 2026-12-30T16:58:54+05:30 aquib N: Echo choice decided: hide the tick box for now (step 5). It returns after lip sync is live, when the server sends echoChoice: true.
+2027-01-02T16:35:12+05:30 aquib N: status: open -> approved

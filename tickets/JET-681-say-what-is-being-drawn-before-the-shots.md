@@ -4,9 +4,9 @@ title: Say what is being drawn before the shots' own pictures, and stop two avoi
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T14:53:46+05:30
-updated: 2026-12-31T14:53:46+05:30
+updated: 2027-01-02T16:35:55+05:30
 decisions: 
 ---
 
@@ -41,3 +41,4 @@ Pictures appear one by one in the state while stageCount is 0; no app that ignor
 ## Thread
 2026-12-31T14:53:46+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T14:54:03+05:30 aquib N: Built, not committed. On this film the two waits cost about a minute and a half; not timed on a new film yet. A quicker library lookup was tried and dropped: it changed the answer on 2 of 8 films.
+2027-01-02T16:35:55+05:30 aquib N: status: open -> approved
