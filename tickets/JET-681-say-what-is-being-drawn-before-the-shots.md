@@ -43,3 +43,4 @@ Pictures appear one by one in the state while stageCount is 0; no app that ignor
 2026-12-31T14:54:03+05:30 aquib N: Built, not committed. On this film the two waits cost about a minute and a half; not timed on a new film yet. A quicker library lookup was tried and dropped: it changed the answer on 2 of 8 films.
 2027-01-02T16:35:55+05:30 aquib N: status: open -> approved
 2027-01-02T16:38:23+05:30 aquib N: Seen on a real film (mvr_1798885182463_855a8e39, 33 shots): all 33 reference pictures recorded with names and links, count closed at 33 of 33. From shot list to first shot picture: 178 s, was 212 s on the 38-shot film. The reference pictures took 95 s, was 166 s; the library lookup ended before the shot list did, so it no longer holds anything up. Scene planning took 83 s, was 46 s. Different songs, so a guide, not a strict comparison. Still not committed.
+2027-01-02T17:08:56+05:30 aquib N: Committed as 9dfd56a, not pushed.
