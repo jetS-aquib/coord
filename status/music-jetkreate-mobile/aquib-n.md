@@ -1,6 +1,6 @@
 # music-jetkreate-mobile — aquib N
 
-- **Current task:** JET-683 (people, places and props show as they are drawn) is built, not committed, and waits for your "commit". JET-669 (the lip sync switch says why a song cannot, shows the right price, and singing shots name their singer) is committed (86a502c), not pushed, and waits for your check. JET-609 (the five steps, without editing by timestamp) is committed (5d0b340), not pushed, and waits for your check. JET-614 (saved drafts, and what the checks caught) is committed (266c307), not pushed, and waits for your check. JET-613 is committed (017792c), not pushed, and waits for your check. JET-608 is committed (9391e00), not pushed. JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
+- **Current task:** JET-683 (people, places and props show as they are drawn) is committed (57c0b21), not pushed, and waits for your check. JET-669 (the lip sync switch says why a song cannot, shows the right price, and singing shots name their singer) is committed (86a502c), not pushed, and waits for your check. JET-609 (the five steps, without editing by timestamp) is committed (5d0b340), not pushed, and waits for your check. JET-614 (saved drafts, and what the checks caught) is committed (266c307), not pushed, and waits for your check. JET-613 is committed (017792c), not pushed, and waits for your check. JET-608 is committed (9391e00), not pushed. JET-660 (e9ef901) and JET-634, JET-645, JET-646 (bc45616, 6e1ec9f) are committed, not pushed; JET-646 still needs an iPhone build and a real Android phone. JET-660, JET-634 and JET-645 wait for your check, with JET-637, JET-627, JET-612, JET-621, JET-619, JET-610, JET-599 and JET-611.
 - **Status:** waiting on human
 - **Blockers:** **A TestFlight build must point at STAGING.** D-065's bypass is keyed on `CAPTCHA_BYPASS_CLIENT`, staging sets it and production deliberately does not, so a production build still cannot sign in. JET-244 stays open for Play Integrity / App Attest. Still needs `coord approve`: JET-242, JET-243. `coord done 241`. Before any build: `eas init`, and the three `EXPO_PUBLIC_*` on the EAS environments, with the production profile's API URL pointed at staging until attestation lands.
 - **Last updated:** 2027-01-02T17:34:14+05:30
@@ -8,9 +8,9 @@
 ## Handoff notes
 
 ### 2027-01-02T17:34:14+05:30
-**Done, not committed:** JET-683, following web's JET-682. New drawn-pictures.tsx (large newest picture, grouped row), beforeShots and words in narration.ts (scripts/narration-check.mts), `drawing` in lib/generation.ts, wired in working/[id].tsx. The percent is hidden while people and places are drawn.
+**Done, committed as 57c0b21, not pushed:** JET-683, following web's JET-682. New drawn-pictures.tsx (large newest picture, grouped row), beforeShots and words in narration.ts (scripts/narration-check.mts), `drawing` in lib/generation.ts, wired in working/[id].tsx. The percent is hidden while people and places are drawn.
 **Checked:** tsc, all checks; iPhone simulator with a made-up server: no pictures yet, 2 to 7 pictures, planning, shots, no `drawing`, reopening the app. Not Android, a real backend, a real film, light theme or large text.
-**Next:** commit on a yes (not README.md, app.config.ts, app.json, package.json), then coord review 683.
+**Next:** the person checks it; push only on a yes.
 
 ### 2027-01-02T16:43:35+05:30
 **Done, committed as 86a502c, not pushed:** JET-669, following web's JET-668. Rules in clip-model.ts (lipSyncBlock, lipSyncRefusal; scripts/models-check.mts), lipSyncOn in use-clip-model.ts, price and refusal in story.tsx, start refusal in working/[id].tsx (failStart), singers from the render's clips in plan.tsx and shot-card.tsx. Echo choice hidden until echoChoice.
