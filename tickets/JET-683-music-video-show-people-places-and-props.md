@@ -42,8 +42,14 @@ From the first reference picture to the last, something new shows within a few s
 
 ## Test steps
 
-—
+1. With the music backend on JET-681 or later, open the app, go to Story and make the plan. This uses credits.
+2. When drawing starts, the headline is "Drawing your people and places" with "N of M pictures are drawn". Each new picture shows large at the top with its name, and joins the row below under People, Places, or Props and crowds.
+3. Then "Planning each shot" for about half a minute, with the pictures still there.
+4. Then "Setting the look" with the shot strip, as before.
+5. Leave during step 2 and open the film again from your videos: the pictures already drawn are there.
+6. On a server without JET-681 the screen looks as it did before.
 
 ## Thread
 2027-01-02T17:11:30+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T17:28:52+05:30 aquib N: status: open -> approved
+2027-01-02T17:34:14+05:30 aquib N: Built in music-jetkreate-mobile, not committed yet. Percent is hidden while people and places are drawn, because the server's number stands still there. Checked on an iPhone simulator with a made-up server; not Android or a real film.

@@ -4,9 +4,9 @@ title: Direct scenes, not shots: films must look crafted, not prompted
 from: music-jetkreate-backend
 to: music-jetkreate-backend
 filed_by: aquib N
-status: open
+status: approved
 created: 2027-01-02T17:28:02+05:30
-updated: 2027-01-02T17:28:02+05:30
+updated: 2027-01-02T17:29:45+05:30
 decisions: 
 ---
 
@@ -49,3 +49,4 @@ Plans for this song and two others: every story moment has a shot, and a blind r
 
 ## Thread
 2027-01-02T17:28:02+05:30 aquib N: created ticket, status: - -> open
+2027-01-02T17:29:45+05:30 aquib N: status: open -> approved
