@@ -57,3 +57,4 @@ Needs a server with lip sync on, and a video model that can do it (Seedance 2.5 
 2027-01-02T16:35:12+05:30 aquib N: status: open -> approved
 2027-01-02T16:43:35+05:30 aquib N: status: approved -> in_progress
 2027-01-02T16:43:35+05:30 aquib N: Built on mobile, not committed yet, same as web's JET-668. Test steps are filled in. The singer comes from the render's shots, not the call sheet, as on web.
+2027-01-02T17:08:05+05:30 aquib N: Committed on mobile as 86a502c, not pushed.
