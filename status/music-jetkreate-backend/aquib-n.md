@@ -1,11 +1,18 @@
 # music-jetkreate-backend — aquib N
 
-- **Current task:** JET-687 step 2 (the quick reply) built, not committed; waiting for a look before step 3, the changes list. JET-684 is committed (59d3470), not pushed.
+- **Current task:** JET-687 step 3 (buttons and the changes list) built, not committed; waiting for a look before step 4, the one update. Step 2 is committed (777ecc7), JET-684 too (59d3470); neither pushed.
 - **Status:** waiting on human
 - **Blockers:** JET-262 is waiting on you: `coord done` once a flag-on vs flag-off render of the same song has been compared (its Test steps). D-075 was recorded empty by mistake and is superseded by D-076. JET-250 needs `coord done` after a blocked render is fixed through …/clips/fix end to end. JET-251 (mobile fix screen) needs `coord approve`, and is now unblocked. JET-249 needs `coord done` once a pause-then-instant-resume has been watched end to end. THE BOARD IS NOT SYNCING FROM THIS MACHINE — `.coord` push fails with `remote: error: inflate: data stream error (invalid distance too far back)`, 4 times since 23:10 on 2026-11-03. Nothing filed here reaches anyone until it is fixed, and that includes JET-242's review and D-067. `coord sync --resolve`, or the manual push in `coord fix`; it looks like a corrupt object on the remote, so do not force it. JET-242 needs `coord done` once a render is paused and resumed end to end. JET-243 needs `coord done` once demo, standard and hero have each rendered the same song — and read its thread first: the tiers do NOT differ in model, which half of its "done when" asked for. JET-244 stays OPEN after today — attestation is still unbuilt and the flag must be deleted, not just unset, before public launch (D-065). JET-246 needs `coord approve` — it is theirs to fix and the render that found it is still stitching. JET-245 needs `coord approve` — it is the seam threshold, and it should not start until two or three more 16:9 renders exist. JET-241 is mine to report and yours to close — `coord no 241`, the provider refuses 1:1 (D-064). JET-240 needs `coord done` once a gemini render is watched end to end. JET-232 is only now testable end to end: re-check a short portrait render before closing it. Two commits unpushed. JET-241/242/243 from mobile need `coord approve`. JET-232/233 need `coord done` (their halves landed; ours is now built too). JET-234 is mobile's to start — one line unblocks every render. 9.2 is the next real gap: generation still draws 16:9 clips whatever the frame says, so a portrait master is padded rather than composed. JET-225/226/227/231 need `coord done`. JET-228/229 need `coord approve`. Git hooks still not installed — `coord devsetup --hooks`.
-- **Last updated:** 2027-01-02T23:48:36+05:30
+- **Last updated:** 2027-01-02T23:59:18+05:30
 
 ## Handoff notes
+
+### 2027-01-02T23:59:18+05:30
+**JET-687 step 3 built, not committed.** pipeline/talk/pressV1.ts: POST talk/actions (add, remove, answer, approve), PATCH and DELETE talk/changes/:id. A pressed button is its own key, so the contract no longer asks for one. `said` added to the actions answer.
+**Corrected from step 2:** the language fix did not hold (English messages still got Hinglish). The answer now names its language first: 0 wrong of 72. Also fixed: vague choices noted as changes (one left in 29 presses), and "dropped" said without dropping.
+**Measured:** last 72 replies on six copies, none failed, 2.2 s middle, 7.0 s slowest, $0.0068 each.
+**Checked:** tsc; whole suite; only the known 2 adminConsole and drawingV1 "lowers the total" fail.
+**Next:** step 4. In the update the words of a change win over its shotIds and kind, since PATCH changes only the words. Step 5: aiGuardV1 still asks for a minimum balance on every POST under talk, free buttons and the opening too.
 
 ### 2027-01-02T23:48:36+05:30
 **JET-687 step 2 built, not committed.** New src/pipeline/talk, models/DirectorTalkV1, v1/talkRoutesV1: GET talk, POST talk/messages, POST talk/open. Contract agreed by aquib N; the old director/messages chat is legacy and becomes a plain-text door into the talk at step 4.

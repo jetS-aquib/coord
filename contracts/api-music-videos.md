@@ -902,7 +902,7 @@ All new fields are optional; nothing existing changed shape.
 
 ## The talk with the director (JET-687)
 
-**Agreed shape. Built, not deployed: `GET …/talk`, `talk/messages`, `talk/open`.** The rest is not built yet. All paths are under
+**Agreed shape. Built, not deployed: everything except `talk/update` and the reply price.** All paths are under
 `/api/v1/music-videos/render/:jobId`, and 404 while co-directing is not offered to this person, as `/treatment`.
 `director/messages` is the old chat: do not build on it. It answers as before until `talk/update` is live, then it gives plain
 words from this talk and no `edit`. `edits`, `treatment` and `items` do not change.
@@ -929,12 +929,17 @@ Talking never changes the film. Agreed changes wait in a list, and one update pu
     in this film.
 - `POST …/talk/open` `{ part?: 'opening' | 'walk', draws? }` -> 200 `{ reply, changes, price }`, or 202 as above. Free. The director's opening, or the walk through
   the plan. Written once per version of the plan and kept, so asking again gives the same one.
-- `POST …/talk/actions` `{ messageId, blockId, action, choiceId?, key?, credits?, draws? }` -> 200 `{ message, reply?, changes, price }`.
+- `POST …/talk/actions` `{ messageId, blockId, action, choiceId?, credits?, draws? }` -> 200 `{ message, said?, reply?, changes, price }`.
   A button on a block. `message` is the one pressed, with the block now `answered`. The server checks the button is
-  really on that block and can still be used: 409 `already_answered` or `out_of_date` otherwise. Pressing the same button
-  twice gives the same answer. A button with `credits` needs a new `key` and the `credits` shown, as a message does.
-- `PATCH …/talk/changes/:changeId` `{ text }` -> 200 `{ changes, price }`. Free. Only while it is `waiting`, else 409.
-- `DELETE …/talk/changes/:changeId` -> 200 `{ changes, price }`. Free. The same rule.
+  really on that block and can still be used: 409 `already_answered` or `out_of_date` otherwise. 400 for a button that is not there.
+  Pressing the same button twice gives the same answer, so no `key` is needed. A button with `credits` needs the `credits` shown.
+  - A choice the director has to think about becomes a message of its own: `said` is that message (its `text` is the
+    button's label) and `reply` the answer. 202 and 409 `reply_in_progress` as for a message. If it failed, send `said.key` and
+    `said.text` to `talk/messages`, as for any failed message.
+  - `messageId` is the director's message, the one that holds the block.
+- `PATCH …/talk/changes/:changeId` `{ text }` -> 200 `{ changes, price }`. Free. `text` at most 300. Only while it is `waiting`, else 409 `out_of_date`.
+  Only the words change: `kind`, `where`, `shotIds` and `itemIds` stay, and **the words win** when the plan is updated.
+- `DELETE …/talk/changes/:changeId` -> 200 `{ changes, price }`. Free. The same rule; one that is already gone is 200.
 - `POST …/talk/update` `{ key, credits }` -> 202 `{ update }`. Puts every waiting change in the plan, in the background: the story
   once, the shots once, the pictures once. Never charged above the `credits` sent. Same `key`, same update.
   400 when nothing is waiting, 402, 409 `price_changed` or `update_running`.
@@ -974,7 +979,7 @@ Every block is `{ blockId, type, text, actions?, answered? }` plus its own field
 - **`text` always makes sense alone.** Show it for a type you do not know.
 - **`actions`** are its buttons: `[{ action, label, choiceId?, credits?, url? }]`. No `credits` = free. `url` is a picture of the choice.
 - **`answered`** `{ action, choiceId?, label, at }` takes the place of `actions` once one is pressed: show the answer, not the buttons.
-- No `actions` and no `answered` = nothing to press.
+- No `actions` and no `answered` = nothing to press. A `noted` block loses its button once its change has left the list.
 
 | type | its own fields | buttons it can have |
 |---|---|---|
