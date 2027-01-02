@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-687 (music backend) and JET-688 (iris) filed for the director's room; both wait for a go, backend first
+- **Current task:** JET-687 (music backend, first), JET-688 (iris) and JET-689 (mobile) filed for the director's room; all wait for a go
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2027-01-02T23:24:53+05:30
+- **Last updated:** 2027-01-02T23:31:04+05:30
 
 ## Handoff notes
+
+### 2027-01-02T23:31:04+05:30
+JET-689 filed for mobile; it takes over the chat part of JET-686. JET-687 now has each app say which blocks it can draw. Next: aquib N approves, settles JET-684, and says where the backend work happens.
 
 ### 2027-01-02T23:24:53+05:30
 JET-685: plan chat committed (3693571e), not pushed; types, lint and 113 tests pass. New design for the chat agreed: JET-687 (music backend, first) and JET-688 (iris). Noted on JET-686 that mobile should not build the old chat. Next: aquib N approves both and settles JET-684, which is uncommitted in the music backend and touches the same files. JET-685 still needs Test steps, then coord review.
