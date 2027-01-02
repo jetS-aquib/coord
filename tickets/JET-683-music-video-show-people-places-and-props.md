@@ -4,9 +4,9 @@ title: Music video: show people, places and props as they are drawn, like Iris
 from: iris
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: open
+status: approved
 created: 2027-01-02T17:11:30+05:30
-updated: 2027-01-02T17:11:30+05:30
+updated: 2027-01-02T17:28:52+05:30
 decisions: 
 ---
 
@@ -46,3 +46,4 @@ From the first reference picture to the last, something new shows within a few s
 
 ## Thread
 2027-01-02T17:11:30+05:30 aquib N: created ticket, status: - -> open
+2027-01-02T17:28:52+05:30 aquib N: status: open -> approved
