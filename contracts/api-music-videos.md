@@ -902,7 +902,7 @@ All new fields are optional; nothing existing changed shape.
 
 ## The talk with the director (JET-687)
 
-**Agreed shape. Built, not deployed: everything except the reply price (`price.reply` is 0 until then).** All paths are under
+**Agreed shape. Built, not deployed. Replies are free for now: `price.reply` is 0, and can change without a release.** All paths are under
 `/api/v1/music-videos/render/:jobId`, and 404 while co-directing is not offered to this person, as `/treatment`.
 `director/messages` is the old chat: do not build on it. It now gives plain words
 from this talk, and `edit` is always null: a wish said there waits in this talk's list. `edits`, `treatment` and `items` do not change.
@@ -913,7 +913,7 @@ Talking never changes the film. Agreed changes wait in a list, and one update pu
 
 - `GET …/talk?draws=picture,shots` -> `{ messages, changes, update, price, canTalk }`. Everything a screen needs, after
   a reload too. All messages, oldest first. Lines from the older `director/messages` chat come first, as `words`.
-  - `price: { reply, update }` in credits. `reply` is what the next reply costs; **0 = free, show no price**.
+  - `price: { reply, update }` in credits. `reply` is what the next reply costs; **0 = free, show no price**. Always read it from here.
     `update` is `{ real, charged, free }` as on an edit, or null when no change is waiting, while an update runs, or when
     the price cannot be had just now. Send `charged` as `credits`. It is the most the update can cost; it is often less.
   - `canTalk` is false once filming has started. The talk can still be read.
@@ -935,7 +935,7 @@ Talking never changes the film. Agreed changes wait in a list, and one update pu
   really on that block and can still be used: 409 `already_answered` or `out_of_date` otherwise. 400 for a button that is not there.
   Pressing the same button twice gives the same answer, so no `key` is needed. A button with `credits` needs the `credits` shown.
   - A choice the director has to think about becomes a message of its own: `said` is that message (its `text` is the
-    button's label) and `reply` the answer. 202 and 409 `reply_in_progress` as for a message. If it failed, send `said.key` and
+    button's label) and `reply` the answer. 202 and 409 `reply_in_progress` as for a message. If it failed, or was refused for its price, send `said.key` and
     `said.text` to `talk/messages`, as for any failed message.
   - `messageId` is the director's message, the one that holds the block.
 - `PATCH …/talk/changes/:changeId` `{ text }` -> 200 `{ changes, price }`. Free. `text` at most 300. Only while it is `waiting`, else 409 `out_of_date`.
