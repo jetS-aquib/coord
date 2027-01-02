@@ -27,7 +27,7 @@ The Plan step becomes a place to brainstorm with the director. Talking never tou
 
 Found on a real film (mvr_1798905293676_4e950091, 23 shots): sendDirectorMessageV1 runs proposeTreatmentEditV1, which writes the shot list for the whole song, before it answers. 'Give the story a stronger ending' ended in an error in Iris, whose proxy stops waiting at 90 s, yet the reply and edit_870dae50 were saved here. I read this as the time limit; I did not time the call or see the server log.
 
-Blocks say what, never how it looks: no sizes, colours or code. First set: words, question with choices, picture with actions, pick one of several pictures, shots, before and after, item card (person, outfit, place, prop, crowd), suggestion, noted change, price with update, progress, idea card, problem with try again. Every block has a type, an id and plain words, so an app that does not know a type shows the words. Actions come from a fixed list (approve, change, try another, add, remove, answer, update, undo) and are checked again on the server. The model chooses blocks and names shots or items by id; the server fills in pictures and prices, and drops ids that are not in this film.
+Blocks say what, never how it looks: no sizes, colours or code. First set: words, question with choices, picture with actions, pick one of several pictures, shots, before and after, item card (person, outfit, place, prop, crowd), suggestion, noted change, price with update, progress, idea card, problem with try again. Every block has a type, an id and plain words, so an app that does not know a type shows the words. Plain words are not enough for a block a person must act on (approve a picture, answer a question), so each app says with every request which block types it can draw. The server only sends those, and swaps an unsupported one for a simpler block with the same actions. An app that sends no list gets words and a question with choices only. Actions come from a fixed list (approve, change, try another, add, remove, answer, update, undo) and are checked again on the server. The model chooses blocks and names shots or items by id; the server fills in pictures and prices, and drops ids that are not in this film.
 
 Charging, decided by aquib N: one flat price per reply asked for, shown before sending, built like storyPriceV1. Free: the opening, the walk through the plan, button presses that need no new answer, and failed replies. A retry never charges twice. Price 0 means free. New pictures and the update keep their own price.
 
@@ -40,7 +40,7 @@ Not known: whether an outfit or prop can differ in some shots only. Today an out
 Full plan: ~/.claude/plans/b7de7e38-e263-4a5c-b7e0-69162b5ce2b0-drafts/plan-for-review.md (on aquib N's Mac).
 Each step is shown to aquib N before the next.
 0. Settle JET-684 first: it is uncommitted and changes shotListV1 and editStoryV1, which this uses.
-1. Write the contract in api-music-videos.md: message with tags, reply with blocks, actions, changes list, price, update, undo. Record the decision.
+1. Write the contract in api-music-videos.md: message with tags, the block types an app can draw, reply with blocks, actions, which simpler block stands in for each one, changes list, price, update, undo. Record the decision.
 2. Quick reply: one model call, no shot list. Returns blocks and any noted change. Target under 8 s, measured. The message is saved before the call, and sending it again with the same key neither repeats nor charges twice.
 3. Changes list kept on the plan: add, edit, remove; a newer wish replaces one that clashes, and the reply says so.
 4. Price for the whole list, then one update in the background with progress: story changes in one shot-list call, shot changes merged, one redraw, one undo. A failed update leaves the plan as it was.
@@ -60,7 +60,7 @@ src/pipeline/direction/coDirectV1.ts, src/pipeline/direction/directorCatalogueV1
 
 ## Acceptance criteria
 
-On the 23-shot film, ten mixed messages are answered without rewriting a shot, and the reply times are reported. Two clashing wishes leave one change. One update applies the whole list with one redraw, and one undo takes it all back. A reload or closed tab midway loses nothing. An impossible request gets a plain answer and the nearest thing. One reply charges once, a failed one nothing, a retry not twice, and price 0 charges nothing. Every picture and price in a block comes from the server. The live mobile build and today's endpoints still work. The contract is updated.
+On the 23-shot film, ten mixed messages are answered without rewriting a shot, and the reply times are reported. Two clashing wishes leave one change. One update applies the whole list with one redraw, and one undo takes it all back. A reload or closed tab midway loses nothing. An impossible request gets a plain answer and the nearest thing. One reply charges once, a failed one nothing, a retry not twice, and price 0 charges nothing. Every picture and price in a block comes from the server. An app that lists only some blocks never gets one it cannot draw, and can still finish every step. The live mobile build and today's endpoints still work. The contract is updated.
 
 ## Test steps
 
@@ -68,3 +68,4 @@ On the 23-shot film, ten mixed messages are answered without rewriting a shot, a
 
 ## Thread
 2027-01-02T23:24:40+05:30 aquib N: created ticket, status: - -> open
+2027-01-02T23:30:49+05:30 aquib N: Changed before approval: each app now says which blocks it can draw, and the server swaps an unsupported one for a simpler block with the same actions. Added to the understanding, step 1 and the acceptance. Mobile's side is JET-689.
