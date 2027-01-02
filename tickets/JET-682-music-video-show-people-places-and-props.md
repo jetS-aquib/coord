@@ -4,9 +4,9 @@ title: Music video: show people, places and props as they are drawn, instead of 
 from: music-jetkreate-backend
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2026-12-31T14:53:48+05:30
-updated: 2026-12-31T14:53:48+05:30
+updated: 2027-01-02T17:07:13+05:30
 decisions: 
 ---
 
@@ -41,3 +41,4 @@ Something new shows on screen every few seconds from the first reference picture
 ## Thread
 2026-12-31T14:53:48+05:30 aquib N: created ticket, status: - -> open
 2026-12-31T14:54:03+05:30 aquib N: Where this says JET-680 it means JET-681. The field is in the contract, next to stageCount.
+2027-01-02T17:07:13+05:30 aquib N: status: open -> approved
