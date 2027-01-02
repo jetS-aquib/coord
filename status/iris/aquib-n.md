@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2027-01-02T23:15:30+05:30
+
+Session ended while on JET-598. Touched: plan-for-review.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2027-01-02T19:22:25+05:30
 JET-685: Film page committed (057d1a42), not pushed. Plan chat written, NOT committed (director-chat.tsx, plan-talk.ts and its test, use-plan-talk.ts, call-sheet.tsx and others; writers-room.tsx removed). "Cast check test" went from the plan chat to a finished film: a change made and undone, a reload midway, a typed request, filming. Type check, lint and 113 tests pass. Not tried on a real film: changing a picture from the chat and its rewrite, cast again, who sings; reduced motion not looked at. Next: aquib N looks, commit on a yes, Test steps, then coord review.
 
