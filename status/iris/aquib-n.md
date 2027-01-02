@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-687 (music backend, first), JET-688 (iris) and JET-689 (mobile) filed for the director's room; all wait for a go
+- **Current task:** JET-688, the director's room: steps 1 and 2 built, not committed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2027-01-02T23:31:04+05:30
+- **Last updated:** 2027-01-03T00:00:59+05:30
 
 ## Handoff notes
+
+### 2027-01-03T00:00:59+05:30
+JET-688 steps 1 (slow or failed answers) and 2 (block library, test page /music-video/blocks) built, NOT committed. Types, lint and 116 tests pass; a real story change on the 23-shot film came back in 67 s and was not applied. Next: aquib N looks and says commit. Step 3 (new chat) needs talk/update from JET-687 step 4, or a noted change can never reach the plan.
 
 ### 2027-01-02T23:31:04+05:30
 JET-689 filed for mobile; it takes over the chat part of JET-686. JET-687 now has each app say which blocks it can draw. Next: aquib N approves, settles JET-684, and says where the backend work happens.
