@@ -4,9 +4,9 @@ title: Lip sync switch: say when this song cannot, show the right price, and mar
 from: music-jetkreate-backend
 to: music-jetkreate-mobile
 filed_by: aquib N
-status: approved
+status: in_progress
 created: 2026-12-30T16:42:21+05:30
-updated: 2027-01-02T16:35:12+05:30
+updated: 2027-01-02T16:43:35+05:30
 decisions: D-176
 ---
 
@@ -41,10 +41,19 @@ No field: nothing changes. An instrumental: the switch is off and says why. Swit
 
 ## Test steps
 
-—
+Needs a server with lip sync on, and a video model that can do it (Seedance 2.5 today).
+
+1. Pick a song with no words. On "Which story?", open More control: Lip sync is off, cannot be turned on, and says why.
+2. Pick a song with words and turn Lip sync on. The credits beside "Make the plan" change before anything is filmed.
+3. Make the plan. Under each singing shot it says who sings ("Arjun sings"); open the shot and it says so again.
+4. Change who sings under "Who sings". The names under the shots follow.
+5. If the server refuses lip sync at the start, the screen says why and that we turned it off. Try again starts the film with every other choice kept.
+6. Open Lyrics and correct a line: there is no "Move the lips on the echo" choice (D-176).
 
 ## Thread
 2026-12-30T16:42:21+05:30 aquib N: created ticket, status: - -> open
 2026-12-30T16:58:53+05:30 aquib N: linked decision D-176 (Echoes never move lips in the first lip-sync release)
 2026-12-30T16:58:54+05:30 aquib N: Echo choice decided: hide the tick box for now (step 5). It returns after lip sync is live, when the server sends echoChoice: true.
 2027-01-02T16:35:12+05:30 aquib N: status: open -> approved
+2027-01-02T16:43:35+05:30 aquib N: status: approved -> in_progress
+2027-01-02T16:43:35+05:30 aquib N: Built on mobile, not committed yet, same as web's JET-668. Test steps are filled in. The singer comes from the render's shots, not the call sheet, as on web.
