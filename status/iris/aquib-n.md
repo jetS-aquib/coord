@@ -1,12 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-685: cast check built (part 1 of 3); Film page next, then the plan chat
+- **Current task:** JET-685: cast check committed, Film page built (part 2 of 3); plan chat next
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2027-01-02T18:43:15+05:30
+- **Last updated:** 2027-01-02T18:56:16+05:30
 
 ## Handoff notes
 
+### 2027-01-02T18:56:16+05:30
+JET-685: cast check committed (26b3c3f2), not pushed. Film page and drawing screens written, NOT committed (step-working.tsx, film-live.tsx, film-watch.ts and its test, shot-grid.tsx, studio.css, quality.ts). Type check, lint and 110 tests pass. Seen in Chrome with stand-in data only (wide, tall, phone, light, paused, refused shot), not during a real film. Next: aquib N looks, then the plan chat (check JET-684 first), then one short real film.
 ### 2027-01-02T18:43:15+05:30
 JET-685 part 1 (cast check) written in iris on feat/music-video, NOT committed. Both stops work on a real film ("Cast check test", mv_1798895095382_btyf05): it waited on the cast check, then accept with mode preview went on to plan and draw the shots. Type check, lint and 107 tests pass. Not tried on a real film: changing a picture, rewriting its shots, casting again. Next: aquib N looks at the cast check, then the Film page, then the plan chat.
 ### 2027-01-02T18:02:22+05:30
