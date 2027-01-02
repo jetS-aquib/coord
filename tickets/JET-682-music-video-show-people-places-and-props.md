@@ -36,7 +36,12 @@ Something new shows on screen every few seconds from the first reference picture
 
 ## Test steps
 
-—
+1. With the music backend on JET-681 (9dfd56a or later), open /music-video, go to Story and press "Make the plan". This uses credits.
+2. When drawing starts, the headline is "Drawing your people and places", with "N of M pictures are drawn". Each picture appears with its name under People, Places or Props and crowds, the newest one large, and the bar moves.
+3. Then "Planning each shot" for about half a minute, with the pictures still there.
+4. Then "Drawing your shots", as before. The bar never goes back.
+5. Reload during step 2: the pictures already drawn are still there.
+6. On a server without JET-681, the screen looks as it did before.
 
 ## Thread
 2026-12-31T14:53:48+05:30 aquib N: created ticket, status: - -> open

@@ -1,11 +1,14 @@
 # iris — aquib N
 
-- **Current task:** JET-676: price of story ideas shown in iris; committed, not pushed
+- **Current task:** JET-682: show people, places and props as they are drawn; written, not committed
 - **Status:** waiting on human
 - **Blockers:** —
-- **Last updated:** 2026-12-31T14:10:15+05:30
+- **Last updated:** 2027-01-02T17:11:45+05:30
 
 ## Handoff notes
+
+### 2027-01-02T17:11:45+05:30
+JET-682 written in iris on feat/music-video, NOT committed (step-working.tsx, render-phase.ts, types.ts, studio.css, two test files). Type check, lint and 102 tests pass; Chrome with made-up pictures only. Filed JET-683 for the same on mobile, waiting for aquib N. Next: aquib N says commit; then a real film (needs a yes, uses credits) checks JET-675, 676, 677 and 682 together.
 
 ### 2026-12-31T14:10:15+05:30
 JET-676 committed in iris (1e28c840) on feat/music-video, not pushed. Next: one short real film (needs a yes, uses credits) to check JET-675, 676 and 677; pushing needs its own yes.
