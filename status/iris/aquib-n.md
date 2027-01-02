@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2027-01-02T17:58:38+05:30
+
+Session ended while on JET-598. Touched: plan-for-review.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2027-01-02T17:42:42+05:30
 JET-682 committed in iris (19504760) on feat/music-video, not pushed. Next: a real film (needs a yes, uses credits) checks JET-675, 676, 677 and 682 together; pushing needs its own yes. JET-683 (mobile) waits for aquib N.
 
