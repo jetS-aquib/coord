@@ -4,9 +4,9 @@ title: Music video: confirm the cast before shots, a director who presents the p
 from: iris
 to: iris
 filed_by: aquib N
-status: open
+status: approved
 created: 2027-01-02T18:01:59+05:30
-updated: 2027-01-02T18:01:59+05:30
+updated: 2027-01-02T18:11:19+05:30
 decisions: 
 ---
 
@@ -92,3 +92,4 @@ No shot is planned from the pictures or drawn until the person confirms them. On
 ## Thread
 2027-01-02T18:01:59+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T18:02:22+05:30 aquib N: The phone version is filed as its own request to music-jetkreate-mobile; it waits for this one.
+2027-01-02T18:11:19+05:30 aquib N: status: open -> approved
