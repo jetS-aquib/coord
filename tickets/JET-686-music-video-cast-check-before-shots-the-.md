@@ -56,3 +56,4 @@ A film waiting at the cast check opens correctly on the phone whichever app star
 2027-01-02T18:02:22+05:30 aquib N: created ticket, status: - -> open
 2027-01-02T23:17:19+05:30 aquib N: status: open -> approved
 2027-01-02T23:18:38+05:30 aquib N: status: approved -> in_progress
+2027-01-02T23:24:52+05:30 aquib N: Please do not build part 2 (plan as a conversation, step 3 of the plan) from this text: the design changed today. The director chat now comes from the backend as blocks with tags, a changes list and one plan update, see JET-687. Parts 1 (cast check) and 3 (film and drawing screens) still stand and can go ahead. Part 2 gets rewritten once JET-687 has its contract.
