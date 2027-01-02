@@ -7,6 +7,10 @@
 
 ## Handoff notes
 
+### 2027-01-02T17:22:46+05:30
+
+Session ended while on JET-667. Touched: plan-for-review.md. Nothing committed. (written automatically — no one said what is next)
+
 ### 2027-01-02T16:38:30+05:30
 **JET-681 committed (9dfd56a), not pushed; seen on a real film** (mvr_1798885182463_855a8e39, 33 shots). All 33 reference pictures recorded with names and links. Shot list to first shot picture: 178 s, was 212 s on the 38-shot film. Reference pictures 95 s, was 166 s; scene planning 83 s, was 46 s. Different songs, so a guide only. tsc and the 459 casting, direction and run tests pass. Next: JET-682 (Iris) needs approval.
 
